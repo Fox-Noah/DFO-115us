@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "talent_policy_version": 6,
+  "cost_tiers": [
+    {"original_level_min": 0, "original_level_max": 15, "sp": 1},
+    {"original_level_min": 16, "original_level_max": 45, "sp": 2},
+    {"original_level_min": 46, "original_level_max": 70, "sp": 3},
+    {"original_level_min": 71, "original_level_max": 80, "sp": 4},
+    {"original_level_min": 81, "original_level_max": 100, "sp": 5}
+  ],
+  "exceptions": {
+    "awakening_active_sp": 1,
+    "buff_sp": 1,
+    "functional_sp": 1,
+    "functional_kinds": ["utility"],
+    "functional_names": ["强化 - 后跳", "防御姿态", "自动防御", "迅步闪避"]
+  },
+  "skill_overrides": {},
+  "awakening_levels": [50, 85, 100],
+  "legacy_selector_overrides": [
+    {"original_range": [48, 48], "sp": [3], "types": ["passive"], "regular": true, "awakening_stages": [], "label": "消耗3SP的被动技能"},
+    {"original_range": [50, 50], "sp": [1], "regular": false, "awakening_stages": [1], "label": "一觉技能"},
+    {"original_range": [85, 85], "sp": [1], "regular": false, "awakening_stages": [2], "label": "二觉技能"},
+    {"original_range": [100, 100], "sp": [1], "regular": false, "awakening_stages": [3], "label": "三觉技能"}
+  ],
+  "legacy_range_mapping": "intersect_cost_tiers",
+  "labels": {
+    "single": "消耗{sp}SP的非觉醒技能",
+    "range": "消耗{lo}～{hi}SP的非觉醒技能",
+    "set": "消耗{sp}SP的非觉醒技能",
+    "awakening": ["一觉", "二觉", "三觉"],
+    "all": "全部技能"
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "principle": "只重写玩家说明；原版句式优先，效果数据保持。",
+  "families": [
+    {
+      "name": "无既有本体作者的原生文案修订",
+      "targets": [
+        {
+          "path": "equipment/character/common/title/100332386.equ",
+          "name": "110_测试用称号_输出_王者级",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[explain]\n\t`输出\\n王者\\n寂静城 - 1阶段\\n\\n105级史诗12强化8锻造\\n普及型附魔全部位、首饰中级附魔\\n换装O\\n华丽徽章\\n增伤15%%称号\\n属强20光环\\n暴伤18%%宠物`",
+              "after": "[explain]\n\t`输出\\n王者\\n寂静城 - 1阶段\\n\\n105级史诗12强化8锻造\\n普及型附魔全部位、首饰中级附魔\\n换装O\\n华丽徽章\\n伤害增加15%%的称号\\n属性强化+20的光环\\n暴击伤害增加18%%的宠物`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/common/title/100332388.equ",
+          "name": "110_测试用称号_输出职业_逆鳞 勇士",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[explain]\n\t`输出职业\\n逆鳞\\n\\n105级史诗12强化8锻造\\n次级附魔\\n换装O\\n灿烂徽章\\n增伤15%%称号\\n属强20光环\\n暴伤18%%宠物`",
+              "after": "[explain]\n\t`输出职业\\n逆鳞\\n\\n105级史诗12强化8锻造\\n次级附魔\\n换装O\\n灿烂徽章\\n伤害增加15%%的称号\\n属性强化+20的光环\\n暴击伤害增加18%%的宠物`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/common/title/100332390.equ",
+          "name": "110_测试用称号_辅助职业_王者级",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[explain]\r\n\t`辅助职业\\n王者\\n寂静城 - 1阶段\\n\\n105级史诗12强化8锻造\\n普及型附魔全部位、首饰中级附魔\\n换装O\\n华丽徽章\\n增伤15%%称号\\n属强20光环\\n暴伤18%%宠物`",
+              "after": "[explain]\r\n\t`辅助职业\\n王者\\n寂静城 - 1阶段\\n\\n105级史诗12强化8锻造\\n普及型附魔全部位、首饰中级附魔\\n换装O\\n华丽徽章\\n伤害增加15%%的称号\\n属性强化+20的光环\\n暴击伤害增加18%%的宠物`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/common/title/100332392.equ",
+          "name": "110_测试用称号_辅助职业_逆鳞 勇士",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[explain]\r\n\t`辅助职业\\n逆鳞 勇士\\n\\n105级史诗8锻造\\n次级附魔 (伊斯大陆)\\n换装O\\n灿烂徽章\\n增伤15%%称号\\n属强20光环\\n暴伤18%%宠物`",
+              "after": "[explain]\r\n\t`辅助职业\\n逆鳞 勇士\\n\\n105级史诗8锻造\\n次级附魔 (伊斯大陆)\\n换装O\\n灿烂徽章\\n伤害增加15%%的称号\\n属性强化+20的光环\\n暴击伤害增加18%%的宠物`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/502020056.equ",
+          "name": "[期限]疯狂飓风",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[detail explain]\n\t`额外攻击力40%%\\n物理/魔法/独立攻击。15%%\\nJunk旋转并施放针刺毒云。\\n\\nC装备时施放毒雾光谱，并附加以下增益效果：\\n- 移速+15；%%\\n- 技能攻击+。22%%\\n\\n攻击会在3秒内每秒造成相当于本次伤害10%%的持续伤害。`",
+              "after": "[detail explain]\n\t`额外攻击力40%%\\n物理/魔法/独立攻击。15%%\\nJunk旋转并施放针刺毒云。\\n\\nC装备时施放毒雾光谱，并附加以下增益效果：\\n- 移动速度+15；%%\\n- 技能攻击+。22%%\\n\\n攻击会在3秒内每秒造成相当于本次伤害10%%的持续伤害。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/n_claw_29755.equ",
+          "name": "柯南定制爪",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/n_gunt_29403.equ",
+          "name": "柯南定制手套",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/fighter/weapon/tonfa/n_tonfa_30050.equ",
+          "name": "柯南定制通法",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/n_cann_32353.equ",
+          "name": "湘南定制手炮",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/musket/n_musk_32043.equ",
+          "name": "绍南定制步枪",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/revolver/n_rev_31158.equ",
+          "name": "绍南定制左轮手枪",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/mage/weapon/pole/n_pole33421.equ",
+          "name": "绍南定制杆",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/mage/weapon/spear/n_spr_33116.equ",
+          "name": "柯南定制枪",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/partset/3choroset164.equ",
+          "name": "",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[parameter basic explain]\r\n\t`[暗蚀]持续时间 +1秒\\n暗蚀状态下怪物的攻速和移速减少率 +5%%\\n[暗蚀]黑雷累积和附加伤害比率 +10%%\\n[侵蚀之矛]攻击力 +30%%\\n[侵蚀之矛]冷却时间 -20%%\\n[黑蚀葬礼]攻击力 +20%%`",
+              "after": "[parameter basic explain]\r\n\t`[暗蚀]持续时间 +1秒\\n暗蚀状态下怪物的攻击速度和移动速度减少率 +5%%\\n[暗蚀]黑雷累积和附加伤害比率 +10%%\\n[侵蚀之矛]攻击力 +30%%\\n[侵蚀之矛]冷却时间 -20%%\\n[黑蚀葬礼]攻击力 +20%%`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/priest/weapon/axe/n_axe_36312.equ",
+          "name": "柯南定制战斧",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/n_scythe_36005.equ",
+          "name": "湘南定制镰刀",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/priest/weapon/totem/508020043.equ",
+          "name": "暗战终结者",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[detail explain]\n\t`额外攻击力14%%\\n\\nDucking Dash造成额外伤害40%%，持续60秒。（最大叠加次数：1）\\n移速提升，额外暴击伤害提高12%%，持续60秒。（最大堆叠数：1）\\n\\n冷却时间缩短-30%%%%\\n\\n（卸下后所有效果取消。）`",
+              "after": "[detail explain]\n\t`额外攻击力14%%\\n\\nDucking Dash造成额外伤害40%%，持续60秒。（最大叠加次数：1）\\n移动速度提升，额外暴击伤害提高12%%，持续60秒。（最大堆叠数：1）\\n\\n冷却时间缩短-30%%%%\\n\\n（卸下后所有效果取消。）`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/priest/weapon/totem/508020050.equ",
+          "name": "暗战终结者",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[detail explain]\n\t`闪避冲刺在60秒内造成40%%的额外伤害。（最大叠加次数：1）\\n移速提升，额外暴击伤害提高12%%，持续60秒。（最大堆叠数：1）\\n\\n冷却时间缩短-30%%%%\\n\\n（卸下后所有效果取消。）`",
+              "after": "[detail explain]\n\t`闪避冲刺在60秒内造成40%%的额外伤害。（最大叠加次数：1）\\n移动速度提升，额外暴击伤害提高12%%，持续60秒。（最大堆叠数：1）\\n\\n冷却时间缩短-30%%%%\\n\\n（卸下后所有效果取消。）`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/priest/weapon/totem/n_ttpole_35710.equ",
+          "name": "湘南风俗图腾",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/n_beamswd_28323.equ",
+          "name": "柯南定制光剑",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/swordman/weapon/hsword/n_lswd_27354.equ",
+          "name": "湘南风俗赞巴图",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/n_dagger_37112.equ",
+          "name": "柯南定制匕首",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/n_twinswd_37400.equ",
+          "name": "绍南定制双翼",
+          "reason": "按原版同类说明使用完整属性名称与原生句式；保留既有数值、条件及名称。",
+          "changes": [
+            {
+              "before": "[basic explain]\r\n\t`攻速+3%%\\nCritical伤害+7%%\\n无法拆解。`",
+              "after": "[basic explain]\r\n\t`攻击速度+3%%\\n暴击伤害+7%%\\n无法拆解。`"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

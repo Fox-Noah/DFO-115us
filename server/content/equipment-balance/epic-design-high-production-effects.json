@@ -1,0 +1,3798 @@
+{
+  "schema": 1,
+  "category": "weapons",
+  "scope": "Independent exact Production90 numeric auxiliary for parent merge; no production apply performed",
+  "roots": [
+    {
+      "root_id": 501010027,
+      "root_path": "equipment/character/swordman/weapon/katana/501010027.equ",
+      "name": "血舞旋月刀",
+      "verdict": "revise",
+      "identity": "血月、血雾与群体出血",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 56.8,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "physical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          972
+        ],
+        "object_ids": [
+          140215,
+          140216,
+          140217
+        ],
+        "description": "在满足特定条件时制造血雾。；；Press装备控制键召唤一个血月持续20秒，并施放一个增益效果持续100秒。装备时每5秒；；Bleeds所有400像素以内的敌人10秒。；；力量/智力+18%",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/katana/501010027.equ",
+          "line": 126,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/501010027.equ",
+          "line": 133,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t20000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140215\t0\t0\t0\t0\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/501010027.equ",
+          "line": 148,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[passive object exists]\n\t140215\n\t<\n\t3000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t100000\n[appendage]\n\t972\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/501010027.equ",
+          "line": 165,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t5000\t1\t500\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[/if]\n[then]\n[target]\n\tall enemy\n\t400\n[duration]\n\t10000\n[active status]\n\tbleeding\n\t96\t2000\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；常态普通力智上限65与原百分比12%为41.12%；保留血月条件速度与原血雾，10秒出血总预算2000→400，不把固定量当恒定百分比。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "常态普通力智上限65与原百分比12%为41.12%；保留血月条件速度与原血雾，10秒出血总预算2000→400，不把固定量当恒定百分比。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t8\t97",
+          "after": "[magical attack]\n\t5\t65",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点8/97→5/65"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tphysical attack\n\t%\n\t18",
+          "after": "[stat by condition]\n\tphysical attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，physical attack 18→12"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tmagical attack\n\t%\n\t18",
+          "after": "[stat by condition]\n\tmagical attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，magical attack 18→12"
+        },
+        {
+          "op": "replace",
+          "before": "[active status]\n\tbleeding\n\t96\t2000",
+          "after": "[active status]\n\tbleeding\n\t96\t400",
+          "note": "保原触发/状态/单位，仅调整已有数值"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`在满足特定条件时制造血雾。\\n\\nPress装备控制键召唤一个血月持续20秒，并施放一个增益效果持续100秒。装备时每5秒\\n\\nBleeds所有400像素以内的敌人10秒。\\n\\n力量/智力+18%%`",
+          "after": "[basic explain]\n\t`力量、智力 +12%。\\n每5秒使400像素内的敌人出血10秒。\\n装备主动技能召唤血月，冷却时间20秒；血月附近获得三速增益，并出现更多血雾。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`在你的位置制造血雾。血月随机在你周围制造血雾。\\n\\nPress装备控制键召唤血月20秒。并施放一个缓冲100秒。（冷却时间： 20秒。最大堆栈：1。未装备时选项被取消。）\\n-所有攻击力装备时每5秒+44%%\\n\\nBleeds400像素以内的所有敌人。每0.5秒伤害他们。持续10秒。\\nPHABZSTR/智力+18%%`",
+          "after": "[detail explain]\n\t`力量、智力 +12%。\\n每5秒使400像素内的敌人出血10秒。\\n装备主动技能召唤血月，冷却时间20秒；血月附近获得三速增益，并出现更多血雾。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "力量、智力 +12%。\n每5秒使400像素内的敌人出血10秒。\n装备主动技能召唤血月，冷却时间20秒；血月附近获得三速增益，并出现更多血雾。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 41.12,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "physical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "preserved_appendage_ids": [
+          972
+        ],
+        "preserved_object_ids": [
+          140215,
+          140216,
+          140217
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 501020027,
+      "root_path": "equipment/character/swordman/weapon/club/501020027.equ",
+      "name": "地狱邪目",
+      "verdict": "revise",
+      "identity": "地狱之眼与生命代价",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 93.5,
+        "unknown": [
+          "custom ability type",
+          "passive object",
+          "unmodelled action: remove object index",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140224
+        ],
+        "description": "如果地图中有敌人，则会出现 “地狱之眼”，搜索敌人，并施放一个增益效果，持续100秒。；；HP -444 44秒。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/club/501020027.equ",
+          "line": 124,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/club/501020027.equ",
+          "line": 131,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[cooltime]\n\t2000\n[enemy exists]\n\t<\n\t10000\n[passive object not exists]\n\t140224\n\t<\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140224\t0\t0\t180\t99\t-2\n\t \n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/club/501020027.equ",
+          "line": 153,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[passive object exists]\n\t140224\n\t<\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t100000\n[unique stat by condition]\n\t0\n\tall attack bonus rate\n\t%\n\t29\n[unique stat by condition]\n\t0\n\tphysical attack\n\t%\n\t20\n[unique stat by condition]\n\t0\n\tmagical attack\n\t%\n\t20\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/club/501020027.equ",
+          "line": 183,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t44000\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[restore]\n\thp\n\t+\n\t-444\t44000\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量50+原附加15=65；眼存在时力智10%和最终8%组合约49.69%。保原出现条件、100秒窗口及生命代价，不恢复旧巨大面板。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量50+原附加15=65；眼存在时力智10%和最终8%组合约49.69%。保原出现条件、100秒窗口及生命代价，不恢复旧巨大面板。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t60",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/60→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[unique stat by condition]\n\t0\n\tall attack bonus rate\n\t%\n\t29",
+          "after": "[unique stat by condition]\n\t0\n\tall attack bonus rate\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 29→8"
+        },
+        {
+          "op": "replace",
+          "before": "[unique stat by condition]\n\t0\n\tphysical attack\n\t%\n\t20",
+          "after": "[unique stat by condition]\n\t0\n\tphysical attack\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，physical attack 20→10"
+        },
+        {
+          "op": "replace",
+          "before": "[unique stat by condition]\n\t0\n\tmagical attack\n\t%\n\t20",
+          "after": "[unique stat by condition]\n\t0\n\tmagical attack\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，magical attack 20→10"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`如果地图中有敌人，则会出现 “地狱之眼”，搜索敌人，并施放一个增益效果，持续100秒。\\n\\nHP -444 44秒。`",
+          "after": "[basic explain]\n\t`地图中有敌人时召唤地狱之眼。\\n地狱之眼存在时，力量、智力 +10%，最终伤害 +8%，增益持续100秒。\\n每44秒触发生命消耗。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`如果地图上有敌人，地狱之眼会出现，搜索敌人，并施放一个缓冲100秒。（当物品没有装备时，此选项被取消。）\\n-所有攻击力+40%%\\n-力量/智力+20%%\\n\\nHP-444,44秒。每44秒。`",
+          "after": "[detail explain]\n\t`地图中有敌人时召唤地狱之眼。\\n地狱之眼存在时，力量、智力 +10%，最终伤害 +8%，增益持续100秒。\\n每44秒触发生命消耗。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "地图中有敌人时召唤地狱之眼。\n地狱之眼存在时，力量、智力 +10%，最终伤害 +8%，增益持续100秒。\n每44秒触发生命消耗。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 49.688,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "custom ability type",
+          "passive object",
+          "unmodelled action: remove object index",
+          "unmodelled action: restore"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140224
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 501030027,
+      "root_path": "equipment/character/swordman/weapon/hsword/501030027.equ",
+      "name": "索德罗斯的抉择",
+      "verdict": "revise",
+      "identity": "索德罗斯剑阵与广域技能成长",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 38.0,
+        "unknown": [
+          "all skill item container",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "feature_tags": [
+          "all skill item container",
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140295,
+          140296,
+          140298,
+          140320,
+          140321
+        ],
+        "description": "额外攻击伤害20%；力量/智力 12%；；攻击时，通过从空中向单个敌人投掷剑。（冷却时间：1秒）",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/hsword/501030027.equ",
+          "line": 120,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/hsword/501030027.equ",
+          "line": 127,
+          "tag": "all skill item container",
+          "text": "[all skill item container]\n[all skill item]\n[item growtype]\n\t[all]\n\t0\n[skill apply condition]\n[skill group]\n\t[all]\n[lower bound level]\n\t1\n[upper bound level]\n\t85\n[value]\n\t2\n[extra condition]\n\t[except for ex skill]\n[/extra condition]\n[/skill apply condition]\n[skill phase]\n\t[all]\n[/all skill item]\n[/all skill item container]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/hsword/501030027.equ",
+          "line": 149,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[cooltime]\n\t1000\n[/if]\n[multiple then]\n[then]\n[target]\n\tenemy\n\t-1\n[passive object]\n\t140295\t0\t0\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20\n[/then]\n[then]\n[target]\n\tenemy\n\t-1\n[passive object]\n\t140296\t0\t0\t0\t99\t0\n\t\n\t140297\t0\t0\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20\n[/then]\n[then]\n[target]\n\tenemy\n\t-1\n[passive object]\n\t140298\t0\t0\t0\t99\t0\n\t\n\t140299\t0\t0\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t30\n[/then]\n[then]\n[target]\n\tenemy\n\t-1\n[passive object]\n\t140320\t0\t0\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t15\n[/then]\n[then]\n[target]\n\tenemy\n\t-1\n[passive object]\n\t140321\t0\t0\t0\t99\t0\n\t\n\t140322\t0\t0\t0\t99\t0\n\t\n\t140323\t0\t0\t0\t99\t0\n\t\n\t140324\t0\t0\t0\t99\t0\n\t\n\t140325\t0\t0\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t15\n[/then]\n[/multiple then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/hsword/501030027.equ",
+          "line": 224,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tadd increase damage\n\t%\n\t37\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword1.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword10.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword11.atk",
+          "field": "absolute damage",
+          "before": 500000,
+          "after": 60,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword2.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword4.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword5.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword6.atk",
+          "field": "absolute damage",
+          "before": 500000,
+          "after": 60,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword7.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword8.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword9.atk",
+          "field": "absolute damage",
+          "before": 100000,
+          "after": 12,
+          "shared_consumers": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量40、伤害增加8%、力智8%为35.30%；保原技能范围，只将额外等级2→1，另给随机剑阵预算。技能成长与随机剑数不折成固定额外DPS；10条ATK固定金额另按批准原轴收敛。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量40、伤害增加8%、力智8%为35.30%；保原技能范围，只将额外等级2→1，另给随机剑阵预算。技能成长与随机剑数不折成固定额外DPS；10条ATK固定金额另按批准原轴收敛。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t3\t40",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→3/40"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t37",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，add increase damage 37→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tphysical attack\n\t%\n\t12",
+          "after": "[stat by condition]\n\tphysical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，physical attack 12→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tmagical attack\n\t%\n\t12",
+          "after": "[stat by condition]\n\tmagical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，magical attack 12→8"
+        },
+        {
+          "op": "replace",
+          "before": "[value]\n\t2",
+          "after": "[value]\n\t1",
+          "note": "保原触发/状态/单位，仅调整已有数值"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`额外攻击伤害20%%\\n力量/智力 12%%\\n\\n攻击时，通过从空中向单个敌人投掷剑。（冷却时间：1秒）`",
+          "after": "[basic explain]\n\t`力量、智力 +8%。\\n伤害增加量 +8%。\\n可由装备提升的非觉醒技能等级 +1（EX技能除外）。\\n攻击时，每1秒降下一种随机剑阵。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword1.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword10.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t500000",
+          "after": "[absolute damage]\n\t60",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword11.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword2.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword4.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword5.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t500000",
+          "after": "[absolute damage]\n\t60",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword6.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword7.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword8.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t100000",
+          "after": "[absolute damage]\n\t12",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword9.atk"
+        }
+      ],
+      "final_description": "力量、智力 +8%。\n伤害增加量 +8%。\n可由装备提升的非觉醒技能等级 +1（EX技能除外）。\n攻击时，每1秒降下一种随机剑阵。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 35.3024,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "all skill item container",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140295,
+          140296,
+          140298,
+          140320,
+          140321
+        ],
+        "source_nominal_is_not_authority": true
+      },
+      "extra_targets": [
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword1.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword1.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword1.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword10.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword10.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword10.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword11.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword11.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword11.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "51465d0eeb63a42a4a404baf0a91f0df77f7d9608f58d220d1d73ca4c1afd901",
+          "source_before": "#PVF_File\n[absolute damage]\n\t500000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword2.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword2.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword2.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword4.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword4.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword4.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword5.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword5.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword5.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword6.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword6.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword6.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "51465d0eeb63a42a4a404baf0a91f0df77f7d9608f58d220d1d73ca4c1afd901",
+          "source_before": "#PVF_File\n[absolute damage]\n\t500000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword7.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword7.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword7.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword8.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword8.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword8.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword9.atk",
+          "via": [
+            "equipment/character/swordman/weapon/hsword/501030027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/90LvHsword9.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword9.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "aa504597e9ed42ad8375e8e895916e95001be873b7a44375061ac65db420a188",
+          "source_before": "#PVF_File\n[absolute damage]\n\t100000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101030760,
+            101030784,
+            501030026,
+            501030027
+          ]
+        }
+      ]
+    },
+    {
+      "root_id": 501040027,
+      "root_path": "equipment/character/swordman/weapon/beamsword/501040027.equ",
+      "name": "天脊乾坤剑",
+      "verdict": "revise",
+      "identity": "灼热残影、流星风暴与短霸体",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 26.0,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          927,
+          941,
+          983
+        ],
+        "object_ids": [
+          140222
+        ],
+        "description": "装备时对你的角色施放发热谱和增益。；；附加攻击力+25%；附加攻击力+18%在关键attack；；Press装备控制键施放流星风暴和施放霸体5秒。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/501040027.equ",
+          "line": 126,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/501040027.equ",
+          "line": 141,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t20000\n[use command]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t5000\n[appendage]\n\t941\n[passive object]\n\t140222\t-120\t0\t790\t99\t0\n\t\n\t140222\t0\t-80\t710\t99\t0\n\t\n\t140222\t0\t40\t550\t99\t0\n\t\n\t140222\t90\t-10\t630\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/501040027.equ",
+          "line": 166,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[cooltime]\n\t500\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t15000\n[appendage]\n\t927\n[appendage]\n\t983\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/501040027.equ",
+          "line": 183,
+          "tag": "if",
+          "text": "[if]\n[my appendage]\n\t983\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tmove speed\n\t+\n\t150\n[stat by condition]\n\tattack speed\n\t+\n\t150\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBeamsword/AttackInfo/FlameStrike.atk",
+          "field": "absolute damage",
+          "before": 1000000,
+          "after": 120,
+          "shared_consumers": [
+            101040510,
+            101040516,
+            501040026,
+            501040027
+          ]
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量50、伤害增加10%、满暴击条件暴伤8%为42.56%；残影速度与20秒四流星/5秒霸体另保留预算；仅缩流星absolute，不改比例输入。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量50、伤害增加10%、满暴击条件暴伤8%为42.56%；残影速度与20秒四流星/5秒霸体另保留预算；仅缩流星absolute，不改比例输入。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t15",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase damage 15→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t11",
+          "after": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，add increase critical damage 11→8"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`装备时对你的角色施放发热谱和增益。\\n\\n附加攻击力+25%%\\n附加攻击力+18%%在关键attack\\n\\nPress装备控制键施放流星风暴和施放霸体5秒。`",
+          "after": "[basic explain]\n\t`伤害增加量 +10%。\\n暴击伤害增加量 +8%。\\n灼热残影生效时，攻击速度、移动速度 +15%。\\n装备主动技能引发流星风暴并获得5秒霸体，冷却时间20秒。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`装备时对你的角色施放发热谱和缓冲。（当物品未装备时，此选项被取消。）\\n-攻击/移动速度+15%%\\n\\n附加攻击伤害25%%\\n附加攻击伤害+18%%在关键attack\\n\\nPress设备控制键施放流星风暴和施放霸体5秒。（冷却时间： 20秒）`",
+          "after": "[detail explain]\n\t`伤害增加量 +10%。\\n暴击伤害增加量 +8%。\\n灼热残影生效时，攻击速度、移动速度 +15%。\\n装备主动技能引发流星风暴并获得5秒霸体，冷却时间20秒。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t1000000",
+          "after": "[absolute damage]\n\t120",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBeamsword/AttackInfo/FlameStrike.atk"
+        }
+      ],
+      "final_description": "伤害增加量 +10%。\n暴击伤害增加量 +8%。\n灼热残影生效时，攻击速度、移动速度 +15%。\n装备主动技能引发流星风暴并获得5秒霸体，冷却时间20秒。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 42.56,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [
+          927,
+          941,
+          983
+        ],
+        "preserved_object_ids": [
+          140222
+        ],
+        "source_nominal_is_not_authority": true
+      },
+      "extra_targets": [
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBeamsword/AttackInfo/FlameStrike.atk",
+          "via": [
+            "equipment/character/swordman/weapon/beamsword/501040027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBeamsword/90LvBeamsword_Meteo.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBeamsword/AttackInfo/FlameStrike.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "79f84ae8b3c80e2dcf8569aff79139e63fef16bf0fc879bb29e366a0f0a29f13",
+          "source_before": "#PVF_File\n[absolute damage]\n\t1000000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[elemental property]\n[fire element]\n[damage reaction]\n[down]\n[push aside]\n\t40\n[lift up]\n\t30\n[hit info]\n[blow]\n[no blood]\n\t50\t0.5\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            101040510,
+            101040516,
+            501040026,
+            501040027
+          ]
+        }
+      ]
+    },
+    {
+      "root_id": 502000027,
+      "root_path": "equipment/character/fighter/weapon/knuckle/502000027.equ",
+      "name": "千莲护元",
+      "verdict": "revise",
+      "identity": "念花落地与念气技能联动",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 46.16,
+        "unknown": [
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140227,
+          140228
+        ],
+        "description": "额外的致命一击+30%；All。当你进入地下城时，+30%；；Nen会掉落。；某些技能会创造更多的嫩花。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/knuckle/502000027.equ",
+          "line": 103,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/knuckle/502000027.equ",
+          "line": 110,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tall attack bonus rate\n\t%\n\t16\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/knuckle/502000027.equ",
+          "line": 125,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\tfighter\n\t67\n[/event use skill]\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140227\t0\t0\t350\t2\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/knuckle/502000027.equ",
+          "line": 140,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\tfighter\n\t26\n[/event use skill]\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140227\t0\t0\t350\t2\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通智力50、最终10%、满暴击条件暴伤10%为45.20%；保念花的原随机落点、职业技能触发与碰撞。未知对象收益留预算，不因未见ATK判0。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通智力50、最终10%、满暴击条件暴伤10%为45.20%；保念花的原随机落点、职业技能触发与碰撞。未知对象收益留预算，不因未见ATK判0。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t5\t65",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t16",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 16→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t16",
+          "after": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase critical damage 16→10"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`额外的致命一击+30%%\\nAll。当你进入地下城时，+30%%\\n\\nNen会掉落。\\n某些技能会创造更多的嫩花。`",
+          "after": "[basic explain]\n\t`最终伤害 +10%。\\n暴击伤害增加量 +10%。\\n装备时随机飘落念花；施放指定念气技能时，还会降下念花。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`额外的致命一击+30%%\\nAll。当你进入地下城时，+30%%\\n\\nNen会掉落。\\n某些技能会创造更多的嫩花。\\n-嫩花、灿烂嫩花、宿州狮子和金碧辉煌的形态`",
+          "after": "[detail explain]\n\t`最终伤害 +10%。\\n暴击伤害增加量 +10%。\\n装备时随机飘落念花；施放指定念气技能时，还会降下念花。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "最终伤害 +10%。\n暴击伤害增加量 +10%。\n装备时随机飘落念花；施放指定念气技能时，还会降下念花。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.2,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140227,
+          140228
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 502010027,
+      "root_path": "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+      "name": "青龙腾海臂铠",
+      "verdict": "revise",
+      "identity": "主动地震状态与多处扩散",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 48.516,
+        "unknown": [
+          "all skill item container",
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "skill data up"
+        ],
+        "feature_tags": [
+          "all skill item container",
+          "custom ability type",
+          "if",
+          "skill data up"
+        ],
+        "appendage_ids": [
+          943,
+          944
+        ],
+        "object_ids": [
+          140225,
+          140226
+        ],
+        "description": "装备时投射盖亚光谱。；；All 攻击力+28%；Intense击落目标范围周围+30%；；攻击时，有30%的机会引起地震。；；Press设备控制键以增强地震效果30秒。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+          "line": 97,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+          "line": 101,
+          "tag": "skill data up",
+          "text": "[skill data up]\n\t[fighter]\n\t22\n\t[all]\n\t[level]\n\t0\n\t%\n\t30\n\t[at fighter]\n\t22\n\t[all]\n\t[level]\n\t0\n\t%\n\t30\n[/skill data up]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+          "line": 117,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[cooltime]\n\t500\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t15000\n[appendage]\n\t944\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+          "line": 132,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tall attack bonus rate\n\t%\n\t7\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Big_Crack.atk",
+          "field": "absolute damage",
+          "before": 1500000,
+          "after": 150,
+          "shared_consumers": [
+            102010595,
+            102010601,
+            502010026,
+            502010027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Small_Crack.atk",
+          "field": "absolute damage",
+          "before": 600000,
+          "after": 60,
+          "shared_consumers": [
+            102010595,
+            102010601,
+            502010026,
+            502010027
+          ]
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量97→65为26%；当前EQU并无旧文案最终28%/重击30%两池，不能复加。高频主动地震为主特色，2份ATK绝对基数按原2.5:1比例缩至150/60。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量97→65为26%；当前EQU并无旧文案最终28%/重击30%两池，不能复加。高频主动地震为主特色，2份ATK绝对基数按原2.5:1比例缩至150/60。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t8\t97",
+          "after": "[physical attack]\n\t5\t65",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点8/97→5/65"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`装备时投射盖亚光谱。\\n\\nAll 攻击力+28%%\\nIntense击落目标范围周围+30%%\\n\\n攻击时，有30%%的机会引起地震。\\n\\nPress设备控制键以增强地震效果30秒。`",
+          "after": "[basic explain]\n\t`装备主动技能进入30秒地震强化状态，冷却时间30秒。\\n状态下攻击命中时，有50%几率引发地震，冷却时间0.7秒；震源存在时，可向随机敌人扩散。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`装备时投射盖亚光谱。\\n\\nAll 攻击力+28%%\\nIntense击落目标范围周围+30%%\\n\\n攻击时，有30%%的几率引发地震。（冷却时间：0.5秒。）\\n\\nPress装备控制键强化地震效果30秒。（冷却时间：30秒。当物品未装备时，此选项被取消。）\\n-攻击有50%%的几率引发严重地震。（冷却时间：0.7秒。）\\n-这场严重地震在500像素内对3个随机敌人造成50%%的几率。（冷却时间：1秒。）`",
+          "after": "[detail explain]\n\t`装备主动技能进入30秒地震强化状态，冷却时间30秒。\\n状态下攻击命中时，有50%几率引发地震，冷却时间0.7秒；震源存在时，可向随机敌人扩散。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t1500000",
+          "after": "[absolute damage]\n\t150",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Big_Crack.atk"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t600000",
+          "after": "[absolute damage]\n\t60",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Small_Crack.atk"
+        }
+      ],
+      "final_description": "装备主动技能进入30秒地震强化状态，冷却时间30秒。\n状态下攻击命中时，有50%几率引发地震，冷却时间0.7秒；震源存在时，可向随机敌人扩散。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 26.0,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "all skill item container",
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "skill data up"
+        ],
+        "preserved_appendage_ids": [
+          943,
+          944
+        ],
+        "preserved_object_ids": [
+          140225,
+          140226
+        ],
+        "source_nominal_is_not_authority": true
+      },
+      "extra_targets": [
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Big_Crack.atk",
+          "via": [
+            "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/90LvGauntlet_Big.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Big_Crack.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "59623c1cc8f6145166f60a88b0d9ff6631634c4453059fb697f542ea6b2f7da5",
+          "source_before": "#PVF_File\n[absolute damage]\n\t1500000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[down]\n[push aside]\n\t10\n[lift up]\n\t300\n[hit wav]\n\tEARTHQUAKE_CRASH\n[hit info]\n[blow]\n[no blood]\n\t50\t0.7\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            102010595,
+            102010601,
+            502010026,
+            502010027
+          ]
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Small_Crack.atk",
+          "via": [
+            "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/90LvGauntlet_Small.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Small_Crack.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "2ececd8044429755e32958ad53cf0f30788f01abdce52932e93102b6ae1c6862",
+          "source_before": "#PVF_File\n[absolute damage]\n\t600000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[damage reaction]\n[damage]\n[push aside]\n\t0\n[lift up]\n\t0\n[hit wav]\n\tEARTHQUAKE_CRASH\n[hit info]\n[blow]\n[no blood]\n\t50\t0.7\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            102010595,
+            102010601,
+            502010026,
+            502010027
+          ]
+        }
+      ]
+    },
+    {
+      "root_id": 502040027,
+      "root_path": "equipment/character/fighter/weapon/tonfa/502040027.equ",
+      "name": "飞龙幻影棍",
+      "verdict": "revise",
+      "identity": "施法速度叠层与主动吸引旋风",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 62.396,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          961
+        ],
+        "object_ids": [
+          140272
+        ],
+        "description": "攻击速度+10%；；技能有25%的几率增加攻击/移动速度+10%和施法速度+15%持续30秒。；；Press设备控制键施放一阵风。；；技能攻击力。+22%和所有攻击力+35%",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/tonfa/502040027.equ",
+          "line": 110,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/tonfa/502040027.equ",
+          "line": 117,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t3000\n[use command]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140272\t0\t0\t0\t99\t-2\n\t\n\t140292\t0\t-1\t0\t99\t-2\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/tonfa/502040027.equ",
+          "line": 134,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[equipment duration]\n\t30000\n[appendage]\n\t961\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/tonfa/502040027.equ",
+          "line": 151,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tall attack bonus rate\n\t%\n\t17\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTonfa/AttackInfo/inhale_item.atk",
+          "field": "absolute damage",
+          "before": 8000,
+          "after": 8,
+          "shared_consumers": [
+            102040566,
+            102040573,
+            502040026,
+            502040027
+          ]
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力智50和最终15%为38%；保施放技能25%触发30秒三速、max overlap2及3秒主动吸引。inhale的absolute8000→8；原bonus1600/weaponapply保持，8不冒称总命中伤害。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力智50和最终15%为38%；保施放技能25%触发30秒三速、max overlap2及3秒主动吸引。inhale的absolute8000→8；原bonus1600/weaponapply保持，8不冒称总命中伤害。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t8\t97",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点8/97→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t17",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t15",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 17→15"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击速度+10%%\\n\\n技能有25%%的几率增加攻击/移动速度+10%%和施法速度+15%%持续30秒。\\n\\nPress设备控制键施放一阵风。\\n\\n技能攻击力。+22%%和所有攻击力+35%%`",
+          "after": "[basic explain]\n\t`最终伤害 +15%。\\n施放技能时，有25%几率获得30秒增益：攻击速度、移动速度 +10%，施放速度 +15%，最多叠加2次。\\n装备主动技能引发吸引旋风，冷却时间3秒。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击速度+10%%\\n\\n技能有25%%的几率增加攻击/移动速度+10%%和施法速度+15%%，持续30秒。（最大堆栈：2。当物品未装备时，此选项被取消。）\\n\\nPress设备控制键施放一阵风，将敌人拉向四面八方。（冷却时间：3秒。）\\n\\n技能攻击。22%%和所有攻击。35%%`",
+          "after": "[detail explain]\n\t`最终伤害 +15%。\\n施放技能时，有25%几率获得30秒增益：攻击速度、移动速度 +10%，施放速度 +15%，最多叠加2次。\\n装备主动技能引发吸引旋风，冷却时间3秒。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t8000",
+          "after": "[absolute damage]\n\t8",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTonfa/AttackInfo/inhale_item.atk"
+        }
+      ],
+      "final_description": "最终伤害 +15%。\n施放技能时，有25%几率获得30秒增益：攻击速度、移动速度 +10%，施放速度 +15%，最多叠加2次。\n装备主动技能引发吸引旋风，冷却时间3秒。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 38.0,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [
+          961
+        ],
+        "preserved_object_ids": [
+          140272
+        ],
+        "source_nominal_is_not_authority": true
+      },
+      "extra_targets": [
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTonfa/AttackInfo/inhale_item.atk",
+          "via": [
+            "equipment/character/fighter/weapon/tonfa/502040027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTonfa/90LvTonfa2.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTonfa/AttackInfo/inhale_item.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "d7b938dd3032daf38e08f92673eafd77821e4b4fa6886d36005ee48b02ef15e6",
+          "source_before": "#PVF_File\n[absolute damage]\n\t8000\n[damage bonus]\n\t1600\n[weapon damage apply]\n\t1\n[attack type]\n[magic]\n[stuck]\n\t-10.0\n[weapon damage apply]\n\t1\n[elemental property]\n[fire element]\n[damage reaction]\n[damage]\n[attack direction]\n\t[hit lift up]\n[hit info]\n[blow]\n[blood]\n\t50\t1.0\n",
+          "shared_consumer_ids": [
+            102040566,
+            102040573,
+            502040026,
+            502040027
+          ]
+        }
+      ]
+    },
+    {
+      "root_id": 504030027,
+      "root_path": "equipment/character/gunner/weapon/hcannon/504030027.equ",
+      "name": "觉醒技施放狂人",
+      "verdict": "revise",
+      "identity": "击杀小太阳与重火器范围",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 38.8,
+        "unknown": [
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "skill data up"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill data up"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140221
+        ],
+        "description": "每次击杀都会产生一个小太阳。吃这个太阳会改变某些技能效果150秒。；；此小太阳施放霸体2秒。；；附加暴击伤害+35%；；Quantum炸弹大小+30%；Laser步枪大小+40%；X-1挤出机爆炸大小+30%",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/504030027.equ",
+          "line": 90,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/504030027.equ",
+          "line": 97,
+          "tag": "skill data up",
+          "text": "[skill data up]\n\t[gunner]\n\t45\n\t[all]\n\t[static]\n\t7\n\t%\n\t30\n\t[gunner]\n\t45\n\t[all]\n\t[level]\n\t5\n\t%\n\t30\n\t[gunner]\n\t39\n\t[all]\n\t[static]\n\t2\n\t%\n\t40\n\t[gunner]\n\t71\n\t[all]\n\t[static]\n\t8\n\t%\n\t30\n\t[gunner]\n\t71\n\t[all]\n\t[static]\n\t9\n\t%\n\t30\n\t[at gunner]\n\t45\n\t[all]\n\t[static]\n\t7\n\t%\n\t30\n\t[at gunner]\n\t45\n\t[all]\n\t[level]\n\t5\n\t%\n\t30\n\t[at gunner]\n\t39\n\t[all]\n\t[static]\n\t2\n\t%\n\t40\n\t[at gunner]\n\t71\n\t[all]\n\t[static]\n\t8\n\t%\n\t30\n\t[at gunner]\n\t71\n\t[all]\n\t[static]\n\t9\n\t%\n\t30\n[/skill data up]"
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/504030027.equ",
+          "line": 169,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target death]\n\t1\n[cooltime]\n\t100\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[passive object]\n\t140221\t0\t0\t0\t90\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/504030027.equ",
+          "line": 186,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tadd increase critical damage\n\t%\n\t35\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量65与满暴击条件暴伤12%为41.12%；保原量子/X1范围30%、激光范围40%及击杀小太阳，不将范围当直接30%伤害，也不以击杀增益视常驻。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量65与满暴击条件暴伤12%为41.12%；保原量子/X1范围30%、激光范围40%及击杀小太阳，不将范围当直接30%伤害，也不以击杀增益视常驻。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t8\t97",
+          "after": "[physical attack]\n\t5\t65",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点8/97→5/65"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t35",
+          "after": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，add increase critical damage 35→12"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`每次击杀都会产生一个小太阳。吃这个太阳会改变某些技能效果150秒。\\n\\n此小太阳施放霸体2秒。\\n\\n附加暴击伤害+35%%\\n\\nQuantum炸弹大小+30%%\\nLaser步枪大小+40%%\\nX-1挤出机爆炸大小+30%%`",
+          "after": "[basic explain]\n\t`暴击伤害增加量 +12%。\\n量子爆弹与X-1压缩量子炮的范围 +30%，激光炮的范围 +40%。\\n击杀敌人时生成小太阳，拾取后获得战斗增益。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`每次击杀都会产生一个小太阳。（冷却时间： 0.1秒。）吃这个太阳会改变某些技能效果，持续150秒。（最大堆栈：1）\\n-M-137加特林贡\\n-BBQ\\n-Steyr AMR\\n-激光Rifle\\n-量子炸弹\\n-1Extruder\\n\\n此小太阳施放霸体2秒。\\n\\n附加攻击伤害+35%%对临界attack\\n\\nQuantum炸弹大小+30%%\\nLaser步枪大小+40%%\\nX-1挤压器爆炸大小+30%%`",
+          "after": "[detail explain]\n\t`暴击伤害增加量 +12%。\\n量子爆弹与X-1压缩量子炮的范围 +30%，激光炮的范围 +40%。\\n击杀敌人时生成小太阳，拾取后获得战斗增益。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "暴击伤害增加量 +12%。\n量子爆弹与X-1压缩量子炮的范围 +30%，激光炮的范围 +40%。\n击杀敌人时生成小太阳，拾取后获得战斗增益。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 41.12,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "skill data up"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140221
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 504040027,
+      "root_path": "equipment/character/gunner/weapon/bowgun/504040027.equ",
+      "name": "旋风斗星弩",
+      "verdict": "revise",
+      "identity": "主动巨弩与回旋/手雷取舍",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 43.64,
+        "unknown": [
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "physical critical hit",
+          "skill data up",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill data up",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140274
+        ],
+        "description": "额外的攻击伤害+30%；AllATK。+28%；；Press装备控制键投掷一把大弩。；；Windmill命中数+2和攻击力-50%；Topspin命中数+2和攻击力-50%；G-14克星，G-35L闪光弹和G-18C冻结手榴弹最大弹药+1",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/gunner/weapon/bowgun/504040027.equ",
+          "line": 40,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[gunner]\n\t260\t1\n\t[at gunner]\n\t260\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/gunner/weapon/bowgun/504040027.equ",
+          "line": 102,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/gunner/weapon/bowgun/504040027.equ",
+          "line": 106,
+          "tag": "skill data up",
+          "text": "[skill data up]\n\t[gunner]\n\t3\n\t[all]\n\t[level]\n\t1\n\t+\n\t1\n\t[gunner]\n\t3\n\t[all]\n\t[level]\n\t0\n\t%\n\t-50\n\t[gunner]\n\t3\n\t[all]\n\t[level]\n\t3\n\t%\n\t-50\n\t[gunner]\n\t56\n\t[all]\n\t[static]\n\t0\n\t+\n\t1\n\t[gunner]\n\t57\n\t[all]\n\t[static]\n\t0\n\t+\n\t1\n\t[gunner]\n\t58\n\t[all]\n\t[static]\n\t0\n\t+\n\t1\n\t[at gunner]\n\t3\n\t[all]\n\t[level]\n\t1\n\t+\n\t2\n\t[at gunner]\n\t3\n\t[all]\n\t[level]\n\t0\n\t%\n\t-50\n\t[at gunner]\n\t3\n\t[all]\n\t[level]\n\t3\n\t%\n\t-50\n\t[at gunner]\n\t56\n\t[all]\n\t[static]\n\t0\n\t+\n\t1\n\t[at gunner]\n\t57\n\t[all]\n\t[static]\n\t0\n\t+\n\t1\n\t[at gunner]\n\t58\n\t[all]\n\t[static]\n\t0\n\t+\n\t1\n[/skill data up]"
+        },
+        {
+          "path": "equipment/character/gunner/weapon/bowgun/504040027.equ",
+          "line": 195,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t10000\n[use command]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140274\t-100\t0\t450\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBowgun/AttackInfo/90LvBowgun2.atk",
+          "field": "absolute damage",
+          "before": 4000000,
+          "after": 400,
+          "shared_consumers": [
+            104040571,
+            104040577,
+            504040026,
+            504040027
+          ]
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量50、伤害增加10%、最终10%为45.20%；保原回旋段数/伤害代价和手雷上限，10秒主动巨弩ATK absolute4M→400，倍率和动作不变。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量50、伤害增加10%、最终10%为45.20%；保原回旋段数/伤害代价和手雷上限，10秒主动巨弩ATK absolute4M→400，倍率和动作不变。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t15",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase damage 15→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t14",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 14→10"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`额外的攻击伤害+30%%\\nAllATK。+28%%\\n\\nPress装备控制键投掷一把大弩。\\n\\nWindmill命中数+2和攻击力-50%%\\nTopspin命中数+2和攻击力-50%%\\nG-14克星，G-35L闪光弹和G-18C冻结手榴弹最大弹药+1`",
+          "after": "[basic explain]\n\t`伤害增加量 +10%。\\n最终伤害 +10%。\\n装备主动技能投出大型弩车，冷却时间10秒。\\n保有回旋技能的追加段数与攻击力代价，以及三种手雷的弹药上限增益。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`附加攻击伤害+30%%\\nAll。+28%%\\n\\nPress装备控制键投掷一把大弩。（冷却时间：10秒）\\n\\nWindmill命中数+2和攻击。-50%%\\nTopspin命中数+2和攻击。-50%%\\nG-14克星、G-35L闪光弹和G-18C冻结手榴弹最大弹药+1`",
+          "after": "[detail explain]\n\t`伤害增加量 +10%。\\n最终伤害 +10%。\\n装备主动技能投出大型弩车，冷却时间10秒。\\n保有回旋技能的追加段数与攻击力代价，以及三种手雷的弹药上限增益。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t4000000",
+          "after": "[absolute damage]\n\t400",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBowgun/AttackInfo/90LvBowgun2.atk"
+        }
+      ],
+      "final_description": "伤害增加量 +10%。\n最终伤害 +10%。\n装备主动技能投出大型弩车，冷却时间10秒。\n保有回旋技能的追加段数与攻击力代价，以及三种手雷的弹药上限增益。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.2,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "physical critical hit",
+          "skill data up",
+          "skill levelup"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140274
+        ],
+        "source_nominal_is_not_authority": true
+      },
+      "extra_targets": [
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBowgun/AttackInfo/90LvBowgun2.atk",
+          "via": [
+            "equipment/character/gunner/weapon/bowgun/504040027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBowgun/90LvBowgun.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBowgun/AttackInfo/90LvBowgun2.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "d28fa78317b8a9e960b49522870684e9a36e9d0f0cb8981078ef3bb7baf0d5ec",
+          "source_before": "#PVF_File\n[absolute damage]\n\t4000000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[elemental property]\n[no element]\n[damage reaction]\n[down]\n[push aside]\n\t50\n[lift up]\n\t180\n[hit wav]\n\tICESPIRIT_HIT\n[attack direction]\n[hit horizon]\n[hit info]\n[blow]\n[no blood]\n\t50\t1.0\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            104040571,
+            104040577,
+            504040026,
+            504040027
+          ]
+        }
+      ]
+    },
+    {
+      "root_id": 506010027,
+      "root_path": "equipment/character/mage/weapon/pole/506010027.equ",
+      "name": "贤者屠魔棍",
+      "verdict": "revise",
+      "identity": "最高属性赋予、元素石与达克沙扭曲",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 26.0,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "skill data up",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill data up",
+          "skill levelup"
+        ],
+        "appendage_ids": [
+          962,
+          980,
+          1167
+        ],
+        "object_ids": [
+          140293,
+          140294,
+          140326,
+          140327
+        ],
+        "description": "将你的最高元素伤害加到你的weapon；；The圣人达克沙的力量上，每30秒产生一块元素石。；；附加攻击伤害+14%；；Changes女法师的光环护盾效果。；为男法师施放达克沙的扭曲。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/mage/weapon/pole/506010027.equ",
+          "line": 39,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[mage]\n\t36\t2\n\t[at mage]\n\t243\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/mage/weapon/pole/506010027.equ",
+          "line": 111,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/mage/weapon/pole/506010027.equ",
+          "line": 115,
+          "tag": "skill data up",
+          "text": "[skill data up]\n\t[mage]\n\t37\n\t[all]\n\t[static]\n\t1\n\t+\n\t1\n[/skill data up]"
+        },
+        {
+          "path": "equipment/character/mage/weapon/pole/506010027.equ",
+          "line": 127,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[appendage]\n\t1167\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力智50、伤害增加10%、元素石四属强各22按实际攻击属性单轴22/220计，为45.20%；不是把四个22相加。离开相关增益时基础较低；保男女法分支及护盾/扭曲功能。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力智50、伤害增加10%、元素石四属强各22按实际攻击属性单轴22/220计，为45.20%；不是把四个22相加。离开相关增益时基础较低；保男女法分支及护盾/扭曲功能。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t5\t65",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t32",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase damage 32→10"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`将你的最高元素伤害加到你的weapon\\n\\nThe圣人达克沙的力量上，每30秒产生一块元素石。\\n\\n附加攻击伤害+14%%\\n\\nChanges女法师的光环护盾效果。\\n为男法师施放达克沙的扭曲。`",
+          "after": "[basic explain]\n\t`伤害增加量 +10%。\\n赋予武器最高属性强化对应的攻击属性。\\n每30秒产生元素石并获得四属性强化 +22。\\n特定法师分支还会触发达克沙的护盾或扭曲。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`在你的武器上增加最高的元素伤害。鼠尾草的力量每30秒产生一个元素石，并施放一个缓冲300秒。（最大堆栈： 1。当物品未装备时，此选项被取消。）\\n-所有元素伤害+22\\n-力量/智力+30%%\\n-额外攻击伤害+14%%\\n\\nChanges女法师的光环护盾效果。\\n为男法师施放达卡沙的扭曲。`",
+          "after": "[detail explain]\n\t`伤害增加量 +10%。\\n赋予武器最高属性强化对应的攻击属性。\\n每30秒产生元素石并获得四属性强化 +22。\\n特定法师分支还会触发达克沙的护盾或扭曲。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "伤害增加量 +10%。\n赋予武器最高属性强化对应的攻击属性。\n每30秒产生元素石并获得四属性强化 +22。\n特定法师分支还会触发达克沙的护盾或扭曲。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.2,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "skill data up",
+          "skill levelup"
+        ],
+        "preserved_appendage_ids": [
+          962,
+          980,
+          1167
+        ],
+        "preserved_object_ids": [
+          140293,
+          140294,
+          140326,
+          140327
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 506020027,
+      "root_path": "equipment/character/mage/weapon/rod/506020027.equ",
+      "name": "安格雷赫的召鼠笛",
+      "verdict": "revise",
+      "identity": "鼠群触发施放/暴击与被动成长",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 38.8,
+        "unknown": [
+          "all skill item container",
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object"
+        ],
+        "feature_tags": [
+          "all skill item container",
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          959
+        ],
+        "object_ids": [
+          140262,
+          140263
+        ],
+        "description": "攻击玩管道，吸引仓鼠。；仓鼠出现时施放100秒的缓冲。；；Press设备控制键将仓鼠从天而降。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/mage/weapon/rod/506020027.equ",
+          "line": 107,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/mage/weapon/rod/506020027.equ",
+          "line": 114,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t5000\n[use command]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140263\t-55\t0\t400\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/mage/weapon/rod/506020027.equ",
+          "line": 129,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[cooltime]\n\t1000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t50\n[passive object]\n\t140262\t0\t0\t60\t2\t0\n\t../Particle/EpicProduction/approachCard_move2.ptl\n\t140262\t0\t0\t80\t2\t0\n\t../Particle/EpicProduction/approachCard_move4.ptl\n\t140262\t0\t0\t70\t2\t0\n\t../Particle/EpicProduction/approachCard_move3.ptl\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/mage/weapon/rod/506020027.equ",
+          "line": 150,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t1000\n[passive object exists]\n\t140262\n\t<\n\t3000\n[cooltime]\n\t5000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t100000\n[appendage]\n\t959\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通智力97→65为26%；鼠出现时原施放速度200=20%、魔法暴击10pp及原48精确被动+1保留，鼠群/天降交互为主。+1被动不以全职业统一倍率估，原对象未见ATK不判零。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通智力97→65为26%；鼠出现时原施放速度200=20%、魔法暴击10pp及原48精确被动+1保留，鼠群/天降交互为主。+1被动不以全职业统一倍率估，原对象未见ATK不判零。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t8\t97",
+          "after": "[magical attack]\n\t5\t65",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点8/97→5/65"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击玩管道，吸引仓鼠。\\n仓鼠出现时施放100秒的缓冲。\\n\\nPress设备控制键将仓鼠从天而降。`",
+          "after": "[basic explain]\n\t`攻击命中时，有50%几率召唤鼠群，冷却时间1秒。\\n鼠群出现时，获得施放速度 +20%、魔法暴击率 +10%的增益。\\n装备主动技能召唤天降鼠群，冷却时间5秒。\\n3SP非觉醒被动技能等级 +1。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击玩管道，吸引仓鼠。\\n仓鼠出现时施放100秒的缓冲。（最大堆栈： 1。当物品未装备时，此选项被取消。）\\n-物理/魔法/独立攻击。36%%\\n-力量/智力+22%%\\n\\nPress设备控制键，将仓鼠从空中扔下。（冷却时间：5秒）`",
+          "after": "[detail explain]\n\t`攻击命中时，有50%几率召唤鼠群，冷却时间1秒。\\n鼠群出现时，获得施放速度 +20%、魔法暴击率 +10%的增益。\\n装备主动技能召唤天降鼠群，冷却时间5秒。\\n3SP非觉醒被动技能等级 +1。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "攻击命中时，有50%几率召唤鼠群，冷却时间1秒。\n鼠群出现时，获得施放速度 +20%、魔法暴击率 +10%的增益。\n装备主动技能召唤天降鼠群，冷却时间5秒。\n3SP非觉醒被动技能等级 +1。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 26.0,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "all skill item container",
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [
+          959
+        ],
+        "preserved_object_ids": [
+          140262,
+          140263
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 506040027,
+      "root_path": "equipment/character/mage/weapon/broom/506040027.equ",
+      "name": "领悟者的涂鸦笔",
+      "verdict": "revise",
+      "identity": "随机涂鸦与扫把施放功能",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 49.6,
+        "unknown": [
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "skill data up",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill data up",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140258,
+          140259,
+          140260
+        ],
+        "description": "恐惧症附加施法速度+20%；Broomstick控制附加施法速度+20%；火属性/冰/干扰/风/扭曲技能-施法范围+5%；Black魔法扫帚柄附加施法速度+20%；；附加攻击伤害+25%；附加伤害36%；；Press装备控制键在地上随机涂鸦；；PuppeteerINT+110",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/mage/weapon/broom/506040027.equ",
+          "line": 39,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[mage]\n\t369\t2\n\t[mage]\n\t335\t5\n\t[mage]\n\t343\t2\n\t[mage]\n\t342\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/mage/weapon/broom/506040027.equ",
+          "line": 117,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/mage/weapon/broom/506040027.equ",
+          "line": 121,
+          "tag": "skill data up",
+          "text": "[skill data up]\n\t[mage]\n\t91\n\t[all]\n\t[static]\n\t19\n\t+\n\t200\n\t[mage]\n\t368\n\t[all]\n\t[level]\n\t0\n\t+\n\t200\n\t[mage]\n\t369\n\t[all]\n\t[level]\n\t0\n\t+\n\t110\n\t[at mage]\n\t91\n\t[all]\n\t[level]\n\t0\n\t+\n\t200\n\t[creator mage]\n\t250\n\t[all]\n\t[static]\n\t1\n\t%\n\t5\n\t[creator mage]\n\t251\n\t[all]\n\t[static]\n\t0\n\t%\n\t5\n\t[creator mage]\n\t252\n\t[all]\n\t[static]\n\t0\n\t%\n\t5\n\t[creator mage]\n\t255\n\t[all]\n\t[static]\n\t0\n\t%\n\t5\n\t[creator mage]\n\t259\n\t[all]\n\t[static]\n\t0\n\t%\n\t5\n[/skill data up]"
+        },
+        {
+          "path": "equipment/character/mage/weapon/broom/506040027.equ",
+          "line": 189,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t3000\n[use command]\n\t1\n[/if]\n[multiple then]\n[then]\n[probability]\n\t100\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140258\t150\t70\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20.0\n[/then]\n[then]\n[probability]\n\t100\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140259\t150\t-40\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20.0\n[/then]\n[then]\n[probability]\n\t100\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140260\t150\t0\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20.0\n[/then]\n[then]\n[probability]\n\t100\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140258\t-150\t65\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20.0\n[/then]\n[then]\n[probability]\n\t100\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140260\t-120\t30\t0\t99\t0\n\t\n[/passive object]\n[then probability]\n\t20.0\n[/then]\n[/multiple then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通智力25、伤害增加10%、附加15%为39.15%；保原3秒五种位置/图案、职业施放与辅助技能参数。图案/职业侧收益不自动视0，不新增泛用伤害壳。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通智力25、伤害增加10%、附加15%为39.15%；保原3秒五种位置/图案、职业施放与辅助技能参数。图案/职业侧收益不自动视0，不新增泛用伤害壳。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t13",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase damage 13→10"
+        },
+        {
+          "op": "replace",
+          "before": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t36",
+          "after": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t15",
+          "note": "保原白字ID、条件与持续，只调整原附加系数"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`恐惧症附加施法速度+20%%\\nBroomstick控制附加施法速度+20%%\\n火属性/冰/干扰/风/扭曲技能-施法范围+5%%\\nBlack魔法扫帚柄附加施法速度+20%%\\n\\n附加攻击伤害+25%%\\n附加伤害36%%\\n\\nPress装备控制键在地上随机涂鸦\\n\\nPuppeteerINT+110`",
+          "after": "[basic explain]\n\t`伤害增加量 +10%。\\n攻击时，附加15%的伤害。\\n装备主动技能随机生成涂鸦，冷却时间3秒。\\n相关扫把职业技能保有施放强化，人偶操纵者智力 +110。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`恐惧症附加施法速度+20%%\\nBroomstick控制附加施法速度+20%%\\n火属性/冰/干扰/风/扭曲技能-施法范围+5%%\\nBlack魔法扫帚柄附加施法速度+20%%\\n\\n附加攻击伤害+25%%\\n附加伤害36%%\\n\\nPress装备控制键在地上随机涂鸦。（冷却时间：3秒。）\\n\\nPuppeteerINT+110`",
+          "after": "[detail explain]\n\t`伤害增加量 +10%。\\n攻击时，附加15%的伤害。\\n装备主动技能随机生成涂鸦，冷却时间3秒。\\n相关扫把职业技能保有施放强化，人偶操纵者智力 +110。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "伤害增加量 +10%。\n攻击时，附加15%的伤害。\n装备主动技能随机生成涂鸦，冷却时间3秒。\n相关扫把职业技能保有施放强化，人偶操纵者智力 +110。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 39.15,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "skill data up",
+          "skill levelup"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140258,
+          140259,
+          140260
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 508030027,
+      "root_path": "equipment/character/priest/weapon/scythe/508030027.equ",
+      "name": "即死领悟 - 死神之镰",
+      "verdict": "revise",
+      "identity": "低血死神、生命消耗与技能成长",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 94.688,
+        "unknown": [
+          "all skill item container",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "magical critical hit",
+          "passive object",
+          "physical critical hit",
+          "unmodelled action: restore",
+          "unmodelled action: temporary type buff"
+        ],
+        "feature_tags": [
+          "all skill item container",
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140255,
+          140256,
+          140257,
+          140277
+        ],
+        "description": "当你的生命值下降到80%或更低时，一个死神出现，以每秒4点生命值的代价增加攻击/移动速度+15%和施法速度+22.5%。；；附加伤害+44%；All。死亡时也会出现+5%；；The死神。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/priest/weapon/scythe/508030027.equ",
+          "line": 107,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/508030027.equ",
+          "line": 114,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[passive object not exists]\n\t140255\n\t>\n\t-1\n[stat change]\n\thp\n\t<=\n\t%\n\t80\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140255\t-180\t0\t350\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/508030027.equ",
+          "line": 136,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t1000\t1\t0\n[passive object exists]\n\t140255\n\t<\n\t3000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[temporary type buff]\n[equipment duration]\n\t0\n[stat by condition]\n\tmove speed\n\t+\n\t150\n[stat by condition]\n\tattack speed\n\t+\n\t150\n[stat by condition]\n\tcast speed\n\t+\n\t225\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/508030027.equ",
+          "line": 164,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t1000\t1\t0\n[passive object exists]\n\t140255\n\t<\n\t3000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[restore]\n\thp\n\t+\n\t-4\t1000\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力智10、白12%、最终10%基础28.13%；广域技能+1保留而非假作固定0，低血死神三速/生命代价及死亡复活链都保留，额外等级/死神为特色预算。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力智10、白12%、最终10%基础28.13%；广域技能+1保留而非假作固定0，低血死神三速/生命代价及死亡复活链都保留，额外等级/死神为特色预算。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t30",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 30→10"
+        },
+        {
+          "op": "replace",
+          "before": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t44",
+          "after": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t12",
+          "note": "保原白字ID、条件与持续，只调整原附加系数"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`当你的生命值下降到80%%或更低时，一个死神出现，以每秒4点生命值的代价增加攻击/移动速度+15%%和施法速度+22.5%%。\\n\\n附加伤害+44%%\\nAll。死亡时也会出现+5%%\\n\\nThe死神。`",
+          "after": "[basic explain]\n\t`最终伤害 +10%。\\n攻击时，附加12%的伤害。\\n可由装备提升的非觉醒技能等级 +1（EX技能除外）。\\n生命值不高于80%时召唤死神；死神存在时，攻击速度、移动速度 +15%，施放速度 +22.5%，每秒消耗4点生命值。\\n死亡与复活时还会出现死神。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`当你的生命值下降到80%%或更低时，一个死神出现，以每秒4点生命值的代价增加攻击/移动速度+15%%和施法速度+22.5%%。（当此物品未装备时取消。）\\n\\n附加伤害+44%%\\nAllAtk。死亡时+5%%\\n\\nThe死神也会出现。`",
+          "after": "[detail explain]\n\t`最终伤害 +10%。\\n攻击时，附加12%的伤害。\\n可由装备提升的非觉醒技能等级 +1（EX技能除外）。\\n生命值不高于80%时召唤死神；死神存在时，攻击速度、移动速度 +15%，施放速度 +22.5%，每秒消耗4点生命值。\\n死亡与复活时还会出现死神。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "最终伤害 +10%。\n攻击时，附加12%的伤害。\n可由装备提升的非觉醒技能等级 +1（EX技能除外）。\n生命值不高于80%时召唤死神；死神存在时，攻击速度、移动速度 +15%，施放速度 +22.5%，每秒消耗4点生命值。\n死亡与复活时还会出现死神。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 28.128,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "all skill item container",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "magical critical hit",
+          "passive object",
+          "physical critical hit",
+          "unmodelled action: restore",
+          "unmodelled action: temporary type buff"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140255,
+          140256,
+          140257,
+          140277
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 509000027,
+      "root_path": "equipment/character/thief/weapon/dagger/509000027.equ",
+      "name": "哈雷斯的疾光刃",
+      "verdict": "revise",
+      "identity": "毒击、毒圈与三攻强化",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 103.0,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [
+          967,
+          993
+        ],
+        "object_ids": [
+          140280
+        ],
+        "description": "力量/智力+19%；物理/魔法/独立攻击。+40%；；攻击时，有致命毒药效果。装备时产生毒药谱。每5秒；；Poisons500像素内的所有敌人10秒。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/dagger/509000027.equ",
+          "line": 39,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t29\t1\n\t[thief]\n\t102\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/509000027.equ",
+          "line": 94,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/509000027.equ",
+          "line": 101,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tphysical attack\n\t%\n\t19\n[stat by condition]\n\tmagical attack\n\t%\n\t19\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/509000027.equ",
+          "line": 125,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tequipment magical attack\n\t%\n\t40\n[stat by condition]\n\tequipment physical attack\n\t%\n\t40\n[stat by condition]\n\tseparate attack\n\t%\n\t40\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量50、力智8%、三攻12%组合45.15%；10秒中毒总预算200→100，保500像素/5秒原门与毒击视觉，不额外堆三攻40%旧量。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量50、力智8%、三攻12%组合45.15%；10秒中毒总预算200→100，保500像素/5秒原门与毒击视觉，不额外堆三攻40%旧量。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tphysical attack\n\t%\n\t19",
+          "after": "[stat by condition]\n\tphysical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，physical attack 19→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tmagical attack\n\t%\n\t19",
+          "after": "[stat by condition]\n\tmagical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，magical attack 19→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tequipment magical attack\n\t%\n\t40",
+          "after": "[stat by condition]\n\tequipment magical attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，equipment magical attack 40→12"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tequipment physical attack\n\t%\n\t40",
+          "after": "[stat by condition]\n\tequipment physical attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，equipment physical attack 40→12"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tseparate attack\n\t%\n\t40",
+          "after": "[stat by condition]\n\tseparate attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，separate attack 40→12"
+        },
+        {
+          "op": "replace",
+          "before": "[active status]\n\tpoison\n\t96\t200",
+          "after": "[active status]\n\tpoison\n\t96\t100",
+          "note": "保原触发/状态/单位，仅调整已有数值"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`力量/智力+19%%\\n物理/魔法/独立攻击。+40%%\\n\\n攻击时，有致命毒药效果。装备时产生毒药谱。每5秒\\n\\nPoisons500像素内的所有敌人10秒。`",
+          "after": "[basic explain]\n\t`力量、智力 +8%。\\n物理、魔法、独立攻击力 +12%。\\n每5秒使500像素内敌人中毒10秒；攻击还可引发毒击。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`力量/智力+19%%\\n物理/魔法/独立攻击。+40%%\\n\\n攻击时，施放致命毒药。装备时施放毒药谱。每5秒\\n\\nPoisons500像素以内的所有敌人。每0.5秒伤害他们10次。持续10秒。`",
+          "after": "[detail explain]\n\t`力量、智力 +8%。\\n物理、魔法、独立攻击力 +12%。\\n每5秒使500像素内敌人中毒10秒；攻击还可引发毒击。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "力量、智力 +8%。\n物理、魔法、独立攻击力 +12%。\n每5秒使500像素内敌人中毒10秒；攻击还可引发毒击。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.152,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "preserved_appendage_ids": [
+          967,
+          993
+        ],
+        "preserved_object_ids": [
+          140280
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 509010027,
+      "root_path": "equipment/character/thief/weapon/twinsword/509010027.equ",
+      "name": "音速疾风刃",
+      "verdict": "revise",
+      "identity": "主动三风暴与音爆状态追击",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 26.0,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "physical critical hit",
+          "skill data up",
+          "skill levelup",
+          "unmodelled action: temporary type buff"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill data up",
+          "skill levelup"
+        ],
+        "appendage_ids": [
+          969
+        ],
+        "object_ids": [
+          140276
+        ],
+        "description": "攻击速度+5%；；Press装备控制键，对随机敌人施放3次刀锋风暴，并获得音爆增益100秒。；；Hurricane移动速度+30%",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/509010027.equ",
+          "line": 41,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t121\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/509010027.equ",
+          "line": 94,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/509010027.equ",
+          "line": 98,
+          "tag": "skill data up",
+          "text": "[skill data up]\n\t[thief]\n\t31\n\t[all]\n\t[static]\n\t6\n\t%\n\t30\n\t[thief]\n\t31\n\t[all]\n\t[static]\n\t7\n\t%\n\t30\n[/skill data up]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/509010027.equ",
+          "line": 117,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t20000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t100000\n[appendage]\n\t969\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        },
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTwinsword/AttackInfo/90LvTwinsword.atk",
+          "field": "absolute damage",
+          "before": 600000,
+          "after": 100,
+          "shared_consumers": [
+            109010446,
+            109010452,
+            509010026,
+            509010027
+          ]
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量60，音爆状态伤害增加4%与满暴击暴伤5%为35.41%；三风暴/原5个独立概率块另保原样，不假定总触发率相加。ATK absolute600k→100，不改动作/命中次数。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量60，音爆状态伤害增加4%与满暴击暴伤5%为35.41%；三风暴/原5个独立概率块另保原样，不假定总触发率相加。ATK absolute600k→100，不改动作/命中次数。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t5\t60",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→5/60"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击速度+5%%\\n\\nPress装备控制键，对随机敌人施放3次刀锋风暴，并获得音爆增益100秒。\\n\\nHurricane移动速度+30%%`",
+          "after": "[basic explain]\n\t`装备主动技能引发三次刀刃风暴并获得音爆增益，冷却时间20秒。\\n音爆增益生效时，伤害增加量 +4%，暴击伤害增加量 +5%；攻击命中时还可能再触发刀刃风暴。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击速度+5%%\\n\\nPress装备控制键对随机敌人施放3次刀锋风暴，并获得音爆缓冲100秒。（最大堆栈： 1。冷却时间：20秒。）\\n-攻击有5%%的机会在500像素内对随机敌人制造多达5次刀锋风暴。（冷却时间：5秒。）\\n-额外的暴击伤害+32%%\\n-额外的攻击伤害+26%%\\n\\nHurricane移动速度+30%%\\n\\n（当物品没有装备时，所有这些选项都被取消。）`",
+          "after": "[detail explain]\n\t`装备主动技能引发三次刀刃风暴并获得音爆增益，冷却时间20秒。\\n音爆增益生效时，伤害增加量 +4%，暴击伤害增加量 +5%；攻击命中时还可能再触发刀刃风暴。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        },
+        {
+          "op": "replace",
+          "before": "[absolute damage]\n\t600000",
+          "after": "[absolute damage]\n\t100",
+          "note": "主控批准同型共享ATK，仅原absolute damage金额缩放",
+          "target_path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTwinsword/AttackInfo/90LvTwinsword.atk"
+        }
+      ],
+      "final_description": "装备主动技能引发三次刀刃风暴并获得音爆增益，冷却时间20秒。\n音爆增益生效时，伤害增加量 +4%，暴击伤害增加量 +5%；攻击命中时还可能再触发刀刃风暴。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 35.408,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "physical critical hit",
+          "skill data up",
+          "skill levelup",
+          "unmodelled action: temporary type buff"
+        ],
+        "preserved_appendage_ids": [
+          969
+        ],
+        "preserved_object_ids": [
+          140276
+        ],
+        "source_nominal_is_not_authority": true
+      },
+      "extra_targets": [
+        {
+          "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTwinsword/AttackInfo/90LvTwinsword.atk",
+          "via": [
+            "equipment/character/thief/weapon/twinsword/509010027.equ",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTwinsword/90LvTwinsword.obj",
+            "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTwinsword/AttackInfo/90LvTwinsword.atk"
+          ],
+          "reason": "主控批准这组正式90/85试制/local26/local27同型4消费者的共同旧绝对金额纠偏；仅absolute数值，不改动作、weapon apply、ratio/bonus或对象ID。",
+          "source_sha256": "1bd9c8241c08eeeba0075e84e02ce3d13a8fb77bc70e5e3792dfd37d3cc67cc5",
+          "source_before": "#PVF_File\n[absolute damage]\n\t600000\n[damage bonus]\n\t100\n[attack type]\n[higher stat]\n[weapon damage apply]\n\t1\n[attack enemy]\n\t1\n[elemental property]\n[no element]\n[damage reaction]\n[none]\n[hit wav]\n\tARCTICF_HIT\n[attack direction]\n[hit horizon]\n[hit info]\n[blow]\n[no blood]\n\t50\t1.0\n[stuck]\n\t-100\n",
+          "shared_consumer_ids": [
+            109010446,
+            109010452,
+            509010026,
+            509010027
+          ]
+        }
+      ]
+    },
+    {
+      "root_id": 509030002,
+      "root_path": "equipment/character/thief/weapon/wand/509030002.equ",
+      "name": "千年蟾蜍",
+      "verdict": "revise",
+      "identity": "蟾蜍魔法阵与死灵范围",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 49.8553,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "magical critical hit",
+          "passive object",
+          "unmodelled action: remove object index",
+          "unmodelled action: temporary type buff"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          971
+        ],
+        "object_ids": [
+          140278,
+          140279
+        ],
+        "description": "一个神秘生物的力量创造了一个增强的五角星，并增强你的能力，持续60秒。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/wand/509030002.equ",
+          "line": 88,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/509030002.equ",
+          "line": 95,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[passive object not exists]\n\t140278\n\t>\n\t-1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140278\t0\t0\t0\t99\t-2\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/509030002.equ",
+          "line": 112,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t1000\t1\t0\n[passive object exists]\n\t140278\n\t<\n\t3000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[temporary type buff]\n[equipment duration]\n\t0\n[appendage]\n\t971\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/509030002.equ",
+          "line": 130,
+          "tag": "if",
+          "text": "[if]\n[my appendage]\n\t971\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[temporary type buff]\n[equipment duration]\n\t0\n[stat by condition]\n\tequipment physical attack\n\t%\n\t22\n[stat by condition]\n\tequipment magical attack\n\t%\n\t22\n[stat by condition]\n\tseparate attack\n\t%\n\t22\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通智力25、全属强11、原魔法阵/APD门内三攻12%和技攻15%组合48.76%；范围30%和死亡对象保原，不将魔法阵门外也写成常态48.76%。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通智力25、全属强11、原魔法阵/APD门内三攻12%和技攻15%组合48.76%；范围30%和死亡对象保原，不将魔法阵门外也写成常态48.76%。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t3\t37",
+          "after": "[magical attack]\n\t2\t25",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点3/37→2/25"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tequipment physical attack\n\t%\n\t22",
+          "after": "[stat by condition]\n\tequipment physical attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，equipment physical attack 22→12"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tequipment magical attack\n\t%\n\t22",
+          "after": "[stat by condition]\n\tequipment magical attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，equipment magical attack 22→12"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tseparate attack\n\t%\n\t22",
+          "after": "[stat by condition]\n\tseparate attack\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，separate attack 22→12"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tskill attack bonus rate\n\t%\n\t24",
+          "after": "[stat by condition]\n\tskill attack bonus rate\n\t%\n\t15",
+          "note": "保原条件、属性及百分比轴，skill attack bonus rate 24→15"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`一个神秘生物的力量创造了一个增强的五角星，并增强你的能力，持续60秒。`",
+          "after": "[basic explain]\n\t`所有属性强化 +11。\\n神秘魔法阵的增益生效时，物理、魔法、独立攻击力 +12%，技能伤害 +15%。\\n降临：暴君巴拉克与千魂祭的范围 +30%。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`神秘生物的力量会产生一个增强的五角星，并增强你的能力60秒。（当此物品未装备时取消。）\\n-技能攻击。+24%%\\n-物理/魔法/独立攻击。+22%%\\n-瓦拉克屠夫大小+30%%\\n-幻影风暴印记范围+30%%`",
+          "after": "[detail explain]\n\t`所有属性强化 +11。\\n神秘魔法阵的增益生效时，物理、魔法、独立攻击力 +12%，技能伤害 +15%。\\n降临：暴君巴拉克与千魂祭的范围 +30%。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "所有属性强化 +11。\n神秘魔法阵的增益生效时，物理、魔法、独立攻击力 +12%，技能伤害 +15%。\n降临：暴君巴拉克与千魂祭的范围 +30%。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 48.764,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "magical critical hit",
+          "passive object",
+          "unmodelled action: remove object index",
+          "unmodelled action: temporary type buff"
+        ],
+        "preserved_appendage_ids": [
+          971
+        ],
+        "preserved_object_ids": [
+          140278,
+          140279
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 509040027,
+      "root_path": "equipment/character/thief/weapon/chakraweapon/509040027.equ",
+      "name": "火之迦具土",
+      "verdict": "revise",
+      "identity": "火灵卡萨与忍术施放节奏",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 91.3498,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [
+          957
+        ],
+        "object_ids": [
+          140261
+        ],
+        "description": "卡萨，驻留在你武器中的火灵，每80秒出现一次，持续80秒，以提高你的能力。如果地图上有卡萨，；会产生300秒的缓冲。；；附加伤害33%；；Kasa有时会说话。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/chakraweapon/509040027.equ",
+          "line": 39,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t233\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/chakraweapon/509040027.equ",
+          "line": 103,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/thief/weapon/chakraweapon/509040027.equ",
+          "line": 110,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t80000\t1\t0\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[cooltime]\n\t80000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140261\t500\t-400\t150\t2\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/chakraweapon/509040027.equ",
+          "line": 130,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t0\n[passive object exists]\n\t140261\n\t<\n\t5000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t300000\n[stat by condition]\n\tall attack bonus rate\n\t%\n\t28\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通智力31、白10%、火灵门内最终10%为36.00%；保APD957两个-30%时间功能及灵体周期，施放吞吐不伪装成固定直接DPS。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通智力31、白10%、火灵门内最终10%为36.00%；保APD957两个-30%时间功能及灵体周期，施放吞吐不伪装成固定直接DPS。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t28",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 28→10"
+        },
+        {
+          "op": "replace",
+          "before": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t33",
+          "after": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t10",
+          "note": "保原白字ID、条件与持续，只调整原附加系数"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`卡萨，驻留在你武器中的火灵，每80秒出现一次，持续80秒，以提高你的能力。如果地图上有卡萨，\\n会产生300秒的缓冲。\\n\\n附加伤害33%%\\n\\nKasa有时会说话。`",
+          "after": "[basic explain]\n\t`攻击时，附加10%的伤害。\\n每80秒召唤火灵卡萨；火灵附近获得最终伤害 +10%及忍术增益。\\n忍术增益生效时，天照光焰弹生成时间与忍术结印蓄气时间 -30%。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`卡萨，驻留在你武器中的火灵，每80秒出现一次，持续80秒，以提高你的能力。如果地图上有卡萨，\\n会产生300秒的缓冲。（如果此物品未装备，则取消。）\\n-所有攻击力+25%%\\n-天照光耀斑产生时间-30%%\\n-充电时间-30%%每个宁波Nin\\n\\n附加伤害33%%\\n\\nKasa有时会说话。`",
+          "after": "[detail explain]\n\t`攻击时，附加10%的伤害。\\n每80秒召唤火灵卡萨；火灵附近获得最终伤害 +10%及忍术增益。\\n忍术增益生效时，天照光焰弹生成时间与忍术结印蓄气时间 -30%。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "攻击时，附加10%的伤害。\n每80秒召唤火灵卡萨；火灵附近获得最终伤害 +10%及忍术增益。\n忍术增益生效时，天照光焰弹生成时间与忍术结印蓄气时间 -30%。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 36.004,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "passive object",
+          "skill levelup"
+        ],
+        "preserved_appendage_ids": [
+          957
+        ],
+        "preserved_object_ids": [
+          140261
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 514020027,
+      "root_path": "equipment/character/demoniclancer/weapon/beamspear/514020027.equ",
+      "name": "创世神之怒",
+      "verdict": "revise",
+      "identity": "主动雷电与长愤怒增益",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 42.38,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "magical critical hit",
+          "passive object",
+          "unmodelled action: temporary type buff"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          987
+        ],
+        "object_ids": [
+          140288,
+          140289
+        ],
+        "description": "所有攻击力25%；；Press设备选项控制键施放Steropes的闪电并添加Fury 增益效果 150秒。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/beamspear/514020027.equ",
+          "line": 93,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/beamspear/514020027.equ",
+          "line": 100,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t30000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140288\t0\t0\t0\t0\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/beamspear/514020027.equ",
+          "line": 115,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t30000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140289\t0\t0\t0\t0\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/beamspear/514020027.equ",
+          "line": 130,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t30000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t150000\n[appendage]\n\t987\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力智50、最终8%、原愤怒门内伤害增加10%组合42.56%；保30秒主动/150秒增益与原攻施速，雷电对象留真实机制。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力智50、最终8%、原愤怒门内伤害增加10%组合42.56%；保30秒主动/150秒增益与原攻施速，雷电对象留真实机制。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t5\t65",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t19",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase damage 19→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t13",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 13→8"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`所有攻击力25%%\\n\\nPress设备选项控制键施放Steropes的闪电并添加Fury 增益效果 150秒。`",
+          "after": "[basic explain]\n\t`最终伤害 +8%。\\n装备主动技能召唤雷电并获得150秒愤怒增益，冷却时间30秒。\\n愤怒增益生效时，伤害增加量 +10%，攻击速度 +10%，施放速度 +15%。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`所有攻击力25%%\\n\\nPress设备选项控制键施放Steropes的闪电并添加Fury 增益效果 150秒。(冷却时间: 30秒，未装备此物品时取消。最大堆栈数: 1)\\n-攻击速度10%%和施法速度15%%\\n-额外攻击伤害36%%`",
+          "after": "[detail explain]\n\t`最终伤害 +8%。\\n装备主动技能召唤雷电并获得150秒愤怒增益，冷却时间30秒。\\n愤怒增益生效时，伤害增加量 +10%，攻击速度 +10%，施放速度 +15%。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "最终伤害 +8%。\n装备主动技能召唤雷电并获得150秒愤怒增益，冷却时间30秒。\n愤怒增益生效时，伤害增加量 +10%，攻击速度 +10%，施放速度 +15%。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 42.56,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "magical critical hit",
+          "passive object",
+          "unmodelled action: temporary type buff"
+        ],
+        "preserved_appendage_ids": [
+          987
+        ],
+        "preserved_object_ids": [
+          140288,
+          140289
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 514030027,
+      "root_path": "equipment/character/demoniclancer/weapon/javelin/514030027.equ",
+      "name": "纯真时代",
+      "verdict": "revise",
+      "identity": "净化之光与双池增益",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 134.572,
+        "unknown": [
+          "conditional coverage",
+          "custom ability type",
+          "magical critical hit",
+          "passive object"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [
+          140290
+        ],
+        "description": "让你的角色散发净化之光并在装备时施放增益效果。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/514030027.equ",
+          "line": 90,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/514030027.equ",
+          "line": 97,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t280\t1\t500\n[cooltime]\n\t280\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140290\t-20\t0\t60\t99\t0\n\t../Particle/EpicProduction/90LvJavelin.ptl\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/514030027.equ",
+          "line": 112,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tequipment physical attack\n\t%\n\t30\n[stat by condition]\n\tequipment magical attack\n\t%\n\t30\n[stat by condition]\n\tseparate attack\n\t%\n\t30\n[/then]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/514030027.equ",
+          "line": 140,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t2000\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t5000\n[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t30\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力智50、三攻10%与白10%组合45.20%；保0.28秒净化光对象/位置/状态，不将其未知表现按零估或重造替代对象。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力智50、三攻10%与白10%组合45.20%；保0.28秒净化光对象/位置/状态，不将其未知表现按零估或重造替代对象。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t8\t97",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点8/97→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tequipment physical attack\n\t%\n\t30",
+          "after": "[stat by condition]\n\tequipment physical attack\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，equipment physical attack 30→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tequipment magical attack\n\t%\n\t30",
+          "after": "[stat by condition]\n\tequipment magical attack\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，equipment magical attack 30→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tseparate attack\n\t%\n\t30",
+          "after": "[stat by condition]\n\tseparate attack\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，separate attack 30→10"
+        },
+        {
+          "op": "replace",
+          "before": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t30",
+          "after": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t10",
+          "note": "保原白字ID、条件与持续，只调整原附加系数"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`让你的角色散发净化之光并在装备时施放增益效果。`",
+          "after": "[basic explain]\n\t`物理、魔法、独立攻击力 +10%。\\n攻击时，附加10%的伤害。\\n装备时，净化之光环绕自身。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`让你的角色在装备时发出净化光并施放增益。\\n-额外伤害30%%\\n-物理/魔法/独立攻击。30%%`",
+          "after": "[detail explain]\n\t`物理、魔法、独立攻击力 +10%。\\n攻击时，附加10%的伤害。\\n装备时，净化之光环绕自身。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "物理、魔法、独立攻击力 +10%。\n攻击时，附加10%的伤害。\n装备时，净化之光环绕自身。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.2,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "conditional coverage",
+          "custom ability type",
+          "magical critical hit",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [],
+        "preserved_object_ids": [
+          140290
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 516000027,
+      "root_path": "equipment/character/gunblader/weapon/lblade/516000027.equ",
+      "name": "轮回之悖论",
+      "verdict": "revise",
+      "identity": "召回内在自我与HP/MP互惠",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 52.46,
+        "unknown": [
+          "appendage",
+          "custom ability type",
+          "passive object",
+          "skill levelup",
+          "stat conversion condition",
+          "unmodelled action: appendage control",
+          "unmodelled action: remove object index"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [
+          1052
+        ],
+        "object_ids": [
+          140362
+        ],
+        "description": "最大MP+100每500最大HP；HP最大值+100每500最大MP；；Press设备选项控制键来召唤你的内在自我，当它被吸收回你体内时，它会唤醒你潜在的力量。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/gunblader/weapon/lblade/516000027.equ",
+          "line": 35,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[gun blader]\n\t75\t2\n\t[gun blader]\n\t72\t1\n\t[gun blader]\n\t78\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/lblade/516000027.equ",
+          "line": 95,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/lblade/516000027.equ",
+          "line": 102,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140362\t300\t0\t0\t0\t0\n\t\n\t140363\t0\t1\t0\t0\t-2\n\t\n[/passive object]\n[remove object index]\n\tpassive\n\t140364\t-1\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/lblade/516000027.equ",
+          "line": 122,
+          "tag": "if",
+          "text": "[if]\n[remove equip]\n\t1\n[/if]\n[then]\n[equipment duration]\n\t3000\n[target]\n\tmyself\n\t-1\n[remove object index]\n\tpassive\n\t140362\t-1\n[remove object index]\n\tpassive\n\t140363\t-1\n[remove object index]\n\tpassive\n\t140364\t-1\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量50、主动原APD1052的真实物攻30%私有缩10%、条件白21→10，主物理轴约45.20%；HP/MP原500→100、1000尾参数完全保留，未把资源互转当额外伤害。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量50、主动原APD1052的真实物攻30%私有缩10%、条件白21→10，主物理轴约45.20%；HP/MP原500→100、1000尾参数完全保留，未把资源互转当额外伤害。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t5\t65",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t21",
+          "after": "[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t10",
+          "note": "保原白字ID、条件与持续，只调整原附加系数"
+        },
+        {
+          "op": "replace",
+          "before": "[appendage]\n\t1052",
+          "after": "[appendage]\n\t940147",
+          "note": "仅复用已审同型数值隔离1052→940147，主动/持续/资源互转不变"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`最大MP+100每500最大HP\\nHP最大值+100每500最大MP\\n\\nPress设备选项控制键来召唤你的内在自我，当它被吸收回你体内时，它会唤醒你潜在的力量。`",
+          "after": "[basic explain]\n\t`装备主动技能召唤内在自我，冷却时间10秒。\\n内在力量生效时，物理攻击力 +10%，攻击时附加10%的伤害。\\n每500点最大生命值增加100点最大魔法值；每500点最大魔法值增加100点最大生命值。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`MP最大值 100为每500最大HP (最多1,000)\\nHP最大值 100为每500最大MP (最多1,000)\\n\\nPress设备选项控制键召唤你的内在自我，唤醒你的潜在力量，因为它被吸收回你。(持续时间: 100秒。最大堆栈: 1。冷却时间: 10秒。未装备时取消。) \\n-额外攻击伤害21%%\\n-物理攻击。30%%`",
+          "after": "[detail explain]\n\t`装备主动技能召唤内在自我，冷却时间10秒。\\n内在力量生效时，物理攻击力 +10%，攻击时附加10%的伤害。\\n每500点最大生命值增加100点最大魔法值；每500点最大魔法值增加100点最大生命值。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "装备主动技能召唤内在自我，冷却时间10秒。\n内在力量生效时，物理攻击力 +10%，攻击时附加10%的伤害。\n每500点最大生命值增加100点最大魔法值；每500点最大魔法值增加100点最大生命值。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.2,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "custom ability type",
+          "passive object",
+          "skill levelup",
+          "stat conversion condition",
+          "unmodelled action: appendage control",
+          "unmodelled action: remove object index"
+        ],
+        "preserved_appendage_ids": [
+          1052
+        ],
+        "preserved_object_ids": [
+          140362
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 516010027,
+      "root_path": "equipment/character/gunblader/weapon/sblade/516010027.equ",
+      "name": "纳斯卡 : 禁忌的遗产",
+      "verdict": "revise",
+      "identity": "幽灵围绕、敌人资格与能量转移",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 56.0,
+        "unknown": [
+          "appendage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "physical critical hit",
+          "unmodelled action: remove object index",
+          "unmodelled action: temporary type buff"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          1035
+        ],
+        "object_ids": [
+          140342,
+          140343,
+          140344
+        ],
+        "description": "召唤一个远古幽灵，当装备好后绕着你转。这个古老的鬼魂粘在敌人身上，将他们的能量转移给你。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/gunblader/weapon/sblade/516010027.equ",
+          "line": 87,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/sblade/516010027.equ",
+          "line": 94,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t5000\t1\t1000\n[cooltime]\n\t10000\n[passive object not exists]\n\t140342\n\t<\n\t10000\n[/if]\n[then]\n[equipment duration]\n\t3000\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140342\t-30\t0\t70\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/sblade/516010027.equ",
+          "line": 115,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t5000\t1\t2000\n[cooltime]\n\t10000\n[passive object not exists]\n\t140343\n\t<\n\t10000\n[/if]\n[then]\n[equipment duration]\n\t3000\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140343\t10\t0\t50\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/sblade/516010027.equ",
+          "line": 136,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t5000\t1\t3000\n[cooltime]\n\t10000\n[passive object not exists]\n\t140344\n\t<\n\t10000\n[/if]\n[then]\n[equipment duration]\n\t3000\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140344\t-5\t0\t30\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；主力量50，敌人存在门内力智8%、满暴击暴伤10%为42.56%；保三幽灵与速度APD1035的5/5/7，不虚构幽灵吸能的恒定输出。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "主力量50，敌人存在门内力智8%、满暴击暴伤10%为42.56%；保三幽灵与速度APD1035的5/5/7，不虚构幽灵吸能的恒定输出。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tphysical attack\n\t%\n\t30",
+          "after": "[stat by condition]\n\tphysical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，physical attack 30→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tmagical attack\n\t%\n\t30",
+          "after": "[stat by condition]\n\tmagical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，magical attack 30→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t37",
+          "after": "[stat by condition]\n\tadd increase critical damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase critical damage 37→10"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`召唤一个远古幽灵，当装备好后绕着你转。这个古老的鬼魂粘在敌人身上，将他们的能量转移给你。`",
+          "after": "[basic explain]\n\t`召唤古代幽灵环绕自身，并追随附近敌人。\\n地图中有敌人时，力量、智力 +8%，暴击伤害增加量 +10%，攻击速度、移动速度 +5%，施放速度 +7%。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`召唤一个古老的幽灵，在装备时围绕着你。这个古老的幽灵坚持敌人，将他们的能量传递给你。(最大堆栈: 1。未装备时取消。) \\n-攻击/移动速度5%%和施法速度7%%\\n- 力量/智力 30%%\\n-附加暴击伤害30%%`",
+          "after": "[detail explain]\n\t`召唤古代幽灵环绕自身，并追随附近敌人。\\n地图中有敌人时，力量、智力 +8%，暴击伤害增加量 +10%，攻击速度、移动速度 +5%，施放速度 +7%。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "召唤古代幽灵环绕自身，并追随附近敌人。\n地图中有敌人时，力量、智力 +8%，暴击伤害增加量 +10%，攻击速度、移动速度 +5%，施放速度 +7%。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 42.56,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "custom ability type",
+          "functional stat",
+          "passive object",
+          "physical critical hit",
+          "unmodelled action: remove object index",
+          "unmodelled action: temporary type buff"
+        ],
+        "preserved_appendage_ids": [
+          1035
+        ],
+        "preserved_object_ids": [
+          140342,
+          140343,
+          140344
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 516020027,
+      "root_path": "equipment/character/gunblader/weapon/mswd/516020027.equ",
+      "name": "苍月伯爵",
+      "verdict": "revise",
+      "identity": "伯爵迷雾与群蝠",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 34.82,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          1010
+        ],
+        "object_ids": [
+          140315,
+          140328
+        ],
+        "description": "浓雾笼罩着您，蝙蝠跟随您，施放增益效果。；；攻击时，有25%的机会在您周围召唤一群蝙蝠。（冷却时间：15秒）",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/gunblader/weapon/mswd/516020027.equ",
+          "line": 87,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/mswd/516020027.equ",
+          "line": 94,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\t1\t500\n[cooltime]\n\t500\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t15000\n[appendage]\n\t1010\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/mswd/516020027.equ",
+          "line": 109,
+          "tag": "if",
+          "text": "[if]\n[my appendage]\n\t1010\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tadd increase damage\n\t%\n\t19\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/mswd/516020027.equ",
+          "line": 131,
+          "tag": "if",
+          "text": "[if]\n[my appendage]\n\t1010\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[time]\n\t500\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\tall attack bonus rate\n\t%\n\t14\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通力量50，雾APD门内伤害增加10%、最终8%为42.56%；保13个原群蝠位置、25%/15秒条件、随行蝙蝠原状态，不把所有对象平均成一个假常驻乘区。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通力量50，雾APD门内伤害增加10%、最终8%为42.56%；保13个原群蝠位置、25%/15秒条件、随行蝙蝠原状态，不把所有对象平均成一个假常驻乘区。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t5\t65",
+          "after": "[physical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将physical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t19",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t10",
+          "note": "保原条件、属性及百分比轴，add increase damage 19→10"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t14",
+          "after": "[stat by condition]\n\tall attack bonus rate\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，all attack bonus rate 14→8"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`浓雾笼罩着您，蝙蝠跟随您，施放增益效果。\\n\\n攻击时，有25%%的机会在您周围召唤一群蝙蝠。（冷却时间：15秒）`",
+          "after": "[basic explain]\n\t`伯爵迷雾生效时，伤害增加量 +10%，最终伤害 +8%。\\n每30秒召唤随行蝙蝠；攻击时有25%几率召唤蝙蝠群，冷却时间15秒。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`浓雾包围着你，一只蝙蝠跟着你，投下了增益效果。(未装备时取消) \\n-额外攻击伤害35%%\\n-全部攻击。25%%\\n\\n攻击时，有25%%几率召唤一群蝙蝠围绕你。(冷却时间: 15秒)`",
+          "after": "[detail explain]\n\t`伯爵迷雾生效时，伤害增加量 +10%，最终伤害 +8%。\\n每30秒召唤随行蝙蝠；攻击时有25%几率召唤蝙蝠群，冷却时间15秒。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "伯爵迷雾生效时，伤害增加量 +10%，最终伤害 +8%。\n每30秒召唤随行蝙蝠；攻击时有25%几率召唤蝙蝠群，冷却时间15秒。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 42.56,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "passive object"
+        ],
+        "preserved_appendage_ids": [
+          1010
+        ],
+        "preserved_object_ids": [
+          140315,
+          140328
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    },
+    {
+      "root_id": 516030027,
+      "root_path": "equipment/character/gunblader/weapon/coreswd/516030027.equ",
+      "name": "反乌托邦之终结",
+      "verdict": "revise",
+      "identity": "核心残影、主动蓄能与引爆",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 44.0,
+        "unknown": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "magical critical hit",
+          "passive object",
+          "unmodelled action: remove object index"
+        ],
+        "feature_tags": [
+          "custom ability type",
+          "if"
+        ],
+        "appendage_ids": [
+          1011,
+          1015
+        ],
+        "object_ids": [
+          140317,
+          140319
+        ],
+        "description": "装备时投核心光谱和增益效果。；-移动速度10%；- 智力 18%；-附加攻击伤害44%；；Press掉落大量爆炸核心能量的装备控制键。",
+        "known_intrinsic_gain_percent_is_total": false
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/gunblader/weapon/coreswd/516030027.equ",
+          "line": 85,
+          "tag": "custom ability type",
+          "text": "[custom ability type]\n\tepic production"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/coreswd/516030027.equ",
+          "line": 92,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t1000\t1\t0\n[not my appendage]\n\t1015\n[passive object not exists]\n\t140319\n\t<\n\t10000\n[stat change]\n\thp\n\t>\n\t%\n\t0\n[cooltime]\n\t2000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140319\t0\t0\t0\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/coreswd/516030027.equ",
+          "line": 118,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t10000\n[appendage]\n\t1015\n[/then]"
+        },
+        {
+          "path": "equipment/character/gunblader/weapon/coreswd/516030027.equ",
+          "line": 133,
+          "tag": "if",
+          "text": "[if]\n[use command]\n\t1\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[passive object]\n\t140317\t0\t0\t60\t99\t0\n\t\n[/passive object]\n[/then]"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+          "detail": "local最低1为旧低阶复制，正式原型为90；高阶只原数字。"
+        }
+      ],
+      "reason": "原90级制作族，仅调整已有数值与准确玩家说明；普通智力50、智力8%、伤害增加12%为45.15%；原被动核心/蓄能APD1015与10秒主动引爆均保留，不给原对象另造通用技攻。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "普通智力50、智力8%、伤害增加12%为45.15%；原被动核心/蓄能APD1015与10秒主动引爆均保留，不给原对象另造通用技攻。",
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t5\t65",
+          "after": "[magical attack]\n\t4\t50",
+          "note": "保LLA原成长结构，仅将magical attack附加面板端点5/65→4/50"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tmagical attack\n\t%\n\t18",
+          "after": "[stat by condition]\n\tmagical attack\n\t%\n\t8",
+          "note": "保原条件、属性及百分比轴，magical attack 18→8"
+        },
+        {
+          "op": "replace",
+          "before": "[stat by condition]\n\tadd increase damage\n\t%\n\t37",
+          "after": "[stat by condition]\n\tadd increase damage\n\t%\n\t12",
+          "note": "保原条件、属性及百分比轴，add increase damage 37→12"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`装备时投核心光谱和增益效果。\\n-移动速度10%%\\n- 智力 18%%\\n-附加攻击伤害44%%\\n\\nPress掉落大量爆炸核心能量的装备控制键。`",
+          "after": "[basic explain]\n\t`智力 +8%。\\n伤害增加量 +12%。\\n移动速度 +10%。\\n装备时生成核心残影；装备主动技能释放爆炸核心能量，冷却时间10秒。`",
+          "note": "玩家正文按实际现役字段数字与条件表述，不承诺未证特效DPS"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`装备时铸造核心光谱和增益效果。(未装备时取消) \\n-移动速度10%%\\n- 智力 18%%\\n-附加攻击伤害44%%\\n\\nPress该装备控制键，用于掉落大量在着陆时爆炸的核心能量。(冷却时间: 10秒) \\n如果您满足掉落大量核心能量的条件，核心能量的集中在你周围产生。`",
+          "after": "[detail explain]\n\t`智力 +8%。\\n伤害增加量 +12%。\\n移动速度 +10%。\\n装备时生成核心残影；装备主动技能释放爆炸核心能量，冷却时间10秒。`",
+          "note": "同步旧detail说明，避免与真实多池数字冲突"
+        }
+      ],
+      "final_description": "智力 +8%。\n伤害增加量 +12%。\n移动速度 +10%。\n装备时生成核心残影；装备主动技能释放爆炸核心能量，冷却时间10秒。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原级正式authority及37精确谱系覆写已证90；仅原完整数字单元/必要展示文字，原触发、状态、范围、层数、负面、POID/动作/比例输入不变。",
+        "original_level": 90,
+        "original_performance_poor": "not_required_for_numeric"
+      },
+      "native_boundaries": {
+        "review_status": "原数字方案可独立收口；特效原机制保留，不声称全部实机DPS通过",
+        "conditional_scalar_reference_percent": 45.152,
+        "scalar_is_not_total_DPS": true,
+        "unmeasured_features": [
+          "appendage",
+          "conditional coverage",
+          "custom ability type",
+          "functional stat",
+          "magical critical hit",
+          "passive object",
+          "unmodelled action: remove object index"
+        ],
+        "preserved_appendage_ids": [
+          1011,
+          1015
+        ],
+        "preserved_object_ids": [
+          140317,
+          140319
+        ],
+        "source_nominal_is_not_authority": true
+      }
+    }
+  ],
+  "cp_profiles": {},
+  "resources": [],
+  "appendages": [
+    {
+      "id": 940147,
+      "path": "appendage/equipment/local_epic_body/gunblade_116000143_1052.apd",
+      "source_path": "Appendage/equipment/EpicProduction/90LvLblade/90LvLblade.apd",
+      "source_before": "#PVF_File\n[type]\n\tchange status\n[duration]\n\t100000\n[effect animation]\n\t\n[buff detail str]\n\t`附加伤害 +21%%`\n[buff]\n\t0\n[icon image]\n\t\n\t0\n[max overlap]\n\t1\n[string data]\n\tequipment physical attack\n[/string data]\n[int data]\n\t1\n[/int data]\n[float data]\n\t30\n[/float data]\n",
+      "text": "#PVF_File\n[type]\n\tchange status\n[duration]\n\t100000\n[effect animation]\n\t\n[buff detail str]\n\t`物理攻击力 +10%%`\n[buff]\n\t0\n[icon image]\n\t\n\t0\n[max overlap]\n\t1\n[string data]\n\tequipment physical attack\n[/string data]\n[int data]\n\t1\n[/int data]\n[float data]\n\t10\n[/float data]\n",
+      "owner_roots": [
+        516000027
+      ],
+      "reason": "复用gunblade原版稿的同源同文940147；本根与116000143合并时owner_roots取并集，禁止生成重复940300。1052实际物攻30%并非文字物暴15，叠普通68和门控21追加接近100%；私有物攻10%，普通68→45，追加21→10约42.78%，双向HPMP每500换100/上限1000、指令10秒/100秒、镜像吸收与卸装清理保。"
+    }
+  ],
+  "status": "ready_for_parent_numeric_review",
+  "shared_numeric_authorization": {
+    "scope": "six exact same-family sharedATK groups, 16 files",
+    "consumer_roles": [
+      "native formal90",
+      "native trial85",
+      "local26",
+      "local27"
+    ],
+    "entries": [
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword1.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword10.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword11.atk",
+        "old": 500000,
+        "new": 60,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword2.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword4.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword5.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword6.atk",
+        "old": 500000,
+        "new": 60,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword7.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword8.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501030027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvHsword/AttackInfo/Sword9.atk",
+        "old": 100000,
+        "new": 12,
+        "consumers": [
+          101030760,
+          101030784,
+          501030026,
+          501030027
+        ]
+      },
+      {
+        "owner": 501040027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBeamsword/AttackInfo/FlameStrike.atk",
+        "old": 1000000,
+        "new": 120,
+        "consumers": [
+          101040510,
+          101040516,
+          501040026,
+          501040027
+        ]
+      },
+      {
+        "owner": 502010027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Big_Crack.atk",
+        "old": 1500000,
+        "new": 150,
+        "consumers": [
+          102010595,
+          102010601,
+          502010026,
+          502010027
+        ]
+      },
+      {
+        "owner": 502010027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvGauntlet/AttackInfo/Small_Crack.atk",
+        "old": 600000,
+        "new": 60,
+        "consumers": [
+          102010595,
+          102010601,
+          502010026,
+          502010027
+        ]
+      },
+      {
+        "owner": 502040027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTonfa/AttackInfo/inhale_item.atk",
+        "old": 8000,
+        "new": 8,
+        "consumers": [
+          102040566,
+          102040573,
+          502040026,
+          502040027
+        ]
+      },
+      {
+        "owner": 504040027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvBowgun/AttackInfo/90LvBowgun2.atk",
+        "old": 4000000,
+        "new": 400,
+        "consumers": [
+          104040571,
+          104040577,
+          504040026,
+          504040027
+        ]
+      },
+      {
+        "owner": 509010027,
+        "path": "PassiveObject/EquipmentPassiveObject/EpicProduction/90LvTwinsword/AttackInfo/90LvTwinsword.atk",
+        "old": 600000,
+        "new": 100,
+        "consumers": [
+          109010446,
+          109010452,
+          509010026,
+          509010027
+        ]
+      }
+    ]
+  },
+  "authorship_boundary": [
+    "Only this auxiliary and task review written. MAIN/source/PVF/Git/IDA/test/game untouched.",
+    "No new generic damage shell, trigger/state/count/negative/range or ratio channel. Existing +2 skill-level value reduced to +1 without changing scope.",
+    "Unknown object/APD benefits retained and identified, not assigned zero. Conditional scalar is a comparison reference, never arbitrary-loadout finalDPS."
+  ],
+  "reuse_appendage_contract": {
+    "id": 940147,
+    "same_definition_as": "epic-design-gunblade-originals.json",
+    "merge": "same source_before/path/text; union owner_roots 116000143 and516000027",
+    "production_private_range_940300_399_used": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "ring": {
+    "id": 100322306,
+    "path": "equipment/character/common/ring/100322306.equ",
+    "attack": 120,
+    "charge": 30,
+    "description": "宠物攻击力增加{attack}%。\n宠物技能的普通蓄力时间及终结技能的额外蓄力时间减少{charge}%。"
+  },
+  "stone": {
+    "id": 9900801,
+    "name": "龙魂之石",
+    "kind": "magic stone",
+    "icon_source": "equipment/character/common/magicstone/chn_400350493.equ",
+    "price": 300000,
+    "attack": 400,
+    "description": "宠物攻击力增加{attack}%。"
+  },
+  "support": {
+    "id": 9900802,
+    "name": "守护者的古老护符",
+    "kind": "support",
+    "icon_source": "equipment/character/common/support/100340320.equ",
+    "price": 250000,
+    "attack": 160,
+    "reduction": 45,
+    "description": "宠物受到的伤害减少{reduction}%。\n宠物攻击力增加{attack}%。"
+  },
+  "red": {
+    "63513": {
+      "extra": 100,
+      "element": "dark",
+      "description": "宠物攻击时，额外造成{extra}%的暗属性伤害。"
+    },
+    "63521": {
+      "extra": 70,
+      "element": "neutral",
+      "description": "宠物攻击时，额外造成{extra}%的无属性伤害。"
+    }
+  },
+  "blue": {
+    "path": "equipment/creature/artifact_blue/feathers_siren.equ",
+    "id": 64007,
+    "marker": 9109000,
+    "chance": 45,
+    "cooldown": 5,
+    "description": "宠物普通技能可施放时，主人攻击敌人有{chance}%的几率使宠物施放普通技能。（冷却时间{cooldown}秒）"
+  },
+  "green": {
+    "path": "equipment/creature/100970221.equ",
+    "id": 100970221,
+    "marker": 9109001,
+    "chance": 100,
+    "cooldown": 5,
+    "advance": 4,
+    "description": "主人破招攻击时，宠物终结技能的剩余蓄力时间减少{advance}秒。（冷却时间{cooldown}秒）"
+  }
+}

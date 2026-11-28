@@ -1,0 +1,329 @@
+{
+  "revision": "20261112-female-g-series-native-g1-references",
+  "job": 5,
+  "source_skill": 79,
+  "learnable_cap": 1,
+  "equipment_cap": 20,
+  "children": [
+    {
+      "id": 80,
+      "path": "skill/atgunner/g2.skl",
+      "sp": 1
+    },
+    {
+      "id": 81,
+      "path": "skill/atgunner/g3.skl",
+      "sp": 2
+    }
+  ],
+  "source_path": "skill/atgunner/g1.skl",
+  "damage_revision": "20261112-female-g-series-native-g1-references",
+  "pve_damage": {
+    "79": {
+      "scalar": 50,
+      "previous": [
+        95,
+        80,
+        50,
+        100
+      ],
+      "per_shot": 50
+    },
+    "80": {
+      "scalar": 1200,
+      "previous": [
+        1879,
+        210,
+        960,
+        600,
+        1200
+      ],
+      "g1_ratios": {
+        "attack1": 0.75,
+        "attack2": 3
+      },
+      "reference_hit_divisors": {
+        "attack1": 4,
+        "attack2": 4
+      }
+    },
+    "81": {
+      "scalar": 200,
+      "previous": [
+        106,
+        100,
+        200
+      ],
+      "g1_ratios": {
+        "attack1": 1.5
+      },
+      "reference_hit_divisors": {
+        "attack1": 1
+      }
+    },
+    "266": {
+      "scalar": 3,
+      "previous": [
+        3
+      ],
+      "g1_ratios": {
+        "attack1": 1.35,
+        "attack1_cp2": 13.5
+      },
+      "reference_hit_divisors": {
+        "attack1": 10,
+        "attack1_cp2": 1
+      }
+    }
+  },
+  "text_replacements": {
+    "g1": [
+      [
+        "G系列机器人没有持续时间限制， 在设置科罗纳的状态下， 可以按相应技能键将其改装为[G-2旋雷者]或[G-3捕食者]。 各形态之间的改装没有冷却时间。",
+        "在设置科罗纳的状态下， 可以按相应技能键将其改装为[G-2旋雷者]或[G-3捕食者]。"
+      ],
+      [
+        "随科罗纳的技能等级提升， 增加[G-2旋雷者]和[G-3捕食者]的攻击力， 同时提升被击敌人的僵直时间比率。",
+        "被击敌人的僵直时间比率， 随科罗纳的技能等级增加而增加。"
+      ],
+      [
+        "[改装 : G-2旋雷者]和[改装 : G-3捕食者]的攻击力和敌人僵直时间比率， 随技能等级增加而增加。",
+        "敌人僵直时间比率随技能等级增加而增加。"
+      ]
+    ],
+    "g2": [
+      [
+        "学习1级后， 旋雷者的攻击力及对其他形态的攻击力增幅随G-1科罗纳的技能等级增加。",
+        "学习1级后， 旋雷者的攻击力以G-1科罗纳的攻击力为基准。"
+      ],
+      [
+        "学习1级后， 旋雷者的攻击力随G-1科罗纳的技能等级增加而增加。",
+        "学习1级后， 旋雷者的攻击力以G-1科罗纳的攻击力为基准。"
+      ],
+      [
+        "\\n    旋雷者的攻击力， 随G-1科罗纳的技能等级增加而增加。",
+        ""
+      ],
+      [
+        "\\n\\n    G系列机器人没有持续时间限制， 各形态之间的改装没有冷却时间。",
+        ""
+      ]
+    ],
+    "g3": [
+      [
+        "学习1级后， 捕食者的攻击力及对其他形态的攻击力增幅随G-1科罗纳的技能等级增加。",
+        "学习1级后， 捕食者的攻击力以G-1科罗纳的攻击力为基准。"
+      ],
+      [
+        "学习1级后， 捕食者的攻击力随G-1科罗纳的技能等级增加而增加。",
+        "学习1级后， 捕食者的攻击力以G-1科罗纳的攻击力为基准。"
+      ],
+      [
+        "\\n    捕食者的攻击力， 随G-1科罗纳的技能等级增加而增加。",
+        ""
+      ],
+      [
+        "\\n\\n    G系列机器人没有持续时间限制， 各形态之间的改装没有冷却时间。",
+        ""
+      ],
+      [
+        "\\n    G-1科罗纳的技能等级每上升一级， 捕食者对科罗纳和旋雷者的攻击力增幅就会增加。",
+        ""
+      ]
+    ]
+  },
+  "native_form_layouts": {
+    "g2": {
+      "potential": [
+        "[potential damage info]",
+        "[potential data list]",
+        "\tlevel",
+        "\t+Rate100",
+        "\t2",
+        "\tlevel",
+        "\t+Rate100",
+        "\t3",
+        "[/potential data list]",
+        "[potential appoint list]",
+        "\t79\t-1\t0\t81\t-1\t1",
+        "[/potential appoint list]",
+        "[/potential damage info]"
+      ],
+      "apply_stats": [
+        "[apply character stat]",
+        "\tskill damage rate",
+        "\tmultiply",
+        "\t2\t1\t0.01\t79",
+        "\tlevel",
+        "\t-1\t99",
+        "[apply character stat]",
+        "\tskill damage rate",
+        "\tmultiply",
+        "\t3\t1\t0.01\t81",
+        "\tlevel",
+        "\t-1\t99"
+      ]
+    },
+    "g3": {
+      "potential": [
+        "[potential damage info]",
+        "[potential data list]",
+        "\tlevel",
+        "\t+Rate100",
+        "\t2",
+        "\tlevel",
+        "\t+Rate100",
+        "\t3",
+        "\tnone",
+        "\t*",
+        "\t19",
+        "\tnone",
+        "\t*",
+        "\t45",
+        "[/potential data list]",
+        "[potential appoint list]",
+        "\t79\t-1\t0\t80\t-1\t1\t81\t-1\t2",
+        "[/potential appoint list]",
+        "[potential condition group]",
+        "[condition]",
+        "\tskill",
+        "\t246",
+        "[potential appoint list]",
+        "\t79\t-1\t0\t80\t-1\t1\t81\t-1\t3",
+        "[/potential appoint list]",
+        "[/potential condition group]",
+        "[/potential damage info]"
+      ],
+      "apply_stats": [
+        "[apply character stat]",
+        "\tskill damage rate",
+        "\tmultiply",
+        "\t2\t1\t0.01\t79",
+        "\tlevel",
+        "\t-1\t99",
+        "[apply character stat]",
+        "\tskill damage rate",
+        "\tmultiply",
+        "\t3\t1\t0.01\t80",
+        "\tlevel",
+        "\t-1\t99"
+      ]
+    }
+  },
+  "reference_skills": [
+    {
+      "id": 266,
+      "path": "skill/atgunner/gmagnetic.skl"
+    }
+  ],
+  "tooltips": {
+    "g1": {
+      "default": {
+        "text": "每发攻击力 : <quorum>%%\\n发射冷却时间 : <decimal1>秒\\n敌人僵直时间比率 : <decimal1>%%\\n\\n[范围信息]\\n炸弹爆炸大小比率 : <quorum>%%\\n\\n[机械引爆]\\n爆炸弹每发攻击力 : G-1科罗纳每发攻击力的{cmd_g1_percent}%%\\n[机械改良]爆炸弹发射次数 : {cmd_g1_enhanced_shots}发",
+        "bindings": [
+          [
+            "damage",
+            0,
+            1.0
+          ],
+          [
+            "multihit term",
+            0,
+            0.001
+          ],
+          [
+            "level",
+            2,
+            1.0
+          ],
+          [
+            "static",
+            7,
+            1.0
+          ]
+        ]
+      }
+    },
+    "g2": {
+      "default": {
+        "text": "每台旋雷者的静电攻击力 : G-1科罗纳攻击力的{attack1}%%\\n旋雷者旋转速度 : <decimal1>秒\\n每台旋雷者的电波攻击力 : G-1科罗纳攻击力的{attack2}%%\\n旋雷者充电冷却时间 : <decimal1>秒\\n\\n[范围信息]\\n电波前方攻击范围比率 : <quorum>%%\\n\\n[机械引爆]\\n光束数量 : {cmd_g2_ports}道\\n每道光束每次攻击力 : G-1科罗纳每发攻击力的{cmd_g2_percent}%%\\n光束持续时间 : {cmd_g2_duration}秒\\n每道光束攻击次数 : {cmd_g2_hits}次\\n[机械改良]大型光束每次攻击力 : G-1科罗纳每发攻击力的{cmd_g2_enhanced_percent}%%\\n[机械改良]大型光束持续时间 : {cmd_g2_duration}秒\\n[机械改良]大型光束攻击次数 : {cmd_g2_enhanced_hits}次\\n[机械改良]大型光束总攻击力 : G-1科罗纳每发攻击力的{cmd_g2_enhanced_total_percent}%%",
+        "bindings": [
+          [
+            "multihit term",
+            0,
+            0.001
+          ],
+          [
+            "static",
+            1,
+            0.001
+          ],
+          [
+            "static",
+            8,
+            1.0
+          ]
+        ]
+      }
+    },
+    "g3": {
+      "default": {
+        "text": "每台捕食者每次攻击力 : G-1科罗纳攻击力的{attack1}%%\\n攻击间隔 : <decimal2>秒\\n\\n[范围信息]\\n捕食者移动范围 : <quorum>px\\n\\n[机械引爆]\\n每台捕食者光束攻击力 : G-1科罗纳每发攻击力的{cmd_g3_percent}%%\\n每名敌人对应的捕食者 : 1台\\n最多锁定敌人数 : {cmd_g3_ports}名\\n[机械改良]狙击光束攻击力 : G-1科罗纳每发攻击力的{cmd_g3_enhanced_percent}%%\\n[机械改良]狙击光束攻击次数 : 1次",
+        "bindings": [
+          [
+            "multihit term",
+            0,
+            0.001
+          ],
+          [
+            "static",
+            4,
+            0.5
+          ]
+        ]
+      }
+    },
+    "gmagnetic": {
+      "default": {
+        "text": "每段攻击力 : 科罗纳攻击力的{attack1}%%\\n多段攻击间隔 : <decimal1>秒\\n强制控制持续时间 : <decimal1>秒\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)",
+        "bindings": [
+          [
+            "multihit term",
+            0,
+            0.001
+          ],
+          [
+            "multihit term",
+            0,
+            0.01
+          ],
+          [
+            "hold chain score",
+            0,
+            0.001
+          ],
+          [
+            "hold chain score",
+            0,
+            0.00025
+          ]
+        ]
+      },
+      "vp2": {
+        "text": "电波攻击力 : 科罗纳攻击力的{attack1_cp2}%%",
+        "bindings": []
+      }
+    }
+  },
+  "descriptions": {
+    "g1": {
+      "explain": "    在背后设置周期性发射光属性子弹的辅助机器人科罗纳。\\n    在设置科罗纳的状态下， 可以按相应技能键将其改装为[G-2旋雷者]或[G-3捕食者]。\\n    被击敌人的僵直时间比率， 随科罗纳的技能等级增加而增加。\\n\\n[机械引爆]\\n施放[机械引爆]时， 科罗纳向指定位置发射爆炸弹。 [机械改良]持续期间， 连续发射爆炸弹。"
+    },
+    "g2": {
+      "explain": "    将已设置的G系列机器人改装为3台旋雷者。\\n    每个旋雷者在充电状态下才能进行攻击， 每次旋转时， 用静电对附近敌人造成光属性伤害； 按技能键时， 向前方发射电波， 造成光属性伤害。\\n    旋雷者状态下， 可以按相应技能键把旋雷者改装成G-1科罗纳或G-3捕食者。\\n\\n[机械引爆]\\n施放[机械引爆]时， 旋雷者移向指定位置， 旋转并发射光束。 [机械改良]持续期间， 旋雷者汇合并发射大型光束。"
+    },
+    "g3": {
+      "explain": "    把已设置的G系列改装成6台捕食者。\\n    按技能键时， 捕食者会追踪周围的敌人， 持续造成光属性伤害。 \\n    每个敌人最多附着2台捕食者。 超负荷运转状态下， 同一敌人最多附着6台捕食者。 按住技能键可回收附着在敌人身上的捕食者。\\n    在捕食者状态下， 按下各个技能键， 可以改装成G-1科罗纳、 G-2旋雷者。\\n\\n[机械引爆]\\n施放[机械引爆]时， 捕食者停留在目标区域， 分别锁定敌人并发射垂直光束。 按[G-3捕食者]技能键可解除驻留并追踪攻击周围敌人， 改装为其他形态时解除驻留。\\n[机械改良]持续期间， 捕食者飞向画面外， 改为向目标位置的地面发射狙击光束。"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "caller": "0x1451aaafe",
+  "caller_checks": [
+    "0x145ad5c20(global) 取当前选中序号，负数即中止",
+    "0x145ad55b0(global,[rdi+0x120]) 返回负数时提示 0xad27 并中止"
+  ],
+  "capture_sha256": "1414e4af0ae25582bd2dd9f4b238ec234ff93284161d6b849cd877552290a5aa",
+  "command": 393,
+  "command_name": "ENUM_CMDPACKET_UNSEAL_RANDOM_OPTION",
+  "content_hex": "2500ffff",
+  "payload_hex": "2500ffff00000000",
+  "samples": 14,
+  "scope": "CMD393 正文只有两个 u16：目标序号 + 常量 0xffff。正文里没有背包类型字节、没有物品标识、没有词条载荷，也没有数量；第 5..8 字节是传输块零填充。EXE 发送端 0x145ae9ae0 只做三次写入（命令号、offset0、offset2），0xffff 取自发送对象的 [arg1+0xe8]（14/14 样本恒 0xffff）。官方 S2C 同号回应 8 字节，配合 NOTI14 货币行与目标装备行。",
+  "sender": "0x145ae9ae0",
+  "session_id": "gf115-20260921-longflow",
+  "slots": [
+    37,
+    37,
+    39,
+    39,
+    40,
+    40,
+    6,
+    6,
+    5,
+    5,
+    4,
+    4,
+    3,
+    3
+  ],
+  "transport_padding_hex": "00000000",
+  "transport_padding_note": "C2S 传输块按 8 字节对齐；发送端只写 4 字节，尾部 4 字节恒 0，非零即拒绝",
+  "writes": [
+    {
+      "offset": "command",
+      "site": "0x145ae9b62",
+      "size": 2,
+      "value": 393
+    },
+    {
+      "offset": 0,
+      "site": "0x145ae9b7a",
+      "size": 2,
+      "value": 37
+    },
+    {
+      "offset": 2,
+      "site": "0x145ae9b8e",
+      "size": 2,
+      "value": 65535
+    }
+  ]
+}

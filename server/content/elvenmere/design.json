@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "dungeon": 100003126,
+  "level_source": "native floor monster level; no fixed LVL1 override",
+  "epic_pool_source": "etc/localworldequipment.cos",
+  "epic_rarity": 4,
+  "include_regional": true,
+  "pot_ids": [10333015, 10333016, 10333031, 10333032, 10333157],
+  "season_replacements": {"10332761": 10333031, "10332757": 10333031, "10332758": 10333031, "10332764": 10333031, "10332759": 10333031},
+  "bundle_epics": {"10333035": [10332762], "10333036": [10332763], "10333037": [10332765], "10333038": [10332760], "10333039": [10332766, 10332767]},
+  "refund_pots": [10332931, 10332932, 10333158],
+  "pot_name": "艾尔文泪湖全史诗随机罐",
+  "pot_description": "开启后，可以从全部史诗武器、防具、首饰和特殊装备中随机获得1件，包含各区域专属掉落的史诗装备。",
+  "preserve": ["weekly coin rewards", "non-epic bundle rewards", "purchase cost and limits", "ordinary drop restrictions", "saved inventory and progress"]
+}

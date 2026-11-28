@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "level_selection": "highest_wearable_grade_at_cap",
+  "tiers": [
+    {"rarity": 2, "label": "魔法", "weight": 15},
+    {"rarity": 3, "label": "神器", "weight": 35},
+    {"rarity": 4, "label": "史诗", "weight": 50}
+  ],
+  "equipment_types": ["[weapon]", "[coat]", "[pants]", "[shoulder]", "[waist]", "[shoes]", "[amulet]", "[wrist]", "[ring]", "[bracelet]", "[necklace]", "[support]", "[magic stone]", "[earring]"],
+  "attach_types": ["[free]", "[trade]", "[trade delete]"],
+  "durability_optional_types": ["[ring]", "[bracelet]", "[necklace]"],
+  "excluded_equipment_ids": []
+}

@@ -1,0 +1,49 @@
+package protocol
+
+import "fmt"
+
+// NOTI1668 / 145307070只读取u32任务编号，通过144F3A780同步完成关联，
+// 再由144F65B10移除已接任务并刷新界面，不创建奖励窗口。
+// 调用方必须先完成存档事务，且确认无需展示或应用任何奖励。
+func QuestFinishedWithoutRewardWindow(qid uint16) ([]byte, error) {
+	if qid == 0 || qid == 65535 {
+		return nil, fmt.Errorf("任务完成通知的任务编号无效")
+	}
+	return add32(nil, uint32(qid)), nil
+}
+
+// This is the no-inline-item terminal reply. Inventory rewards, if any, are
+// restored from the committed bag in a separate current NOTI13 notification.
+func QuestFinishedNoItems(qid uint16, gain uint32) ([]byte, error) {
+	if qid == 0 || qid == 65535 {
+		return nil, fmt.Errorf("invalid finished quest")
+	}
+	p := add16([]byte{1}, qid)
+	p = add32(append(p, 0), gain)
+	return append(p, 0, 0, 0), nil
+}
+
+// CompletedQuests encodes the native NOTI342 CLEAR_QUEST_LIST body.
+//
+// The current PE's 1452c9b50 reads a raw u32 count followed by u32 IDs
+// (1452c9bd3/1452c9bea), then builds a 40,000-byte completion bitmap.
+// The official capture uses the same logical body inside transport zlib
+// compression; compressed bytes must not be inserted into this logical body.
+// QuestManager must already exist before this notification: the entry plan
+// installs USERINFO first, then sends this list. Its handler also invalidates
+// the world-map level cache and refreshes the map (145982040/145982bf0).
+func CompletedQuests(ids []uint32) ([]byte, error) {
+	if len(ids) > 40000 {
+		return nil, fmt.Errorf("completed quest count out of bounds")
+	}
+	seen := map[uint32]bool{}
+	p := add32(nil, uint32(len(ids)))
+	for _, id := range ids {
+		if id == 0 || id >= 40000 || seen[id] {
+			return nil, fmt.Errorf("invalid completed quest identity")
+		}
+		seen[id] = true
+		p = add32(p, id)
+	}
+	return p, nil
+}

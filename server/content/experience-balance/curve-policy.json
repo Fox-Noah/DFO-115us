@@ -1,0 +1,64 @@
+{
+  "revision": "experience-curve-20261110-v5",
+  "source": "character/exptable.tbl",
+  "level_cap": 100,
+  "threshold_count": 150,
+  "basis": "Per-level costs from the actual 2026-11-08 current cumulative table; apply once, then sum again",
+  "anchors": [
+    {
+      "level": 1,
+      "multiplier": "9/10"
+    },
+    {
+      "level": 11,
+      "multiplier": "9/10"
+    },
+    {
+      "level": 22,
+      "multiplier": "3"
+    },
+    {
+      "level": 30,
+      "multiplier": "3"
+    },
+    {
+      "level": 40,
+      "multiplier": "9/5"
+    },
+    {
+      "level": 50,
+      "multiplier": "1"
+    },
+    {
+      "level": 60,
+      "multiplier": "4/5"
+    },
+    {
+      "level": 70,
+      "multiplier": "7/10"
+    },
+    {
+      "level": 150,
+      "multiplier": "7/10"
+    }
+  ],
+  "interpolation": "smoothstep 3t^2-2t^3, per-level multiplier; positive half-up integer costs",
+  "reward_policy": "Ordinary opening route budgets monster, clear and fixed quest EXP together. Finish Grand Flores at level 9 on the nominal Normal route, then earn the rest before the level 10 trip to Hendon Myre and Sky Castle.",
+  "existing_characters": "Keep owned level and within-level progress using the existing ordinary award-transaction basis conversion; no new migration or save writes",
+  "opening_thresholds": [
+    1600,
+    4500,
+    7700,
+    11800,
+    16500,
+    22000,
+    28000,
+    41000,
+    54500,
+    69000
+  ],
+  "resume_cumulative": {
+    "level": 12,
+    "experience": 83951
+  }
+}

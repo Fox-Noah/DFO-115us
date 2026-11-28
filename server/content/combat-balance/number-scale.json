@@ -1,0 +1,13 @@
+{
+  "revision": "global-damage-hp-scale-20261111",
+  "path": "etc/compressdamagesystem.cos",
+  "encoding": "utf-16-le",
+  "character_divisor": {
+    "before": 100,
+    "after": 10
+  },
+  "enemy_hp_divisor": 1000,
+  "hp_author": "apply_hp_growth.py",
+  "hp_policy": "hp-growth-policy.json",
+  "g_series_author": null
+}

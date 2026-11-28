@@ -1,0 +1,148 @@
+package protocol
+
+import "encoding/binary"
+
+// genericAckStamp is the constant five-byte marker the official server
+// appends to the family of small session acknowledgements (capture
+// 20261006-165615: identical on the CMD2415/2178/2477/2420/782/2496/2498
+// replies). The client never reads it, but the bytes are emitted verbatim
+// so the frames match the capture exactly.
+var genericAckStamp = []byte{0xb2, 0xce, 0x8d, 0x59, 0x40}
+
+// GenericSessionAck builds `01` + stamp + zero pad to size. Observed on
+// CMD2415 (8B), CMD2178 (8B), CMD2477 (8B), CMD2498 (8B), CMD2420 (16B),
+// CMD782 (16B) and CMD2496 (16B).
+func GenericSessionAck(size int) []byte {
+	if size < 6 {
+		size = 6
+	}
+	body := append([]byte{1}, genericAckStamp...)
+	return append(body, make([]byte, size-6)...)
+}
+
+// EchoSessionAck16 answers the `01 + echoed u32 + unread tail` replies used
+// by PING (CMD1716) and TENCENT_CLOUD_LOGIN_CHECK (CMD1953). The request
+// carries the echoed u32 at offset 1 - the ping timestamp for 1716 and the
+// check code for 1953.
+func EchoSessionAck16(req []byte) []byte {
+	var v uint32
+	if len(req) >= 5 {
+		v = binary.LittleEndian.Uint32(req[1:5])
+	}
+	body := []byte{1}
+	body = add32(body, v)
+	return append(body, make([]byte, 11)...)
+}
+
+// EventRewardReply answers CMD680 EVENT_REWARD: `01` + the request's leading
+// u32 echoed back + an unread tail padded to 56 bytes. Both observed request
+// variants (`39010000`, `83010000`) echo in the same position. The 16-byte
+// request variant additionally carries a u32 result flag at offset 9
+// (captured value 1 on both 16B samples).
+func EventRewardReply(req []byte) []byte {
+	var v uint32
+	if len(req) >= 4 {
+		v = binary.LittleEndian.Uint32(req[:4])
+	}
+	body := []byte{1}
+	body = add32(body, v)
+	if len(req) >= 16 {
+		body = add32(body, 0) // unread stamp position in the official reply
+		body = add32(body, 1)
+		return append(body, make([]byte, 43)...)
+	}
+	return append(body, make([]byte, 51)...)
+}
+
+// EchoByteAck8 answers CMD48: `01` + the request's leading byte echoed back
+// + an unread tail, 8 bytes. Verified at t=1154/1337/1341/1720/1896.
+func EchoByteAck8(req []byte) []byte {
+	var v byte
+	if len(req) > 0 {
+		v = req[0]
+	}
+	return append([]byte{1, v}, make([]byte, 6)...)
+}
+
+// UserStateAck16 answers CMD1418: `01` + u32 0 + unread tail, 16 bytes.
+func UserStateAck16() []byte {
+	return append([]byte{1}, make([]byte, 15)...)
+}
+
+// MainMissionSystemReply answers CMD1982 MAIN_MISSION_SYSTEM: `01` +
+// u32 1 + unread tail, 24 bytes total.
+func MainMissionSystemReply() []byte {
+	body := []byte{1}
+	body = add32(body, 1)
+	return append(body, make([]byte, 19)...)
+}
+
+// IgaAdReply mirrors the 136-byte CMD943 reply - the IGA activity banner
+// metadata (banner text, date and promo URL). It is a static server-side
+// advertisement block, so the captured body is replayed verbatim and the
+// client panel renders the same promo it would on the official server.
+func IgaAdReply() []byte {
+	return append([]byte(nil), igaAdBody...)
+}
+
+// ShopPurchaseCountReply answers CMD707 SHOP_PURCHASE_COUNT. The official
+// reply carries two purchase-tracked row lists (u32 id, u32 bought, u32
+// limit) behind a `01` + u32 + u32 header; the local account has no
+// purchase tracking, so both lists are emitted empty - the same 25-byte
+// body the official shape degenerates to.
+func ShopPurchaseCountReply() []byte {
+	body := []byte{1}
+	for i := 0; i < 6; i++ {
+		body = add32(body, 0)
+	}
+	return body
+}
+
+// Cmd2286Reply mirrors the captured 144-byte S2C2286 reply (single observed
+// pair, C2S 0B request at t=3005.9). The body is a sparse status block the
+// client renders as an empty list; the local session has no such state, so
+// the captured empty shape is replayed.
+func Cmd2286Reply() []byte {
+	return append([]byte(nil), cmd2286Body...)
+}
+
+var cmd2286Body = []byte{
+	0x01, 0xac, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00,
+	0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0xa8, 0xe6, 0x61, 0x03, 0x44, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+}
+
+var igaAdBody = []byte{
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04,
+	0x00, 0x00, 0x00, 0x10, 0x01, 0x00, 0x00, 0x20,
+	0x00, 0x00, 0x00, 0x32, 0x30, 0x32, 0x36, 0xbd,
+	0xf0, 0xc7, 0xef, 0xc0, 0xf1, 0xb0, 0xfc, 0xc9,
+	0xcf, 0xbc, 0xdc, 0xa3, 0xa1, 0xc7, 0xbf, 0xc1,
+	0xa6, 0xb9, 0xe2, 0xbb, 0xb7, 0xb5, 0xc7, 0xb3,
+	0xa1, 0xa3, 0xa1, 0x24, 0x00, 0x00, 0x00, 0x68,
+	0x74, 0x74, 0x70, 0x73, 0x3a, 0x2f, 0x2f, 0x64,
+	0x6e, 0x66, 0x2e, 0x71, 0x71, 0x2e, 0x63, 0x6f,
+	0x6d, 0x2f, 0x63, 0x70, 0x2f, 0x61, 0x32, 0x30,
+	0x32, 0x36, 0x30, 0x39, 0x31, 0x30, 0x67, 0x69,
+	0x66, 0x74, 0x2f, 0x10, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x10,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x10, 0x01, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xee,
+	0x63, 0x5f, 0x7c, 0x42, 0x00, 0x00, 0x00, 0x00,
+}

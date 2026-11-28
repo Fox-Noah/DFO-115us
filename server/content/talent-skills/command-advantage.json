@@ -1,0 +1,9 @@
+{
+  "revision": "20261101-command-mp25-cooldown15",
+  "mp_reduction_percent": 25,
+  "cooldown_reduction_percent": 15,
+  "native_units_per_percent": 10,
+  "native_field": "skill command advantage",
+  "native_order": ["cooldown", "mp"],
+  "scope": "Registered active player skills with MP cost or cooldown; native command-use branch only."
+}

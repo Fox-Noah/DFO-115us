@@ -1,0 +1,4977 @@
+{
+  "schema": 1,
+  "slots": 6,
+  "rarity": 4,
+  "families": [
+    "恩特精灵",
+    "蓝灵绿玉石",
+    "森林之魔女",
+    "深潜迷航",
+    "海湾侠踪"
+  ],
+  "rule": "Only these original custom epics receive six random options; no added intrinsic effects. Existing identities and growth are retained.",
+  "equipment": [
+    {
+      "id": 100051112,
+      "path": "equipment/character/common/jacket/cloth/100051112.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100080937
+    },
+    {
+      "id": 100051113,
+      "path": "equipment/character/common/jacket/cloth/100051113.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100080938
+    },
+    {
+      "id": 100051121,
+      "path": "equipment/character/common/jacket/cloth/100051121.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100051161,
+      "path": "equipment/character/common/jacket/cloth/100051161.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061036
+    },
+    {
+      "id": 100051198,
+      "path": "equipment/character/common/jacket/cloth/100051198.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061081
+    },
+    {
+      "id": 100051204,
+      "path": "equipment/character/common/jacket/cloth/100051204.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061087
+    },
+    {
+      "id": 100051212,
+      "path": "equipment/character/common/jacket/cloth/100051212.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081037
+    },
+    {
+      "id": 100051213,
+      "path": "equipment/character/common/jacket/cloth/100051213.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100051214,
+      "path": "equipment/character/common/jacket/cloth/100051214.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081039
+    },
+    {
+      "id": 100051215,
+      "path": "equipment/character/common/jacket/cloth/100051215.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061098
+    },
+    {
+      "id": 100051251,
+      "path": "equipment/character/common/jacket/cloth/100051251.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081074
+    },
+    {
+      "id": 100051252,
+      "path": "equipment/character/common/jacket/cloth/100051252.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081075
+    },
+    {
+      "id": 100051253,
+      "path": "equipment/character/common/jacket/cloth/100051253.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100051254,
+      "path": "equipment/character/common/jacket/cloth/100051254.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100051255,
+      "path": "equipment/character/common/jacket/cloth/100051255.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081078
+    },
+    {
+      "id": 100051256,
+      "path": "equipment/character/common/jacket/cloth/100051256.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081079
+    },
+    {
+      "id": 100051257,
+      "path": "equipment/character/common/jacket/cloth/100051257.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061138
+    },
+    {
+      "id": 100051258,
+      "path": "equipment/character/common/jacket/cloth/100051258.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061139
+    },
+    {
+      "id": 100051259,
+      "path": "equipment/character/common/jacket/cloth/100051259.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061140
+    },
+    {
+      "id": 100051260,
+      "path": "equipment/character/common/jacket/cloth/100051260.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061141
+    },
+    {
+      "id": 100060983,
+      "path": "equipment/character/common/jacket/leather/100060983.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100080937
+    },
+    {
+      "id": 100060984,
+      "path": "equipment/character/common/jacket/leather/100060984.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100080938
+    },
+    {
+      "id": 100060992,
+      "path": "equipment/character/common/jacket/leather/100060992.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051121
+    },
+    {
+      "id": 100061036,
+      "path": "equipment/character/common/jacket/leather/100061036.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061081,
+      "path": "equipment/character/common/jacket/leather/100061081.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061087,
+      "path": "equipment/character/common/jacket/leather/100061087.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061095,
+      "path": "equipment/character/common/jacket/leather/100061095.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081037
+    },
+    {
+      "id": 100061096,
+      "path": "equipment/character/common/jacket/leather/100061096.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051213
+    },
+    {
+      "id": 100061097,
+      "path": "equipment/character/common/jacket/leather/100061097.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081039
+    },
+    {
+      "id": 100061098,
+      "path": "equipment/character/common/jacket/leather/100061098.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061132,
+      "path": "equipment/character/common/jacket/leather/100061132.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081074
+    },
+    {
+      "id": 100061133,
+      "path": "equipment/character/common/jacket/leather/100061133.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081075
+    },
+    {
+      "id": 100061134,
+      "path": "equipment/character/common/jacket/leather/100061134.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051253
+    },
+    {
+      "id": 100061135,
+      "path": "equipment/character/common/jacket/leather/100061135.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051254
+    },
+    {
+      "id": 100061136,
+      "path": "equipment/character/common/jacket/leather/100061136.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081078
+    },
+    {
+      "id": 100061137,
+      "path": "equipment/character/common/jacket/leather/100061137.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081079
+    },
+    {
+      "id": 100061138,
+      "path": "equipment/character/common/jacket/leather/100061138.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061139,
+      "path": "equipment/character/common/jacket/leather/100061139.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061140,
+      "path": "equipment/character/common/jacket/leather/100061140.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100061141,
+      "path": "equipment/character/common/jacket/leather/100061141.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100070909,
+      "path": "equipment/character/common/jacket/larmor/100070909.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100080937
+    },
+    {
+      "id": 100070910,
+      "path": "equipment/character/common/jacket/larmor/100070910.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100080938
+    },
+    {
+      "id": 100070918,
+      "path": "equipment/character/common/jacket/larmor/100070918.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051121
+    },
+    {
+      "id": 100070961,
+      "path": "equipment/character/common/jacket/larmor/100070961.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061036
+    },
+    {
+      "id": 100070997,
+      "path": "equipment/character/common/jacket/larmor/100070997.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061081
+    },
+    {
+      "id": 100071003,
+      "path": "equipment/character/common/jacket/larmor/100071003.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061087
+    },
+    {
+      "id": 100071011,
+      "path": "equipment/character/common/jacket/larmor/100071011.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081037
+    },
+    {
+      "id": 100071012,
+      "path": "equipment/character/common/jacket/larmor/100071012.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051213
+    },
+    {
+      "id": 100071013,
+      "path": "equipment/character/common/jacket/larmor/100071013.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081039
+    },
+    {
+      "id": 100071014,
+      "path": "equipment/character/common/jacket/larmor/100071014.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061098
+    },
+    {
+      "id": 100071048,
+      "path": "equipment/character/common/jacket/larmor/100071048.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081074
+    },
+    {
+      "id": 100071049,
+      "path": "equipment/character/common/jacket/larmor/100071049.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081075
+    },
+    {
+      "id": 100071050,
+      "path": "equipment/character/common/jacket/larmor/100071050.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051253
+    },
+    {
+      "id": 100071051,
+      "path": "equipment/character/common/jacket/larmor/100071051.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051254
+    },
+    {
+      "id": 100071052,
+      "path": "equipment/character/common/jacket/larmor/100071052.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081078
+    },
+    {
+      "id": 100071053,
+      "path": "equipment/character/common/jacket/larmor/100071053.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081079
+    },
+    {
+      "id": 100071054,
+      "path": "equipment/character/common/jacket/larmor/100071054.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061138
+    },
+    {
+      "id": 100071055,
+      "path": "equipment/character/common/jacket/larmor/100071055.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061139
+    },
+    {
+      "id": 100071056,
+      "path": "equipment/character/common/jacket/larmor/100071056.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061140
+    },
+    {
+      "id": 100071057,
+      "path": "equipment/character/common/jacket/larmor/100071057.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061141
+    },
+    {
+      "id": 100080937,
+      "path": "equipment/character/common/jacket/harmor/100080937.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100080938,
+      "path": "equipment/character/common/jacket/harmor/100080938.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100080946,
+      "path": "equipment/character/common/jacket/harmor/100080946.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051121
+    },
+    {
+      "id": 100080987,
+      "path": "equipment/character/common/jacket/harmor/100080987.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061036
+    },
+    {
+      "id": 100081023,
+      "path": "equipment/character/common/jacket/harmor/100081023.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061081
+    },
+    {
+      "id": 100081029,
+      "path": "equipment/character/common/jacket/harmor/100081029.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061087
+    },
+    {
+      "id": 100081037,
+      "path": "equipment/character/common/jacket/harmor/100081037.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100081038,
+      "path": "equipment/character/common/jacket/harmor/100081038.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051213
+    },
+    {
+      "id": 100081039,
+      "path": "equipment/character/common/jacket/harmor/100081039.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100081040,
+      "path": "equipment/character/common/jacket/harmor/100081040.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061098
+    },
+    {
+      "id": 100081074,
+      "path": "equipment/character/common/jacket/harmor/100081074.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100081075,
+      "path": "equipment/character/common/jacket/harmor/100081075.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100081076,
+      "path": "equipment/character/common/jacket/harmor/100081076.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051253
+    },
+    {
+      "id": 100081077,
+      "path": "equipment/character/common/jacket/harmor/100081077.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051254
+    },
+    {
+      "id": 100081078,
+      "path": "equipment/character/common/jacket/harmor/100081078.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100081079,
+      "path": "equipment/character/common/jacket/harmor/100081079.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": null
+    },
+    {
+      "id": 100081080,
+      "path": "equipment/character/common/jacket/harmor/100081080.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061138
+    },
+    {
+      "id": 100081081,
+      "path": "equipment/character/common/jacket/harmor/100081081.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061139
+    },
+    {
+      "id": 100081082,
+      "path": "equipment/character/common/jacket/harmor/100081082.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061140
+    },
+    {
+      "id": 100081083,
+      "path": "equipment/character/common/jacket/harmor/100081083.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061141
+    },
+    {
+      "id": 100090729,
+      "path": "equipment/character/common/jacket/plate/100090729.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100080937
+    },
+    {
+      "id": 100090730,
+      "path": "equipment/character/common/jacket/plate/100090730.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100080938
+    },
+    {
+      "id": 100090738,
+      "path": "equipment/character/common/jacket/plate/100090738.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051121
+    },
+    {
+      "id": 100090774,
+      "path": "equipment/character/common/jacket/plate/100090774.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061036
+    },
+    {
+      "id": 100090809,
+      "path": "equipment/character/common/jacket/plate/100090809.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061081
+    },
+    {
+      "id": 100090817,
+      "path": "equipment/character/common/jacket/plate/100090817.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061087
+    },
+    {
+      "id": 100090825,
+      "path": "equipment/character/common/jacket/plate/100090825.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081037
+    },
+    {
+      "id": 100090826,
+      "path": "equipment/character/common/jacket/plate/100090826.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051213
+    },
+    {
+      "id": 100090827,
+      "path": "equipment/character/common/jacket/plate/100090827.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081039
+    },
+    {
+      "id": 100090828,
+      "path": "equipment/character/common/jacket/plate/100090828.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061098
+    },
+    {
+      "id": 100090864,
+      "path": "equipment/character/common/jacket/plate/100090864.equ",
+      "name": "恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081074
+    },
+    {
+      "id": 100090865,
+      "path": "equipment/character/common/jacket/plate/100090865.equ",
+      "name": "神 : 恩特精灵胸甲",
+      "family": "恩特精灵",
+      "kind": "coat",
+      "inherits_from": 100081075
+    },
+    {
+      "id": 100090866,
+      "path": "equipment/character/common/jacket/plate/100090866.equ",
+      "name": "森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051253
+    },
+    {
+      "id": 100090867,
+      "path": "equipment/character/common/jacket/plate/100090867.equ",
+      "name": "神 : 森林之魔女上衣",
+      "family": "森林之魔女",
+      "kind": "coat",
+      "inherits_from": 100051254
+    },
+    {
+      "id": 100090868,
+      "path": "equipment/character/common/jacket/plate/100090868.equ",
+      "name": "蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081078
+    },
+    {
+      "id": 100090869,
+      "path": "equipment/character/common/jacket/plate/100090869.equ",
+      "name": "神 : 蓝灵绿玉石胸甲",
+      "family": "蓝灵绿玉石",
+      "kind": "coat",
+      "inherits_from": 100081079
+    },
+    {
+      "id": 100090870,
+      "path": "equipment/character/common/jacket/plate/100090870.equ",
+      "name": "深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061138
+    },
+    {
+      "id": 100090871,
+      "path": "equipment/character/common/jacket/plate/100090871.equ",
+      "name": "神 : 深潜迷航胸甲",
+      "family": "深潜迷航",
+      "kind": "coat",
+      "inherits_from": 100061139
+    },
+    {
+      "id": 100090872,
+      "path": "equipment/character/common/jacket/plate/100090872.equ",
+      "name": "海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061140
+    },
+    {
+      "id": 100090873,
+      "path": "equipment/character/common/jacket/plate/100090873.equ",
+      "name": "神 : 海湾侠踪衬衫",
+      "family": "海湾侠踪",
+      "kind": "coat",
+      "inherits_from": 100061141
+    },
+    {
+      "id": 100100997,
+      "path": "equipment/character/common/pants/cloth/100100997.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100130901
+    },
+    {
+      "id": 100100998,
+      "path": "equipment/character/common/pants/cloth/100100998.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100130902
+    },
+    {
+      "id": 100101006,
+      "path": "equipment/character/common/pants/cloth/100101006.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100101046,
+      "path": "equipment/character/common/pants/cloth/100101046.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111006
+    },
+    {
+      "id": 100101083,
+      "path": "equipment/character/common/pants/cloth/100101083.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111051
+    },
+    {
+      "id": 100101089,
+      "path": "equipment/character/common/pants/cloth/100101089.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111057
+    },
+    {
+      "id": 100101097,
+      "path": "equipment/character/common/pants/cloth/100101097.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131001
+    },
+    {
+      "id": 100101098,
+      "path": "equipment/character/common/pants/cloth/100101098.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100101099,
+      "path": "equipment/character/common/pants/cloth/100101099.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131003
+    },
+    {
+      "id": 100101100,
+      "path": "equipment/character/common/pants/cloth/100101100.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111068
+    },
+    {
+      "id": 100101136,
+      "path": "equipment/character/common/pants/cloth/100101136.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131038
+    },
+    {
+      "id": 100101137,
+      "path": "equipment/character/common/pants/cloth/100101137.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131039
+    },
+    {
+      "id": 100101138,
+      "path": "equipment/character/common/pants/cloth/100101138.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100101139,
+      "path": "equipment/character/common/pants/cloth/100101139.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100101140,
+      "path": "equipment/character/common/pants/cloth/100101140.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131042
+    },
+    {
+      "id": 100101141,
+      "path": "equipment/character/common/pants/cloth/100101141.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131043
+    },
+    {
+      "id": 100101142,
+      "path": "equipment/character/common/pants/cloth/100101142.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111108
+    },
+    {
+      "id": 100101143,
+      "path": "equipment/character/common/pants/cloth/100101143.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111109
+    },
+    {
+      "id": 100101144,
+      "path": "equipment/character/common/pants/cloth/100101144.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111110
+    },
+    {
+      "id": 100101145,
+      "path": "equipment/character/common/pants/cloth/100101145.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111111
+    },
+    {
+      "id": 100110953,
+      "path": "equipment/character/common/pants/leather/100110953.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100130901
+    },
+    {
+      "id": 100110954,
+      "path": "equipment/character/common/pants/leather/100110954.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100130902
+    },
+    {
+      "id": 100110962,
+      "path": "equipment/character/common/pants/leather/100110962.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101006
+    },
+    {
+      "id": 100111006,
+      "path": "equipment/character/common/pants/leather/100111006.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111051,
+      "path": "equipment/character/common/pants/leather/100111051.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111057,
+      "path": "equipment/character/common/pants/leather/100111057.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111065,
+      "path": "equipment/character/common/pants/leather/100111065.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131001
+    },
+    {
+      "id": 100111066,
+      "path": "equipment/character/common/pants/leather/100111066.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101098
+    },
+    {
+      "id": 100111067,
+      "path": "equipment/character/common/pants/leather/100111067.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131003
+    },
+    {
+      "id": 100111068,
+      "path": "equipment/character/common/pants/leather/100111068.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111102,
+      "path": "equipment/character/common/pants/leather/100111102.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131038
+    },
+    {
+      "id": 100111103,
+      "path": "equipment/character/common/pants/leather/100111103.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131039
+    },
+    {
+      "id": 100111104,
+      "path": "equipment/character/common/pants/leather/100111104.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101138
+    },
+    {
+      "id": 100111105,
+      "path": "equipment/character/common/pants/leather/100111105.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101139
+    },
+    {
+      "id": 100111106,
+      "path": "equipment/character/common/pants/leather/100111106.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131042
+    },
+    {
+      "id": 100111107,
+      "path": "equipment/character/common/pants/leather/100111107.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131043
+    },
+    {
+      "id": 100111108,
+      "path": "equipment/character/common/pants/leather/100111108.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111109,
+      "path": "equipment/character/common/pants/leather/100111109.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111110,
+      "path": "equipment/character/common/pants/leather/100111110.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100111111,
+      "path": "equipment/character/common/pants/leather/100111111.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100120885,
+      "path": "equipment/character/common/pants/larmor/100120885.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100130901
+    },
+    {
+      "id": 100120886,
+      "path": "equipment/character/common/pants/larmor/100120886.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100130902
+    },
+    {
+      "id": 100120894,
+      "path": "equipment/character/common/pants/larmor/100120894.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101006
+    },
+    {
+      "id": 100120937,
+      "path": "equipment/character/common/pants/larmor/100120937.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111006
+    },
+    {
+      "id": 100120973,
+      "path": "equipment/character/common/pants/larmor/100120973.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111051
+    },
+    {
+      "id": 100120979,
+      "path": "equipment/character/common/pants/larmor/100120979.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111057
+    },
+    {
+      "id": 100120987,
+      "path": "equipment/character/common/pants/larmor/100120987.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131001
+    },
+    {
+      "id": 100120988,
+      "path": "equipment/character/common/pants/larmor/100120988.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101098
+    },
+    {
+      "id": 100120989,
+      "path": "equipment/character/common/pants/larmor/100120989.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131003
+    },
+    {
+      "id": 100120990,
+      "path": "equipment/character/common/pants/larmor/100120990.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111068
+    },
+    {
+      "id": 100121024,
+      "path": "equipment/character/common/pants/larmor/100121024.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131038
+    },
+    {
+      "id": 100121025,
+      "path": "equipment/character/common/pants/larmor/100121025.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131039
+    },
+    {
+      "id": 100121026,
+      "path": "equipment/character/common/pants/larmor/100121026.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101138
+    },
+    {
+      "id": 100121027,
+      "path": "equipment/character/common/pants/larmor/100121027.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101139
+    },
+    {
+      "id": 100121028,
+      "path": "equipment/character/common/pants/larmor/100121028.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131042
+    },
+    {
+      "id": 100121029,
+      "path": "equipment/character/common/pants/larmor/100121029.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131043
+    },
+    {
+      "id": 100121030,
+      "path": "equipment/character/common/pants/larmor/100121030.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111108
+    },
+    {
+      "id": 100121031,
+      "path": "equipment/character/common/pants/larmor/100121031.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111109
+    },
+    {
+      "id": 100121032,
+      "path": "equipment/character/common/pants/larmor/100121032.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111110
+    },
+    {
+      "id": 100121033,
+      "path": "equipment/character/common/pants/larmor/100121033.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111111
+    },
+    {
+      "id": 100130901,
+      "path": "equipment/character/common/pants/harmor/100130901.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100130902,
+      "path": "equipment/character/common/pants/harmor/100130902.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100130910,
+      "path": "equipment/character/common/pants/harmor/100130910.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101006
+    },
+    {
+      "id": 100130951,
+      "path": "equipment/character/common/pants/harmor/100130951.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111006
+    },
+    {
+      "id": 100130987,
+      "path": "equipment/character/common/pants/harmor/100130987.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111051
+    },
+    {
+      "id": 100130993,
+      "path": "equipment/character/common/pants/harmor/100130993.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111057
+    },
+    {
+      "id": 100131001,
+      "path": "equipment/character/common/pants/harmor/100131001.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100131002,
+      "path": "equipment/character/common/pants/harmor/100131002.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101098
+    },
+    {
+      "id": 100131003,
+      "path": "equipment/character/common/pants/harmor/100131003.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100131004,
+      "path": "equipment/character/common/pants/harmor/100131004.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111068
+    },
+    {
+      "id": 100131038,
+      "path": "equipment/character/common/pants/harmor/100131038.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100131039,
+      "path": "equipment/character/common/pants/harmor/100131039.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100131040,
+      "path": "equipment/character/common/pants/harmor/100131040.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101138
+    },
+    {
+      "id": 100131041,
+      "path": "equipment/character/common/pants/harmor/100131041.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101139
+    },
+    {
+      "id": 100131042,
+      "path": "equipment/character/common/pants/harmor/100131042.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100131043,
+      "path": "equipment/character/common/pants/harmor/100131043.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": null
+    },
+    {
+      "id": 100131044,
+      "path": "equipment/character/common/pants/harmor/100131044.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111108
+    },
+    {
+      "id": 100131045,
+      "path": "equipment/character/common/pants/harmor/100131045.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111109
+    },
+    {
+      "id": 100131046,
+      "path": "equipment/character/common/pants/harmor/100131046.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111110
+    },
+    {
+      "id": 100131047,
+      "path": "equipment/character/common/pants/harmor/100131047.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111111
+    },
+    {
+      "id": 100140708,
+      "path": "equipment/character/common/pants/plate/100140708.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100130901
+    },
+    {
+      "id": 100140709,
+      "path": "equipment/character/common/pants/plate/100140709.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100130902
+    },
+    {
+      "id": 100140717,
+      "path": "equipment/character/common/pants/plate/100140717.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101006
+    },
+    {
+      "id": 100140753,
+      "path": "equipment/character/common/pants/plate/100140753.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111006
+    },
+    {
+      "id": 100140788,
+      "path": "equipment/character/common/pants/plate/100140788.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111051
+    },
+    {
+      "id": 100140796,
+      "path": "equipment/character/common/pants/plate/100140796.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111057
+    },
+    {
+      "id": 100140804,
+      "path": "equipment/character/common/pants/plate/100140804.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131001
+    },
+    {
+      "id": 100140805,
+      "path": "equipment/character/common/pants/plate/100140805.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101098
+    },
+    {
+      "id": 100140806,
+      "path": "equipment/character/common/pants/plate/100140806.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131003
+    },
+    {
+      "id": 100140807,
+      "path": "equipment/character/common/pants/plate/100140807.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111068
+    },
+    {
+      "id": 100140843,
+      "path": "equipment/character/common/pants/plate/100140843.equ",
+      "name": "恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131038
+    },
+    {
+      "id": 100140844,
+      "path": "equipment/character/common/pants/plate/100140844.equ",
+      "name": "神 : 恩特精灵护腿",
+      "family": "恩特精灵",
+      "kind": "pants",
+      "inherits_from": 100131039
+    },
+    {
+      "id": 100140845,
+      "path": "equipment/character/common/pants/plate/100140845.equ",
+      "name": "森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101138
+    },
+    {
+      "id": 100140846,
+      "path": "equipment/character/common/pants/plate/100140846.equ",
+      "name": "神 : 森林之魔女护腿",
+      "family": "森林之魔女",
+      "kind": "pants",
+      "inherits_from": 100101139
+    },
+    {
+      "id": 100140847,
+      "path": "equipment/character/common/pants/plate/100140847.equ",
+      "name": "蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131042
+    },
+    {
+      "id": 100140848,
+      "path": "equipment/character/common/pants/plate/100140848.equ",
+      "name": "神 : 蓝灵绿玉石护腿",
+      "family": "蓝灵绿玉石",
+      "kind": "pants",
+      "inherits_from": 100131043
+    },
+    {
+      "id": 100140849,
+      "path": "equipment/character/common/pants/plate/100140849.equ",
+      "name": "深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111108
+    },
+    {
+      "id": 100140850,
+      "path": "equipment/character/common/pants/plate/100140850.equ",
+      "name": "神 : 深潜迷航长裤",
+      "family": "深潜迷航",
+      "kind": "pants",
+      "inherits_from": 100111109
+    },
+    {
+      "id": 100140851,
+      "path": "equipment/character/common/pants/plate/100140851.equ",
+      "name": "海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111110
+    },
+    {
+      "id": 100140852,
+      "path": "equipment/character/common/pants/plate/100140852.equ",
+      "name": "神 : 海湾侠踪长裤",
+      "family": "海湾侠踪",
+      "kind": "pants",
+      "inherits_from": 100111111
+    },
+    {
+      "id": 100150938,
+      "path": "equipment/character/common/shoulder/cloth/100150938.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180840
+    },
+    {
+      "id": 100150939,
+      "path": "equipment/character/common/shoulder/cloth/100150939.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180841
+    },
+    {
+      "id": 100150947,
+      "path": "equipment/character/common/shoulder/cloth/100150947.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100150987,
+      "path": "equipment/character/common/shoulder/cloth/100150987.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160917
+    },
+    {
+      "id": 100151024,
+      "path": "equipment/character/common/shoulder/cloth/100151024.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160962
+    },
+    {
+      "id": 100151030,
+      "path": "equipment/character/common/shoulder/cloth/100151030.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160968
+    },
+    {
+      "id": 100151038,
+      "path": "equipment/character/common/shoulder/cloth/100151038.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180940
+    },
+    {
+      "id": 100151039,
+      "path": "equipment/character/common/shoulder/cloth/100151039.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100151040,
+      "path": "equipment/character/common/shoulder/cloth/100151040.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180942
+    },
+    {
+      "id": 100151041,
+      "path": "equipment/character/common/shoulder/cloth/100151041.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160979
+    },
+    {
+      "id": 100151077,
+      "path": "equipment/character/common/shoulder/cloth/100151077.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180977
+    },
+    {
+      "id": 100151078,
+      "path": "equipment/character/common/shoulder/cloth/100151078.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180978
+    },
+    {
+      "id": 100151079,
+      "path": "equipment/character/common/shoulder/cloth/100151079.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100151080,
+      "path": "equipment/character/common/shoulder/cloth/100151080.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100151081,
+      "path": "equipment/character/common/shoulder/cloth/100151081.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180981
+    },
+    {
+      "id": 100151082,
+      "path": "equipment/character/common/shoulder/cloth/100151082.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180982
+    },
+    {
+      "id": 100151083,
+      "path": "equipment/character/common/shoulder/cloth/100151083.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161019
+    },
+    {
+      "id": 100151084,
+      "path": "equipment/character/common/shoulder/cloth/100151084.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161020
+    },
+    {
+      "id": 100151085,
+      "path": "equipment/character/common/shoulder/cloth/100151085.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161021
+    },
+    {
+      "id": 100151086,
+      "path": "equipment/character/common/shoulder/cloth/100151086.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161022
+    },
+    {
+      "id": 100160864,
+      "path": "equipment/character/common/shoulder/leather/100160864.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180840
+    },
+    {
+      "id": 100160865,
+      "path": "equipment/character/common/shoulder/leather/100160865.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180841
+    },
+    {
+      "id": 100160873,
+      "path": "equipment/character/common/shoulder/leather/100160873.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100150947
+    },
+    {
+      "id": 100160917,
+      "path": "equipment/character/common/shoulder/leather/100160917.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100160962,
+      "path": "equipment/character/common/shoulder/leather/100160962.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100160968,
+      "path": "equipment/character/common/shoulder/leather/100160968.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100160976,
+      "path": "equipment/character/common/shoulder/leather/100160976.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180940
+    },
+    {
+      "id": 100160977,
+      "path": "equipment/character/common/shoulder/leather/100160977.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151039
+    },
+    {
+      "id": 100160978,
+      "path": "equipment/character/common/shoulder/leather/100160978.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180942
+    },
+    {
+      "id": 100160979,
+      "path": "equipment/character/common/shoulder/leather/100160979.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100161013,
+      "path": "equipment/character/common/shoulder/leather/100161013.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180977
+    },
+    {
+      "id": 100161014,
+      "path": "equipment/character/common/shoulder/leather/100161014.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180978
+    },
+    {
+      "id": 100161015,
+      "path": "equipment/character/common/shoulder/leather/100161015.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151079
+    },
+    {
+      "id": 100161016,
+      "path": "equipment/character/common/shoulder/leather/100161016.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151080
+    },
+    {
+      "id": 100161017,
+      "path": "equipment/character/common/shoulder/leather/100161017.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180981
+    },
+    {
+      "id": 100161018,
+      "path": "equipment/character/common/shoulder/leather/100161018.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180982
+    },
+    {
+      "id": 100161019,
+      "path": "equipment/character/common/shoulder/leather/100161019.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100161020,
+      "path": "equipment/character/common/shoulder/leather/100161020.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100161021,
+      "path": "equipment/character/common/shoulder/leather/100161021.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100161022,
+      "path": "equipment/character/common/shoulder/leather/100161022.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100170831,
+      "path": "equipment/character/common/shoulder/larmor/100170831.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180840
+    },
+    {
+      "id": 100170832,
+      "path": "equipment/character/common/shoulder/larmor/100170832.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180841
+    },
+    {
+      "id": 100170840,
+      "path": "equipment/character/common/shoulder/larmor/100170840.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100150947
+    },
+    {
+      "id": 100170883,
+      "path": "equipment/character/common/shoulder/larmor/100170883.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160917
+    },
+    {
+      "id": 100170919,
+      "path": "equipment/character/common/shoulder/larmor/100170919.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160962
+    },
+    {
+      "id": 100170925,
+      "path": "equipment/character/common/shoulder/larmor/100170925.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160968
+    },
+    {
+      "id": 100170933,
+      "path": "equipment/character/common/shoulder/larmor/100170933.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180940
+    },
+    {
+      "id": 100170934,
+      "path": "equipment/character/common/shoulder/larmor/100170934.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151039
+    },
+    {
+      "id": 100170935,
+      "path": "equipment/character/common/shoulder/larmor/100170935.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180942
+    },
+    {
+      "id": 100170936,
+      "path": "equipment/character/common/shoulder/larmor/100170936.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160979
+    },
+    {
+      "id": 100170970,
+      "path": "equipment/character/common/shoulder/larmor/100170970.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180977
+    },
+    {
+      "id": 100170971,
+      "path": "equipment/character/common/shoulder/larmor/100170971.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180978
+    },
+    {
+      "id": 100170972,
+      "path": "equipment/character/common/shoulder/larmor/100170972.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151079
+    },
+    {
+      "id": 100170973,
+      "path": "equipment/character/common/shoulder/larmor/100170973.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151080
+    },
+    {
+      "id": 100170974,
+      "path": "equipment/character/common/shoulder/larmor/100170974.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180981
+    },
+    {
+      "id": 100170975,
+      "path": "equipment/character/common/shoulder/larmor/100170975.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180982
+    },
+    {
+      "id": 100170976,
+      "path": "equipment/character/common/shoulder/larmor/100170976.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161019
+    },
+    {
+      "id": 100170977,
+      "path": "equipment/character/common/shoulder/larmor/100170977.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161020
+    },
+    {
+      "id": 100170978,
+      "path": "equipment/character/common/shoulder/larmor/100170978.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161021
+    },
+    {
+      "id": 100170979,
+      "path": "equipment/character/common/shoulder/larmor/100170979.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161022
+    },
+    {
+      "id": 100180840,
+      "path": "equipment/character/common/shoulder/harmor/100180840.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180841,
+      "path": "equipment/character/common/shoulder/harmor/100180841.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180849,
+      "path": "equipment/character/common/shoulder/harmor/100180849.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100150947
+    },
+    {
+      "id": 100180890,
+      "path": "equipment/character/common/shoulder/harmor/100180890.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160917
+    },
+    {
+      "id": 100180926,
+      "path": "equipment/character/common/shoulder/harmor/100180926.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160962
+    },
+    {
+      "id": 100180932,
+      "path": "equipment/character/common/shoulder/harmor/100180932.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160968
+    },
+    {
+      "id": 100180940,
+      "path": "equipment/character/common/shoulder/harmor/100180940.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180941,
+      "path": "equipment/character/common/shoulder/harmor/100180941.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151039
+    },
+    {
+      "id": 100180942,
+      "path": "equipment/character/common/shoulder/harmor/100180942.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180943,
+      "path": "equipment/character/common/shoulder/harmor/100180943.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160979
+    },
+    {
+      "id": 100180977,
+      "path": "equipment/character/common/shoulder/harmor/100180977.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180978,
+      "path": "equipment/character/common/shoulder/harmor/100180978.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180979,
+      "path": "equipment/character/common/shoulder/harmor/100180979.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151079
+    },
+    {
+      "id": 100180980,
+      "path": "equipment/character/common/shoulder/harmor/100180980.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151080
+    },
+    {
+      "id": 100180981,
+      "path": "equipment/character/common/shoulder/harmor/100180981.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180982,
+      "path": "equipment/character/common/shoulder/harmor/100180982.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": null
+    },
+    {
+      "id": 100180983,
+      "path": "equipment/character/common/shoulder/harmor/100180983.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161019
+    },
+    {
+      "id": 100180984,
+      "path": "equipment/character/common/shoulder/harmor/100180984.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161020
+    },
+    {
+      "id": 100180985,
+      "path": "equipment/character/common/shoulder/harmor/100180985.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161021
+    },
+    {
+      "id": 100180986,
+      "path": "equipment/character/common/shoulder/harmor/100180986.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161022
+    },
+    {
+      "id": 100190651,
+      "path": "equipment/character/common/shoulder/plate/100190651.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180840
+    },
+    {
+      "id": 100190652,
+      "path": "equipment/character/common/shoulder/plate/100190652.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180841
+    },
+    {
+      "id": 100190660,
+      "path": "equipment/character/common/shoulder/plate/100190660.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100150947
+    },
+    {
+      "id": 100190696,
+      "path": "equipment/character/common/shoulder/plate/100190696.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160917
+    },
+    {
+      "id": 100190731,
+      "path": "equipment/character/common/shoulder/plate/100190731.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160962
+    },
+    {
+      "id": 100190739,
+      "path": "equipment/character/common/shoulder/plate/100190739.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100160968
+    },
+    {
+      "id": 100190747,
+      "path": "equipment/character/common/shoulder/plate/100190747.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180940
+    },
+    {
+      "id": 100190748,
+      "path": "equipment/character/common/shoulder/plate/100190748.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151039
+    },
+    {
+      "id": 100190749,
+      "path": "equipment/character/common/shoulder/plate/100190749.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180942
+    },
+    {
+      "id": 100190750,
+      "path": "equipment/character/common/shoulder/plate/100190750.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100160979
+    },
+    {
+      "id": 100190786,
+      "path": "equipment/character/common/shoulder/plate/100190786.equ",
+      "name": "恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180977
+    },
+    {
+      "id": 100190787,
+      "path": "equipment/character/common/shoulder/plate/100190787.equ",
+      "name": "神 : 恩特精灵护肩",
+      "family": "恩特精灵",
+      "kind": "shoulder",
+      "inherits_from": 100180978
+    },
+    {
+      "id": 100190788,
+      "path": "equipment/character/common/shoulder/plate/100190788.equ",
+      "name": "森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151079
+    },
+    {
+      "id": 100190789,
+      "path": "equipment/character/common/shoulder/plate/100190789.equ",
+      "name": "神 : 森林之魔女斗篷",
+      "family": "森林之魔女",
+      "kind": "shoulder",
+      "inherits_from": 100151080
+    },
+    {
+      "id": 100190790,
+      "path": "equipment/character/common/shoulder/plate/100190790.equ",
+      "name": "蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180981
+    },
+    {
+      "id": 100190791,
+      "path": "equipment/character/common/shoulder/plate/100190791.equ",
+      "name": "神 : 蓝灵绿玉石肩甲",
+      "family": "蓝灵绿玉石",
+      "kind": "shoulder",
+      "inherits_from": 100180982
+    },
+    {
+      "id": 100190792,
+      "path": "equipment/character/common/shoulder/plate/100190792.equ",
+      "name": "深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161019
+    },
+    {
+      "id": 100190793,
+      "path": "equipment/character/common/shoulder/plate/100190793.equ",
+      "name": "神 : 深潜迷航气囊",
+      "family": "深潜迷航",
+      "kind": "shoulder",
+      "inherits_from": 100161020
+    },
+    {
+      "id": 100190794,
+      "path": "equipment/character/common/shoulder/plate/100190794.equ",
+      "name": "海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161021
+    },
+    {
+      "id": 100190795,
+      "path": "equipment/character/common/shoulder/plate/100190795.equ",
+      "name": "神 : 海湾侠踪护肩",
+      "family": "海湾侠踪",
+      "kind": "shoulder",
+      "inherits_from": 100161022
+    },
+    {
+      "id": 100200910,
+      "path": "equipment/character/common/belt/cloth/100200910.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230841
+    },
+    {
+      "id": 100200911,
+      "path": "equipment/character/common/belt/cloth/100200911.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230842
+    },
+    {
+      "id": 100200919,
+      "path": "equipment/character/common/belt/cloth/100200919.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100200959,
+      "path": "equipment/character/common/belt/cloth/100200959.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100210940
+    },
+    {
+      "id": 100200996,
+      "path": "equipment/character/common/belt/cloth/100200996.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210985
+    },
+    {
+      "id": 100201002,
+      "path": "equipment/character/common/belt/cloth/100201002.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210991
+    },
+    {
+      "id": 100201010,
+      "path": "equipment/character/common/belt/cloth/100201010.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230941
+    },
+    {
+      "id": 100201011,
+      "path": "equipment/character/common/belt/cloth/100201011.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100201012,
+      "path": "equipment/character/common/belt/cloth/100201012.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230943
+    },
+    {
+      "id": 100201013,
+      "path": "equipment/character/common/belt/cloth/100201013.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211002
+    },
+    {
+      "id": 100201049,
+      "path": "equipment/character/common/belt/cloth/100201049.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230978
+    },
+    {
+      "id": 100201050,
+      "path": "equipment/character/common/belt/cloth/100201050.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230979
+    },
+    {
+      "id": 100201051,
+      "path": "equipment/character/common/belt/cloth/100201051.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100201052,
+      "path": "equipment/character/common/belt/cloth/100201052.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100201053,
+      "path": "equipment/character/common/belt/cloth/100201053.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230982
+    },
+    {
+      "id": 100201054,
+      "path": "equipment/character/common/belt/cloth/100201054.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230983
+    },
+    {
+      "id": 100201055,
+      "path": "equipment/character/common/belt/cloth/100201055.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211042
+    },
+    {
+      "id": 100201056,
+      "path": "equipment/character/common/belt/cloth/100201056.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211043
+    },
+    {
+      "id": 100201057,
+      "path": "equipment/character/common/belt/cloth/100201057.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211044
+    },
+    {
+      "id": 100201058,
+      "path": "equipment/character/common/belt/cloth/100201058.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211045
+    },
+    {
+      "id": 100210887,
+      "path": "equipment/character/common/belt/leather/100210887.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230841
+    },
+    {
+      "id": 100210888,
+      "path": "equipment/character/common/belt/leather/100210888.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230842
+    },
+    {
+      "id": 100210896,
+      "path": "equipment/character/common/belt/leather/100210896.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100200919
+    },
+    {
+      "id": 100210940,
+      "path": "equipment/character/common/belt/leather/100210940.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100210985,
+      "path": "equipment/character/common/belt/leather/100210985.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100210991,
+      "path": "equipment/character/common/belt/leather/100210991.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100210999,
+      "path": "equipment/character/common/belt/leather/100210999.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230941
+    },
+    {
+      "id": 100211000,
+      "path": "equipment/character/common/belt/leather/100211000.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201011
+    },
+    {
+      "id": 100211001,
+      "path": "equipment/character/common/belt/leather/100211001.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230943
+    },
+    {
+      "id": 100211002,
+      "path": "equipment/character/common/belt/leather/100211002.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100211036,
+      "path": "equipment/character/common/belt/leather/100211036.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230978
+    },
+    {
+      "id": 100211037,
+      "path": "equipment/character/common/belt/leather/100211037.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230979
+    },
+    {
+      "id": 100211038,
+      "path": "equipment/character/common/belt/leather/100211038.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201051
+    },
+    {
+      "id": 100211039,
+      "path": "equipment/character/common/belt/leather/100211039.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201052
+    },
+    {
+      "id": 100211040,
+      "path": "equipment/character/common/belt/leather/100211040.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230982
+    },
+    {
+      "id": 100211041,
+      "path": "equipment/character/common/belt/leather/100211041.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230983
+    },
+    {
+      "id": 100211042,
+      "path": "equipment/character/common/belt/leather/100211042.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100211043,
+      "path": "equipment/character/common/belt/leather/100211043.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100211044,
+      "path": "equipment/character/common/belt/leather/100211044.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100211045,
+      "path": "equipment/character/common/belt/leather/100211045.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100220830,
+      "path": "equipment/character/common/belt/larmor/100220830.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230841
+    },
+    {
+      "id": 100220831,
+      "path": "equipment/character/common/belt/larmor/100220831.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230842
+    },
+    {
+      "id": 100220839,
+      "path": "equipment/character/common/belt/larmor/100220839.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100200919
+    },
+    {
+      "id": 100220882,
+      "path": "equipment/character/common/belt/larmor/100220882.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100210940
+    },
+    {
+      "id": 100220919,
+      "path": "equipment/character/common/belt/larmor/100220919.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210985
+    },
+    {
+      "id": 100220925,
+      "path": "equipment/character/common/belt/larmor/100220925.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210991
+    },
+    {
+      "id": 100220933,
+      "path": "equipment/character/common/belt/larmor/100220933.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230941
+    },
+    {
+      "id": 100220934,
+      "path": "equipment/character/common/belt/larmor/100220934.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201011
+    },
+    {
+      "id": 100220935,
+      "path": "equipment/character/common/belt/larmor/100220935.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230943
+    },
+    {
+      "id": 100220936,
+      "path": "equipment/character/common/belt/larmor/100220936.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211002
+    },
+    {
+      "id": 100220970,
+      "path": "equipment/character/common/belt/larmor/100220970.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230978
+    },
+    {
+      "id": 100220971,
+      "path": "equipment/character/common/belt/larmor/100220971.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230979
+    },
+    {
+      "id": 100220972,
+      "path": "equipment/character/common/belt/larmor/100220972.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201051
+    },
+    {
+      "id": 100220973,
+      "path": "equipment/character/common/belt/larmor/100220973.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201052
+    },
+    {
+      "id": 100220974,
+      "path": "equipment/character/common/belt/larmor/100220974.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230982
+    },
+    {
+      "id": 100220975,
+      "path": "equipment/character/common/belt/larmor/100220975.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230983
+    },
+    {
+      "id": 100220976,
+      "path": "equipment/character/common/belt/larmor/100220976.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211042
+    },
+    {
+      "id": 100220977,
+      "path": "equipment/character/common/belt/larmor/100220977.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211043
+    },
+    {
+      "id": 100220978,
+      "path": "equipment/character/common/belt/larmor/100220978.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211044
+    },
+    {
+      "id": 100220979,
+      "path": "equipment/character/common/belt/larmor/100220979.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211045
+    },
+    {
+      "id": 100230841,
+      "path": "equipment/character/common/belt/harmor/100230841.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230842,
+      "path": "equipment/character/common/belt/harmor/100230842.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230850,
+      "path": "equipment/character/common/belt/harmor/100230850.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100200919
+    },
+    {
+      "id": 100230891,
+      "path": "equipment/character/common/belt/harmor/100230891.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100210940
+    },
+    {
+      "id": 100230927,
+      "path": "equipment/character/common/belt/harmor/100230927.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210985
+    },
+    {
+      "id": 100230933,
+      "path": "equipment/character/common/belt/harmor/100230933.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210991
+    },
+    {
+      "id": 100230941,
+      "path": "equipment/character/common/belt/harmor/100230941.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230942,
+      "path": "equipment/character/common/belt/harmor/100230942.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201011
+    },
+    {
+      "id": 100230943,
+      "path": "equipment/character/common/belt/harmor/100230943.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230944,
+      "path": "equipment/character/common/belt/harmor/100230944.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211002
+    },
+    {
+      "id": 100230978,
+      "path": "equipment/character/common/belt/harmor/100230978.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230979,
+      "path": "equipment/character/common/belt/harmor/100230979.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230980,
+      "path": "equipment/character/common/belt/harmor/100230980.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201051
+    },
+    {
+      "id": 100230981,
+      "path": "equipment/character/common/belt/harmor/100230981.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201052
+    },
+    {
+      "id": 100230982,
+      "path": "equipment/character/common/belt/harmor/100230982.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230983,
+      "path": "equipment/character/common/belt/harmor/100230983.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": null
+    },
+    {
+      "id": 100230984,
+      "path": "equipment/character/common/belt/harmor/100230984.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211042
+    },
+    {
+      "id": 100230985,
+      "path": "equipment/character/common/belt/harmor/100230985.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211043
+    },
+    {
+      "id": 100230986,
+      "path": "equipment/character/common/belt/harmor/100230986.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211044
+    },
+    {
+      "id": 100230987,
+      "path": "equipment/character/common/belt/harmor/100230987.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211045
+    },
+    {
+      "id": 100240655,
+      "path": "equipment/character/common/belt/plate/100240655.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230841
+    },
+    {
+      "id": 100240656,
+      "path": "equipment/character/common/belt/plate/100240656.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230842
+    },
+    {
+      "id": 100240664,
+      "path": "equipment/character/common/belt/plate/100240664.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100200919
+    },
+    {
+      "id": 100240700,
+      "path": "equipment/character/common/belt/plate/100240700.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100210940
+    },
+    {
+      "id": 100240735,
+      "path": "equipment/character/common/belt/plate/100240735.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210985
+    },
+    {
+      "id": 100240743,
+      "path": "equipment/character/common/belt/plate/100240743.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100210991
+    },
+    {
+      "id": 100240751,
+      "path": "equipment/character/common/belt/plate/100240751.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230941
+    },
+    {
+      "id": 100240752,
+      "path": "equipment/character/common/belt/plate/100240752.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201011
+    },
+    {
+      "id": 100240753,
+      "path": "equipment/character/common/belt/plate/100240753.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230943
+    },
+    {
+      "id": 100240754,
+      "path": "equipment/character/common/belt/plate/100240754.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211002
+    },
+    {
+      "id": 100240790,
+      "path": "equipment/character/common/belt/plate/100240790.equ",
+      "name": "恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230978
+    },
+    {
+      "id": 100240791,
+      "path": "equipment/character/common/belt/plate/100240791.equ",
+      "name": "神 : 恩特精灵腰带",
+      "family": "恩特精灵",
+      "kind": "waist",
+      "inherits_from": 100230979
+    },
+    {
+      "id": 100240792,
+      "path": "equipment/character/common/belt/plate/100240792.equ",
+      "name": "森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201051
+    },
+    {
+      "id": 100240793,
+      "path": "equipment/character/common/belt/plate/100240793.equ",
+      "name": "神 : 森林之魔女腰带",
+      "family": "森林之魔女",
+      "kind": "waist",
+      "inherits_from": 100201052
+    },
+    {
+      "id": 100240794,
+      "path": "equipment/character/common/belt/plate/100240794.equ",
+      "name": "蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230982
+    },
+    {
+      "id": 100240795,
+      "path": "equipment/character/common/belt/plate/100240795.equ",
+      "name": "神 : 蓝灵绿玉石腰带",
+      "family": "蓝灵绿玉石",
+      "kind": "waist",
+      "inherits_from": 100230983
+    },
+    {
+      "id": 100240796,
+      "path": "equipment/character/common/belt/plate/100240796.equ",
+      "name": "深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211042
+    },
+    {
+      "id": 100240797,
+      "path": "equipment/character/common/belt/plate/100240797.equ",
+      "name": "神 : 深潜迷航腰带",
+      "family": "深潜迷航",
+      "kind": "waist",
+      "inherits_from": 100211043
+    },
+    {
+      "id": 100240798,
+      "path": "equipment/character/common/belt/plate/100240798.equ",
+      "name": "海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211044
+    },
+    {
+      "id": 100240799,
+      "path": "equipment/character/common/belt/plate/100240799.equ",
+      "name": "神 : 海湾侠踪腰带",
+      "family": "海湾侠踪",
+      "kind": "waist",
+      "inherits_from": 100211045
+    },
+    {
+      "id": 100250949,
+      "path": "equipment/character/common/shoes/cloth/100250949.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280854
+    },
+    {
+      "id": 100250950,
+      "path": "equipment/character/common/shoes/cloth/100250950.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280855
+    },
+    {
+      "id": 100250958,
+      "path": "equipment/character/common/shoes/cloth/100250958.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100250998,
+      "path": "equipment/character/common/shoes/cloth/100250998.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100260978
+    },
+    {
+      "id": 100251035,
+      "path": "equipment/character/common/shoes/cloth/100251035.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261023
+    },
+    {
+      "id": 100251041,
+      "path": "equipment/character/common/shoes/cloth/100251041.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261029
+    },
+    {
+      "id": 100251049,
+      "path": "equipment/character/common/shoes/cloth/100251049.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280954
+    },
+    {
+      "id": 100251050,
+      "path": "equipment/character/common/shoes/cloth/100251050.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100251051,
+      "path": "equipment/character/common/shoes/cloth/100251051.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280956
+    },
+    {
+      "id": 100251052,
+      "path": "equipment/character/common/shoes/cloth/100251052.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261040
+    },
+    {
+      "id": 100251088,
+      "path": "equipment/character/common/shoes/cloth/100251088.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280991
+    },
+    {
+      "id": 100251089,
+      "path": "equipment/character/common/shoes/cloth/100251089.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280992
+    },
+    {
+      "id": 100251090,
+      "path": "equipment/character/common/shoes/cloth/100251090.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100251091,
+      "path": "equipment/character/common/shoes/cloth/100251091.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100251092,
+      "path": "equipment/character/common/shoes/cloth/100251092.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280995
+    },
+    {
+      "id": 100251093,
+      "path": "equipment/character/common/shoes/cloth/100251093.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280996
+    },
+    {
+      "id": 100251094,
+      "path": "equipment/character/common/shoes/cloth/100251094.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261082
+    },
+    {
+      "id": 100251095,
+      "path": "equipment/character/common/shoes/cloth/100251095.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261083
+    },
+    {
+      "id": 100251096,
+      "path": "equipment/character/common/shoes/cloth/100251096.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261084
+    },
+    {
+      "id": 100251097,
+      "path": "equipment/character/common/shoes/cloth/100251097.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261085
+    },
+    {
+      "id": 100260925,
+      "path": "equipment/character/common/shoes/leather/100260925.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280854
+    },
+    {
+      "id": 100260926,
+      "path": "equipment/character/common/shoes/leather/100260926.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280855
+    },
+    {
+      "id": 100260934,
+      "path": "equipment/character/common/shoes/leather/100260934.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100250958
+    },
+    {
+      "id": 100260978,
+      "path": "equipment/character/common/shoes/leather/100260978.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261023,
+      "path": "equipment/character/common/shoes/leather/100261023.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261029,
+      "path": "equipment/character/common/shoes/leather/100261029.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261037,
+      "path": "equipment/character/common/shoes/leather/100261037.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280954
+    },
+    {
+      "id": 100261038,
+      "path": "equipment/character/common/shoes/leather/100261038.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251050
+    },
+    {
+      "id": 100261039,
+      "path": "equipment/character/common/shoes/leather/100261039.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280956
+    },
+    {
+      "id": 100261040,
+      "path": "equipment/character/common/shoes/leather/100261040.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261076,
+      "path": "equipment/character/common/shoes/leather/100261076.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280991
+    },
+    {
+      "id": 100261077,
+      "path": "equipment/character/common/shoes/leather/100261077.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280992
+    },
+    {
+      "id": 100261078,
+      "path": "equipment/character/common/shoes/leather/100261078.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251090
+    },
+    {
+      "id": 100261079,
+      "path": "equipment/character/common/shoes/leather/100261079.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251091
+    },
+    {
+      "id": 100261080,
+      "path": "equipment/character/common/shoes/leather/100261080.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280995
+    },
+    {
+      "id": 100261081,
+      "path": "equipment/character/common/shoes/leather/100261081.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280996
+    },
+    {
+      "id": 100261082,
+      "path": "equipment/character/common/shoes/leather/100261082.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261083,
+      "path": "equipment/character/common/shoes/leather/100261083.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261084,
+      "path": "equipment/character/common/shoes/leather/100261084.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100261085,
+      "path": "equipment/character/common/shoes/leather/100261085.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100270848,
+      "path": "equipment/character/common/shoes/larmor/100270848.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280854
+    },
+    {
+      "id": 100270849,
+      "path": "equipment/character/common/shoes/larmor/100270849.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280855
+    },
+    {
+      "id": 100270857,
+      "path": "equipment/character/common/shoes/larmor/100270857.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100250958
+    },
+    {
+      "id": 100270900,
+      "path": "equipment/character/common/shoes/larmor/100270900.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100260978
+    },
+    {
+      "id": 100270936,
+      "path": "equipment/character/common/shoes/larmor/100270936.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261023
+    },
+    {
+      "id": 100270942,
+      "path": "equipment/character/common/shoes/larmor/100270942.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261029
+    },
+    {
+      "id": 100270950,
+      "path": "equipment/character/common/shoes/larmor/100270950.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280954
+    },
+    {
+      "id": 100270951,
+      "path": "equipment/character/common/shoes/larmor/100270951.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251050
+    },
+    {
+      "id": 100270952,
+      "path": "equipment/character/common/shoes/larmor/100270952.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280956
+    },
+    {
+      "id": 100270953,
+      "path": "equipment/character/common/shoes/larmor/100270953.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261040
+    },
+    {
+      "id": 100270987,
+      "path": "equipment/character/common/shoes/larmor/100270987.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280991
+    },
+    {
+      "id": 100270988,
+      "path": "equipment/character/common/shoes/larmor/100270988.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280992
+    },
+    {
+      "id": 100270989,
+      "path": "equipment/character/common/shoes/larmor/100270989.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251090
+    },
+    {
+      "id": 100270990,
+      "path": "equipment/character/common/shoes/larmor/100270990.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251091
+    },
+    {
+      "id": 100270991,
+      "path": "equipment/character/common/shoes/larmor/100270991.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280995
+    },
+    {
+      "id": 100270992,
+      "path": "equipment/character/common/shoes/larmor/100270992.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280996
+    },
+    {
+      "id": 100270993,
+      "path": "equipment/character/common/shoes/larmor/100270993.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261082
+    },
+    {
+      "id": 100270994,
+      "path": "equipment/character/common/shoes/larmor/100270994.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261083
+    },
+    {
+      "id": 100270995,
+      "path": "equipment/character/common/shoes/larmor/100270995.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261084
+    },
+    {
+      "id": 100270996,
+      "path": "equipment/character/common/shoes/larmor/100270996.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261085
+    },
+    {
+      "id": 100280854,
+      "path": "equipment/character/common/shoes/harmor/100280854.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280855,
+      "path": "equipment/character/common/shoes/harmor/100280855.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280863,
+      "path": "equipment/character/common/shoes/harmor/100280863.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100250958
+    },
+    {
+      "id": 100280904,
+      "path": "equipment/character/common/shoes/harmor/100280904.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100260978
+    },
+    {
+      "id": 100280940,
+      "path": "equipment/character/common/shoes/harmor/100280940.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261023
+    },
+    {
+      "id": 100280946,
+      "path": "equipment/character/common/shoes/harmor/100280946.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261029
+    },
+    {
+      "id": 100280954,
+      "path": "equipment/character/common/shoes/harmor/100280954.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280955,
+      "path": "equipment/character/common/shoes/harmor/100280955.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251050
+    },
+    {
+      "id": 100280956,
+      "path": "equipment/character/common/shoes/harmor/100280956.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280957,
+      "path": "equipment/character/common/shoes/harmor/100280957.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261040
+    },
+    {
+      "id": 100280991,
+      "path": "equipment/character/common/shoes/harmor/100280991.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280992,
+      "path": "equipment/character/common/shoes/harmor/100280992.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280993,
+      "path": "equipment/character/common/shoes/harmor/100280993.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251090
+    },
+    {
+      "id": 100280994,
+      "path": "equipment/character/common/shoes/harmor/100280994.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251091
+    },
+    {
+      "id": 100280995,
+      "path": "equipment/character/common/shoes/harmor/100280995.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280996,
+      "path": "equipment/character/common/shoes/harmor/100280996.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": null
+    },
+    {
+      "id": 100280997,
+      "path": "equipment/character/common/shoes/harmor/100280997.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261082
+    },
+    {
+      "id": 100280998,
+      "path": "equipment/character/common/shoes/harmor/100280998.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261083
+    },
+    {
+      "id": 100280999,
+      "path": "equipment/character/common/shoes/harmor/100280999.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261084
+    },
+    {
+      "id": 100281000,
+      "path": "equipment/character/common/shoes/harmor/100281000.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261085
+    },
+    {
+      "id": 100290691,
+      "path": "equipment/character/common/shoes/plate/100290691.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280854
+    },
+    {
+      "id": 100290692,
+      "path": "equipment/character/common/shoes/plate/100290692.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280855
+    },
+    {
+      "id": 100290700,
+      "path": "equipment/character/common/shoes/plate/100290700.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100250958
+    },
+    {
+      "id": 100290736,
+      "path": "equipment/character/common/shoes/plate/100290736.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100260978
+    },
+    {
+      "id": 100290771,
+      "path": "equipment/character/common/shoes/plate/100290771.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261023
+    },
+    {
+      "id": 100290779,
+      "path": "equipment/character/common/shoes/plate/100290779.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261029
+    },
+    {
+      "id": 100290787,
+      "path": "equipment/character/common/shoes/plate/100290787.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280954
+    },
+    {
+      "id": 100290788,
+      "path": "equipment/character/common/shoes/plate/100290788.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251050
+    },
+    {
+      "id": 100290789,
+      "path": "equipment/character/common/shoes/plate/100290789.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280956
+    },
+    {
+      "id": 100290790,
+      "path": "equipment/character/common/shoes/plate/100290790.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261040
+    },
+    {
+      "id": 100290826,
+      "path": "equipment/character/common/shoes/plate/100290826.equ",
+      "name": "恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280991
+    },
+    {
+      "id": 100290827,
+      "path": "equipment/character/common/shoes/plate/100290827.equ",
+      "name": "神 : 恩特精灵战靴",
+      "family": "恩特精灵",
+      "kind": "shoes",
+      "inherits_from": 100280992
+    },
+    {
+      "id": 100290828,
+      "path": "equipment/character/common/shoes/plate/100290828.equ",
+      "name": "森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251090
+    },
+    {
+      "id": 100290829,
+      "path": "equipment/character/common/shoes/plate/100290829.equ",
+      "name": "神 : 森林之魔女长靴",
+      "family": "森林之魔女",
+      "kind": "shoes",
+      "inherits_from": 100251091
+    },
+    {
+      "id": 100290830,
+      "path": "equipment/character/common/shoes/plate/100290830.equ",
+      "name": "蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280995
+    },
+    {
+      "id": 100290831,
+      "path": "equipment/character/common/shoes/plate/100290831.equ",
+      "name": "神 : 蓝灵绿玉石长靴",
+      "family": "蓝灵绿玉石",
+      "kind": "shoes",
+      "inherits_from": 100280996
+    },
+    {
+      "id": 100290832,
+      "path": "equipment/character/common/shoes/plate/100290832.equ",
+      "name": "深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261082
+    },
+    {
+      "id": 100290833,
+      "path": "equipment/character/common/shoes/plate/100290833.equ",
+      "name": "神 : 深潜迷航长靴",
+      "family": "深潜迷航",
+      "kind": "shoes",
+      "inherits_from": 100261083
+    },
+    {
+      "id": 100290834,
+      "path": "equipment/character/common/shoes/plate/100290834.equ",
+      "name": "海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261084
+    },
+    {
+      "id": 100290835,
+      "path": "equipment/character/common/shoes/plate/100290835.equ",
+      "name": "神 : 海湾侠踪短靴",
+      "family": "海湾侠踪",
+      "kind": "shoes",
+      "inherits_from": 100261085
+    },
+    {
+      "id": 100301490,
+      "path": "equipment/character/common/amulet/100301490.equ",
+      "name": "蓝灵绿玉石项链",
+      "family": "蓝灵绿玉石",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301491,
+      "path": "equipment/character/common/amulet/100301491.equ",
+      "name": "恩特精灵项链",
+      "family": "恩特精灵",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301499,
+      "path": "equipment/character/common/amulet/100301499.equ",
+      "name": "森林之魔女项链",
+      "family": "森林之魔女",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301595,
+      "path": "equipment/character/common/amulet/100301595.equ",
+      "name": "深潜迷航项链",
+      "family": "深潜迷航",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301685,
+      "path": "equipment/character/common/amulet/100301685.equ",
+      "name": "海湾侠踪项链",
+      "family": "海湾侠踪",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301693,
+      "path": "equipment/character/common/amulet/100301693.equ",
+      "name": "神 : 海湾侠踪项链",
+      "family": "海湾侠踪",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301701,
+      "path": "equipment/character/common/amulet/100301701.equ",
+      "name": "神 : 恩特精灵项链",
+      "family": "恩特精灵",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301702,
+      "path": "equipment/character/common/amulet/100301702.equ",
+      "name": "神 : 森林之魔女项链",
+      "family": "森林之魔女",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301703,
+      "path": "equipment/character/common/amulet/100301703.equ",
+      "name": "神 : 蓝灵绿玉石项链",
+      "family": "蓝灵绿玉石",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301704,
+      "path": "equipment/character/common/amulet/100301704.equ",
+      "name": "神 : 深潜迷航项链",
+      "family": "深潜迷航",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301740,
+      "path": "equipment/character/common/amulet/100301740.equ",
+      "name": "恩特精灵项链",
+      "family": "恩特精灵",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301741,
+      "path": "equipment/character/common/amulet/100301741.equ",
+      "name": "神 : 恩特精灵项链",
+      "family": "恩特精灵",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301742,
+      "path": "equipment/character/common/amulet/100301742.equ",
+      "name": "森林之魔女项链",
+      "family": "森林之魔女",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301743,
+      "path": "equipment/character/common/amulet/100301743.equ",
+      "name": "神 : 森林之魔女项链",
+      "family": "森林之魔女",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301744,
+      "path": "equipment/character/common/amulet/100301744.equ",
+      "name": "蓝灵绿玉石项链",
+      "family": "蓝灵绿玉石",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301745,
+      "path": "equipment/character/common/amulet/100301745.equ",
+      "name": "神 : 蓝灵绿玉石项链",
+      "family": "蓝灵绿玉石",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301746,
+      "path": "equipment/character/common/amulet/100301746.equ",
+      "name": "深潜迷航项链",
+      "family": "深潜迷航",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301747,
+      "path": "equipment/character/common/amulet/100301747.equ",
+      "name": "神 : 深潜迷航项链",
+      "family": "深潜迷航",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301748,
+      "path": "equipment/character/common/amulet/100301748.equ",
+      "name": "海湾侠踪项链",
+      "family": "海湾侠踪",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100301749,
+      "path": "equipment/character/common/amulet/100301749.equ",
+      "name": "神 : 海湾侠踪项链",
+      "family": "海湾侠踪",
+      "kind": "amulet",
+      "inherits_from": null
+    },
+    {
+      "id": 100313200,
+      "path": "equipment/character/common/wrist/100313200.equ",
+      "name": "蓝灵绿玉石手镯",
+      "family": "蓝灵绿玉石",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313201,
+      "path": "equipment/character/common/wrist/100313201.equ",
+      "name": "恩特精灵手镯",
+      "family": "恩特精灵",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313209,
+      "path": "equipment/character/common/wrist/100313209.equ",
+      "name": "森林之魔女手镯",
+      "family": "森林之魔女",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313305,
+      "path": "equipment/character/common/wrist/100313305.equ",
+      "name": "深潜迷航腕表",
+      "family": "深潜迷航",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313396,
+      "path": "equipment/character/common/wrist/100313396.equ",
+      "name": "海湾侠踪手镯",
+      "family": "海湾侠踪",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313404,
+      "path": "equipment/character/common/wrist/100313404.equ",
+      "name": "神 : 海湾侠踪手镯",
+      "family": "海湾侠踪",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313412,
+      "path": "equipment/character/common/wrist/100313412.equ",
+      "name": "神 : 恩特精灵手镯",
+      "family": "恩特精灵",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313413,
+      "path": "equipment/character/common/wrist/100313413.equ",
+      "name": "神 : 森林之魔女手镯",
+      "family": "森林之魔女",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313414,
+      "path": "equipment/character/common/wrist/100313414.equ",
+      "name": "神 : 蓝灵绿玉石手镯",
+      "family": "蓝灵绿玉石",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313415,
+      "path": "equipment/character/common/wrist/100313415.equ",
+      "name": "神 : 深潜迷航腕表",
+      "family": "深潜迷航",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313451,
+      "path": "equipment/character/common/wrist/100313451.equ",
+      "name": "恩特精灵手镯",
+      "family": "恩特精灵",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313452,
+      "path": "equipment/character/common/wrist/100313452.equ",
+      "name": "神 : 恩特精灵手镯",
+      "family": "恩特精灵",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313453,
+      "path": "equipment/character/common/wrist/100313453.equ",
+      "name": "森林之魔女手镯",
+      "family": "森林之魔女",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313454,
+      "path": "equipment/character/common/wrist/100313454.equ",
+      "name": "神 : 森林之魔女手镯",
+      "family": "森林之魔女",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313455,
+      "path": "equipment/character/common/wrist/100313455.equ",
+      "name": "蓝灵绿玉石手镯",
+      "family": "蓝灵绿玉石",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313456,
+      "path": "equipment/character/common/wrist/100313456.equ",
+      "name": "神 : 蓝灵绿玉石手镯",
+      "family": "蓝灵绿玉石",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313457,
+      "path": "equipment/character/common/wrist/100313457.equ",
+      "name": "深潜迷航腕表",
+      "family": "深潜迷航",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313458,
+      "path": "equipment/character/common/wrist/100313458.equ",
+      "name": "神 : 深潜迷航腕表",
+      "family": "深潜迷航",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313459,
+      "path": "equipment/character/common/wrist/100313459.equ",
+      "name": "海湾侠踪手镯",
+      "family": "海湾侠踪",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100313460,
+      "path": "equipment/character/common/wrist/100313460.equ",
+      "name": "神 : 海湾侠踪手镯",
+      "family": "海湾侠踪",
+      "kind": "wrist",
+      "inherits_from": null
+    },
+    {
+      "id": 100323084,
+      "path": "equipment/character/common/ring/100323084.equ",
+      "name": "蓝灵绿玉石戒指",
+      "family": "蓝灵绿玉石",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323085,
+      "path": "equipment/character/common/ring/100323085.equ",
+      "name": "恩特精灵戒指",
+      "family": "恩特精灵",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323093,
+      "path": "equipment/character/common/ring/100323093.equ",
+      "name": "森林之魔女戒指",
+      "family": "森林之魔女",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323190,
+      "path": "equipment/character/common/ring/100323190.equ",
+      "name": "深潜迷航导航环",
+      "family": "深潜迷航",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323280,
+      "path": "equipment/character/common/ring/100323280.equ",
+      "name": "海湾侠踪戒指",
+      "family": "海湾侠踪",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323288,
+      "path": "equipment/character/common/ring/100323288.equ",
+      "name": "神 : 海湾侠踪戒指",
+      "family": "海湾侠踪",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323296,
+      "path": "equipment/character/common/ring/100323296.equ",
+      "name": "神 : 恩特精灵戒指",
+      "family": "恩特精灵",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323297,
+      "path": "equipment/character/common/ring/100323297.equ",
+      "name": "神 : 森林之魔女戒指",
+      "family": "森林之魔女",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323298,
+      "path": "equipment/character/common/ring/100323298.equ",
+      "name": "神 : 蓝灵绿玉石戒指",
+      "family": "蓝灵绿玉石",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323299,
+      "path": "equipment/character/common/ring/100323299.equ",
+      "name": "神 : 深潜迷航导航环",
+      "family": "深潜迷航",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323335,
+      "path": "equipment/character/common/ring/100323335.equ",
+      "name": "恩特精灵戒指",
+      "family": "恩特精灵",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323336,
+      "path": "equipment/character/common/ring/100323336.equ",
+      "name": "神 : 恩特精灵戒指",
+      "family": "恩特精灵",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323337,
+      "path": "equipment/character/common/ring/100323337.equ",
+      "name": "森林之魔女戒指",
+      "family": "森林之魔女",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323338,
+      "path": "equipment/character/common/ring/100323338.equ",
+      "name": "神 : 森林之魔女戒指",
+      "family": "森林之魔女",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323339,
+      "path": "equipment/character/common/ring/100323339.equ",
+      "name": "蓝灵绿玉石戒指",
+      "family": "蓝灵绿玉石",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323340,
+      "path": "equipment/character/common/ring/100323340.equ",
+      "name": "神 : 蓝灵绿玉石戒指",
+      "family": "蓝灵绿玉石",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323341,
+      "path": "equipment/character/common/ring/100323341.equ",
+      "name": "深潜迷航导航环",
+      "family": "深潜迷航",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323342,
+      "path": "equipment/character/common/ring/100323342.equ",
+      "name": "神 : 深潜迷航导航环",
+      "family": "深潜迷航",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323343,
+      "path": "equipment/character/common/ring/100323343.equ",
+      "name": "海湾侠踪戒指",
+      "family": "海湾侠踪",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100323344,
+      "path": "equipment/character/common/ring/100323344.equ",
+      "name": "神 : 海湾侠踪戒指",
+      "family": "海湾侠踪",
+      "kind": "ring",
+      "inherits_from": null
+    },
+    {
+      "id": 100345615,
+      "path": "equipment/character/common/support/100345615.equ",
+      "name": "蓝灵绿玉石香水",
+      "family": "蓝灵绿玉石",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345616,
+      "path": "equipment/character/common/support/100345616.equ",
+      "name": "恩特精灵圣杯",
+      "family": "恩特精灵",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345624,
+      "path": "equipment/character/common/support/100345624.equ",
+      "name": "森林之魔女篮子",
+      "family": "森林之魔女",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345720,
+      "path": "equipment/character/common/support/100345720.equ",
+      "name": "深潜迷航脚蹼",
+      "family": "深潜迷航",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345823,
+      "path": "equipment/character/common/support/100345823.equ",
+      "name": "海湾侠踪保护器",
+      "family": "海湾侠踪",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345831,
+      "path": "equipment/character/common/support/100345831.equ",
+      "name": "神 : 海湾侠踪保护器",
+      "family": "海湾侠踪",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345839,
+      "path": "equipment/character/common/support/100345839.equ",
+      "name": "神 : 恩特精灵圣杯",
+      "family": "恩特精灵",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345840,
+      "path": "equipment/character/common/support/100345840.equ",
+      "name": "神 : 森林之魔女篮子",
+      "family": "森林之魔女",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345841,
+      "path": "equipment/character/common/support/100345841.equ",
+      "name": "神 : 蓝灵绿玉石香水",
+      "family": "蓝灵绿玉石",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345842,
+      "path": "equipment/character/common/support/100345842.equ",
+      "name": "神 : 深潜迷航脚蹼",
+      "family": "深潜迷航",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345878,
+      "path": "equipment/character/common/support/100345878.equ",
+      "name": "恩特精灵圣杯",
+      "family": "恩特精灵",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345879,
+      "path": "equipment/character/common/support/100345879.equ",
+      "name": "神 : 恩特精灵圣杯",
+      "family": "恩特精灵",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345880,
+      "path": "equipment/character/common/support/100345880.equ",
+      "name": "森林之魔女篮子",
+      "family": "森林之魔女",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345881,
+      "path": "equipment/character/common/support/100345881.equ",
+      "name": "神 : 森林之魔女篮子",
+      "family": "森林之魔女",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345882,
+      "path": "equipment/character/common/support/100345882.equ",
+      "name": "蓝灵绿玉石香水",
+      "family": "蓝灵绿玉石",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345883,
+      "path": "equipment/character/common/support/100345883.equ",
+      "name": "神 : 蓝灵绿玉石香水",
+      "family": "蓝灵绿玉石",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345884,
+      "path": "equipment/character/common/support/100345884.equ",
+      "name": "深潜迷航脚蹼",
+      "family": "深潜迷航",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345885,
+      "path": "equipment/character/common/support/100345885.equ",
+      "name": "神 : 深潜迷航脚蹼",
+      "family": "深潜迷航",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345886,
+      "path": "equipment/character/common/support/100345886.equ",
+      "name": "海湾侠踪保护器",
+      "family": "海湾侠踪",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100345887,
+      "path": "equipment/character/common/support/100345887.equ",
+      "name": "神 : 海湾侠踪保护器",
+      "family": "海湾侠踪",
+      "kind": "support",
+      "inherits_from": null
+    },
+    {
+      "id": 100353755,
+      "path": "equipment/character/common/magicstone/100353755.equ",
+      "name": "蓝灵绿玉石宝石",
+      "family": "蓝灵绿玉石",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353756,
+      "path": "equipment/character/common/magicstone/100353756.equ",
+      "name": "恩特精灵之心",
+      "family": "恩特精灵",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353764,
+      "path": "equipment/character/common/magicstone/100353764.equ",
+      "name": "森林之魔女精灵石",
+      "family": "森林之魔女",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353860,
+      "path": "equipment/character/common/magicstone/100353860.equ",
+      "name": "深潜迷航面罩",
+      "family": "深潜迷航",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353963,
+      "path": "equipment/character/common/magicstone/100353963.equ",
+      "name": "海湾侠踪宝石",
+      "family": "海湾侠踪",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353971,
+      "path": "equipment/character/common/magicstone/100353971.equ",
+      "name": "神 : 海湾侠踪宝石",
+      "family": "海湾侠踪",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353979,
+      "path": "equipment/character/common/magicstone/100353979.equ",
+      "name": "神 : 恩特精灵之心",
+      "family": "恩特精灵",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353980,
+      "path": "equipment/character/common/magicstone/100353980.equ",
+      "name": "神 : 森林之魔女精灵石",
+      "family": "森林之魔女",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353981,
+      "path": "equipment/character/common/magicstone/100353981.equ",
+      "name": "神 : 蓝灵绿玉石宝石",
+      "family": "蓝灵绿玉石",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100353982,
+      "path": "equipment/character/common/magicstone/100353982.equ",
+      "name": "神 : 深潜迷航面罩",
+      "family": "深潜迷航",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354018,
+      "path": "equipment/character/common/magicstone/100354018.equ",
+      "name": "恩特精灵之心",
+      "family": "恩特精灵",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354019,
+      "path": "equipment/character/common/magicstone/100354019.equ",
+      "name": "神 : 恩特精灵之心",
+      "family": "恩特精灵",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354020,
+      "path": "equipment/character/common/magicstone/100354020.equ",
+      "name": "森林之魔女精灵石",
+      "family": "森林之魔女",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354021,
+      "path": "equipment/character/common/magicstone/100354021.equ",
+      "name": "神 : 森林之魔女精灵石",
+      "family": "森林之魔女",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354022,
+      "path": "equipment/character/common/magicstone/100354022.equ",
+      "name": "蓝灵绿玉石宝石",
+      "family": "蓝灵绿玉石",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354023,
+      "path": "equipment/character/common/magicstone/100354023.equ",
+      "name": "神 : 蓝灵绿玉石宝石",
+      "family": "蓝灵绿玉石",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354024,
+      "path": "equipment/character/common/magicstone/100354024.equ",
+      "name": "深潜迷航面罩",
+      "family": "深潜迷航",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354025,
+      "path": "equipment/character/common/magicstone/100354025.equ",
+      "name": "神 : 深潜迷航面罩",
+      "family": "深潜迷航",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354026,
+      "path": "equipment/character/common/magicstone/100354026.equ",
+      "name": "海湾侠踪宝石",
+      "family": "海湾侠踪",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100354027,
+      "path": "equipment/character/common/magicstone/100354027.equ",
+      "name": "神 : 海湾侠踪宝石",
+      "family": "海湾侠踪",
+      "kind": "magic stone",
+      "inherits_from": null
+    },
+    {
+      "id": 100390667,
+      "path": "equipment/character/common/earring/100390667.equ",
+      "name": "蓝灵绿玉石耳环",
+      "family": "蓝灵绿玉石",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390668,
+      "path": "equipment/character/common/earring/100390668.equ",
+      "name": "恩特精灵耳环",
+      "family": "恩特精灵",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390676,
+      "path": "equipment/character/common/earring/100390676.equ",
+      "name": "森林之魔女耳环",
+      "family": "森林之魔女",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390772,
+      "path": "equipment/character/common/earring/100390772.equ",
+      "name": "深潜迷航耳环",
+      "family": "深潜迷航",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390875,
+      "path": "equipment/character/common/earring/100390875.equ",
+      "name": "海湾侠踪耳环",
+      "family": "海湾侠踪",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390883,
+      "path": "equipment/character/common/earring/100390883.equ",
+      "name": "神 : 海湾侠踪耳环",
+      "family": "海湾侠踪",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390891,
+      "path": "equipment/character/common/earring/100390891.equ",
+      "name": "神 : 恩特精灵耳环",
+      "family": "恩特精灵",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390892,
+      "path": "equipment/character/common/earring/100390892.equ",
+      "name": "神 : 森林之魔女耳环",
+      "family": "森林之魔女",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390893,
+      "path": "equipment/character/common/earring/100390893.equ",
+      "name": "神 : 蓝灵绿玉石耳环",
+      "family": "蓝灵绿玉石",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390894,
+      "path": "equipment/character/common/earring/100390894.equ",
+      "name": "神 : 深潜迷航耳环",
+      "family": "深潜迷航",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390930,
+      "path": "equipment/character/common/earring/100390930.equ",
+      "name": "恩特精灵耳环",
+      "family": "恩特精灵",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390931,
+      "path": "equipment/character/common/earring/100390931.equ",
+      "name": "神 : 恩特精灵耳环",
+      "family": "恩特精灵",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390932,
+      "path": "equipment/character/common/earring/100390932.equ",
+      "name": "森林之魔女耳环",
+      "family": "森林之魔女",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390933,
+      "path": "equipment/character/common/earring/100390933.equ",
+      "name": "神 : 森林之魔女耳环",
+      "family": "森林之魔女",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390934,
+      "path": "equipment/character/common/earring/100390934.equ",
+      "name": "蓝灵绿玉石耳环",
+      "family": "蓝灵绿玉石",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390935,
+      "path": "equipment/character/common/earring/100390935.equ",
+      "name": "神 : 蓝灵绿玉石耳环",
+      "family": "蓝灵绿玉石",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390936,
+      "path": "equipment/character/common/earring/100390936.equ",
+      "name": "深潜迷航耳环",
+      "family": "深潜迷航",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390937,
+      "path": "equipment/character/common/earring/100390937.equ",
+      "name": "神 : 深潜迷航耳环",
+      "family": "深潜迷航",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390938,
+      "path": "equipment/character/common/earring/100390938.equ",
+      "name": "海湾侠踪耳环",
+      "family": "海湾侠踪",
+      "kind": "earring",
+      "inherits_from": null
+    },
+    {
+      "id": 100390939,
+      "path": "equipment/character/common/earring/100390939.equ",
+      "name": "神 : 海湾侠踪耳环",
+      "family": "海湾侠踪",
+      "kind": "earring",
+      "inherits_from": null
+    }
+  ],
+  "status": "ready",
+  "decision": "2026-11-01 user confirmed exactly six options for these five native custom epic families."
+}

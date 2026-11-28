@@ -1,0 +1,546 @@
+{
+ "schema_version": 1,
+ "authority": "Current dfo-lan server feature-to-code map accumulated across all official capture sessions; paths are repository-relative and describe current owners, not planned files. Updated 2026-09-21 with the long-flow batch: the four gap features now have real owners, and transport.server-frame-codec records the recovered outbound compression flag. Updated 20260922 with character.skill-learning: multi-cell [purchase cost] per-rank tables now supported (rank1=cell1, later=last fitting cell), and the NOTI19 builder reproduces the official entry shape (tree trailing field-4 zero + field-5 x{0,1,2} + field-6 x5 blocks); entry burst leads with the worn list. Updated 20260926 current capture: bulk CMD22 receipt, per-equipment CMD26 rewards, atomic character/account material receipt and committed action keys. Updated 20260927: repeatable CMD160 stack use and current-client CMD120 empty blacklist query. Final 20260927 source build also validates repeated CMD160 under the storage lock and the proven simple-equipment selection-box subset against the current PVF-matched catalog.",
+ "features": [
+  {
+   "feature_id": "quest.lifecycle",
+   "behaviors": [
+    "接受任务",
+    "推进任务",
+    "完成任务"
+   ],
+   "c2s_commands": [
+    31,
+    33,
+    34
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/quest_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/quests.go",
+    "internal/game/protocol/quest_finish.go",
+    "internal/game/protocol/quest_triggers.go"
+   ],
+   "state_owner": [
+    "internal/quest/service.go",
+    "internal/quest/progress.go",
+    "internal/quest/finish.go"
+   ],
+   "persistence": [
+    "internal/storage/quest.go",
+    "internal/storage/quest_objective.go",
+    "internal/storage/quest_reward.go"
+   ],
+   "config": [
+    "configs/quests.generated.json"
+   ],
+   "tests": [
+    "internal/quest/progress_test.go",
+    "internal/game/protocol/quest_finish_test.go"
+   ]
+  },
+  {
+   "feature_id": "dungeon.lifecycle",
+   "behaviors": [
+    "进入剧情地下城",
+    "进入普通地下城",
+    "房间推进",
+    "Boss死亡",
+    "返回城镇"
+   ],
+   "c2s_commands": [
+    15,
+    16,
+    37,
+    39,
+    42,
+    45,
+    46,
+    117,
+    132
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/dungeon_flow.go",
+    "cmd/wireprobe/settlement_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/dungeon.go",
+    "internal/game/protocol/boss_check.go",
+    "internal/game/protocol/settlement.go"
+   ],
+   "state_owner": [
+    "internal/dungeon/session.go",
+    "internal/dungeon/completion.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": [
+    "configs/dungeons.generated.json"
+   ],
+   "tests": [
+    "internal/dungeon/session_test.go",
+    "internal/dungeon/completion_test.go",
+    "cmd/wireprobe/dungeon_flow_test.go",
+    "internal/game/protocol/dungeon_test.go"
+   ]
+  },
+  {
+   "feature_id": "loot.pickup",
+   "behaviors": [
+    "Boss掉落装备",
+    "拾取装备"
+   ],
+   "c2s_commands": [
+    43
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/loot_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/drop_items.go"
+   ],
+   "state_owner": [
+    "internal/loot/dungeon_rules.go",
+    "internal/inventory/bag.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": null,
+   "tests": [
+    "internal/loot/dungeon_rules_test.go",
+    "internal/game/protocol/drop_items_test.go"
+   ]
+  },
+  {
+   "feature_id": "inventory.sell",
+   "behaviors": [
+    "出售装备"
+   ],
+   "c2s_commands": [
+    22
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/shop_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/shop.go"
+   ],
+   "state_owner": [
+    "internal/inventory/shop.go",
+    "internal/loot/shop.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": null,
+   "tests": [
+    "internal/inventory/shop_test.go",
+    "internal/game/protocol/shop_test.go",
+    "cmd/wireprobe/sell_flow_test.go",
+    "internal/loot/shop_key_test.go"
+   ]
+  },
+  {
+   "feature_id": "inventory.disjoint",
+   "behaviors": [
+    "分解装备"
+   ],
+   "c2s_commands": [
+    26
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/disjoint_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/disjoint.go"
+   ],
+   "state_owner": [
+    "internal/inventory/disjoint.go",
+    "internal/loot/disjoint.go",
+    "internal/inventory/disjoint_calculator.go",
+    "internal/inventory/account_materials.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go",
+    "internal/storage/account_material_event.go"
+   ],
+   "config": null,
+   "tests": [
+    "internal/inventory/disjoint_test.go",
+    "internal/game/protocol/disjoint_test.go",
+    "internal/storage/account_material_event_test.go",
+    "internal/inventory/account_materials_test.go"
+   ]
+  },
+  {
+   "feature_id": "equipment.magic-unseal",
+   "behaviors": [
+    "解除装备魔法封印"
+   ],
+   "c2s_commands": [
+    393
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/main.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/unseal.go"
+   ],
+   "state_owner": [
+    "internal/inventory/unseal.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": null,
+   "tests": [
+    "internal/game/protocol/unseal_test.go",
+    "internal/inventory/unseal_test.go"
+   ]
+  },
+  {
+   "feature_id": "dungeon.card-settlement",
+   "behaviors": [
+    "通关翻牌",
+    "跳过剩余翻牌",
+    "重新挑战",
+    "退出结算"
+   ],
+   "c2s_commands": [
+    69,
+    70,
+    71,
+    72,
+    1426
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/card_flow.go",
+    "cmd/wireprobe/settlement_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/cards.go",
+    "internal/game/protocol/card_skip.go",
+    "internal/game/protocol/rechallenge.go",
+    "internal/game/protocol/settlement.go"
+   ],
+   "state_owner": [
+    "internal/dungeon/completion.go",
+    "internal/dungeon/settlement.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": null,
+   "tests": [
+    "cmd/wireprobe/card_flow_test.go",
+    "internal/game/protocol/card_skip_test.go",
+    "internal/game/protocol/rechallenge_test.go",
+    "internal/dungeon/settlement_test.go",
+    "cmd/wireprobe/longflow_integration_test.go"
+   ]
+  },
+  {
+   "feature_id": "return-system.progress",
+   "behaviors": [
+    "打开回归系统",
+    "推进回归任务",
+    "领取回归奖励"
+   ],
+   "c2s_commands": [
+    1759
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/main.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/return_system.go"
+   ],
+   "state_owner": [
+    "internal/returnsys/service.go",
+    "internal/returnsys/state.go"
+   ],
+   "persistence": [
+    "internal/storage/return_system.go"
+   ],
+   "config": [
+    "internal/returnsys/config.go"
+   ],
+   "tests": [
+    "internal/game/protocol/return_system_test.go",
+    "internal/game/protocol/return_system_capture_test.go",
+    "internal/returnsys/returnsys_test.go",
+    "internal/storage/return_system_test.go"
+   ]
+  },
+  {
+   "feature_id": "achievement.progress",
+   "behaviors": [
+    "推进成就",
+    "同步成就状态"
+   ],
+   "c2s_commands": [
+    409
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/main.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/achievement.go"
+   ],
+   "state_owner": [
+    "internal/achievement/service.go",
+    "internal/achievement/state.go"
+   ],
+   "persistence": [
+    "internal/storage/achievement.go"
+   ],
+   "config": [
+    "internal/achievement/rules.go"
+   ],
+   "tests": [
+    "internal/game/protocol/achievement_test.go",
+    "internal/achievement/service_test.go"
+   ]
+  },
+  {
+   "feature_id": "transport.server-frame-codec",
+   "behaviors": [
+    "服务端出站帧压缩位",
+    "大体积通知 zlib 传输"
+   ],
+   "c2s_commands": [],
+   "router": "cmd/wireprobe/entry_flow.go",
+   "handlers": [
+    "cmd/wireprobe/entry_flow.go"
+   ],
+   "protocol": [
+    "internal/game/wire/server_compress.go"
+   ],
+   "state_owner": [],
+   "persistence": [],
+   "config": [],
+   "tests": [
+    "internal/game/wire/server_compress_test.go"
+   ]
+  },
+  {
+   "feature_id": "character.skill-learning",
+   "behaviors": [
+    "学习/升级技能（BUY_SKILL）",
+    "入场下发技能树（NOTI19）",
+    "技能购买失败回复"
+   ],
+   "c2s_commands": [
+    29
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/skill_flow.go",
+    "cmd/wireprobe/entry_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/skills.go",
+    "internal/game/protocol/skill_mutation.go"
+   ],
+   "state_owner": [
+    "internal/character/learning.go",
+    "internal/character/learning_catalog.go",
+    "internal/character/automatic_skills.go",
+    "internal/character/detail.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": [
+    "configs/skills.release.json",
+    "configs/characters.generated.json"
+   ],
+   "tests": [
+    "internal/game/protocol/skills_official_test.go",
+    "internal/game/protocol/skills_test.go",
+    "internal/character/skills_test.go",
+    "internal/character/skill_pipeline_test.go"
+   ]
+  },
+  {
+   "feature_id": "profile-skins.entry",
+   "behaviors": [
+    "Restore persisted category-0 profile decoration on character entry"
+   ],
+   "c2s_commands": [
+    4
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/entry_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/profile_skin.go"
+   ],
+   "state_owner": [
+    "internal/profileskin/state.go"
+   ],
+   "persistence": [
+    "internal/storage/profile_skin.go"
+   ],
+   "config": [],
+   "tests": [
+    "internal/game/protocol/profile_skin_test.go",
+    "internal/storage/profile_skin_test.go",
+    "cmd/wireprobe/profile_skin_test.go"
+   ]
+  },
+  {
+   "feature_id": "character.create-entry",
+   "behaviors": [
+    "Create Odyssey or ordinary character and re-enter an owned role"
+   ],
+   "c2s_commands": [
+    5,
+    4,
+    7,
+    8
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/entry_flow.go",
+    "internal/character/service.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/characters.go",
+    "internal/game/protocol/select_character.go"
+   ],
+   "state_owner": [
+    "internal/character/service.go",
+    "internal/character/appearance.go"
+   ],
+   "persistence": [
+    "internal/storage/store.go",
+    "internal/storage/birth.go"
+   ],
+   "config": [
+    "configs/characters.generated.json"
+   ],
+   "tests": [
+    "internal/character/create_options_test.go",
+    "internal/character/entry_appearance_test.go"
+   ]
+  },
+  {
+   "feature_id": "inventory.item-move",
+   "behaviors": [
+    "Move equipment and stackable items across bag, worn, and vault containers"
+   ],
+   "c2s_commands": [
+    19
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/equipment_flow.go",
+    "cmd/wireprobe/vault_flow.go",
+    "cmd/wireprobe/account_vault_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/item_move.go"
+   ],
+   "state_owner": [
+    "internal/inventory/wear.go",
+    "internal/inventory/vault_transfer.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go",
+    "internal/storage/vault_transfer.go"
+   ],
+   "config": [
+    "configs/equipment-full.index.json"
+   ],
+   "tests": [
+    "cmd/wireprobe/equipment_event_key_test.go",
+    "cmd/wireprobe/avatar_move_test.go",
+    "cmd/wireprobe/vault_flow_test.go"
+   ]
+  },
+  {
+   "feature_id": "equipment.library-transform",
+   "behaviors": [
+    "Transform equipment from the equipment-library UI"
+   ],
+   "c2s_commands": [],
+   "router": null,
+   "handlers": null,
+   "protocol": null,
+   "state_owner": null,
+   "persistence": null,
+   "config": null,
+   "tests": null
+  },
+  {
+   "feature_id": "inventory.booster-repeat",
+   "behaviors": [
+    "Use multiple boxes or contract items from one stack"
+   ],
+   "c2s_commands": [
+    160
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/booster_flow.go",
+    "cmd/wireprobe/world_flow.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/booster.go"
+   ],
+   "state_owner": [
+    "internal/inventory/bag.go",
+    "cmd/wireprobe/booster_flow.go",
+    "internal/catalog/selection_boxes.go"
+   ],
+   "persistence": [
+    "internal/storage/character_event.go"
+   ],
+   "config": [
+    "configs/booster-catalog.json",
+    "configs/items.index.json",
+    "configs/selection-boxes-candidate.json"
+   ],
+   "tests": [
+    "cmd/wireprobe/booster_flow_test.go",
+    "cmd/wireprobe/selection_box_test.go"
+   ]
+  },
+  {
+   "feature_id": "social.blacklist-query",
+   "behaviors": [
+    "Answer the account blacklist query with the actual empty local list"
+   ],
+   "c2s_commands": [
+    120
+   ],
+   "router": "cmd/wireprobe/main.go",
+   "handlers": [
+    "cmd/wireprobe/main.go"
+   ],
+   "protocol": [
+    "internal/game/protocol/blacklist.go"
+   ],
+   "state_owner": null,
+   "persistence": null,
+   "config": null,
+   "tests": [
+    "internal/game/protocol/blacklist_test.go"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "ordinary-level-awakening-v1",
+  "stages": [
+    {
+      "stage": 1,
+      "minimum_level": 30
+    },
+    {
+      "stage": 2,
+      "minimum_level": 60
+    },
+    {
+      "stage": 3,
+      "minimum_level": 90
+    }
+  ]
+}

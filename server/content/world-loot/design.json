@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "level_cap": 100,
+  "rarity_curve_start": 20,
+  "rarity_curve_shift": 20,
+  "rarity_order": [2,3,6,4,8,7],
+  "initial_weights": [8000,1500,500,0,0,0],
+  "final_weights": [3000,3000,2500,500,200,100],
+  "unlock_levels": {"4":15,"8":60,"7":80},
+  "equipment_chance": [400,2000,2000,10000],
+  "common_equipment_percent": [0,0,0,0],
+  "common_weights": [40,60],
+  "difficulty_rarities": [[3,6],[2,3,6],[2,3,6,4,8,7],[2,3,6,4,8,7],[2,3,6,4,8,7]],
+  "difficulty_rolls": [1,1,1,2,4],
+  "monster_high_quality_bps": [0,0,0,0,500,0,0,20,50],
+  "affinity_bonus": {"continent":1,"region":3,"dungeon":3},
+  "continent_rules": [
+    ["seon|whitecloud|solidaris|theborderline|dusky|duskylsland|asrahan|forestofawakening|templeofdeath|azuremain|moonlake|venus|forgedgod|artificialgod|inaedusk|delezie_of|grandconstellation|castleoftheapostate|labyrinthofparadox", "神界"],
+    ["antberr|lufthafen|aradcartel|powerstation|anton|gent|meister|nobles|eternalflame|ispins|machinerevolution|bakal", "天界"],
+    ["castleofdead|castleofthedead|luke|metrocenter|harlem|theevildom|ashy_graveyard|prey|dimensioncloister|legend", "魔界"]
+  ],
+  "region_names": {"solidaris":"索利达里斯","forestofawakening":"苏醒之森","forestofawakening_scenario":"苏醒之森","castleoftheapostate_scenario":"叛教者城堡","duskylsland_scenario":"幽暗岛"},
+  "story_region_rules": [
+    ["/act5/|雪山|雪域", "charnak"],
+    ["grandflores|/act13/|精灵之森", "granfloris"],
+    ["/act15/|lawlessdistrict|无法地带", "antberr"],
+    ["anton_quest|the_way_to_strongleg|dimensionalstorm/dungeon/anton", "antonnormal"],
+    ["irisconsciousness|艾丽丝的觉悟|yellowdragon|bluedragon", "timegate"],
+    ["firstawakening|northmaier|列瑟芬", "northmyre"],
+    ["theevildomgathering|devildom_war", "harlem"],
+    ["oculus|siroco_quest", "abyssalskytower"],
+    ["mtrangeofexile|thenight_of_revelation", "chantri"],
+    ["ozma_raid|blackchurch", "loschest"],
+    ["prey_scenario|dungeon/prey/", "ashy_graveyard"],
+    ["sanctusbellum", "sanctuaryoutermostpart"],
+    ["dimensionalstorm/dungeon/guidanceofwisdom|dimensionalstorm/dungeon/screamingcavern", "airship_public"],
+    ["destroyedcastleofdead|dimensionalstorm/dungeon/castleofdead", "destroyedcastleofthedead_scenario"],
+    ["dimensionalstorm/dungeon/behimoth", "behemoth"],
+    ["eternalflamelab", "eternalflamelab_scenario"],
+    ["bakal_scenario", "machinerevolution_scenario"],
+    ["seon_scenario/westpiecelighthouse", "seon_whiteocean_westpiecelighthouse"],
+    ["duskyisland_scenario", "duskylsland_scenario"],
+    ["artificialgodraid_scenario", "forgedgod_nabel_scenario"],
+    ["apocalypse_scenario", "grandconstellationturtlelibrary_scenario"],
+    ["skywar_renewal", "old_palace_of_gent"]
+  ],
+  "themes": {
+    "flame":"火|炎|焰|灼|熔|烈阳|红莲|赤龙",
+    "frost":"冰|霜|雪|寒|冻|水|海|潮|波涛|雾水",
+    "light":"光|圣|雷|电|天启|裁决|星辰|黎明|太阳",
+    "shadow":"暗|影|夜|血|诅咒|死亡|死神|冥|幽|深渊|奈落",
+    "nature":"风|森|木|树|精灵|生命|大地|藤|花|绿|自然",
+    "machine":"机|械|弹|枪|炮|齿轮|引擎|钢|铁|合金|脉冲|电磁",
+    "arcane":"魔|秘|法|元素|时空|时间|次元|空间|智慧|贤者|混沌"
+  },
+  "continents": {
+    "阿拉德": ["weapon","coat","pants","shoulder","waist","shoes"],
+    "天界": ["weapon","support","earring"],
+    "魔界": ["amulet","wrist","ring","magic stone"],
+    "神界": ["support","magic stone","earring"]
+  },
+  "region_rules": [
+    ["lorien|granfloris|abnoba|elven|forest", "阿拉德", "nature", ["coat","pants","shoes"]],
+    ["skycastle|abyssalskytower", "阿拉德", "light", ["weapon","shoulder","amulet"]],
+    ["behemoth|fallstothesky|lufthafen|ocean", "阿拉德", "frost", ["weapon","wrist","ring"]],
+    ["underfoot|noirpera|northmyre|meltdown|black_purgatory|loschest|chantri|grave|dark", "阿拉德", "shadow", ["coat","amulet","magic stone"]],
+    ["charnak|icewall|snow|ice", "阿拉德", "frost", ["coat","waist","shoes"]],
+    ["antberr|powerstation|gent|empyrean|cartel|nobles|eburg|geent|mechanic", "天界", "machine", ["weapon","support","earring"]],
+    ["castleofthedead|luke|metrocenter|harlem|legend|night_skyscraper|pandemonium|stadium|theevildomwar", "魔界", "arcane", ["amulet","ring","magic stone"]],
+    ["seon|whitemist|storm|dusky|mist|asrahan|haeeol|moon|chonghae|senkyou|silent|wanderer", "神界", "nature", ["support","magic stone","earring"]],
+    ["timegate|dimension|mirror|ancient", "阿拉德", "arcane", ["weapon","ring","support"]]
+  ],
+  "dungeon_focus_rules": [
+    ["火|炎|熔|炉|赤|flame|fire|lava|magma|furnace", "flame", "weapon"],
+    ["冰|霜|雪|寒|冻|ice|frost|snow|水|海|潮|ocean|sea", "frost", "ring"],
+    ["雷|电|光|圣|light|thunder|electric|城主|龙人", "light", "shoulder"],
+    ["暗|夜|影|血|墓|诅咒|瘟疫|dark|shadow|grave|blood", "shadow", "amulet"],
+    ["森|树|精灵|丛林|forest|wood|tree|elf", "nature", "coat"],
+    ["机|械|炮|列车|工厂|机械|machine|cartel|train|factory", "machine", "support"],
+    ["魔|秘|时空|次元|mage|magic|dimension|time", "arcane", "magic stone"]
+  ]
+}

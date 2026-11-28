@@ -1,0 +1,17 @@
+{
+  "policy": "All wearable appearances share native rare-avatar grade 3 / rarity 2; eight normal slots use native rare set 3. Skin, weapon avatars, and auras are permanent pure appearances with four zero-socket purchase rows.",
+  "curated_exclusions": {
+    "transparent_appearance_equivalents": [112550263,112560251,112570251,112520256,112500263,112510261,112530263,112540275],
+    "transparent_reason": "Keep original all-job definitions. Existing job-specific rare Clone avatars provide the same transparent appearance with correct per-job coat choices; do not duplicate these looks into 120 more products.",
+    "filming_accessories": [101512024],
+    "filming_reason": "Cinematics-filming Bottoms is excluded by wardrobe curation. No claim of a proven native hard-coded system stub."
+  },
+  "default_appearance_policy": "Read character/characterinfo.etc default equipment index and character/characteretc/*.etc defaultEquipment consumers, including key value index; retain those definitions unchanged.",
+  "rare_grade": 3,
+  "rare_rarity": 2,
+  "normal_set": 3,
+  "direct_price": 500,
+  "special_purchase_rows": 4,
+  "special_purchase_day": 0,
+  "special_purchase_sockets": 0
+}

@@ -1,0 +1,1272 @@
+{
+  "schema": 1,
+  "category": "weapons",
+  "status": "draft",
+  "scope": "六根原80/85级枪械专精；仅原数字与同原技能同效果错槽/错身份修复。无低阶翻新、私有APD或注册/头文件生成。",
+  "roots": [
+    {
+      "root_id": 104020553,
+      "root_path": "equipment/character/gunner/weapon/musket/104020553.equ",
+      "name": "炎龙之天罚",
+      "verdict": "revise",
+      "identity": "炎龙天罚：狙击火属白与固定灼伤",
+      "current_payload": {
+        "source_path": "equipment/character/gunner/weapon/musket/104020553.equ",
+        "original_level": 80,
+        "native_skill_blocks": [
+          "[skill levelup]\n\t[gunner]\n\t402\t3\n\t[at gunner]\n\t268\t3\n[/skill levelup]",
+          "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t0\n\t0\n\t10000\n[/then]",
+          "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t1\n\t0\n\t3000\n[/then]",
+          "[if]\n[attack success]\n\t1\n[my attack state]\n\t`attack`\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t2\n[/then]"
+        ],
+        "current_skill_evidence": [
+          {
+            "path": "skill/gunner/returnedsniper.skl",
+            "job": "gunner",
+            "skill": 402,
+            "name": "狙击手增援",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum>%%\\n子弹数 : <quorum>发\\n所受伤害减少率 : <quorum>%%\\n最长狙击等待时间 : <quorum>秒\\n技能施放时无敌时间 : <decimal1>秒`\n\tdamage\n\t0\t1.0\n\tstatic\n\t0\t1.0\n\tstatic\n\t18\t0.1\n\tstatic\n\t2\t0.001\n\tstatic\n\t30\t0.001\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp2\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum>%% x <quorum>\\n索敌范围 : <quorum>px`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t33\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "8\t600\t20000\t550\t330\t1400\t640\t1\t1\t250\t40\t15\t400\t15\t5\t250\t1\t1\t300\t1\t1\t100\t190\t0\t60\t30\t300\t0\t0\t0\t1500\t-75\t0\t500\t500\t270\t100",
+            "level_first_row": [
+              "1",
+              "4171"
+            ]
+          },
+          {
+            "path": "skill/gunner/lockonsupport.skl",
+            "job": "gunner",
+            "skill": 268,
+            "name": "镭射狙击",
+            "native_maximum": [
+              60
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%% X <quorum>\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒`\n\tlevel\n\t0\t1.0\n\tstatic\n\t0\t1.0\n\tlevel\n\t1\t0.1\n\tlevel\n\t3\t0.001\n[/tooltip data]\n[/option group]\n",
+            "static": "5\t100\t200\t50\t100\t50\t1500\t1\t-1\t0\t50\t100\t810",
+            "level_first_row": [
+              "4",
+              "2256",
+              "1000",
+              "46",
+              "1000"
+            ]
+          },
+          {
+            "path": "skill/atgunner/lockonsupport.skl",
+            "job": "atgunner",
+            "skill": 268,
+            "name": "镭射狙击",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum> X <quorum>\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒\\n\\n[范围信息]\\n狙击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tlevel\n\t1\t0.1\n\tlevel\n\t3\t0.001\n\tstatic\n\t1\t1.0\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp1\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum> X <quorum>\\n\\n[范围信息]\\n狙击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t1\t1.0\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp2\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum> X <quorum>\\n狙击次数上限 : 5次`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "5\t100\t200\t50\t100\t50\t1500\t1\t-1\t0\t10\t180\t120\t50\t24\t720\t1000\t2\t2000\t0\t2000\t10000\t0\t10000\t500\t5\t100\t5",
+            "level_first_row": [
+              "4",
+              "2256",
+              "1000",
+              "46",
+              "1000"
+            ]
+          }
+        ],
+        "unmeasured_native_parameters": [],
+        "weapon_base_attack_excluded": true,
+        "random_slots_excluded": true
+      },
+      "evidence": [
+        {
+          "path": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+          "root_id": 104020553,
+          "original_level": 80,
+          "band": "ge80",
+          "sources": [
+            {
+              "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+              "entry": "rows.ID=104020553",
+              "field": "Fields.[minimum level][0].value",
+              "level": 80,
+              "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+              "name_reference": "<3::name_104020553>"
+            },
+            {
+              "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\musket\\104020553.equ",
+              "entry": "equipment/character/gunner/weapon/musket/104020553.equ",
+              "field": "[minimum level]",
+              "level": 80,
+              "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/musket/104020553.equ",
+          "finding": "直接读取现役script/EQU，装备原生基础三攻、四随机与元数据不改。"
+        },
+        {
+          "path": "补丁合集/tooltip90/talent_curve_data.h",
+          "finding": "原多级技能的装备加级保现代成长，不扩原生固定1级。"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/native/装备异常施加参数.md",
+          "finding": "炎龙EQU burn第一个变量是整段固定输入，等级与duration分列；未改成level=-1或武器百分比。"
+        }
+      ],
+      "reason": "原80级，限制为数值与同原狙击效果错身份修复。男装备明确gunner402+3，当前为狙击手增援；旧268仍留档但原growtype全0。只将男两处狙击条件268改402，不新增一份效果；女268镭射狙击不动。灼伤等级86→100，固定总输入4000/4秒、50%概率、男尾0/0/10000与女尾1/0/3000全部维持，不迁level=-1、百分武器伤害或新触发。",
+      "set_relation": {
+        "accounting": "仅武器本体；随机四条/基础三攻与套装分别处理。"
+      },
+      "budget_reason": {
+        "center_percent": 50,
+        "physical_general_percent": 26.9,
+        "magical_general_percent": 36.3,
+        "physical_sniper_with_element_white_percent": 49.742,
+        "magical_sniper_with_element_white_percent": 60.834,
+        "decision": "男女条件互斥；普通攻击2%与狙击9%不拼成11%常驻，属白按本地约两倍表面数值计价。+3技能仍按当前现代曲线；灼伤固定输入独立，不按每跳再叠4000。已有充分狙击特色，不额外抬普通面板。"
+      },
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "after": "[if]\n[skill]\n\t`gunner`\n\t402\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "note": "同一原狙击职业身份及原固定灼伤等级数字"
+        },
+        {
+          "op": "replace",
+          "before": "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t0\n\t0\n\t10000\n[/then]",
+          "after": "[if]\n[skill]\n\t`gunner`\n\t402\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t100\n\t4000\n\t0\n\t0\n\t10000\n[/then]",
+          "note": "同一原狙击职业身份及原固定灼伤等级数字"
+        },
+        {
+          "op": "replace",
+          "before": "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t1\n\t0\n\t3000\n[/then]",
+          "after": "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t100\n\t4000\n\t1\n\t0\n\t3000\n[/then]",
+          "note": "同一原狙击职业身份及原固定灼伤等级数字"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`普通攻击时， 附加2%%的火属性伤害。\\n[镭射狙击]攻击时， 可附加9%%的火属性伤害， 并有50%%的几率使被击敌人进入灼伤状态。`",
+          "after": "[basic explain]\n\t`普通攻击时，附加2%%火属性伤害。\\n[狙击手增援]、[镭射狙击]等级 +3；命中时附加9%%火属性伤害，并有50%%几率使敌人灼伤4秒。\\n灼伤等级100，基础伤害总量4000。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`普通攻击时， 附加2%%的火属性伤害。\\n[镭射狙击]攻击时， 可附加9%%的火属性伤害， 并有50%%的几率使被击敌人进入灼伤状态； 灼伤状态下的敌人， 每0.5秒会受到500点攻击力的伤害， 但其周围的敌人不会受到伤害。 (若敌人高于Lv86， 则减少进入异常状态的几率； 反之， 则增加几率)`",
+          "after": "[detail explain]\n\t`普通攻击时，附加2%%火属性伤害。\\n[狙击手增援]、[镭射狙击]等级 +3；命中时附加9%%火属性伤害，并有50%%几率使敌人灼伤4秒。\\n灼伤等级100，基础伤害总量4000。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        }
+      ],
+      "final_description": "普通攻击时，附加2%%火属性伤害。\\n[狙击手增援]、[镭射狙击]等级 +3；命中时附加9%%火属性伤害，并有50%%几率使敌人灼伤4秒。\\n灼伤等级100，基础伤害总量4000。",
+      "scope_review": {
+        "mode": "consumer-repair",
+        "basis": "原80级，限制为数值与同原狙击效果错身份修复。男装备明确gunner402+3，当前为狙击手增援；旧268仍留档但原growtype全0。只将男两处狙击条件268改402，不新增一份效果；女268镭射狙击不动。灼伤等级86→100，固定总输入4000/4秒、50%概率、男尾0/0/10000与女尾1/0/3000全部维持，不迁level=-1、百分武器伤害或新触发。",
+        "preserves_original_mechanism": true,
+        "original_feature_evidence": [
+          {
+            "path": "equipment/character/gunner/weapon/musket/104020553.equ",
+            "detail": "原明确技能说明、职业技能加级与相同伤害/范围载荷"
+          },
+          {
+            "path": "current_skill_evidence",
+            "detail": "原80级，限制为数值与同原狙击效果错身份修复。男装备明确gunner402+3，当前为狙击手增援；旧268仍留档但原growtype全0。只将男两处狙击条件268改402，不新增一份效果；女268镭射狙击不动。灼伤等级86→100，固定总输入4000/4秒、50%概率、男尾0/0/10000与女尾1/0/3000全部维持，不迁level=-1、百分武器伤害或新触发。"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 104030037,
+      "root_path": "equipment/character/gunner/weapon/musket/104030037.equ",
+      "name": "炎龙之天罚",
+      "verdict": "revise",
+      "identity": "炎龙天罚：狙击火属白与固定灼伤",
+      "current_payload": {
+        "source_path": "equipment/character/gunner/weapon/musket/104030037.equ",
+        "original_level": 80,
+        "native_skill_blocks": [
+          "[skill levelup]\n\t[gunner]\n\t402\t3\n\t[at gunner]\n\t268\t3\n[/skill levelup]",
+          "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t0\n\t0\n\t10000\n[/then]",
+          "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t1\n\t0\n\t3000\n[/then]",
+          "[if]\n[attack success]\n\t1\n[my attack state]\n\t`attack`\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t2\n[/then]"
+        ],
+        "current_skill_evidence": [
+          {
+            "path": "skill/gunner/returnedsniper.skl",
+            "job": "gunner",
+            "skill": 402,
+            "name": "狙击手增援",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum>%%\\n子弹数 : <quorum>发\\n所受伤害减少率 : <quorum>%%\\n最长狙击等待时间 : <quorum>秒\\n技能施放时无敌时间 : <decimal1>秒`\n\tdamage\n\t0\t1.0\n\tstatic\n\t0\t1.0\n\tstatic\n\t18\t0.1\n\tstatic\n\t2\t0.001\n\tstatic\n\t30\t0.001\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp2\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum>%% x <quorum>\\n索敌范围 : <quorum>px`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t33\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "8\t600\t20000\t550\t330\t1400\t640\t1\t1\t250\t40\t15\t400\t15\t5\t250\t1\t1\t300\t1\t1\t100\t190\t0\t60\t30\t300\t0\t0\t0\t1500\t-75\t0\t500\t500\t270\t100",
+            "level_first_row": [
+              "1",
+              "4171"
+            ]
+          },
+          {
+            "path": "skill/gunner/lockonsupport.skl",
+            "job": "gunner",
+            "skill": 268,
+            "name": "镭射狙击",
+            "native_maximum": [
+              60
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%% X <quorum>\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒`\n\tlevel\n\t0\t1.0\n\tstatic\n\t0\t1.0\n\tlevel\n\t1\t0.1\n\tlevel\n\t3\t0.001\n[/tooltip data]\n[/option group]\n",
+            "static": "5\t100\t200\t50\t100\t50\t1500\t1\t-1\t0\t50\t100\t810",
+            "level_first_row": [
+              "4",
+              "2256",
+              "1000",
+              "46",
+              "1000"
+            ]
+          },
+          {
+            "path": "skill/atgunner/lockonsupport.skl",
+            "job": "atgunner",
+            "skill": 268,
+            "name": "镭射狙击",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum> X <quorum>\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒\\n\\n[范围信息]\\n狙击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tlevel\n\t1\t0.1\n\tlevel\n\t3\t0.001\n\tstatic\n\t1\t1.0\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp1\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum> X <quorum>\\n\\n[范围信息]\\n狙击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t1\t1.0\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp2\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum> X <quorum>\\n狙击次数上限 : 5次`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "5\t100\t200\t50\t100\t50\t1500\t1\t-1\t0\t10\t180\t120\t50\t24\t720\t1000\t2\t2000\t0\t2000\t10000\t0\t10000\t500\t5\t100\t5",
+            "level_first_row": [
+              "4",
+              "2256",
+              "1000",
+              "46",
+              "1000"
+            ]
+          }
+        ],
+        "unmeasured_native_parameters": [],
+        "weapon_base_attack_excluded": true,
+        "random_slots_excluded": true
+      },
+      "evidence": [
+        {
+          "path": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+          "root_id": 104030037,
+          "original_level": 80,
+          "band": "ge80",
+          "sources": [
+            {
+              "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+              "entry": "rows.ID=104030037",
+              "field": "Fields.[minimum level][0].value",
+              "level": 80,
+              "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+              "name_reference": "<3::name_104030037>"
+            },
+            {
+              "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\musket\\104030037.equ",
+              "entry": "equipment/character/gunner/weapon/musket/104030037.equ",
+              "field": "[minimum level]",
+              "level": 80,
+              "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/musket/104030037.equ",
+          "finding": "直接读取现役script/EQU，装备原生基础三攻、四随机与元数据不改。"
+        },
+        {
+          "path": "补丁合集/tooltip90/talent_curve_data.h",
+          "finding": "原多级技能的装备加级保现代成长，不扩原生固定1级。"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/native/装备异常施加参数.md",
+          "finding": "炎龙EQU burn第一个变量是整段固定输入，等级与duration分列；未改成level=-1或武器百分比。"
+        }
+      ],
+      "reason": "原80级，限制为数值与同原狙击效果错身份修复。男装备明确gunner402+3，当前为狙击手增援；旧268仍留档但原growtype全0。只将男两处狙击条件268改402，不新增一份效果；女268镭射狙击不动。灼伤等级86→100，固定总输入4000/4秒、50%概率、男尾0/0/10000与女尾1/0/3000全部维持，不迁level=-1、百分武器伤害或新触发。",
+      "set_relation": {
+        "accounting": "仅武器本体；随机四条/基础三攻与套装分别处理。"
+      },
+      "budget_reason": {
+        "center_percent": 50,
+        "physical_general_percent": 26.9,
+        "magical_general_percent": 36.3,
+        "physical_sniper_with_element_white_percent": 49.742,
+        "magical_sniper_with_element_white_percent": 60.834,
+        "decision": "男女条件互斥；普通攻击2%与狙击9%不拼成11%常驻，属白按本地约两倍表面数值计价。+3技能仍按当前现代曲线；灼伤固定输入独立，不按每跳再叠4000。已有充分狙击特色，不额外抬普通面板。"
+      },
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "after": "[if]\n[skill]\n\t`gunner`\n\t402\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`fire`\n\t`%`\n\t9\n[/then]",
+          "note": "同一原狙击职业身份及原固定灼伤等级数字"
+        },
+        {
+          "op": "replace",
+          "before": "[if]\n[skill]\n\t`gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t0\n\t0\n\t10000\n[/then]",
+          "after": "[if]\n[skill]\n\t`gunner`\n\t402\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t100\n\t4000\n\t0\n\t0\n\t10000\n[/then]",
+          "note": "同一原狙击职业身份及原固定灼伤等级数字"
+        },
+        {
+          "op": "replace",
+          "before": "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t86\n\t4000\n\t1\n\t0\n\t3000\n[/then]",
+          "after": "[if]\n[skill]\n\t`at gunner`\n\t268\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[probability]\n\t50\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t4000\n[active status]\n\t`burn`\n\t100\n\t4000\n\t1\n\t0\n\t3000\n[/then]",
+          "note": "同一原狙击职业身份及原固定灼伤等级数字"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`普通攻击时， 附加2%%的火属性伤害。\\n[镭射狙击]攻击时， 可附加9%%的火属性伤害， 并有50%%的几率使被击敌人进入灼伤状态。`",
+          "after": "[basic explain]\n\t`普通攻击时，附加2%%火属性伤害。\\n[狙击手增援]、[镭射狙击]等级 +3；命中时附加9%%火属性伤害，并有50%%几率使敌人灼伤4秒。\\n灼伤等级100，基础伤害总量4000。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`普通攻击时， 附加2%%的火属性伤害。\\n[镭射狙击]攻击时， 可附加9%%的火属性伤害， 并有50%%的几率使被击敌人进入灼伤状态； 灼伤状态下的敌人， 每0.5秒会受到500点攻击力的伤害， 但其周围的敌人不会受到伤害。 (若敌人高于Lv86， 则减少进入异常状态的几率； 反之， 则增加几率)`",
+          "after": "[detail explain]\n\t`普通攻击时，附加2%%火属性伤害。\\n[狙击手增援]、[镭射狙击]等级 +3；命中时附加9%%火属性伤害，并有50%%几率使敌人灼伤4秒。\\n灼伤等级100，基础伤害总量4000。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        }
+      ],
+      "final_description": "普通攻击时，附加2%%火属性伤害。\\n[狙击手增援]、[镭射狙击]等级 +3；命中时附加9%%火属性伤害，并有50%%几率使敌人灼伤4秒。\\n灼伤等级100，基础伤害总量4000。",
+      "scope_review": {
+        "mode": "consumer-repair",
+        "basis": "原80级，限制为数值与同原狙击效果错身份修复。男装备明确gunner402+3，当前为狙击手增援；旧268仍留档但原growtype全0。只将男两处狙击条件268改402，不新增一份效果；女268镭射狙击不动。灼伤等级86→100，固定总输入4000/4秒、50%概率、男尾0/0/10000与女尾1/0/3000全部维持，不迁level=-1、百分武器伤害或新触发。",
+        "preserves_original_mechanism": true,
+        "original_feature_evidence": [
+          {
+            "path": "equipment/character/gunner/weapon/musket/104030037.equ",
+            "detail": "原明确技能说明、职业技能加级与相同伤害/范围载荷"
+          },
+          {
+            "path": "current_skill_evidence",
+            "detail": "原80级，限制为数值与同原狙击效果错身份修复。男装备明确gunner402+3，当前为狙击手增援；旧268仍留档但原growtype全0。只将男两处狙击条件268改402，不新增一份效果；女268镭射狙击不动。灼伤等级86→100，固定总输入4000/4秒、50%概率、男尾0/0/10000与女尾1/0/3000全部维持，不迁level=-1、百分武器伤害或新触发。"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 104030143,
+      "root_path": "equipment/character/gunner/weapon/musket/104030143.equ",
+      "name": "神秘代号 608",
+      "verdict": "revise",
+      "identity": "神秘608：地雷与狙击的范围专精",
+      "current_payload": {
+        "source_path": "equipment/character/gunner/weapon/musket/104030143.equ",
+        "original_level": 85,
+        "native_skill_blocks": [
+          "[skill levelup]\n\t[gunner]\n\t267\t5\n\t[gunner]\n\t402\t2\n\t[at gunner]\n\t267\t5\n\t[at gunner]\n\t268\t2\n[/skill levelup]",
+          "[skill data up]\n\t[gunner]\n\t267\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n\t[gunner]\n\t267\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t267\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t267\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[static]\n\t5\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[static]\n\t6\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t268\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t268\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n[/skill data up]",
+          "[if]\n[time]\n\t2000\n\t1\n\t0\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t5000\n[unique increase damage]\n\t0\n\t`%`\n\t5\n[/then]",
+          "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t10.0\n[/then]"
+        ],
+        "current_skill_evidence": [
+          {
+            "path": "skill/gunner/m18claymore.skl",
+            "job": "gunner",
+            "skill": 267,
+            "name": "M18阔剑地雷",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`多段攻击次数 : <quorum>次\\n多段攻击力 : <quorum>%%\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒\\n阔剑地雷持续时间 : <decimal1>秒\\n\\n学习[赤诚之心]后\\n特殊地雷攻击次数 : 1次\\n特殊地雷攻击力 : <quorum>%%\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n[范围信息]\\n索敌和爆炸范围比率 : <quorum>%%`\n\tmultihit count\n\t0\t1.0\n\tdamage\n\t0\t1.0\n\tlevel\n\t2\t1.0\n\tlevel\n\t3\t0.001\n\tstatic\n\t7\t0.001\n\tdamage\n\t1\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tstatic\n\t15\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "210\t100\t100\t3\t1\t50\t1\t0\t150\t10\t80\t0\t400\t50\t200\t100",
+            "level_first_row": [
+              "5",
+              "536",
+              "32",
+              "100",
+              "2000",
+              "5421"
+            ]
+          },
+          {
+            "path": "skill/atgunner/m18claymore.skl",
+            "job": "atgunner",
+            "skill": 267,
+            "name": "M18阔剑地雷",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`多段攻击次数 : <quorum>次\\n多段攻击力 : <quorum>\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒\\n阔剑地雷持续时间 : <decimal1>秒\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n[范围信息]\\n索敌及爆炸范围比率 : <quorum>%%`\n\tmultihit count\n\t0\t1.0\n\tdamage\n\t0\t1.0\n\tlevel\n\t2\t1.0\n\tlevel\n\t3\t0.001\n\tstatic\n\t7\t0.001\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tstatic\n\t15\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "210\t100\t100\t3\t1\t50\t1\t0\t150\t10\t80\t0\t0\t0\t0\t100",
+            "level_first_row": [
+              "4",
+              "536",
+              "32",
+              "100",
+              "2000"
+            ]
+          },
+          {
+            "path": "skill/gunner/returnedsniper.skl",
+            "job": "gunner",
+            "skill": 402,
+            "name": "狙击手增援",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum>%%\\n子弹数 : <quorum>发\\n所受伤害减少率 : <quorum>%%\\n最长狙击等待时间 : <quorum>秒\\n技能施放时无敌时间 : <decimal1>秒`\n\tdamage\n\t0\t1.0\n\tstatic\n\t0\t1.0\n\tstatic\n\t18\t0.1\n\tstatic\n\t2\t0.001\n\tstatic\n\t30\t0.001\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp2\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum>%% x <quorum>\\n索敌范围 : <quorum>px`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t33\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "8\t600\t20000\t550\t330\t1400\t640\t1\t1\t250\t40\t15\t400\t15\t5\t250\t1\t1\t300\t1\t1\t100\t190\t0\t60\t30\t300\t0\t0\t0\t1500\t-75\t0\t500\t500\t270\t100",
+            "level_first_row": [
+              "1",
+              "4171"
+            ]
+          },
+          {
+            "path": "skill/atgunner/lockonsupport.skl",
+            "job": "atgunner",
+            "skill": 268,
+            "name": "镭射狙击",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              60,
+              0
+            ],
+            "current_maximum": 14,
+            "learnable_cap": 7,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum> X <quorum>\\n眩晕几率 : <decimal2>%%\\n眩晕持续时间 : <decimal2>秒\\n\\n[范围信息]\\n狙击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tlevel\n\t1\t0.1\n\tlevel\n\t3\t0.001\n\tstatic\n\t1\t1.0\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp1\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum> X <quorum>\\n\\n[范围信息]\\n狙击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t1\t1.0\n[/tooltip data]\n[/option group]\n[option group]\n[type]\n\tvp2\n[tooltip data]\n\t1\t99\n\t`狙击攻击力 : <quorum> X <quorum>\\n狙击次数上限 : 5次`\n\tdamage\n\t0\t1.0\n\tmultihit count\n\t0\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "5\t100\t200\t50\t100\t50\t1500\t1\t-1\t0\t10\t180\t120\t50\t24\t720\t1000\t2\t2000\t0\t2000\t10000\t0\t10000\t500\t5\t100\t5",
+            "level_first_row": [
+              "4",
+              "2256",
+              "1000",
+              "46",
+              "1000"
+            ]
+          }
+        ],
+        "unmeasured_native_parameters": [
+          {
+            "job": "gunner",
+            "skill": 402,
+            "fields": [
+              "static5",
+              "static6"
+            ],
+            "decision": "原有特殊瞄准范围参数原样保留；当前默认tooltip未映射，未冒称VP2的static33全形态通用，不计独立DPS。"
+          }
+        ],
+        "weapon_base_attack_excluded": true,
+        "random_slots_excluded": true
+      },
+      "evidence": [
+        {
+          "path": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+          "root_id": 104030143,
+          "original_level": 85,
+          "band": "ge80",
+          "sources": [
+            {
+              "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+              "entry": "rows.ID=104030143",
+              "field": "Fields.[minimum level][0].value",
+              "level": 85,
+              "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+              "name_reference": "<3::name_104030143>"
+            },
+            {
+              "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\musket\\104030143.equ",
+              "entry": "equipment/character/gunner/weapon/musket/104030143.equ",
+              "field": "[minimum level]",
+              "level": 85,
+              "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/musket/104030143.equ",
+          "finding": "直接读取现役script/EQU，装备原生基础三攻、四随机与元数据不改。"
+        },
+        {
+          "path": "补丁合集/tooltip90/talent_curve_data.h",
+          "finding": "原多级技能的装备加级保现代成长，不扩原生固定1级。"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/native/装备异常施加参数.md",
+          "finding": "炎龙EQU burn第一个变量是整段固定输入，等级与duration分列；未改成level=-1或武器百分比。"
+        }
+      ],
+      "reason": "原85级，只保同一地雷/狙击的20%攻击、30%范围、原+5/+2及5%黄字/10%白字。M18当前范围是static15，旧static1改同技能static15；四条旧level0攻击只迁同职业/同招式20%。男狙击的static5/6原特殊瞄准参数保留，不擅换仅VP2显示的static33。普通力量65→30、智力97→45约同比回收给原专精；不新增技能。",
+      "set_relation": {
+        "accounting": "仅武器本体；随机四条/基础三攻与套装分别处理。"
+      },
+      "budget_reason": {
+        "center_percent": 50,
+        "physical_general_before_percent": 45.53,
+        "magical_general_before_percent": 60.314,
+        "physical_general_after_percent": 29.36,
+        "magical_general_after_percent": 36.29,
+        "decision": "5%黄字是同类取最高的冲突轴；10%白字是普通白字，不按属白倍算。原专属20%与地雷+5/狙击+2分别只计对应招式，不把四技能倍率相乘。回收普通轴保住这些原专精，而非削特色再补普通壳。"
+      },
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t65",
+          "after": "[physical attack]\n\t30",
+          "note": "原普通力量数字"
+        },
+        {
+          "op": "replace",
+          "before": "[magical attack]\n\t97",
+          "after": "[magical attack]\n\t45",
+          "note": "原普通智力数字"
+        },
+        {
+          "op": "replace",
+          "before": "[skill data up]\n\t[gunner]\n\t267\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n\t[gunner]\n\t267\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t267\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t267\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[static]\n\t5\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[static]\n\t6\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t268\n\t[all]\n\t[level]\n\t0\n\t%\n\t20\n\t[at gunner]\n\t268\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n[/skill data up]",
+          "after": "[skill data up]\n\t[gunner]\n\t267\n\t[all]\n\t[static]\n\t15\n\t%\n\t30\n\t[at gunner]\n\t267\n\t[all]\n\t[static]\n\t15\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[static]\n\t5\n\t%\n\t30\n\t[gunner]\n\t402\n\t[all]\n\t[static]\n\t6\n\t%\n\t30\n\t[at gunner]\n\t268\n\t[all]\n\t[static]\n\t1\n\t%\n\t30\n[/skill data up]",
+          "note": "原M18范围真实槽及旧同技能攻击列迁出"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`[M18阔剑地雷]攻击力 +20%%\\n[M18阔剑地雷]范围 +30%%\\n[镭射狙击]攻击力 +20%%\\n[镭射狙击]范围 +30%%\\n\\n攻击伤害 +10%%\\n攻击时， 附加10%%的伤害。`",
+          "after": "[basic explain]\n\t`[M18阔剑地雷]等级 +5，攻击力 +20%%，索敌、爆炸范围 +30%%。\\n[狙击手增援]、[镭射狙击]等级 +2，攻击力 +20%%。\\n[镭射狙击]狙击范围 +30%%。\\n攻击伤害 +18%%；命中时，附加10%%伤害。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`[M18阔剑地雷]攻击力 +20%%\\n[M18阔剑地雷]范围 +30%%\\n[镭射狙击]攻击力 +20%%\\n[镭射狙击]范围 +30%%\\n\\n攻击时， 增加5%%的伤害。 (伤害加成效果取最高值， 且无法叠加； 暴击/附加伤害除外)\\n攻击时， 附加10%%的伤害。`",
+          "after": "[detail explain]\n\t`[M18阔剑地雷]等级 +5，攻击力 +20%%，索敌、爆炸范围 +30%%。\\n[狙击手增援]、[镭射狙击]等级 +2，攻击力 +20%%。\\n[镭射狙击]狙击范围 +30%%。\\n攻击伤害 +18%%；命中时，附加10%%伤害。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        }
+      ],
+      "final_description": "[M18阔剑地雷]等级 +5，攻击力 +20%%，索敌、爆炸范围 +30%%。\\n[狙击手增援]、[镭射狙击]等级 +2，攻击力 +20%%。\\n[镭射狙击]狙击范围 +30%%。\\n攻击伤害 +5%%；命中时，附加10%%伤害。",
+      "scope_review": {
+        "mode": "consumer-repair",
+        "basis": "原85级，只保同一地雷/狙击的20%攻击、30%范围、原+5/+2及5%黄字/10%白字。M18当前范围是static15，旧static1改同技能static15；四条旧level0攻击只迁同职业/同招式20%。男狙击的static5/6原特殊瞄准参数保留，不擅换仅VP2显示的static33。普通力量65→30、智力97→45约同比回收给原专精；不新增技能。",
+        "preserves_original_mechanism": true,
+        "original_feature_evidence": [
+          {
+            "path": "equipment/character/gunner/weapon/musket/104030143.equ",
+            "detail": "原明确技能说明、职业技能加级与相同伤害/范围载荷"
+          },
+          {
+            "path": "current_skill_evidence",
+            "detail": "原85级，只保同一地雷/狙击的20%攻击、30%范围、原+5/+2及5%黄字/10%白字。M18当前范围是static15，旧static1改同技能static15；四条旧level0攻击只迁同职业/同招式20%。男狙击的static5/6原特殊瞄准参数保留，不擅换仅VP2显示的static33。普通力量65→30、智力97→45约同比回收给原专精；不新增技能。"
+          }
+        ]
+      },
+      "skill_channels": {
+        "attack": [
+          {
+            "job": "gunner",
+            "skill": 267,
+            "percent": 20
+          },
+          {
+            "job": "at gunner",
+            "skill": 267,
+            "percent": 20
+          },
+          {
+            "job": "gunner",
+            "skill": 402,
+            "percent": 20
+          },
+          {
+            "job": "at gunner",
+            "skill": 268,
+            "percent": 20
+          }
+        ],
+        "cool": []
+      }
+    },
+    {
+      "root_id": 104030558,
+      "root_path": "equipment/character/gunner/weapon/hcannon/104030558.equ",
+      "name": "惊雷之吼",
+      "verdict": "keep",
+      "identity": "惊雷之吼：男女反坦克爆炸形态取舍",
+      "current_payload": {
+        "source_path": "equipment/character/gunner/weapon/hcannon/104030558.equ",
+        "original_level": 80,
+        "native_skill_blocks": [
+          "[skill data up]\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t6\n\t+\n\t2\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t4\n\t%\n\t-50\n\t[gunner]\n\t40\n\t[all]\n\t[level]\n\t1\n\t%\n\t-50\n\t[gunner]\n\t40\n\t[all]\n\t[level]\n\t4\n\t%\n\t-50\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t5\n\t+\n\t230\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t8\n\t+\n\t-75\n\t[gunner]\n\t40\n\t[all]\n\t[cooltime]\n\t0\n\t+\n\t-1000\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t6\n\t+\n\t-2\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t4\n\t+\n\t500\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t3\n\t%\n\t50\n\t[at gunner]\n\t40\n\t[all]\n\t[level]\n\t5\n\t%\n\t50\n\t[at gunner]\n\t40\n\t[all]\n\t[level]\n\t1\n\t%\n\t350\n\t[at gunner]\n\t40\n\t[all]\n\t[level]\n\t4\n\t%\n\t350\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t8\n\t%\n\t-50\n\t[at gunner]\n\t40\n\t[all]\n\t[cooltime]\n\t0\n\t+\n\t-1000\n[/skill data up]",
+          "[if]\n[event use skill]\n\t`gunner`\n\t40\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t30\n[skill data up]\n\t`[gunner]`\n\t40\n\t`[all]`\n\t`[static]`\n\t7\n\t`+`\n\t1\n[/skill data up]\n[/then]",
+          "[if]\n[event use skill]\n\t`at gunner`\n\t40\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t30\n[skill data up]\n\t`[at gunner]`\n\t40\n\t`[all]`\n\t`[static]`\n\t7\n\t`+`\n\t1\n[/skill data up]\n[/then]"
+        ],
+        "current_skill_evidence": [
+          {
+            "path": "skill/gunner/steyrheavyrifle.skl",
+            "job": "gunner",
+            "skill": 40,
+            "name": "反坦克炮",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%%\\n爆炸攻击力 : <quorum>%%\\n拔出武器需要的时间 : <decimal1>秒\\n爆炸次数 : <quorum>次\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n学习[连锁卫星]后\\n穿刺弹攻击力 : <quorum>%%\\n\\n[范围信息]\\n爆炸大小比率 : <quorum>%%\\n学习[连锁卫星]后， 子弹大小比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tlevel\n\t2\t0.001\n\tstatic\n\t6\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tplus\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tlevel\n\t5\t1.0\n\tlevel\n\t5\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "10\t0\t3\t0\t400\t0\t1\t0\t200\t0\t250\t-500\t1650\t560\t100\t200\t60\t750",
+            "level_first_row": [
+              "6",
+              "0",
+              "0",
+              "350",
+              "349",
+              "1399",
+              "180"
+            ]
+          },
+          {
+            "path": "skill/atgunner/steyrheavyrifle.skl",
+            "job": "atgunner",
+            "skill": 40,
+            "name": "反坦克炮",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%%\\n爆炸攻击力 : <quorum>%%\\n拔出武器需要的时间 : <decimal1>秒\\n爆炸次数 : <quorum>次\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n[范围信息]\\n爆炸大小比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tlevel\n\t2\t0.001\n\tstatic\n\t6\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tlevel\n\t5\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "10\t0\t3\t180\t0\t230\t3\t0\t200\t0\t250\t-500",
+            "level_first_row": [
+              "6",
+              "0",
+              "0",
+              "350",
+              "130",
+              "680",
+              "140"
+            ]
+          }
+        ],
+        "unmeasured_native_parameters": [
+          {
+            "job": "gunner",
+            "skill": 40,
+            "fields": [
+              "level1",
+              "level4",
+              "static4",
+              "static7"
+            ],
+            "decision": "旧爆炸部分倍率/延迟/额外发射字段保存；当前damage有attack1/attack2及卫星变体。未以同技能整技通道替代这些部分参数，未把其未重新闭合当0或实测通过。"
+          },
+          {
+            "job": "at gunner",
+            "skill": 40,
+            "fields": [
+              "level1",
+              "level4",
+              "static4",
+              "static7"
+            ],
+            "decision": "旧爆炸部分倍率/延迟/额外发射字段保存；当前damage有attack1/attack2及卫星变体。未以同技能整技通道替代这些部分参数，未把其未重新闭合当0或实测通过。"
+          }
+        ],
+        "weapon_base_attack_excluded": true,
+        "random_slots_excluded": true
+      },
+      "evidence": [
+        {
+          "path": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+          "root_id": 104030558,
+          "original_level": 80,
+          "band": "ge80",
+          "sources": [
+            {
+              "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+              "entry": "rows.ID=104030558",
+              "field": "Fields.[minimum level][0].value",
+              "level": 80,
+              "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+              "name_reference": "<3::name_104030558>"
+            },
+            {
+              "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\hcannon\\104030558.equ",
+              "entry": "equipment/character/gunner/weapon/hcannon/104030558.equ",
+              "field": "[minimum level]",
+              "level": 80,
+              "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/104030558.equ",
+          "finding": "直接读取现役script/EQU，装备原生基础三攻、四随机与元数据不改。"
+        },
+        {
+          "path": "补丁合集/tooltip90/talent_curve_data.h",
+          "finding": "原多级技能的装备加级保现代成长，不扩原生固定1级。"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/native/装备异常施加参数.md",
+          "finding": "炎龙EQU burn第一个变量是整段固定输入，等级与duration分列；未改成level=-1或武器百分比。"
+        }
+      ],
+      "reason": "原80级。原男爆炸次数static6从1加2到3、女从3减2到1；两者原CD6000-1000=5000ms已明确，形态取舍鲜明。原男static4%-50与女static4+500、男level1/4%-50和女level1/4%350、其他尺寸/速度字段、30%施放事件static7+1均完整保持。本轮不把仅爆炸部分的倍率代价/回报替成整技SBR，也不建立新持续窗口。",
+      "set_relation": {
+        "accounting": "仅武器本体；随机四条/基础三攻与套装分别处理。"
+      },
+      "budget_reason": {
+        "center_percent": 50,
+        "known_ordinary_percent": 56.9273,
+        "decision": "力量65与火强54组成约56.93%普通附加，在50%中心合理差异内；不因旧部分伤害消费者未另行闭合而按零后加新伤害。次数、速度、爆炸部分倍率和原概率发射是同一形态包，不将3次/1次直接当全技能三倍/三分之一。保持全部现有数值，交用户后续实际反坦克形态验收。"
+      },
+      "dependencies": [],
+      "changes": [],
+      "final_description": "神枪手(男)；[反坦克炮]爆炸次数 +2次；[反坦克炮]爆炸时间 -50%；[反坦克炮]爆炸物理攻击力 -50%；[反坦克炮]冷却时间 -1秒；；神枪手(女)；[反坦克炮]爆炸次数 -2次；[反坦克炮]爆炸时间 +0.5秒；[反坦克炮]爆炸大小比率 +50%；[反坦克炮]爆炸物理攻击力 +350%；[反坦克炮]冷却时间 -1秒；；施放[反坦克炮]时， 有30%的几率增加1个炮弹发射数。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原80级。原男爆炸次数static6从1加2到3、女从3减2到1；两者原CD6000-1000=5000ms已明确，形态取舍鲜明。原男static4%-50与女static4+500、男level1/4%-50和女level1/4%350、其他尺寸/速度字段、30%施放事件static7+1均完整保持。本轮不把仅爆炸部分的倍率代价/回报替成整技SBR，也不建立新持续窗口。"
+      }
+    },
+    {
+      "root_id": 104040035,
+      "root_path": "equipment/character/gunner/weapon/hcannon/104040035.equ",
+      "name": "惊雷之吼",
+      "verdict": "keep",
+      "identity": "惊雷之吼：男女反坦克爆炸形态取舍",
+      "current_payload": {
+        "source_path": "equipment/character/gunner/weapon/hcannon/104040035.equ",
+        "original_level": 80,
+        "native_skill_blocks": [
+          "[skill data up]\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t6\n\t+\n\t2\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t4\n\t%\n\t-50\n\t[gunner]\n\t40\n\t[all]\n\t[level]\n\t1\n\t%\n\t-50\n\t[gunner]\n\t40\n\t[all]\n\t[level]\n\t4\n\t%\n\t-50\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t5\n\t+\n\t230\n\t[gunner]\n\t40\n\t[all]\n\t[static]\n\t8\n\t+\n\t-75\n\t[gunner]\n\t40\n\t[all]\n\t[cooltime]\n\t0\n\t+\n\t-1000\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t6\n\t+\n\t-2\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t4\n\t+\n\t500\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t3\n\t%\n\t50\n\t[at gunner]\n\t40\n\t[all]\n\t[level]\n\t5\n\t%\n\t50\n\t[at gunner]\n\t40\n\t[all]\n\t[level]\n\t1\n\t%\n\t350\n\t[at gunner]\n\t40\n\t[all]\n\t[level]\n\t4\n\t%\n\t350\n\t[at gunner]\n\t40\n\t[all]\n\t[static]\n\t8\n\t%\n\t-50\n\t[at gunner]\n\t40\n\t[all]\n\t[cooltime]\n\t0\n\t+\n\t-1000\n[/skill data up]",
+          "[if]\n[event use skill]\n\t`gunner`\n\t40\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t30\n[skill data up]\n\t`[gunner]`\n\t40\n\t`[all]`\n\t`[static]`\n\t7\n\t`+`\n\t1\n[/skill data up]\n[/then]",
+          "[if]\n[event use skill]\n\t`at gunner`\n\t40\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t30\n[skill data up]\n\t`[at gunner]`\n\t40\n\t`[all]`\n\t`[static]`\n\t7\n\t`+`\n\t1\n[/skill data up]\n[/then]"
+        ],
+        "current_skill_evidence": [
+          {
+            "path": "skill/gunner/steyrheavyrifle.skl",
+            "job": "gunner",
+            "skill": 40,
+            "name": "反坦克炮",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%%\\n爆炸攻击力 : <quorum>%%\\n拔出武器需要的时间 : <decimal1>秒\\n爆炸次数 : <quorum>次\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n学习[连锁卫星]后\\n穿刺弹攻击力 : <quorum>%%\\n\\n[范围信息]\\n爆炸大小比率 : <quorum>%%\\n学习[连锁卫星]后， 子弹大小比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tlevel\n\t2\t0.001\n\tstatic\n\t6\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tplus\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tlevel\n\t5\t1.0\n\tlevel\n\t5\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "10\t0\t3\t0\t400\t0\t1\t0\t200\t0\t250\t-500\t1650\t560\t100\t200\t60\t750",
+            "level_first_row": [
+              "6",
+              "0",
+              "0",
+              "350",
+              "349",
+              "1399",
+              "180"
+            ]
+          },
+          {
+            "path": "skill/atgunner/steyrheavyrifle.skl",
+            "job": "atgunner",
+            "skill": 40,
+            "name": "反坦克炮",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%%\\n爆炸攻击力 : <quorum>%%\\n拔出武器需要的时间 : <decimal1>秒\\n爆炸次数 : <quorum>次\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n[范围信息]\\n爆炸大小比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tlevel\n\t2\t0.001\n\tstatic\n\t6\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tlevel\n\t5\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "10\t0\t3\t180\t0\t230\t3\t0\t200\t0\t250\t-500",
+            "level_first_row": [
+              "6",
+              "0",
+              "0",
+              "350",
+              "130",
+              "680",
+              "140"
+            ]
+          }
+        ],
+        "unmeasured_native_parameters": [
+          {
+            "job": "gunner",
+            "skill": 40,
+            "fields": [
+              "level1",
+              "level4",
+              "static4",
+              "static7"
+            ],
+            "decision": "旧爆炸部分倍率/延迟/额外发射字段保存；当前damage有attack1/attack2及卫星变体。未以同技能整技通道替代这些部分参数，未把其未重新闭合当0或实测通过。"
+          },
+          {
+            "job": "at gunner",
+            "skill": 40,
+            "fields": [
+              "level1",
+              "level4",
+              "static4",
+              "static7"
+            ],
+            "decision": "旧爆炸部分倍率/延迟/额外发射字段保存；当前damage有attack1/attack2及卫星变体。未以同技能整技通道替代这些部分参数，未把其未重新闭合当0或实测通过。"
+          }
+        ],
+        "weapon_base_attack_excluded": true,
+        "random_slots_excluded": true
+      },
+      "evidence": [
+        {
+          "path": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+          "root_id": 104040035,
+          "original_level": 80,
+          "band": "ge80",
+          "sources": [
+            {
+              "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+              "entry": "rows.ID=104040035",
+              "field": "Fields.[minimum level][0].value",
+              "level": 80,
+              "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+              "name_reference": "<3::name_104040035>"
+            },
+            {
+              "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\hcannon\\104040035.equ",
+              "entry": "equipment/character/gunner/weapon/hcannon/104040035.equ",
+              "field": "[minimum level]",
+              "level": 80,
+              "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/104040035.equ",
+          "finding": "直接读取现役script/EQU，装备原生基础三攻、四随机与元数据不改。"
+        },
+        {
+          "path": "补丁合集/tooltip90/talent_curve_data.h",
+          "finding": "原多级技能的装备加级保现代成长，不扩原生固定1级。"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/native/装备异常施加参数.md",
+          "finding": "炎龙EQU burn第一个变量是整段固定输入，等级与duration分列；未改成level=-1或武器百分比。"
+        }
+      ],
+      "reason": "原80级。原男爆炸次数static6从1加2到3、女从3减2到1；两者原CD6000-1000=5000ms已明确，形态取舍鲜明。原男static4%-50与女static4+500、男level1/4%-50和女level1/4%350、其他尺寸/速度字段、30%施放事件static7+1均完整保持。本轮不把仅爆炸部分的倍率代价/回报替成整技SBR，也不建立新持续窗口。",
+      "set_relation": {
+        "accounting": "仅武器本体；随机四条/基础三攻与套装分别处理。"
+      },
+      "budget_reason": {
+        "center_percent": 50,
+        "known_ordinary_percent": 56.9273,
+        "decision": "力量65与火强54组成约56.93%普通附加，在50%中心合理差异内；不因旧部分伤害消费者未另行闭合而按零后加新伤害。次数、速度、爆炸部分倍率和原概率发射是同一形态包，不将3次/1次直接当全技能三倍/三分之一。保持全部现有数值，交用户后续实际反坦克形态验收。"
+      },
+      "dependencies": [],
+      "changes": [],
+      "final_description": "神枪手(男)；[反坦克炮]爆炸次数 +2次；[反坦克炮]爆炸时间 -50%；[反坦克炮]爆炸物理攻击力 -50%；[反坦克炮]冷却时间 -1秒；；神枪手(女)；[反坦克炮]爆炸次数 -2次；[反坦克炮]爆炸时间 +0.5秒；[反坦克炮]爆炸大小比率 +50%；[反坦克炮]爆炸物理攻击力 +350%；[反坦克炮]冷却时间 -1秒；；施放[反坦克炮]时， 有30%的几率增加1个炮弹发射数。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原80级。原男爆炸次数static6从1加2到3、女从3减2到1；两者原CD6000-1000=5000ms已明确，形态取舍鲜明。原男static4%-50与女static4+500、男level1/4%-50和女level1/4%350、其他尺寸/速度字段、30%施放事件static7+1均完整保持。本轮不把仅爆炸部分的倍率代价/回报替成整技SBR，也不建立新持续窗口。"
+      }
+    },
+    {
+      "root_id": 104040156,
+      "root_path": "equipment/character/gunner/weapon/hcannon/104040156.equ",
+      "name": "激光狂热者",
+      "verdict": "revise",
+      "identity": "激光狂热：宽束远射与蓄电增幅",
+      "current_payload": {
+        "source_path": "equipment/character/gunner/weapon/hcannon/104040156.equ",
+        "original_level": 85,
+        "native_skill_blocks": [
+          "[skill levelup]\n\t[gunner]\n\t39\t5\n\t[gunner]\n\t54\t2\n\t[at gunner]\n\t39\t5\n\t[at gunner]\n\t97\t2\n\t[gunner]\n\t41\t2\n\t[at gunner]\n\t41\t2\n[/skill levelup]",
+          "[skill data up]\n\t[gunner]\n\t39\n\t[all]\n\t[static]\n\t2\n\t%\n\t20\n\t[gunner]\n\t39\n\t[all]\n\t[static]\n\t1\n\t+\n\t200\n\t[gunner]\n\t41\n\t[all]\n\t[level]\n\t1\n\t%\n\t30\n\t[at gunner]\n\t39\n\t[all]\n\t[static]\n\t2\n\t%\n\t30\n\t[at gunner]\n\t39\n\t[all]\n\t[static]\n\t1\n\t+\n\t200\n\t[at gunner]\n\t41\n\t[all]\n\t[level]\n\t1\n\t%\n\t30\n[/skill data up]",
+          "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`light`\n\t`%`\n\t10\n[/then]"
+        ],
+        "current_skill_evidence": [
+          {
+            "path": "skill/gunner/laserrifle.skl",
+            "job": "gunner",
+            "skill": 39,
+            "name": "激光炮",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%%\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n[范围信息]\\n射程 : <quorum>px\\n攻击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tstatic\n\t1\t1.0\n\tstatic\n\t2\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "300\t900\t157\t0\t200\t-500\t100\t0\t3\t7000\t0\t1\t10000",
+            "level_first_row": [
+              "2",
+              "0",
+              "1874"
+            ]
+          },
+          {
+            "path": "skill/atgunner/laserrifle.skl",
+            "job": "atgunner",
+            "skill": 39,
+            "name": "激光炮",
+            "native_maximum": [
+              70
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              60,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 20,
+            "learnable_cap": 10,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`攻击力 : <quorum>%%\\n压制力 (4人队伍) : <decimal1+>秒 (<decimal1+>秒)\\n\\n[范围信息]\\n射程 : <quorum>px\\n攻击范围比率 : <quorum>%%`\n\tdamage\n\t0\t1.0\n\thold chain score\n\t0\t0.001\n\thold chain score\n\t0\t0.00025\n\tstatic\n\t1\t1.0\n\tstatic\n\t2\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "300\t900\t157\t0\t200\t-500\t100",
+            "level_first_row": [
+              "2",
+              "0",
+              "1382"
+            ]
+          },
+          {
+            "path": "skill/gunner/laserriflecharge.skl",
+            "job": "gunner",
+            "skill": 41,
+            "name": "蓄电激光炮",
+            "native_maximum": [
+              11
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 10,
+            "learnable_cap": 1,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`充电时间上限 : <decimal1>秒\\n攻击力增加率 : <quorum>%%`\n\tlevel\n\t0\t0.001\n\tlevel\n\t1\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "200\t0",
+            "level_first_row": [
+              "2",
+              "600",
+              "50"
+            ]
+          },
+          {
+            "path": "skill/atgunner/laserriflecharge.skl",
+            "job": "atgunner",
+            "skill": 41,
+            "name": "蓄电激光炮",
+            "native_maximum": [
+              11
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 10,
+            "learnable_cap": 1,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`充电时间上限 : <decimal1>秒\\n攻击力增加率 : <quorum>%%`\n\tlevel\n\t0\t0.001\n\tlevel\n\t1\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "200\t0",
+            "level_first_row": [
+              "2",
+              "300",
+              "30"
+            ]
+          },
+          {
+            "path": "skill/gunner/satellitelaser.skl",
+            "job": "gunner",
+            "skill": 54,
+            "name": "卫星射线",
+            "native_maximum": [
+              50
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 10,
+            "learnable_cap": 1,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`首次攻击的攻击力 : <quorum>%%\\n\\n激光攻击力 : <quorum>%%\\n激光多段攻击间隔 : <decimal2>秒\\n激光的持续时间 : <decimal1>秒\\n辅助激光的数量 : <quorum>个\\n激光攻击力增加率 : <decimal1>%%`\n\tdamage\n\t0\t1.0\n\tdamage\n\t1\t1.0\n\tmultihit term\n\t1\t0.001\n\tlevel\n\t2\t0.001\n\tlevel\n\t3\t1.0\n\tlevel\n\t8\t0.1\n[/tooltip data]\n[/option group]\n",
+            "static": "600\t300\t0\t500\t100\t80\t500\t10\t2000\t150",
+            "level_first_row": [
+              "10",
+              "10090",
+              "3855",
+              "6300",
+              "9",
+              "160",
+              "100",
+              "590",
+              "300",
+              "100",
+              "150"
+            ]
+          },
+          {
+            "path": "skill/atgunner/ancienttrigger.skl",
+            "job": "atgunner",
+            "skill": 97,
+            "name": "远古粒子炮",
+            "native_maximum": [
+              50
+            ],
+            "native_master_caps": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "current_maximum": 10,
+            "learnable_cap": 1,
+            "tooltip": "\n[option group]\n[type]\n\tdefault\n[tooltip data]\n\t1\t99\n\t`主炮基本攻击力 : <quorum>%%\\n主炮最大蓄电时攻击力 : <quorum>%%\\n主炮持续时间 : <decimal1>秒\\n主炮攻击次数 : <quorum>次\\n对龙族伤害比率 : <quorum>%%`\n\tlevel\n\t5\t1.0\n\tdamage\n\t0\t1.0\n\tstatic\n\t0\t0.001\n\tmultihit count\n\t0\t1.0\n\tstatic\n\t3\t1.0\n[/tooltip data]\n[/option group]\n",
+            "static": "2000\t10\t3\t120\t0\t6\t1\t6\t1",
+            "level_first_row": [
+              "10",
+              "0",
+              "0",
+              "0",
+              "0",
+              "0",
+              "26342",
+              "30630",
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        ],
+        "unmeasured_native_parameters": [],
+        "weapon_base_attack_excluded": true,
+        "random_slots_excluded": true
+      },
+      "evidence": [
+        {
+          "path": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+          "root_id": 104040156,
+          "original_level": 85,
+          "band": "ge80",
+          "sources": [
+            {
+              "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+              "entry": "rows.ID=104040156",
+              "field": "Fields.[minimum level][0].value",
+              "level": 85,
+              "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+              "name_reference": "<3::name_104040156>"
+            },
+            {
+              "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\hcannon\\104040156.equ",
+              "entry": "equipment/character/gunner/weapon/hcannon/104040156.equ",
+              "field": "[minimum level]",
+              "level": 85,
+              "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/gunner/weapon/hcannon/104040156.equ",
+          "finding": "直接读取现役script/EQU，装备原生基础三攻、四随机与元数据不改。"
+        },
+        {
+          "path": "补丁合集/tooltip90/talent_curve_data.h",
+          "finding": "原多级技能的装备加级保现代成长，不扩原生固定1级。"
+        },
+        {
+          "path": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/native/装备异常施加参数.md",
+          "finding": "炎龙EQU burn第一个变量是整段固定输入，等级与duration分列；未改成level=-1或武器百分比。"
+        }
+      ],
+      "reason": "原85级，已有真实激光厚度/射程、激光+5、卫星炮/量子压缩炮+2与蓄电+2，保持原特色。39static1=900，原+200是射程200px；static2=157，男%20/女%30是原性别差，不强行统一30%。41level1为攻击力增加率，原%30表示相对提高30%，非额外30个百分点。普通力量73→30、光强23→10近同比回收，10%光属白与所有原技能参数保留，不添加SBR。",
+      "set_relation": {
+        "accounting": "仅武器本体；随机四条/基础三攻与套装分别处理。"
+      },
+      "budget_reason": {
+        "center_percent": 50,
+        "general_before_percent": 71.2487,
+        "general_after_percent": 40.5091,
+        "decision": "原常驻普通/属白层约71.25%，已超武器中心，不能再为激光+5重复补普通。回收后常驻约40.51%，其余预算由原专属等级、宽束、射程、蓄电承担。蓄电男Lv3参数60×1.3=78、女Lv3参数40×1.3=52，分别是78%/52%的技能增幅参数，不是全技能+78%/52%。"
+      },
+      "dependencies": [],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[physical attack]\n\t73",
+          "after": "[physical attack]\n\t30",
+          "note": "原普通力量数字"
+        },
+        {
+          "op": "replace",
+          "before": "[light attack]\n\t23",
+          "after": "[light attack]\n\t10",
+          "note": "原光强数字"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`[激光炮]厚度 +30%%\\n[激光炮]射程 +22%%\\n[蓄电激光炮]攻击力增加率 +30%%\\n攻击时， 附加10%%的光属性伤害。`",
+          "after": "[basic explain]\n\t`[激光炮]等级 +5，射程 +200px；厚度增加：神枪手(男)20%%、神枪手(女)30%%。\\n[蓄电激光炮]等级 +2，攻击力增加率提高30%%。\\n命中时，附加10%%光属性伤害。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`[激光炮]厚度 +30%%\\n[激光炮]射程 +22%%\\n[蓄电激光炮]攻击力增加率 +30%%\\n攻击时， 附加10%%的光属性伤害。`",
+          "after": "[detail explain]\n\t`[激光炮]等级 +5，射程 +200px；厚度增加：神枪手(男)20%%、神枪手(女)30%%。\\n[蓄电激光炮]等级 +2，攻击力增加率提高30%%。\\n命中时，附加10%%光属性伤害。`",
+          "note": "文案对齐当前职业/真实数字与固定灼伤"
+        }
+      ],
+      "final_description": "[激光炮]等级 +5，射程 +200px；厚度增加：神枪手(男)20%%、神枪手(女)30%%。\\n[蓄电激光炮]等级 +2，攻击力增加率提高30%%。\\n命中时，附加10%%光属性伤害。",
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原85级，已有真实激光厚度/射程、激光+5、卫星炮/量子压缩炮+2与蓄电+2，保持原特色。39static1=900，原+200是射程200px；static2=157，男%20/女%30是原性别差，不强行统一30%。41level1为攻击力增加率，原%30表示相对提高30%，非额外30个百分点。普通力量73→30、光强23→10近同比回收，10%光属白与所有原技能参数保留，不添加SBR。"
+      }
+    }
+  ],
+  "summary": {
+    "roots": 6,
+    "keep": 2,
+    "revise": 4,
+    "skill_channel_roots": 1,
+    "private_appendages": 0
+  }
+}

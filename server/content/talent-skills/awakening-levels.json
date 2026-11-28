@@ -1,0 +1,14 @@
+{
+  "stages": [
+    {"stage": 1, "minimum_level": 30, "original_active_level": 50},
+    {"stage": 2, "minimum_level": 60, "original_active_level": 85},
+    {"stage": 3, "minimum_level": 90, "original_active_level": 100}
+  ],
+  "equipment_minimum_level": 1,
+  "retired_equipment_slot_quests": [649, 650, 674, 675, 676, 2635, 2636, 2711],
+  "equipment_slots": [
+    {"name": "support"},
+    {"name": "magic stone"},
+    {"name": "earring"}
+  ]
+}

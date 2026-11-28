@@ -1,0 +1,4270 @@
+{
+  "schema": 1,
+  "category": "weapon",
+  "status": "auxiliary_root_adjudication_not_applied",
+  "scope": "exact_35_original_lt80_simple_intrinsics",
+  "budget": {
+    "weapon_extra_center_percent": 50,
+    "base_weapon_attacks_excluded": true,
+    "four_random_options_excluded": true,
+    "unknown_is_zero": false
+  },
+  "catalog_count": 35,
+  "scope_qualification_source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+  "roots": [
+    {
+      "root_id": 37109,
+      "root_path": "equipment/character/thief/weapon/dagger/dagger_37109.equ",
+      "name": "月影霜华",
+      "verdict": "revise",
+      "identity": "破招换取短霸体保护",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 28.4,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "unmodelled action: buff",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "破招攻击时， 有3%的几率使自身进入霸体状态， 效果持续3秒。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/dagger/dagger_37109.equ",
+          "line": 84,
+          "tag": "if",
+          "text": "[if]\n[attack condition]\n\tcounter\n[attack success]\n\t1\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t3\n[duration]\n\t3000\n[buff]\n\tsuperarmor\n[/then]"
+        }
+      ],
+      "reason": "原55级反击霸体仅3%/3秒且CD10秒，强度与操作回报薄弱；保破招命中条件，概率3→100、持续3→5秒、CD10→8秒。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/dagger/dagger_37109.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[attack condition]\n\tcounter\n[attack success]\n\t1\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t3\n[duration]\n\t3000\n[buff]\n\tsuperarmor\n[/then]",
+          "after": "[if]\n[attack condition]\n\t`counter`\n[attack success]\n\t1\n[cooltime]\n\t8000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[duration]\n\t5000\n[buff]\n\t`superarmor`\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`破招攻击时， 有3%%的几率使自身进入霸体状态， 效果持续3秒。`",
+          "after": "[basic explain]\n\t`破招攻击命中时，使自身进入霸体状态5秒。 (冷却时间8秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`破招攻击时， 有3%%的几率使自身进入霸体状态， 效果持续3秒。`",
+          "after": "[detail explain]\n\t`破招攻击命中时，使自身进入霸体状态5秒。 (冷却时间8秒)`"
+        }
+      ],
+      "final_description": "破招攻击命中时，使自身进入霸体状态5秒。 (冷却时间8秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 55,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\dagger\\dagger_37109.equ",
+            "entry": "equipment/character/thief/weapon/dagger/dagger_37109.equ",
+            "field": "[minimum level]",
+            "level": 55,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原55级反击霸体仅3%/3秒且CD10秒，强度与操作回报薄弱；保破招命中条件，概率3→100、持续3→5秒、CD10→8秒。"
+      }
+    },
+    {
+      "root_id": 37342,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_spiralpalacatto.equ",
+      "name": "螺旋之帕拉卡托",
+      "verdict": "revise",
+      "identity": "[螺旋穿刺]命中敌人时， 可以使敌人进入出血状态。",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 21.6,
+        "unknown": [
+          "add physical critical hit",
+          "conditional coverage",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "[螺旋穿刺]命中敌人时， 可以使敌人进入出血状态。",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 33,
+            "bonus": 2,
+            "name": "螺旋穿刺",
+            "path": "skill/thief/verticalspiral.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_spiralpalacatto.equ",
+          "line": 53,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t33\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_spiralpalacatto.equ",
+          "line": 91,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t650\n[skill]\n\tthief\n\t33\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t5000\n[active status]\n\tbleeding\n\t51\t1650\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原固定1650/5秒出血是真实攻击载荷，原状态等级51和原650ms门不提高；只纠每跳1的旧假说明。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_spiralpalacatto.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`[螺旋穿刺]命中敌人时， 可以使敌人进入出血状态。`",
+          "after": "[basic explain]\n\t`[螺旋穿刺]技能等级 +2。\\n[螺旋穿刺]命中时，尝试使敌人出血5秒，整段出血伤害1650。 (冷却时间0.65秒)\\n出血效果受目标等级和抗性影响。`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`[螺旋穿刺]命中敌人时， 可以使敌人进入出血状态5秒； 出血状态下的敌人， 每0.5秒会受到1点伤害。`",
+          "after": "[detail explain]\n\t`[螺旋穿刺]技能等级 +2。\\n[螺旋穿刺]命中时，尝试使敌人出血5秒，整段出血伤害1650。 (冷却时间0.65秒)\\n出血效果受目标等级和抗性影响。`"
+        }
+      ],
+      "final_description": "[螺旋穿刺]技能等级 +2。\n[螺旋穿刺]命中敌人时，使敌人进入出血状态，效果持续5秒。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 45,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_spiralpalacatto.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_spiralpalacatto.equ",
+            "field": "[minimum level]",
+            "level": 45,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原固定1650/5秒出血是真实攻击载荷，原状态等级51和原650ms门不提高；只纠每跳1的旧假说明。"
+      }
+    },
+    {
+      "root_id": 37344,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_sonic.equ",
+      "name": "音速疾风刃",
+      "verdict": "revise",
+      "identity": "疾风乱舞命中的追击机动",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 17.6,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "[疾风乱舞]命中敌人时， 可以使自身进入加速状态。",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 34,
+            "bonus": 2,
+            "name": "疾风乱舞",
+            "path": "skill/thief/sonicassault.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_sonic.equ",
+          "line": 51,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t34\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_sonic.equ",
+          "line": 89,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t25000\n[skill]\n\tthief\n\t34\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[duration]\n\t15000\n[active status]\n\thaste\n\t56\t15\t15\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原50级专属疾风乱舞加级+2有效；原加速15%/15秒有明确主题，数值改为攻移30%/20秒，原25秒门和技能对象保持。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_sonic.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t25000\n[skill]\n\tthief\n\t34\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[duration]\n\t15000\n[active status]\n\thaste\n\t56\t15\t15\n[/then]",
+          "after": "[if]\n[cooltime]\n\t25000\n[skill]\n\t`thief`\n\t34\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[duration]\n\t20000\n[active status]\n\t`haste`\n\t100\t30\t30\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`[疾风乱舞]命中敌人时， 可以使自身进入加速状态。`",
+          "after": "[basic explain]\n\t`[疾风乱舞]技能等级 +2。\\n[疾风乱舞]命中时，攻击速度、移动速度 +30%%，持续20秒。 (冷却时间25秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`[疾风乱舞]命中敌人时， 可以使自身进入加速状态15秒； 加速状态下， 增加15%%的移动速度和攻击速度。`",
+          "after": "[detail explain]\n\t`[疾风乱舞]技能等级 +2。\\n[疾风乱舞]命中时，攻击速度、移动速度 +30%%，持续20秒。 (冷却时间25秒)`"
+        }
+      ],
+      "final_description": "[疾风乱舞]技能等级 +2。\n[疾风乱舞]命中时，攻击速度、移动速度 +30%，持续20秒。 (冷却时间25秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 50,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_sonic.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_sonic.equ",
+            "field": "[minimum level]",
+            "level": 50,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原50级专属疾风乱舞加级+2有效；原加速15%/15秒有明确主题，数值改为攻移30%/20秒，原25秒门和技能对象保持。"
+      }
+    },
+    {
+      "root_id": 37345,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_extremeones.equ",
+      "name": "破极卸刃双剑",
+      "verdict": "revise",
+      "identity": "破武器与破甲的定期压制",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 18.8,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: reduce probability at pvp module"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有2%的几率使敌人进入破武器、 破甲状态。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_extremeones.equ",
+          "line": 76,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t10000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t7000\n[probability]\n\t2\n[reduce probability at pvp module]\n\t80\n[active status]\n\tweapon break\n\t61\t30\n[active status]\n\tarmor break\n\t61\t30\n[/then]"
+        }
+      ],
+      "reason": "原破武器/破甲仅2%尝试且等级低；保原两种状态及PvP概率折减，只将概率2→100、状态等级→100、持续7→6秒、CD10→12秒。不能把破装备状态当通用30%减防。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_extremeones.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t10000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t7000\n[probability]\n\t2\n[reduce probability at pvp module]\n\t80\n[active status]\n\tweapon break\n\t61\t30\n[active status]\n\tarmor break\n\t61\t30\n[/then]",
+          "after": "[if]\n[cooltime]\n\t12000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t6000\n[probability]\n\t100\n[reduce probability at pvp module]\n\t80\n[active status]\n\t`weapon break`\n\t100\t30\n[active status]\n\t`armor break`\n\t100\t30\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有2%%的几率使敌人进入破武器、 破甲状态。`",
+          "after": "[basic explain]\n\t`攻击命中时，尝试使敌人进入破武器和破甲状态6秒。 (冷却时间12秒；决斗场触发几率20%%)\\n破装备效果受目标等级、抗性和装备状态影响。`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有2%%的几率使敌人进入破武器、 破甲状态7秒； 破武器、 破甲状态的敌人， 暂时无法使用武器和防具且武器的耐久度消耗增加30倍。`",
+          "after": "[detail explain]\n\t`攻击命中时，尝试使敌人进入破武器和破甲状态6秒。 (冷却时间12秒；决斗场触发几率20%%)\\n破装备效果受目标等级、抗性和装备状态影响。`"
+        }
+      ],
+      "final_description": "攻击命中时，尝试使敌人进入破武器和破甲状态6秒。 (冷却时间12秒；决斗场触发几率20%)\n破装备效果受目标等级、抗性和装备状态影响。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 55,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_extremeones.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_extremeones.equ",
+            "field": "[minimum level]",
+            "level": 55,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原破武器/破甲仅2%尝试且等级低；保原两种状态及PvP概率折减，只将概率2→100、状态等级→100、持续7→6秒、CD10→12秒。不能把破装备状态当通用30%减防。"
+      }
+    },
+    {
+      "root_id": 37346,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_thunderbolteffel.equ",
+      "name": "雷电之艾佛尔剑",
+      "verdict": "revise",
+      "identity": "背击引发感电并由连击引爆",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 18.8,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "背击时， 有15%的几率使敌人进入感电状态。",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 29,
+            "bonus": 2,
+            "name": "暗星武器精通",
+            "path": "skill/thief/rogueweaponrmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_thunderbolteffel.equ",
+          "line": 46,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t29\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_thunderbolteffel.equ",
+          "line": 87,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t10500\n[attack condition]\n\tback attack\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t7000\n[probability]\n\t15\n[active status]\n\tlightning\n\t61\t250\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原背击感电15%/CD10.5秒且状态等级61偏低；保暗星武器精通+2、光属性与感电触发伤害250，仅概率100、等级100、CD7秒；不把7秒感电按普通DOT切分。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_thunderbolteffel.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t10500\n[attack condition]\n\tback attack\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t7000\n[probability]\n\t15\n[active status]\n\tlightning\n\t61\t250\n[/then]",
+          "after": "[if]\n[cooltime]\n\t7000\n[attack condition]\n\t`back attack`\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t7000\n[probability]\n\t100\n[active status]\n\t`lightning`\n\t100\t250\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`背击时， 有15%%的几率使敌人进入感电状态。`",
+          "after": "[basic explain]\n\t`[暗星武器精通]技能等级 +2。\\n背击命中时，尝试使敌人感电7秒，感电触发伤害250。 (冷却时间7秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`背击时， 有15%%的几率使敌人进入感电状态7秒； 若攻击感电状态下的敌人， 则每次攻击会附加1点伤害。`",
+          "after": "[detail explain]\n\t`[暗星武器精通]技能等级 +2。\\n背击命中时，尝试使敌人感电7秒，感电触发伤害250。 (冷却时间7秒)`"
+        }
+      ],
+      "final_description": "[暗星武器精通]技能等级 +2。\n背击命中时，尝试使敌人感电7秒，感电触发伤害250。 (冷却时间7秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 55,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_thunderbolteffel.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_thunderbolteffel.equ",
+            "field": "[minimum level]",
+            "level": 55,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原背击感电15%/CD10.5秒且状态等级61偏低；保暗星武器精通+2、光属性与感电触发伤害250，仅概率100、等级100、CD7秒；不把7秒感电按普通DOT切分。"
+      }
+    },
+    {
+      "root_id": 37375,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_agitatepair.equ",
+      "name": "琉璃无双绝",
+      "verdict": "keep",
+      "identity": "三项核心刺杀技能的大幅加级",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 19.6,
+        "unknown": [
+          "add physical critical hit",
+          "physical critical hit",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "琉璃无双绝",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 79,
+            "bonus": 2,
+            "name": "迅影",
+            "path": "skill/thief/swift.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 34,
+            "bonus": 4,
+            "name": "疾风乱舞",
+            "path": "skill/thief/sonicassault.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 45,
+            "bonus": 4,
+            "name": "雷光刃影",
+            "path": "skill/thief/lightningarrow.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 47,
+            "bonus": 4,
+            "name": "绝境瞬狱袭",
+            "path": "skill/thief/excelstrike.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_agitatepair.equ",
+          "line": 51,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t79\t2\n\t[thief]\n\t34\t4\n\t[thief]\n\t45\t4\n\t[thief]\n\t47\t4\n[/skill levelup]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "迅影+2，疾风乱舞/雷光刃影/绝境瞬狱袭各+4，另有10%物暴、3%移速和原力量49；三主招与通用被动互补，不能把无通用增伤当无本体。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_agitatepair.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "[迅影]技能等级 +2。\n[疾风乱舞]、[雷光刃影]、[绝境瞬狱袭]技能等级 +4。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 60,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_agitatepair.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_agitatepair.equ",
+            "field": "[minimum level]",
+            "level": 60,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 37383,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_thefiveelements.equ",
+      "name": "五行双剑",
+      "verdict": "revise",
+      "identity": "四元素随机附魔与通用属性适应",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 23.12,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "unmodelled action: duration",
+          "unmodelled action: elemental weapon"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有2%的几率使武器附加属性， 效果持续30秒。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_thefiveelements.equ",
+          "line": 89,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t15000\n[attack success]\n\t1\n[/if]\n[multiple then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\tlight\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\tdark\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\twater\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\tfire\n[then probability]\n\t25.0\n[/then]\n[/multiple then]"
+        }
+      ],
+      "reason": "原55级随机赋属性仅2%，四项属强各8难形成独特价值；四择一概率仍各25%，仅每次尝试2→100、四项原属强8→55，原15秒门/30秒持续保持。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原力量47与四项55属强只选实际输出元素一轴，参考约48.2%；随机赋属性属于适应功能，不四倍计属强，不另补白字。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_thefiveelements.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[dark attack]\n\t8",
+          "after": "[dark attack]\n\t55"
+        },
+        {
+          "op": "replace",
+          "before": "[fire attack]\n\t8",
+          "after": "[fire attack]\n\t55"
+        },
+        {
+          "op": "replace",
+          "before": "[light attack]\n\t8",
+          "after": "[light attack]\n\t55"
+        },
+        {
+          "op": "replace",
+          "before": "[water attack]\n\t8",
+          "after": "[water attack]\n\t55"
+        },
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t15000\n[attack success]\n\t1\n[/if]\n[multiple then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\tlight\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\tdark\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\twater\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t2\n[duration]\n\t30000\n[elemental weapon]\n\tfire\n[then probability]\n\t25.0\n[/then]\n[/multiple then]",
+          "after": "[if]\n[cooltime]\n\t15000\n[attack success]\n\t1\n[/if]\n[multiple then]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[duration]\n\t30000\n[elemental weapon]\n\t`light`\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[duration]\n\t30000\n[elemental weapon]\n\t`dark`\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[duration]\n\t30000\n[elemental weapon]\n\t`water`\n[then probability]\n\t25.0\n[/then]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[duration]\n\t30000\n[elemental weapon]\n\t`fire`\n[then probability]\n\t25.0\n[/then]\n[/multiple then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有2%%的几率使武器附加属性， 效果持续30秒。`",
+          "after": "[basic explain]\n\t`火、冰、光、暗属性强化 +55。\\n攻击命中时，等概率为武器附加四种属性中的一种，持续30秒。 (冷却时间15秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有2%%的几率使武器附加光、 火、 暗、 冰四种属性中的一种。`",
+          "after": "[detail explain]\n\t`火、冰、光、暗属性强化 +55。\\n攻击命中时，等概率为武器附加四种属性中的一种，持续30秒。 (冷却时间15秒)`"
+        }
+      ],
+      "final_description": "火、冰、光、暗属性强化 +55。\n攻击命中时，等概率为武器附加四种属性中的一种，持续30秒。 (冷却时间15秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 55,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_thefiveelements.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_thefiveelements.equ",
+            "field": "[minimum level]",
+            "level": 55,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原55级随机赋属性仅2%，四项属强各8难形成独特价值；四择一概率仍各25%，仅每次尝试2→100、四项原属强8→55，原15秒门/30秒持续保持。"
+      }
+    },
+    {
+      "root_id": 37386,
+      "root_path": "equipment/character/thief/weapon/twinsword/twinswd_37386.equ",
+      "name": "双明剑 - 残血",
+      "verdict": "revise",
+      "identity": "施放[螺旋穿刺]、 [剑刃风暴]时， 可以使命中的敌人进入出血状态。",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 20.8,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "施放[螺旋穿刺]、 [剑刃风暴]时， 可以使命中的敌人进入出血状态。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_37386.equ",
+          "line": 78,
+          "tag": "if",
+          "text": "[if]\n[skill]\n\tthief\n\t31\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t2000\n[active status]\n\tbleeding\n\t71\t1200\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/twinsword/twinswd_37386.equ",
+          "line": 96,
+          "tag": "if",
+          "text": "[if]\n[skill]\n\tthief\n\t33\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t2000\n[active status]\n\tbleeding\n\t71\t1200\n[/then]"
+        }
+      ],
+      "reason": "原双技能1200/2秒出血且无额外冷却是真强，状态等级71不改；不再增加总伤、概率或恢复高原版。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/twinsword/twinswd_37386.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`施放[螺旋穿刺]、 [剑刃风暴]时， 可以使命中的敌人进入出血状态。`",
+          "after": "[basic explain]\n\t`[螺旋穿刺]、[剑刃风暴]命中敌人时，使敌人进入出血状态，效果持续2秒。`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`施放[螺旋穿刺]、 [剑刃风暴]时， 可以使命中的敌人进入出血状态2秒； 出血状态下的敌人， 每0.5秒会受到1点伤害。`",
+          "after": "[detail explain]\n\t`[螺旋穿刺]、[剑刃风暴]命中敌人时，使敌人进入出血状态，效果持续2秒。`"
+        }
+      ],
+      "final_description": "[螺旋穿刺]、[剑刃风暴]命中敌人时，使敌人进入出血状态，效果持续2秒。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 65,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\twinswd_37386.equ",
+            "entry": "equipment/character/thief/weapon/twinsword/twinswd_37386.equ",
+            "field": "[minimum level]",
+            "level": 65,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原双技能1200/2秒出血且无额外冷却是真强，状态等级71不改；不再增加总伤、概率或恢复高原版。"
+      }
+    },
+    {
+      "root_id": 37642,
+      "root_path": "equipment/character/thief/weapon/wand/wand_bimaz.equ",
+      "name": "比玛兹手杖",
+      "verdict": "revise",
+      "identity": "驱散敌方增益并夺取追击速度",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 15.6,
+        "unknown": [
+          "add magical critical hit",
+          "conditional coverage",
+          "magical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: disenchant",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有4%的几率出现驱散效果， 并使自身进入加速状态。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_bimaz.equ",
+          "line": 83,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t30000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[duration]\n\t20000\n[probability]\n\t4\n[active status]\n\thaste\n\t51\t15\t15\n[target]\n\tenemy\n\t-1\n[disenchant]\n\t1\n[/then]"
+        }
+      ],
+      "reason": "原驱散/加速仅4%且CD30秒；保持同一敌人驱散与自身加速，概率100、CD15秒、攻移加速15→25%，20秒持续保持。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/wand/wand_bimaz.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t30000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[duration]\n\t20000\n[probability]\n\t4\n[active status]\n\thaste\n\t51\t15\t15\n[target]\n\tenemy\n\t-1\n[disenchant]\n\t1\n[/then]",
+          "after": "[if]\n[cooltime]\n\t15000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[duration]\n\t20000\n[probability]\n\t100\n[active status]\n\t`haste`\n\t100\t25\t25\n[target]\n\t`enemy`\n\t-1\n[disenchant]\n\t1\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有4%%的几率出现驱散效果， 并使自身进入加速状态。`",
+          "after": "[basic explain]\n\t`攻击命中时，尝试驱散敌人的增益效果，并使自身攻击速度、移动速度 +25%%，持续20秒。 (冷却时间15秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有4%%的几率出现驱散效果， 并使自身进入加速状态20秒； 加速状态下， 增加15%%的移动速度和攻击速度。`",
+          "after": "[detail explain]\n\t`攻击命中时，尝试驱散敌人的增益效果，并使自身攻击速度、移动速度 +25%%，持续20秒。 (冷却时间15秒)`"
+        }
+      ],
+      "final_description": "攻击命中时，尝试驱散敌人的增益效果，并使自身攻击速度、移动速度 +25%，持续20秒。 (冷却时间15秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 45,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\wand\\wand_bimaz.equ",
+            "entry": "equipment/character/thief/weapon/wand/wand_bimaz.equ",
+            "field": "[minimum level]",
+            "level": 45,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原驱散/加速仅4%且CD30秒；保持同一敌人驱散与自身加速，概率100、CD15秒、攻移加速15→25%，20秒持续保持。"
+      }
+    },
+    {
+      "root_id": 37644,
+      "root_path": "equipment/character/thief/weapon/wand/wand_boundsoulhand.equ",
+      "name": "缚灵之手",
+      "verdict": "revise",
+      "identity": "束缚控制与人型目标附伤",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 50.4453,
+        "unknown": [
+          "add magical critical hit",
+          "conditional coverage",
+          "magical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: appendage control",
+          "unmodelled action: duration"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有5%的几率使敌人进入束缚状态。",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 49,
+            "bonus": 2,
+            "name": "复苏者之怨",
+            "path": "skill/thief/blameofdead.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_boundsoulhand.equ",
+          "line": 53,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t49\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_boundsoulhand.equ",
+          "line": 91,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t7500\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t5000\n[probability]\n\t5\n[active status]\n\thold\n\t56\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_boundsoulhand.equ",
+          "line": 109,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t2000\t1\t0\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[equipment duration]\n\t5000\n[add absolute damage buff]\n\t-1\n\tall\n\t%\n\t25\n[appendage control]\n\tadd condition add absolute damage\n\tstring\n\t3\n\t`-1`\n\ttarget type\n\thuman\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原复苏者之怨+2和人型25%附伤已有价值，束缚仅5%难配合；保原对象与5秒束缚，概率100、状态等级100、CD7.5→12秒。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/wand/wand_boundsoulhand.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t7500\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t5000\n[probability]\n\t5\n[active status]\n\thold\n\t56\n[/then]",
+          "after": "[if]\n[cooltime]\n\t12000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t5000\n[probability]\n\t100\n[active status]\n\t`hold`\n\t100\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有5%%的几率使敌人进入束缚状态。`",
+          "after": "[basic explain]\n\t`[复苏者之怨]技能等级 +2。\\n攻击命中时，尝试束缚敌人5秒。 (冷却时间12秒)\\n攻击人型敌人时，附加25%%伤害。`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有5%%的几率使敌人进入束缚状态5秒。`",
+          "after": "[detail explain]\n\t`[复苏者之怨]技能等级 +2。\\n攻击命中时，尝试束缚敌人5秒。 (冷却时间12秒)\\n攻击人型敌人时，附加25%%伤害。`"
+        }
+      ],
+      "final_description": "[复苏者之怨]技能等级 +2。\n攻击命中时，尝试束缚敌人5秒。 (冷却时间12秒)\n攻击人型敌人时，附加25%伤害。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 50,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\wand\\wand_boundsoulhand.equ",
+            "entry": "equipment/character/thief/weapon/wand/wand_boundsoulhand.equ",
+            "field": "[minimum level]",
+            "level": 50,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原复苏者之怨+2和人型25%附伤已有价值，束缚仅5%难配合；保原对象与5秒束缚，概率100、状态等级100、CD7.5→12秒。"
+      }
+    },
+    {
+      "root_id": 37646,
+      "root_path": "equipment/character/thief/weapon/wand/wand_darkembition.equ",
+      "name": "暴君之野心",
+      "verdict": "keep",
+      "identity": "巴拉克野心的概率高额加级",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 18.8,
+        "unknown": [
+          "conditional coverage",
+          "magical critical hit",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "施放[巴拉克的野心]时， 有50%的几率发动提升3级或6级的该技能。",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 176,
+            "bonus": 2,
+            "name": null,
+            "path": null,
+            "original_maximum": null,
+            "binding_status": "original_reference_retained_not_scored_zero"
+          },
+          {
+            "class": "thief",
+            "skill_id": 188,
+            "bonus": 1,
+            "name": null,
+            "path": null,
+            "original_maximum": null,
+            "binding_status": "original_reference_retained_not_scored_zero"
+          },
+          {
+            "class": "thief",
+            "skill_id": 39,
+            "bonus": 3,
+            "name": "巴拉克的野心",
+            "path": "skill/thief/ambitionofballacre.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 39,
+            "bonus": 6,
+            "name": "巴拉克的野心",
+            "path": "skill/thief/ambitionofballacre.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_darkembition.equ",
+          "line": 44,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t176\t2\n\t[thief]\n\t188\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_darkembition.equ",
+          "line": 87,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\tthief\n\t39\n[/event use skill]\n[/if]\n[multiple then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t50\n[skill levelup]\n\t[thief]\n\t39\t3\n[/skill levelup]\n[then probability]\n\t70.0\n[/then]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t50\n[skill levelup]\n\t[thief]\n\t39\t6\n[/skill levelup]\n[then probability]\n\t30.0\n[/then]\n[/multiple then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "事件真实指向thief39巴拉克的野心，50%发动、70/30两支+3/+6；既有暗属性和MP储备/恢复保留。176/188原引用保留而不计零，核心39已与当前SKL闭合，不给普通壳。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/wand/wand_darkembition.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "施放[巴拉克的野心]时，有50%几率获得技能等级提升：其中70%提升3级，30%提升6级。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 55,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\wand\\wand_darkembition.equ",
+            "entry": "equipment/character/thief/weapon/wand/wand_darkembition.equ",
+            "field": "[minimum level]",
+            "level": 55,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 37684,
+      "root_path": "equipment/character/thief/weapon/wand/wand_thousandyearstoads.equ",
+      "name": "千年蟾蜍",
+      "verdict": "revise",
+      "identity": "以命中回收法力的暗术手杖",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 24.2,
+        "unknown": [
+          "conditional coverage",
+          "magical critical hit",
+          "skill levelup",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有1%的几率使自身恢复10%的魔法值。",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 50,
+            "bonus": 1,
+            "name": "暗黑仪式",
+            "path": "skill/thief/darkritual.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 22,
+            "bonus": 1,
+            "name": "骨盾",
+            "path": "skill/thief/boneshield.skl",
+            "original_maximum": [
+              7
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 40,
+            "bonus": 1,
+            "name": "巴拉克的愤怒",
+            "path": "skill/thief/guillotine.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_thousandyearstoads.equ",
+          "line": 47,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t50\t1\n\t[thief]\n\t22\t1\n\t[thief]\n\t40\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/wand_thousandyearstoads.equ",
+          "line": 91,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t40000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t1\n[restore]\n\tmp\n\t%\n\t10\t0\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原55级三项具名技能+1与暗强10保有法术风格，但1%回蓝/CD40秒过弱；改为命中100%回复6%最大MP/CD15秒，原暗强10→35，不新建通用伤害通道。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/wand/wand_thousandyearstoads.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t40000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t1\n[restore]\n\tmp\n\t%\n\t10\t0\n[/then]",
+          "after": "[if]\n[cooltime]\n\t15000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[restore]\n\t`mp`\n\t`%`\n\t6\t0\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[dark attack]\n\t10",
+          "after": "[dark attack]\n\t35"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有1%%的几率使自身恢复10%%的魔法值。`",
+          "after": "[basic explain]\n\t`[暗黑仪式]、[骨盾]、[巴拉克的愤怒]技能等级 +1。\\n暗属性强化 +35。\\n攻击命中时，恢复6%%的最大MP。 (冷却时间15秒)`"
+        }
+      ],
+      "final_description": "[暗黑仪式]、[骨盾]、[巴拉克的愤怒]技能等级 +1。\n暗属性强化 +35。\n攻击命中时，恢复6%的最大MP。 (冷却时间15秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 55,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\wand\\wand_thousandyearstoads.equ",
+            "entry": "equipment/character/thief/weapon/wand/wand_thousandyearstoads.equ",
+            "field": "[minimum level]",
+            "level": 55,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原55级三项具名技能+1与暗强10保有法术风格，但1%回蓝/CD40秒过弱；改为命中100%回复6%最大MP/CD15秒，原暗强10→35，不新建通用伤害通道。"
+      }
+    },
+    {
+      "root_id": 39393,
+      "root_path": "equipment/character/fighter/weapon/gauntlet/n_gunt_extremeone.equ",
+      "name": "暴躁铁拳",
+      "verdict": "revise",
+      "identity": "破武器与破甲的定期压制",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 13.4977,
+        "unknown": [
+          "conditional coverage",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: reduce probability at pvp module"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有2%的几率使敌人进入破武器、 破甲状态。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/n_gunt_extremeone.equ",
+          "line": 94,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t10000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t7000\n[probability]\n\t2\n[reduce probability at pvp module]\n\t80\n[active status]\n\tweapon break\n\t21\t30\n[active status]\n\tarmor break\n\t21\t30\n[/then]"
+        }
+      ],
+      "reason": "原破武器/破甲仅2%尝试且等级低；保原两种状态及PvP概率折减，只将概率2→100、状态等级→100、持续7→6秒、CD10→12秒。不能把破装备状态当通用30%减防。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/fighter/weapon/gauntlet/n_gunt_extremeone.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[cooltime]\n\t10000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\tenemy\n\t-1\n[duration]\n\t7000\n[probability]\n\t2\n[reduce probability at pvp module]\n\t80\n[active status]\n\tweapon break\n\t21\t30\n[active status]\n\tarmor break\n\t21\t30\n[/then]",
+          "after": "[if]\n[cooltime]\n\t12000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t6000\n[probability]\n\t100\n[reduce probability at pvp module]\n\t80\n[active status]\n\t`weapon break`\n\t100\t30\n[active status]\n\t`armor break`\n\t100\t30\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有2%%的几率使敌人进入破武器、 破甲状态。`",
+          "after": "[basic explain]\n\t`攻击命中时，尝试使敌人进入破武器和破甲状态6秒。 (冷却时间12秒；决斗场触发几率20%%)\\n破装备效果受目标等级、抗性和装备状态影响。`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有2%%的几率使敌人进入破武器、 破甲状态7秒； 破武器、 破甲状态的敌人， 暂时无法使用武器和防具且武器的耐久度消耗增加30倍。 `",
+          "after": "[detail explain]\n\t`攻击命中时，尝试使敌人进入破武器和破甲状态6秒。 (冷却时间12秒；决斗场触发几率20%%)\\n破装备效果受目标等级、抗性和装备状态影响。`"
+        }
+      ],
+      "final_description": "攻击命中时，尝试使敌人进入破武器和破甲状态6秒。 (冷却时间12秒；决斗场触发几率20%)\n破装备效果受目标等级、抗性和装备状态影响。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 15,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=39393",
+            "field": "Fields.[minimum level][0].value",
+            "level": 15,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_39393>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\gauntlet\\n_gunt_extremeone.equ",
+            "entry": "equipment/character/fighter/weapon/gauntlet/n_gunt_extremeone.equ",
+            "field": "[minimum level]",
+            "level": 15,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原破武器/破甲仅2%尝试且等级低；保原两种状态及PvP概率折减，只将概率2→100、状态等级→100、持续7→6秒、CD10→12秒。不能把破装备状态当通用30%减防。"
+      }
+    },
+    {
+      "root_id": 39395,
+      "root_path": "equipment/character/fighter/weapon/gauntlet/n_gunt_solarflash.equ",
+      "name": "耀日雷旋臂铠",
+      "verdict": "revise",
+      "identity": "念气波充能的光雷臂铠",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 21.6,
+        "unknown": [
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击敌人出现未命中时， 有30%的几率施放[雷旋]。 (未实现)",
+        "skill_bindings": [
+          {
+            "class": "fighter",
+            "skill_id": 12,
+            "bonus": 2,
+            "name": "念气波",
+            "path": "skill/fighter/energyball.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at fighter",
+            "skill_id": 12,
+            "bonus": 2,
+            "name": "念气波",
+            "path": "skill/atfighter/energyball.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/gauntlet/n_gunt_solarflash.equ",
+          "line": 43,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[fighter]\n\t12\t2\n\t[at fighter]\n\t12\t2\n[/skill levelup]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原40级仅力量54与男女念气波+2，说明明确写未实现雷旋且无相应效果块。沿光念气/雷电近战风格作局部翻新：念气波+4、光强40、念气波命中给短感电，保原职业与基础三攻。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原力量54与新增同主题光强40组合参考约43.5%；念气波+4及75固定感电触发另列，未按持续3秒将感电切成6跳。原弱且40级允许局部翻新，不改主动SKL倍率或武器基础三攻。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/fighter/weapon/gauntlet/n_gunt_solarflash.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[skill levelup]\n\t[fighter]\n\t12\t2\n\t[at fighter]\n\t12\t2\n[/skill levelup]",
+          "after": "[skill levelup]\n\t[fighter]\n\t12\t4\n\t[at fighter]\n\t12\t4\n[/skill levelup]"
+        },
+        {
+          "op": "append_block",
+          "text": "[light attack]\n\t40\n\n[if]\n[skill]\n\t`fighter`\n\t12\n[/skill]\n[attack success]\n\t1\n[cooltime]\n\t8000\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t3000\n[active status]\n\t`lightning`\n\t100\t75\n[/then]\n\n[if]\n[skill]\n\t`at fighter`\n\t12\n[/skill]\n[attack success]\n\t1\n[cooltime]\n\t8000\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t3000\n[active status]\n\t`lightning`\n\t100\t75\n[/then]\n\n"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击敌人出现未命中时， 有30%%的几率施放[雷旋]。 (未实现)`",
+          "after": "[basic explain]\n\t`[念气波]技能等级 +4。\\n光属性强化 +40。\\n[念气波]命中时，尝试使敌人感电3秒，感电触发伤害75。 (冷却时间8秒)`"
+        }
+      ],
+      "final_description": "[念气波]技能等级 +4。\n光属性强化 +40。\n[念气波]命中时，尝试使敌人感电3秒，感电触发伤害75。 (冷却时间8秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 40,
+        "evidence": [
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\gauntlet\\n_gunt_solarflash.equ",
+            "entry": "equipment/character/fighter/weapon/gauntlet/n_gunt_solarflash.equ",
+            "field": "[minimum level]",
+            "level": 40,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "refurbishment",
+        "basis": "原40级仅力量54与男女念气波+2，说明明确写未实现雷旋且无相应效果块。沿光念气/雷电近战风格作局部翻新：念气波+4、光强40、念气波命中给短感电，保原职业与基础三攻。",
+        "original_performance_poor": true
+      }
+    },
+    {
+      "root_id": 101000004,
+      "root_path": "equipment/character/swordman/weapon/ssword/101000004.equ",
+      "name": "修罗之戮",
+      "verdict": "keep",
+      "identity": "波动与多职业爆发专精",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 26.0508,
+        "unknown": [
+          "conditional coverage",
+          "functional stat",
+          "magical critical hit",
+          "skill levelup",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "施放[地裂 · 波动剑]时， 恢复2%的MP， 并使自身攻击速度增加10%、 施放速度增加15%， 效果持续6秒。 (冷却时间10秒)",
+        "skill_bindings": [
+          {
+            "class": "swordman",
+            "skill_id": 20,
+            "bonus": 4,
+            "name": "地裂 · 波动剑",
+            "path": "skill/swordman/normalwave.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 21,
+            "bonus": 4,
+            "name": "冰刃 · 波动剑",
+            "path": "skill/swordman/icewave.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 22,
+            "bonus": 4,
+            "name": "爆炎 · 波动剑",
+            "path": "skill/swordman/firewave.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 88,
+            "bonus": 2,
+            "name": "暗天波动眼",
+            "path": "skill/swordman/waveeye.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 100,
+            "bonus": 2,
+            "name": "极冰 · 裂波剑",
+            "path": "skill/swordman/icewaveex.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 99,
+            "bonus": 2,
+            "name": "极炎 · 裂波剑",
+            "path": "skill/swordman/firewaveex.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 20,
+            "bonus": 4,
+            "name": "暗影 · 波动剑",
+            "path": "skill/demonicswordman/wave.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 2,
+            "bonus": 4,
+            "name": "冥魂珠",
+            "path": "skill/demonicswordman/darkball.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 117,
+            "bonus": 4,
+            "name": "邪影 · 波动剑",
+            "path": "skill/demonicswordman/darkwave.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 68,
+            "bonus": 4,
+            "name": "暗影横扫",
+            "path": "skill/atswordman/shadowsweep.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 69,
+            "bonus": 4,
+            "name": "魔镜幻影阵",
+            "path": "skill/atswordman/blackmirror.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 70,
+            "bonus": 4,
+            "name": "黑暗纷影斩",
+            "path": "skill/atswordman/darksplit.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 74,
+            "bonus": 2,
+            "name": "末日狂战",
+            "path": "skill/atswordman/doomsday.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 77,
+            "bonus": 2,
+            "name": "无瑕归冥",
+            "path": "skill/atswordman/immaculatedeath.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 78,
+            "bonus": 2,
+            "name": "黑暗献祭",
+            "path": "skill/atswordman/immolation.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 84,
+            "bonus": 4,
+            "name": "军团列队",
+            "path": "skill/knight/corpsarray.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 83,
+            "bonus": 4,
+            "name": "毁灭突进",
+            "path": "skill/knight/batteringram.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 81,
+            "bonus": 4,
+            "name": "翔空剑",
+            "path": "skill/knight/vslash.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 76,
+            "bonus": 2,
+            "name": "魔神百裂拳",
+            "path": "skill/knight/wonderfulrush.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 95,
+            "bonus": 2,
+            "name": "黑暗冲击",
+            "path": "skill/knight/darkshockwave.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 96,
+            "bonus": 2,
+            "name": "午夜嘉年华",
+            "path": "skill/knight/midnightcarnival.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/ssword/101000004.equ",
+          "line": 121,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[swordman]\n\t20\t4\n\t[swordman]\n\t21\t4\n\t[swordman]\n\t22\t4\n\t[swordman]\n\t88\t2\n\t[swordman]\n\t100\t2\n\t[swordman]\n\t99\t2\n\t[demonic swordman]\n\t20\t4\n\t[demonic swordman]\n\t2\t4\n\t[demonic swordman]\n\t117\t4\n\t[at swordman]\n\t68\t4\n\t[at swordman]\n\t69\t4\n\t[at swordman]\n\t70\t4\n\t[at swordman]\n\t74\t2\n\t[at swordman]\n\t77\t2\n\t[at swordman]\n\t78\t2\n\t[knight]\n\t84\t4\n\t[knight]\n\t83\t4\n\t[knight]\n\t81\t4\n\t[knight]\n\t76\t2\n\t[knight]\n\t95\t2\n\t[knight]\n\t96\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/ssword/101000004.equ",
+          "line": 165,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\t`swordman`\n\t20\n[/event use skill]\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t6000\n[restore]\n\t`mp`\n\t`%`\n\t2\n\t0\n[stat by condition]\n\t`attack speed`\n\t`+`\n\t100\n[stat by condition]\n\t`cast speed`\n\t`+`\n\t150\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "波动三剑各+4、波动眼及EX波动各+2，另三职业对应主要技能+4/+2；自身地裂施放回MP2与短攻施速10/15。原智力55另列，已有广泛专属收益。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/swordman/weapon/ssword/101000004.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "施放[地裂 · 波动剑]时， 恢复2%的MP， 并使自身攻击速度增加10%、 施放速度增加15%， 效果持续6秒。 (冷却时间10秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=101000004",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_101000004>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\ssword\\101000004.equ",
+            "entry": "equipment/character/swordman/weapon/ssword/101000004.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 101000196,
+      "root_path": "equipment/character/swordman/weapon/ssword/101000196.equ",
+      "name": "幸运7",
+      "verdict": "keep",
+      "identity": "全套七字概率、救急与受身保护",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 164.1636,
+        "unknown": [
+          "add magical critical hit",
+          "add physical critical hit",
+          "conditional coverage",
+          "magical critical hit",
+          "unmodelled action: buff",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 附加7%的伤害。；攻击时， 有7%的几率对敌人附加177%的伤害。；HP为77%以下时， 若受到攻击， 会有7%的几率使自身恢复77%的HP和MP。 (冷却时间120秒)；施放[受身蹲伏]时， 有77%的几率使自身进入霸体状态， 效果持续7秒。 (冷却时间20秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/ssword/101000196.equ",
+          "line": 127,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t7\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/ssword/101000196.equ",
+          "line": 140,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[probability]\n\t7\n[add absolute damage]\n\t`all`\n\t`%`\n\t177\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/ssword/101000196.equ",
+          "line": 155,
+          "tag": "if",
+          "text": "[if]\n[stat change]\n\t`hp`\n\t`=<`\n\t`%`\n\t77\n[hit]\n\t1\n[cooltime]\n\t120000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t7\n[restore]\n\t`hp`\n\t`%`\n\t77\n\t0\n[restore]\n\t`mp`\n\t`%`\n\t77\n\t0\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/ssword/101000196.equ",
+          "line": 183,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\t`common`\n\t190\n[/event use skill]\n[cooltime]\n\t20000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t77\n[equipment duration]\n\t7000\n[buff]\n\t`superarmor`\n[/then]"
+        }
+      ],
+      "reason": "原无CD7%常态白与7%概率177%白是两个真实直接攻击动作，概率期望附伤19.39%；力量44/智力58与物暴7另列，加低血7%救急77%HP/MP和受身77%霸体，不提高或加新彩票。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/swordman/weapon/ssword/101000196.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击时， 附加7%的伤害。；攻击时， 有7%的几率对敌人附加177%的伤害。；HP为77%以下时， 若受到攻击， 会有7%的几率使自身恢复77%的HP和MP。 (冷却时间120秒)；施放[受身蹲伏]时， 有77%的几率使自身进入霸体状态， 效果持续7秒。 (冷却时间20秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=101000196",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_101000196>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\ssword\\101000196.equ",
+            "entry": "equipment/character/swordman/weapon/ssword/101000196.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 101020023,
+      "root_path": "equipment/character/swordman/weapon/katana/101020023.equ",
+      "name": "九龙护魂刀",
+      "verdict": "revise",
+      "identity": "鬼神与多职业施法保护的专属刀",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 33.2,
+        "unknown": [
+          "conditional coverage",
+          "functional stat",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: restore",
+          "unmodelled action: skill super armor"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "施放[刀魂之卡赞]、 [侵蚀之普戾蒙]、 [冰霜之萨亚]、 [瘟疫之罗刹]、 [残影之凯贾]、 [冥炎之卡洛]期间， 可以使自身进入霸体状态。；施放[暗影斩]、 [冥魂珠]、 [破魂之刃]、 [邪影 · 波动剑]期间， 可以使自身进入霸体状态。；施放[疾影斩]、 [破军旋舞斩]、 [瞬影三绝斩]期间， 可以使自身进入霸体状态。；施放[龙翼突袭]、 [爆破龙角]期间， 可以使自身进入霸体状态。；；施放[刀魂之卡赞]时， 恢复2%的MP， 并使自身攻击速度增加10%、 施放速度增加15%， 效果持续6秒。 (冷却时间10秒)",
+        "skill_bindings": [
+          {
+            "class": "swordman",
+            "skill_id": 25,
+            "bonus": 1,
+            "name": "刀魂之卡赞",
+            "path": "skill/swordman/khazan.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 41,
+            "bonus": 1,
+            "name": "侵蚀之普戾蒙",
+            "path": "skill/swordman/bremen.skl",
+            "original_maximum": [
+              11
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 36,
+            "bonus": 1,
+            "name": "冰霜之萨亚",
+            "path": "skill/swordman/saya.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 75,
+            "bonus": 1,
+            "name": "瘟疫之罗刹",
+            "path": "skill/swordman/epidemicrasa.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 18,
+            "bonus": 2,
+            "name": "残影之凯贾",
+            "path": "skill/swordman/ghoststep.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 82,
+            "bonus": 2,
+            "name": "冥炎之卡洛",
+            "path": "skill/swordman/kalla.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 87,
+            "bonus": 1,
+            "name": "第7鬼神 : 怖拉修",
+            "path": "skill/swordman/blache.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 96,
+            "bonus": 1,
+            "name": "鬼斩 : 炼狱",
+            "path": "skill/swordman/slashofhell.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 289,
+            "bonus": 1,
+            "name": "幻鬼之力",
+            "path": "skill/swordman/bluefightingspirit.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 290,
+            "bonus": 1,
+            "name": "双魂共鸣",
+            "path": "skill/swordman/spiritconversion.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 287,
+            "bonus": 2,
+            "name": "幻鬼 : 连击",
+            "path": "skill/swordman/speedslashvs.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 294,
+            "bonus": 2,
+            "name": "幻鬼 : 回天",
+            "path": "skill/swordman/spinningslashvs.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "swordman",
+            "skill_id": 298,
+            "bonus": 2,
+            "name": "幻鬼 : 奈落",
+            "path": "skill/swordman/suddenstrikevs.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 13,
+            "bonus": 2,
+            "name": "疾影斩",
+            "path": "skill/atswordman/speedslash.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 9,
+            "bonus": 2,
+            "name": "瞬影三绝斩",
+            "path": "skill/atswordman/flash.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 15,
+            "bonus": 2,
+            "name": "破军旋舞斩",
+            "path": "skill/atswordman/halfmoon.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 285,
+            "bonus": 1,
+            "name": "刃之决意",
+            "path": "skill/atswordman/vintage.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 281,
+            "bonus": 1,
+            "name": "追踪术",
+            "path": "skill/atswordman/trace.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 282,
+            "bonus": 2,
+            "name": "白牙落斩",
+            "path": "skill/atswordman/hangover.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 288,
+            "bonus": 2,
+            "name": "夜之风",
+            "path": "skill/atswordman/nightfall.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at swordman",
+            "skill_id": 292,
+            "bonus": 2,
+            "name": "瞬影碎魂击",
+            "path": "skill/atswordman/overpace.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 5,
+            "bonus": 2,
+            "name": "暗影斩",
+            "path": "skill/demonicswordman/darkslash.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 2,
+            "bonus": 2,
+            "name": "冥魂珠",
+            "path": "skill/demonicswordman/darkball.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 103,
+            "bonus": 2,
+            "name": "破魂之刃",
+            "path": "skill/demonicswordman/darksword.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic swordman",
+            "skill_id": 117,
+            "bonus": 2,
+            "name": "邪影 · 波动剑",
+            "path": "skill/demonicswordman/darkwave.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 130,
+            "bonus": 2,
+            "name": "龙翼突袭",
+            "path": "skill/knight/blitzstrike.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 133,
+            "bonus": 2,
+            "name": "爆破龙角",
+            "path": "skill/knight/bursthorn.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "knight",
+            "skill_id": 138,
+            "bonus": 2,
+            "name": "飞龙斩",
+            "path": "skill/knight/dragonsmash.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020023.equ",
+          "line": 125,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[swordman]\n\t25\t1\n\t[swordman]\n\t41\t1\n\t[swordman]\n\t36\t1\n\t[swordman]\n\t75\t1\n\t[swordman]\n\t18\t2\n\t[swordman]\n\t82\t2\n\t[swordman]\n\t87\t1\n\t[swordman]\n\t96\t1\n\t[swordman]\n\t289\t1\n\t[swordman]\n\t290\t1\n\t[swordman]\n\t287\t2\n\t[swordman]\n\t294\t2\n\t[swordman]\n\t298\t2\n\t[at swordman]\n\t13\t2\n\t[at swordman]\n\t9\t2\n\t[at swordman]\n\t15\t2\n\t[at swordman]\n\t285\t1\n\t[at swordman]\n\t281\t1\n\t[at swordman]\n\t282\t2\n\t[at swordman]\n\t288\t2\n\t[at swordman]\n\t292\t2\n\t[demonic swordman]\n\t5\t2\n\t[demonic swordman]\n\t2\t2\n\t[demonic swordman]\n\t103\t2\n\t[demonic swordman]\n\t117\t2\n\t[knight]\n\t130\t2\n\t[knight]\n\t133\t2\n\t[knight]\n\t138\t2\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020023.equ",
+          "line": 183,
+          "tag": "if",
+          "text": "[if]\n[module]\n\t`[dungeon type]`\n\t`[war room]`\n\t`[assault]`\n[/module]\n[event use skill]\n\t`swordman`\n\t25\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[skill super armor]\n\t`swordman`\n\t25\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020023.equ",
+          "line": 202,
+          "tag": "if",
+          "text": "[if]\n[module]\n\t`[dungeon type]`\n\t`[war room]`\n\t`[assault]`\n[/module]\n[event use skill]\n\t`swordman`\n\t36\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[skill super armor]\n\t`swordman`\n\t36\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020023.equ",
+          "line": 221,
+          "tag": "if",
+          "text": "[if]\n[module]\n\t`[dungeon type]`\n\t`[war room]`\n\t`[assault]`\n[/module]\n[event use skill]\n\t`swordman`\n\t41\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[skill super armor]\n\t`swordman`\n\t41\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原多职业具名技能加级、力量55/智力83及明确无module门的冥炎卡洛施法霸体/卡赞MP加速已有充足价值。其它原施法护甲的module条件完整保留；未核[war room]/[assault]正式中文名，不捏造“全场景施法霸体”或擅自删门，玩家基本说明只写可直接闭合的无门分支。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/swordman/weapon/katana/101020023.equ",
+          "unknown_is_zero": false
+        },
+        {
+          "kind": "original_module_gate",
+          "status": "preserved_without_rebuilding_or_relabeling",
+          "source": "equipment/character/swordman/weapon/katana/101020023.equ",
+          "tokens": [
+            "[dungeon type]",
+            "[war room]",
+            "[assault]"
+          ],
+          "boundary": "原门无变化，未核中文模式名，不在新玩家说明中宣称这些分支全场景触发。"
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`施放[刀魂之卡赞]、 [侵蚀之普戾蒙]、 [冰霜之萨亚]、 [瘟疫之罗刹]、 [残影之凯贾]、 [冥炎之卡洛]期间， 可以使自身进入霸体状态。\\n施放[暗影斩]、 [冥魂珠]、 [破魂之刃]、 [邪影 · 波动剑]期间， 可以使自身进入霸体状态。\\n施放[疾影斩]、 [破军旋舞斩]、 [瞬影三绝斩]期间， 可以使自身进入霸体状态。\\n施放[龙翼突袭]、 [爆破龙角]期间， 可以使自身进入霸体状态。\\n\\n施放[刀魂之卡赞]时， 恢复2%%的MP， 并使自身攻击速度增加10%%、 施放速度增加15%%， 效果持续6秒。 (冷却时间10秒)`",
+          "after": "[basic explain]\n\t`施放[冥炎之卡洛]期间，进入霸体状态。\\n施放[刀魂之卡赞]时，恢复2%%的最大MP，攻击速度 +10%%、施放速度 +15%%，持续6秒。 (冷却时间10秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`施放[刀魂之卡赞]、 [侵蚀之普戾蒙]、 [冰霜之萨亚]、 [瘟疫之罗刹]、 [残影之凯贾]、 [冥炎之卡洛]期间， 可以使自身进入霸体状态。\\n施放[暗影斩]、 [冥魂珠]、 [破魂之刃]、 [邪影 · 波动剑]期间， 可以使自身进入霸体状态。\\n施放[疾影斩]、 [破军旋舞斩]、 [瞬影三绝斩]期间， 可以使自身进入霸体状态。\\n施放[龙翼突袭]、 [爆破龙角]期间， 可以使自身进入霸体状态。\\n\\n施放[刀魂之卡赞]时， 恢复2%%的MP， 并使自身攻击速度增加10%%、 施放速度增加15%%， 效果持续6秒。 (冷却时间10秒)`",
+          "after": "[detail explain]\n\t`施放[冥炎之卡洛]期间，进入霸体状态。\\n施放[刀魂之卡赞]时，恢复2%%的最大MP，攻击速度 +10%%、施放速度 +15%%，持续6秒。 (冷却时间10秒)`"
+        }
+      ],
+      "final_description": "施放[冥炎之卡洛]期间，进入霸体状态。\n施放[刀魂之卡赞]时，恢复2%的最大MP，攻击速度 +10%、施放速度 +15%，持续6秒。 (冷却时间10秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=101020023",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_101020023>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\katana\\101020023.equ",
+            "entry": "equipment/character/swordman/weapon/katana/101020023.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原多职业具名技能加级、力量55/智力83及明确无module门的冥炎卡洛施法霸体/卡赞MP加速已有充足价值。其它原施法护甲的module条件完整保留；未核[war room]/[assault]正式中文名，不捏造“全场景施法霸体”或擅自删门，玩家基本说明只写可直接闭合的无门分支。"
+      }
+    },
+    {
+      "root_id": 101020254,
+      "root_path": "equipment/character/swordman/weapon/katana/101020254.equ",
+      "name": "赫格尼之剑",
+      "verdict": "keep",
+      "identity": "出血暴伤与攻击回蓝",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 49.64,
+        "unknown": [
+          "add magical critical hit",
+          "add physical critical hit",
+          "conditional coverage",
+          "functional stat",
+          "physical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: appendage control",
+          "unmodelled action: duration",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有5%的几率使敌人进入出血状态。；攻击出血状态的敌人时， 增加29%的暴击伤害。；；攻击出血状态的敌人时， 恢复1%的MP， 并使自身攻击速度增加10%， 效果持续5秒。 (冷却时间5秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020254.equ",
+          "line": 127,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[cooltime]\n\t2000\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[probability]\n\t5\n[duration]\n\t7000\n[active status]\n\t`bleeding`\n\t81\n\t14000\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020254.equ",
+          "line": 146,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t2000\n\t1\n\t0\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t5000\n[unique increase critical damage]\n\t12\n\t`%`\n\t29\n[appendage control]\n\t`add condition increase critical damage`\n\t`string`\n\t3\n\t`12`\n\t`target active status`\n\t`bleeding`\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/katana/101020254.equ",
+          "line": 170,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target active status]\n\t`bleeding`\n[cooltime]\n\t5000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t5000\n[restore]\n\t`mp`\n\t`%`\n\t1\n\t0\n[stat by condition]\n\t`attack speed`\n\t`+`\n\t100\n[/then]"
+        }
+      ],
+      "reason": "固定出血14000/7秒、出血条件独占暴伤29%、物魔暴15点、力量27/智力40及每5秒1%MP/攻速10都真实存在；已足，不提高旧出血等级81或概率。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/swordman/weapon/katana/101020254.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击时， 有5%的几率使敌人进入出血状态。；攻击出血状态的敌人时， 增加29%的暴击伤害。；；攻击出血状态的敌人时， 恢复1%的MP， 并使自身攻击速度增加10%， 效果持续5秒。 (冷却时间5秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=101020254",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_101020254>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\katana\\101020254.equ",
+            "entry": "equipment/character/swordman/weapon/katana/101020254.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 101030018,
+      "root_path": "equipment/character/swordman/weapon/club/101030018.equ",
+      "name": "心脏粉碎者",
+      "verdict": "keep",
+      "identity": "敌人越近死亡越强的处决曲线",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 235.7993,
+        "unknown": [
+          "conditional coverage",
+          "functional stat",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: reduce duration to human armor at pvp module",
+          "unmodelled action: reduce probability at pvp module",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击HP为80%以上的敌人时， 附加11%的伤害。；攻击HP为60%以上80%以下的敌人时， 附加19%的伤害。；攻击HP为40%以上60%以下的敌人时， 附加27%的伤害。；攻击HP为20%以上40%以下的敌人时， 附加35%的伤害。；攻击HP为20%以下的敌人时， 附加52%的伤害。；攻击时， 有5%的几率使敌人进入眩晕状态2秒。；；攻击眩晕状态的敌人时， 恢复1%的MP， 并使自身攻击速度增加10%， 效果持续5秒。 (冷却时间5秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/club/101030018.equ",
+          "line": 123,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target stat]\n\t`hp`\n\t`>=`\n\t`%`\n\t80\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t11.0\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/club/101030018.equ",
+          "line": 141,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target stat]\n\t`hp`\n\t`>=`\n\t`%`\n\t60\n[target stat]\n\t`hp`\n\t`<`\n\t`%`\n\t80\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t19.0\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/club/101030018.equ",
+          "line": 164,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target stat]\n\t`hp`\n\t`>=`\n\t`%`\n\t40\n[target stat]\n\t`hp`\n\t`<`\n\t`%`\n\t60\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t27.0\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/club/101030018.equ",
+          "line": 187,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target stat]\n\t`hp`\n\t`>=`\n\t`%`\n\t20\n[target stat]\n\t`hp`\n\t`<`\n\t`%`\n\t40\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t35.0\n[/then]"
+        }
+      ],
+      "reason": "目标五个互斥HP档11/19/27/35/52附伤均实际，力量83另33.2%参考；低血末档可显著超50%而高血低档较低，保持原处决差异而非统一档；眩晕和攻击眩晕回蓝是额外真实功能。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/swordman/weapon/club/101030018.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击HP为80%以上的敌人时， 附加11%的伤害。；攻击HP为60%以上80%以下的敌人时， 附加19%的伤害。；攻击HP为40%以上60%以下的敌人时， 附加27%的伤害。；攻击HP为20%以上40%以下的敌人时， 附加35%的伤害。；攻击HP为20%以下的敌人时， 附加52%的伤害。；攻击时， 有5%的几率使敌人进入眩晕状态2秒。；；攻击眩晕状态的敌人时， 恢复1%的MP， 并使自身攻击速度增加10%， 效果持续5秒。 (冷却时间5秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=101030018",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_101030018>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\club\\101030018.equ",
+            "entry": "equipment/character/swordman/weapon/club/101030018.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 101040144,
+      "root_path": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+      "name": "歃血之怨",
+      "verdict": "keep",
+      "identity": "放血、饮血与祝福加速循环",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 47.84,
+        "unknown": [
+          "conditional coverage",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有5%的几率使敌人进入出血状态。；攻击出血状态的敌人时， 附加40%的伤害。；攻击出血状态的敌人时， 可以使自身进入祝福状态。；攻击出血状态的敌人时， 可以使自身进入加速状态。；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+          "line": 129,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[probability]\n\t5\n[duration]\n\t3000\n[active status]\n\t`bleeding`\n\t81\n\t50\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+          "line": 146,
+          "tag": "if",
+          "text": "[if]\n[target active status]\n\t`bleeding`\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t40\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+          "line": 161,
+          "tag": "if",
+          "text": "[if]\n[target active status]\n\t`bleeding`\n[attack success]\n\t1\n[cooltime]\n\t20000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[equipment duration]\n\t20000\n[active status]\n\t`bless`\n\t81\n\t50\n\t50\n\t50\n\t50\n[/then]"
+        },
+        {
+          "path": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+          "line": 185,
+          "tag": "if",
+          "text": "[if]\n[target active status]\n\t`bleeding`\n[attack success]\n\t1\n[cooltime]\n\t20000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[equipment duration]\n\t20000\n[active status]\n\t`haste`\n\t81\n\t10\n\t10\n[/then]"
+        }
+      ],
+      "reason": "力量58、出血条件40%白、50四维祝福和攻移10%、每3秒HP/MP各1%；已有可观条件伤害与续航，不再补壳或放大固定出血50。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击时， 有5%的几率使敌人进入出血状态。；攻击出血状态的敌人时， 附加40%的伤害。；攻击出血状态的敌人时， 可以使自身进入祝福状态。；攻击出血状态的敌人时， 可以使自身进入加速状态。；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=101040144",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_101040144>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\beamsword\\101040144.equ",
+            "entry": "equipment/character/swordman/weapon/beamsword/101040144.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 102020024,
+      "root_path": "equipment/character/fighter/weapon/claw/102020024.equ",
+      "name": "裁决之王",
+      "verdict": "revise",
+      "identity": "攻击人型怪敌人时， 附加25%的伤害。；被人型怪敌人攻击时， 所受伤害减少5%。",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 34.7363,
+        "unknown": [
+          "add physical critical hit",
+          "conditional coverage",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: add absolute defense percent"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击人型怪敌人时， 附加25%的伤害。；被人型怪敌人攻击时， 所受伤害减少5%。",
+        "skill_bindings": [
+          {
+            "class": "fighter",
+            "skill_id": 45,
+            "bonus": 4,
+            "name": "爪精通",
+            "path": "skill/fighter/clawmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at fighter",
+            "skill_id": 45,
+            "bonus": 4,
+            "name": "爪精通",
+            "path": "skill/atfighter/clawmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020024.equ",
+          "line": 98,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[fighter]\n\t45\t4\n\t[at fighter]\n\t45\t4\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020024.equ",
+          "line": 104,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target type]\n\t`human`\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t25\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020024.equ",
+          "line": 119,
+          "tag": "if",
+          "text": "[if]\n[hit]\n\t1\n[target type]\n\t`human`\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[add absolute defense percent]\n\t`all`\n\t10\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原爪精通+4、人型附伤25和真实防护10都有价值；仅纠旧说明5为实际10，不补通用伤害。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/fighter/weapon/claw/102020024.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击人型怪敌人时， 附加25%%的伤害。\\n被人型怪敌人攻击时， 所受伤害减少5%%。`",
+          "after": "[basic explain]\n\t`[爪精通]技能等级 +4。\\n攻击人型敌人时，附加25%%伤害。\\n被人型敌人攻击时，所受伤害减少10%%。`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击人型怪敌人时， 附加25%%的伤害。\\n被人型怪敌人攻击时， 所受伤害减少5%%。`",
+          "after": "[detail explain]\n\t`[爪精通]技能等级 +4。\\n攻击人型敌人时，附加25%%伤害。\\n被人型敌人攻击时，所受伤害减少10%%。`"
+        }
+      ],
+      "final_description": "[爪精通]技能等级 +4。\n攻击人型敌人时，附加25%伤害。\n被人型敌人攻击时，所受伤害减少10%。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=102020024",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_102020024>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\claw\\102020024.equ",
+            "entry": "equipment/character/fighter/weapon/claw/102020024.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原爪精通+4、人型附伤25和真实防护10都有价值；仅纠旧说明5为实际10，不补通用伤害。"
+      }
+    },
+    {
+      "root_id": 102020123,
+      "root_path": "equipment/character/fighter/weapon/claw/102020123.equ",
+      "name": "路易斯的毒王血爪",
+      "verdict": "keep",
+      "identity": "街霸出血专精与受击反打",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 41.68,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: buff",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击出血状态的敌人时， 附加30%的伤害。；被攻击时， 有20%的几率使自身进入霸体状态5秒。 (冷却时间10秒)；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+        "skill_bindings": [
+          {
+            "class": "fighter",
+            "skill_id": 60,
+            "bonus": 3,
+            "name": "砖袭",
+            "path": "skill/fighter/blockbuster.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at fighter",
+            "skill_id": 60,
+            "bonus": 3,
+            "name": "砖块投掷",
+            "path": "skill/atfighter/blockbuster.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "fighter",
+            "skill_id": 52,
+            "bonus": 3,
+            "name": "天罗地网",
+            "path": "skill/fighter/throwweb.skl",
+            "original_maximum": [
+              11
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at fighter",
+            "skill_id": 52,
+            "bonus": 3,
+            "name": "罗网投掷",
+            "path": "skill/atfighter/throwweb.skl",
+            "original_maximum": [
+              11
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "fighter",
+            "skill_id": 75,
+            "bonus": 3,
+            "name": "毒影针",
+            "path": "skill/fighter/hiddensting.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at fighter",
+            "skill_id": 75,
+            "bonus": 3,
+            "name": "毒针投掷",
+            "path": "skill/atfighter/hiddensting.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "fighter",
+            "skill_id": 45,
+            "bonus": 3,
+            "name": "爪精通",
+            "path": "skill/fighter/clawmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at fighter",
+            "skill_id": 45,
+            "bonus": 3,
+            "name": "爪精通",
+            "path": "skill/atfighter/clawmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020123.equ",
+          "line": 94,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[fighter]\n\t60\t3\n\t[at fighter]\n\t60\t3\n\t[fighter]\n\t52\t3\n\t[at fighter]\n\t52\t3\n\t[fighter]\n\t75\t3\n\t[at fighter]\n\t75\t3\n\t[fighter]\n\t45\t3\n\t[at fighter]\n\t45\t3\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020123.equ",
+          "line": 112,
+          "tag": "if",
+          "text": "[if]\n[target active status]\n\t`bleeding`\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t30\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020123.equ",
+          "line": 127,
+          "tag": "if",
+          "text": "[if]\n[hit]\n\t1\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t20\n[equipment duration]\n\t5000\n[buff]\n\t`superarmor`\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/claw/102020123.equ",
+          "line": 144,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target active status]\n\t`bleeding`\n[cooltime]\n\t3000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[restore]\n\t`hp`\n\t`%`\n\t1\n\t0\n[restore]\n\t`mp`\n\t`%`\n\t1\n\t0\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原四项专属技能各+3、力量58/智力29和出血附伤30%，原20%受击霸体5秒/CD10与双回复；高收益由出血操作条件承担，保原组合。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/fighter/weapon/claw/102020123.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击出血状态的敌人时， 附加30%的伤害。；被攻击时， 有20%的几率使自身进入霸体状态5秒。 (冷却时间10秒)；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=102020123",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_102020123>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\claw\\102020123.equ",
+            "entry": "equipment/character/fighter/weapon/claw/102020123.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 102040024,
+      "root_path": "equipment/character/fighter/weapon/boxglove/102040024.equ",
+      "name": "不灭之战魂拳套",
+      "verdict": "keep",
+      "identity": "全体格斗中低费用技能与眩晕追击",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 40.4,
+        "unknown": [
+          "all skill item container",
+          "conditional coverage",
+          "functional stat",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: reduce duration to human armor at pvp module",
+          "unmodelled action: reduce probability at pvp module",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "all skill item container",
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击速度 +3%；；攻击时， 有5%的几率使敌人进入眩晕状态。；；攻击眩晕状态的敌人时， 恢复1%的MP， 并使自身攻击速度增加10%， 效果持续5秒。 (冷却时间5秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/fighter/weapon/boxglove/102040024.equ",
+          "line": 98,
+          "tag": "if",
+          "text": "[if]\n[cooltime]\n\t4000\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[reduce duration to human armor at pvp module]\n\t50\n[duration]\n\t2000\n[reduce probability at pvp module]\n\t80\n[probability]\n\t5\n[active status]\n\t`stun`\n\t76\n[/then]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/boxglove/102040024.equ",
+          "line": 120,
+          "tag": "all skill item container",
+          "text": "[all skill item container]\n[all skill item]\n[item growtype]\n\t[fighter]\n\t0\n[skill apply condition]\n[skill group]\n\t[all]\n[lower bound level]\n\t1\n[upper bound level]\n\t70\n[value]\n\t1\n[extra condition]\n\t[except for ex skill]\n[/extra condition]\n[/skill apply condition]\n[skill phase]\n\t[all]\n[/all skill item]\n[all skill item]\n[item growtype]\n\t[at fighter]\n\t0\n[skill apply condition]\n[skill group]\n\t[all]\n[lower bound level]\n\t1\n[upper bound level]\n\t70\n[value]\n\t1\n[extra condition]\n\t[except for ex skill]\n[/extra condition]\n[/skill apply condition]\n[skill phase]\n\t[all]\n[/all skill item]\n[/all skill item container]"
+        },
+        {
+          "path": "equipment/character/fighter/weapon/boxglove/102040024.equ",
+          "line": 162,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target active status]\n\t`stun`\n[cooltime]\n\t5000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t5000\n[restore]\n\t`mp`\n\t`%`\n\t1\n\t0\n[stat by condition]\n\t`attack speed`\n\t`+`\n\t100\n[/then]"
+        }
+      ],
+      "reason": "力量101约40.4%固定附加、双职业原1..70加级+1、攻速13/移2、眩晕与对晕回蓝加速；足够的广域加级和功能，5%眩晕不因低概率就无条件翻新。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/fighter/weapon/boxglove/102040024.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击速度 +3%；；攻击时， 有5%的几率使敌人进入眩晕状态。；；攻击眩晕状态的敌人时， 恢复1%的MP， 并使自身攻击速度增加10%， 效果持续5秒。 (冷却时间5秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=102040024",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_102040024>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\boxglove\\102040024.equ",
+            "entry": "equipment/character/fighter/weapon/boxglove/102040024.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 108000021,
+      "root_path": "equipment/character/priest/weapon/cross/108000021.equ",
+      "name": "绝望之光光杖",
+      "verdict": "keep",
+      "identity": "祝福专精与全技能循环",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 32.8,
+        "unknown": [
+          "conditional coverage",
+          "functional stat",
+          "skill levelup",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "所有技能冷却时间 -15%；；施放[荣誉祝福]时， 恢复2%的MP， 并使自身攻击速度增加10%、 施放速度增加15%， 效果持续6秒。 (冷却时间10秒)",
+        "skill_bindings": [
+          {
+            "class": "priest",
+            "skill_id": 45,
+            "bonus": 2,
+            "name": "荣誉祝福",
+            "path": "skill/priest/gloriousbless.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "priest",
+            "skill_id": 20,
+            "bonus": 2,
+            "name": "守护徽章",
+            "path": "skill/priest/emblemofsafeguard.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "priest",
+            "skill_id": 258,
+            "bonus": 2,
+            "name": "圣灵之槌",
+            "path": "skill/priest/holymace.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at priest",
+            "skill_id": 15,
+            "bonus": 3,
+            "name": "光杖精通",
+            "path": "skill/atpriest/crossmastery.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at priest",
+            "skill_id": 14,
+            "bonus": 2,
+            "name": "勇气祝福",
+            "path": "skill/atpriest/blessofcourage.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at priest",
+            "skill_id": 17,
+            "bonus": 1,
+            "name": "启示 : 颂歌",
+            "path": "skill/atpriest/aria.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/priest/weapon/cross/108000021.equ",
+          "line": 108,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[priest]\n\t45\t2\n\t[priest]\n\t20\t2\n\t[priest]\n\t258\t2\n\t[at priest]\n\t15\t3\n\t[at priest]\n\t14\t2\n\t[at priest]\n\t17\t1\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/cross/108000021.equ",
+          "line": 122,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\n\t1\n\t500\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[stat by condition]\n\t`skill cool time`\n\t`%`\n\t-15\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/cross/108000021.equ",
+          "line": 137,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\t`priest`\n\t45\n[/event use skill]\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t6000\n[restore]\n\t`mp`\n\t`%`\n\t2\n\t0\n[stat by condition]\n\t`attack speed`\n\t`+`\n\t100\n[stat by condition]\n\t`cast speed`\n\t`+`\n\t150\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "智力82约32.8%，原冷却-15%连续循环参考56.24%（不是单次DPS），多项男女祝福/精通加级与荣誉MP/攻施速保留，不再补普通增伤。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/priest/weapon/cross/108000021.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "所有技能冷却时间 -15%；；施放[荣誉祝福]时， 恢复2%的MP， 并使自身攻击速度增加10%、 施放速度增加15%， 效果持续6秒。 (冷却时间10秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=108000021",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_108000021>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\cross\\108000021.equ",
+            "entry": "equipment/character/priest/weapon/cross/108000021.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 108020083,
+      "root_path": "equipment/character/priest/weapon/totem/108020083.equ",
+      "name": "风驰电掣 - 连袭",
+      "verdict": "revise",
+      "identity": "根据当前的连击数触发攻击加速和Buff效果10秒； 效果随着连击数的增加而增加。；- 12连击 : 攻击速度 +10%、 力量 +40；- 32连击 : 攻击速度 +20%、 力量 +80；- 60连击 : 攻击速度 +30%、 力量+120；- 120连击 : 攻击速度 +40%、 力量 +160；- 达到120连击时， 可以重置自身60秒内的技能的冷却时间， 但只能重置一个剩余冷却时间最长的技能。 (冷却时间10秒)",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 114.0,
+        "unknown": [
+          "functional stat",
+          "unmodelled action: duration",
+          "unmodelled action: specified remain skill cooltime change"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "根据当前的连击数触发攻击加速和Buff效果10秒； 效果随着连击数的增加而增加。；- 12连击 : 攻击速度 +10%、 力量 +40；- 32连击 : 攻击速度 +20%、 力量 +80；- 60连击 : 攻击速度 +30%、 力量+120；- 120连击 : 攻击速度 +40%、 力量 +160；- 达到120连击时， 可以重置自身60秒内的技能的冷却时间， 但只能重置一个剩余冷却时间最长的技能。 (冷却时间10秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/priest/weapon/totem/108020083.equ",
+          "line": 98,
+          "tag": "if",
+          "text": "[if]\n[after attack]\n\t1\n[combo]\n\t10\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[duration]\n\t10000\n[stat]\n\t`attack speed`\n\t`+`\n\t100\n[stat]\n\t`physical attack`\n\t`+`\n\t40\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/totem/108020083.equ",
+          "line": 121,
+          "tag": "if",
+          "text": "[if]\n[after attack]\n\t1\n[combo]\n\t25\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[duration]\n\t10000\n[stat]\n\t`attack speed`\n\t`+`\n\t100\n[stat]\n\t`physical attack`\n\t`+`\n\t40\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/totem/108020083.equ",
+          "line": 144,
+          "tag": "if",
+          "text": "[if]\n[after attack]\n\t1\n[combo]\n\t50\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[duration]\n\t10000\n[stat]\n\t`attack speed`\n\t`+`\n\t100\n[stat]\n\t`physical attack`\n\t`+`\n\t40\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/totem/108020083.equ",
+          "line": 167,
+          "tag": "if",
+          "text": "[if]\n[after attack]\n\t1\n[combo]\n\t80\n[cooltime]\n\t10000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[duration]\n\t10000\n[stat]\n\t`attack speed`\n\t`+`\n\t100\n[stat]\n\t`physical attack`\n\t`+`\n\t40\n[specified remain skill cooltime change]\n[target case]\n\t`longest cool time skill`\n[level condition]\n\t`>`\n\t0\n[cooltime condition]\n\t`<=`\n\t60000\n[change value]\n\t`%`\n\t-100\n[/specified remain skill cooltime change]\n[/then]"
+        }
+      ],
+      "reason": "原满级力量125已约50%固定附加，另有四档攻速/力量与10秒一次最长冷却刷新；仅将虚报12/32/60/120档说明纠为原10/25/50/80。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/priest/weapon/totem/108020083.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`根据当前的连击数触发攻击加速和Buff效果10秒； 效果随着连击数的增加而增加。\\n- 12连击 : 攻击速度 +10%%、 力量 +40\\n- 32连击 : 攻击速度 +20%%、 力量 +80\\n- 60连击 : 攻击速度 +30%%、 力量+120\\n- 120连击 : 攻击速度 +40%%、 力量 +160\\n- 达到120连击时， 可以重置自身60秒内的技能的冷却时间， 但只能重置一个剩余冷却时间最长的技能。 (冷却时间10秒)`",
+          "after": "[basic explain]\n\t`攻击达到10、25、50、80连击时，各获得攻击速度 +10%%、力量 +40，持续10秒。\\n达到80连击后，攻击时重置剩余冷却不超过60秒的技能中，剩余冷却最长的一个。 (冷却时间10秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`根据当前的连击数触发攻击加速和Buff效果10秒； 效果随着连击数的增加而增加。\\n- 12连击 : 攻击速度 +10%%、 力量 +40\\n- 32连击 : 攻击速度 +20%%、 力量 +80\\n- 60连击 : 攻击速度 +30%%、 力量+120\\n- 120连击 : 攻击速度 +40%%、 力量 +160\\n- 达到120连击时， 可以重置自身60秒内的技能的冷却时间， 但只能重置一个剩余冷却时间最长的技能。 (冷却时间10秒)`",
+          "after": "[detail explain]\n\t`攻击达到10、25、50、80连击时，各获得攻击速度 +10%%、力量 +40，持续10秒。\\n达到80连击后，攻击时重置剩余冷却不超过60秒的技能中，剩余冷却最长的一个。 (冷却时间10秒)`"
+        }
+      ],
+      "final_description": "攻击达到10、25、50、80连击时，各获得攻击速度 +10%、力量 +40，持续10秒。\n达到80连击后，攻击时重置剩余冷却不超过60秒的技能中，剩余冷却最长的一个。 (冷却时间10秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=108020083",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_108020083>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\totem\\108020083.equ",
+            "entry": "equipment/character/priest/weapon/totem/108020083.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原满级力量125已约50%固定附加，另有四档攻速/力量与10秒一次最长冷却刷新；仅将虚报12/32/60/120档说明纠为原10/25/50/80。"
+      }
+    },
+    {
+      "root_id": 108040019,
+      "root_path": "equipment/character/priest/weapon/scythe/108040019.equ",
+      "name": "湮灭之心战镰",
+      "verdict": "keep",
+      "identity": "复仇与负罪镰刀被动及魔防压制",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 33.0909,
+        "unknown": [
+          "conditional coverage",
+          "functional stat",
+          "magical critical hit",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: duration",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击速度 +5%；；施放[复仇之刺]时， 可以使所有敌人减少2000点魔法防御力， 效果持续5秒。；；暗属性攻击时， 恢复1%的MP， 并使自身施放速度增加10%， 效果持续6秒。 (冷却时间6秒)",
+        "skill_bindings": [
+          {
+            "class": "priest",
+            "skill_id": 114,
+            "bonus": 3,
+            "name": "镰刀精通",
+            "path": "skill/priest/scythemastery.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "priest",
+            "skill_id": 121,
+            "bonus": 2,
+            "name": "恶魔诅咒",
+            "path": "skill/priest/hearthings.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "priest",
+            "skill_id": 123,
+            "bonus": 5,
+            "name": "恶魔之力",
+            "path": "skill/priest/devilstrike.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at priest",
+            "skill_id": 81,
+            "bonus": 3,
+            "name": "负罪者镰刀精通",
+            "path": "skill/atpriest/scythemastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "at priest",
+            "skill_id": 80,
+            "bonus": 5,
+            "name": "罪业诱惑",
+            "path": "skill/atpriest/bodypressedsin.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/priest/weapon/scythe/108040019.equ",
+          "line": 115,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[priest]\n\t114\t3\n\t[priest]\n\t121\t2\n\t[priest]\n\t123\t5\n\t[at priest]\n\t81\t3\n\t[at priest]\n\t80\t5\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/108040019.equ",
+          "line": 127,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\t`priest`\n\t116\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`all enemy`\n\t-1\n[duration]\n\t5000\n[stat]\n\t`equipment magical defense`\n\t`+`\n\t-2000\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/108040019.equ",
+          "line": 144,
+          "tag": "if",
+          "text": "[if]\n[event use skill]\n\t`at priest`\n\t73\n[/event use skill]\n[/if]\n[then]\n[target]\n\t`all enemy`\n\t-1\n[duration]\n\t5000\n[stat]\n\t`equipment magical defense`\n\t`+`\n\t-2000\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/108040019.equ",
+          "line": 161,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[element]\n\t`dark`\n[cooltime]\n\t6000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t6000\n[restore]\n\t`mp`\n\t`%`\n\t1\n\t0\n[stat by condition]\n\t`cast speed`\n\t`+`\n\t100\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "男女镰刀精通+3、恶魔/罪业被动+2/+5，双四维55、暗强20；复仇之刺/女73施法降低全敌魔防2000和暗击回蓝施速，原特色本身充分。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/priest/weapon/scythe/108040019.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击速度 +5%；；施放[复仇之刺]时， 可以使所有敌人减少2000点魔法防御力， 效果持续5秒。；；暗属性攻击时， 恢复1%的MP， 并使自身施放速度增加10%， 效果持续6秒。 (冷却时间6秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=108040019",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_108040019>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\scythe\\108040019.equ",
+            "entry": "equipment/character/priest/weapon/scythe/108040019.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 108040103,
+      "root_path": "equipment/character/priest/weapon/scythe/108040103.equ",
+      "name": "锁龙骨",
+      "verdict": "keep",
+      "identity": "概率大追击与光强化转暗",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 359.536,
+        "unknown": [
+          "conditional coverage",
+          "magical critical hit",
+          "physical critical hit",
+          "stat conversion condition"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有4%的几率附加546%的伤害。；每3点光属性强化， 可以增加1点暗属性强化。",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/priest/weapon/scythe/108040103.equ",
+          "line": 109,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t500\n\t1\n\t500\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[stat change by stat]\n\t`myself`\n\t-1\n\t`light attack`\n\t3\n\t`dark attack`\n\t`+`\n\t1\n\t0\n[/then]"
+        },
+        {
+          "path": "equipment/character/priest/weapon/scythe/108040103.equ",
+          "line": 129,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[cooltime]\n\t500\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[probability]\n\t4\n[add absolute damage]\n\t`all`\n\t`%`\n\t546\n[/then]"
+        }
+      ],
+      "reason": "4%概率546%直接附伤/CD0.5秒是真实，非全程546%；固定力智58与概率追击19.39式不同，应按0.04×5.46=21.84%期望附伤，固定参考组合约50.1%，另每3光强转1暗强。原概率和高峰保留。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/priest/weapon/scythe/108040103.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "攻击时， 有4%的几率附加546%的伤害。；每3点光属性强化， 可以增加1点暗属性强化。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=108040103",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_108040103>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\scythe\\108040103.equ",
+            "entry": "equipment/character/priest/weapon/scythe/108040103.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 109000102,
+      "root_path": "equipment/character/thief/weapon/dagger/109000102.equ",
+      "name": "沾血之魂",
+      "verdict": "revise",
+      "identity": "攻击时， 有5%的几率使敌人进入出血状态3秒； 出血状态下的敌人， 每0.5秒受到75点伤害。；[旋舞斩]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。；[穿心]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。；(若敌人高于Lv81， 则减少进入异常状态的几率和效果； 反之， 则增加几率和效果)；；攻击出血状态下敌人时， 附加25%的伤害。；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 52.1,
+        "unknown": [
+          "conditional coverage",
+          "physical critical hit",
+          "skill levelup",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有5%的几率使敌人进入出血状态3秒； 出血状态下的敌人， 每0.5秒受到75点伤害。；[旋舞斩]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。；[穿心]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。；(若敌人高于Lv81， 则减少进入异常状态的几率和效果； 反之， 则增加几率和效果)；；攻击出血状态下敌人时， 附加25%的伤害。；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 80,
+            "bonus": 5,
+            "name": "死亡风暴",
+            "path": "skill/thief/deathhurricane.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 107,
+            "bonus": 5,
+            "name": "穿心",
+            "path": "skill/thief/cardioclasis.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/dagger/109000102.equ",
+          "line": 83,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t80\t5\n\t[thief]\n\t107\t5\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/109000102.equ",
+          "line": 89,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[probability]\n\t5\n[duration]\n\t3000\n[active status]\n\t`bleeding`\n\t81\n\t300\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/109000102.equ",
+          "line": 106,
+          "tag": "if",
+          "text": "[if]\n[skill]\n\t`thief`\n\t78\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t6000\n[probability]\n\t100\n[active status]\n\t`bleeding`\n\t81\n\t300\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/dagger/109000102.equ",
+          "line": 127,
+          "tag": "if",
+          "text": "[if]\n[skill]\n\t`thief`\n\t107\n[/skill]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[duration]\n\t6000\n[probability]\n\t100\n[active status]\n\t`bleeding`\n\t81\n\t300\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "原力量88、死亡风暴/穿心各+5、出血条件附伤25与双回复已强；保所有状态/数值，仅纠出血每跳75的说明。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/dagger/109000102.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有5%%的几率使敌人进入出血状态3秒； 出血状态下的敌人， 每0.5秒受到75点伤害。\\n[旋舞斩]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。\\n[穿心]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。\\n(若敌人高于Lv81， 则减少进入异常状态的几率和效果； 反之， 则增加几率和效果)\\n\\n攻击出血状态下敌人时， 附加25%%的伤害。\\n\\n攻击出血状态的敌人时， 恢复1%%的HP、 恢复1%%的MP。 (冷却时间3秒)`",
+          "after": "[basic explain]\n\t`攻击命中时，有5%%几率使敌人出血3秒，整段伤害300。\\n[旋舞斩]、[穿心]命中时，尝试使敌人出血6秒，整段伤害300。\\n攻击出血敌人时，附加25%%伤害；恢复1%%的最大HP和MP。 (回复冷却时间3秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有5%%的几率使敌人进入出血状态3秒； 出血状态下的敌人， 每0.5秒受到75点伤害。\\n[旋舞斩]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。\\n[穿心]技能攻击时， 可以使敌人进入出血状态6秒； 出血状态下的敌人， 每0.5秒受到75点伤害。\\n(若敌人高于Lv81， 则减少进入异常状态的几率和效果； 反之， 则增加几率和效果)\\n\\n攻击出血状态下敌人时， 附加25%%的伤害。\\n\\n攻击出血状态的敌人时， 恢复1%%的HP、 恢复1%%的MP。 (冷却时间3秒)`",
+          "after": "[detail explain]\n\t`攻击命中时，有5%%几率使敌人出血3秒，整段伤害300。\\n[旋舞斩]、[穿心]命中时，尝试使敌人出血6秒，整段伤害300。\\n攻击出血敌人时，附加25%%伤害；恢复1%%的最大HP和MP。 (回复冷却时间3秒)`"
+        }
+      ],
+      "final_description": "攻击命中时，有5%的几率使敌人进入出血状态，效果持续3秒。\n[旋舞斩]、[穿心]命中敌人时，使敌人进入出血状态，效果持续6秒。\n攻击出血状态的敌人时，附加25%的伤害，并恢复1%的最大HP和MP。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=109000102",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_109000102>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\dagger\\109000102.equ",
+            "entry": "equipment/character/thief/weapon/dagger/109000102.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原力量88、死亡风暴/穿心各+5、出血条件附伤25与双回复已强；保所有状态/数值，仅纠出血每跳75的说明。"
+      }
+    },
+    {
+      "root_id": 109020018,
+      "root_path": "equipment/character/thief/weapon/wand/109020018.equ",
+      "name": "归灵秘印手杖",
+      "verdict": "revise",
+      "identity": "攻击时， 有5%的几率使敌人进入出血状态3秒。；攻击出血状态的敌人时， 附加20%的伤害。；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 44.9584,
+        "unknown": [
+          "conditional coverage",
+          "magical critical hit",
+          "unmodelled action: active status",
+          "unmodelled action: duration",
+          "unmodelled action: reduce probability at pvp module",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 有5%的几率使敌人进入出血状态3秒。；攻击出血状态的敌人时， 附加20%的伤害。；；攻击出血状态的敌人时， 恢复1%的HP、 恢复1%的MP。 (冷却时间3秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/wand/109020018.equ",
+          "line": 87,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[probability]\n\t5\n[reduce probability at pvp module]\n\t80\n[duration]\n\t3000\n[active status]\n\t`bleeding`\n\t76\n\t2750\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/109020018.equ",
+          "line": 106,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target active status]\n\t`bleeding`\n[/if]\n[then]\n[target]\n\t`enemy`\n\t-1\n[add absolute damage]\n\t`all`\n\t`%`\n\t20\n[/then]"
+        },
+        {
+          "path": "equipment/character/thief/weapon/wand/109020018.equ",
+          "line": 121,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[target active status]\n\t`bleeding`\n[cooltime]\n\t3000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[restore]\n\t`hp`\n\t`%`\n\t1\n\t0\n[restore]\n\t`mp`\n\t`%`\n\t1\n\t0\n[/then]"
+        }
+      ],
+      "reason": "原智力55、暗强10与出血附伤20约50%同属显式组合，另有真实2750/3秒固定出血和资源回收；不加固伤，只纠旧每跳196。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/wand/109020018.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`攻击时， 有5%%的几率使敌人进入出血状态3秒。\\n攻击出血状态的敌人时， 附加20%%的伤害。\\n\\n攻击出血状态的敌人时， 恢复1%%的HP、 恢复1%%的MP。 (冷却时间3秒)`",
+          "after": "[basic explain]\n\t`攻击命中时，有5%%几率使敌人出血3秒，整段伤害2750。\\n攻击出血敌人时，附加20%%伤害，并恢复1%%的最大HP和MP。 (回复冷却时间3秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`攻击时， 有5%%的几率使敌人进入出血状态3秒； 出血状态下的敌人， 每0.5秒会受到196点伤害。 (若敌人高于Lv76， 则减少进入异常状态的几率； 反之， 则增加几率)\\n攻击出血状态的敌人时， 附加20%%的伤害。\\n\\n攻击出血状态的敌人时， 恢复1%%的HP、 恢复1%%的MP。 (冷却时间3秒)`",
+          "after": "[detail explain]\n\t`攻击命中时，有5%%几率使敌人出血3秒，整段伤害2750。\\n攻击出血敌人时，附加20%%伤害，并恢复1%%的最大HP和MP。 (回复冷却时间3秒)`"
+        }
+      ],
+      "final_description": "攻击命中时，有5%的几率使敌人进入出血状态，效果持续3秒。\n攻击出血状态的敌人时，附加20%的伤害，并恢复1%的最大HP和MP。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=109020018",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_109020018>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\wand\\109020018.equ",
+            "entry": "equipment/character/thief/weapon/wand/109020018.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原智力55、暗强10与出血附伤20约50%同属显式组合，另有真实2750/3秒固定出血和资源回收；不加固伤，只纠旧每跳196。"
+      }
+    },
+    {
+      "root_id": 109040079,
+      "root_path": "equipment/character/thief/weapon/chakraweapon/109040079.equ",
+      "name": "上忍的秘传之刃",
+      "verdict": "keep",
+      "identity": "红莲与多项忍术的成组加级",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 29.2,
+        "unknown": [
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "上忍的秘传之刃",
+        "skill_bindings": [
+          {
+            "class": "thief",
+            "skill_id": 85,
+            "bonus": 3,
+            "name": "火遁·红莲",
+            "path": "skill/thief/firehide.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 92,
+            "bonus": 2,
+            "name": "忍法 : 替身术",
+            "path": "skill/thief/migawari.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 91,
+            "bonus": 2,
+            "name": "火遁·炎天道",
+            "path": "skill/thief/skyroads.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 94,
+            "bonus": 2,
+            "name": "火遁·蟾蜍油炎弹",
+            "path": "skill/thief/gasolinefire.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 95,
+            "bonus": 2,
+            "name": "火遁·炎舞天璇",
+            "path": "skill/thief/flameflower.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 97,
+            "bonus": 1,
+            "name": "火遁·冥炎业火阵",
+            "path": "skill/thief/doomfield.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "thief",
+            "skill_id": 98,
+            "bonus": 1,
+            "name": "毕方之印",
+            "path": "skill/thief/firemark.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/thief/weapon/chakraweapon/109040079.equ",
+          "line": 45,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[thief]\n\t85\t3\n\t[thief]\n\t92\t2\n\t[thief]\n\t91\t2\n\t[thief]\n\t94\t2\n\t[thief]\n\t95\t2\n\t[thief]\n\t97\t1\n\t[thief]\n\t98\t1\n[/skill levelup]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "火遁红莲+3、替身/炎天/蟾蜍/炎舞+2、冥炎业火阵/毕方印+1；当前真实可加级技能均非原固定1级。魔法向智力73另列，专属覆盖广，不按无通用技攻判弱。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/thief/weapon/chakraweapon/109040079.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "[火遁·红莲]技能等级 +3。\n[忍法 : 替身术]、[火遁·炎天道]、[火遁·蟾蜍油炎弹]、[火遁·炎舞天璇]技能等级 +2。\n[火遁·冥炎业火阵]、[毕方之印]技能等级 +1。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 60,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=109040079",
+            "field": "Fields.[minimum level][0].value",
+            "level": 60,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_109040079>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\chakraweapon\\109040079.equ",
+            "entry": "equipment/character/thief/weapon/chakraweapon/109040079.equ",
+            "field": "[minimum level]",
+            "level": 60,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 114000092,
+      "root_path": "equipment/character/demoniclancer/weapon/pike/114000092.equ",
+      "name": "四海归平",
+      "verdict": "keep",
+      "identity": "高暴击率与独占暴伤的长枪",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 57.176,
+        "unknown": [
+          "add physical critical hit",
+          "physical critical hit"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "暴击伤害 +18%",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/pike/114000092.equ",
+          "line": 89,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t2000\n\t1\n\t0\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t5000\n[unique increase critical damage]\n\t0\n\t`%`\n\t18.0\n[/then]"
+        }
+      ],
+      "reason": "力量83约33.2%与真实独占暴伤18%在暴击时约57.18%组合，另物暴22个百分点；不把暴击分支当全攻击，但也不按无通用伤害壳翻新。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/demoniclancer/weapon/pike/114000092.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "暴击伤害 +18%",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=114000092",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_114000092>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\pike\\114000092.equ",
+            "entry": "equipment/character/demoniclancer/weapon/pike/114000092.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 114020116,
+      "root_path": "equipment/character/demoniclancer/weapon/beamspear/114020116.equ",
+      "name": "魔兽讨伐者",
+      "verdict": "keep",
+      "identity": "猎杀与光焰体系的连段专精",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 19.6,
+        "unknown": [
+          "magical critical hit",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "魔兽讨伐者",
+        "skill_bindings": [
+          {
+            "class": "demonic lancer",
+            "skill_id": 72,
+            "bonus": 2,
+            "name": "能量萃取",
+            "path": "skill/demoniclancer/manaextract.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 75,
+            "bonus": 5,
+            "name": "隐鼠之袭",
+            "path": "skill/demoniclancer/molehunt.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 78,
+            "bonus": 3,
+            "name": "光焰枪",
+            "path": "skill/demoniclancer/stringwing.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 80,
+            "bonus": 3,
+            "name": "光焰囚杀",
+            "path": "skill/demoniclancer/lambfence.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 83,
+            "bonus": 2,
+            "name": "龙鳞碎割",
+            "path": "skill/demoniclancer/scalegrinder.skl",
+            "original_maximum": [
+              70
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/beamspear/114020116.equ",
+          "line": 51,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[demonic lancer]\n\t72\t2\n\t[demonic lancer]\n\t75\t5\n\t[demonic lancer]\n\t78\t3\n\t[demonic lancer]\n\t80\t3\n\t[demonic lancer]\n\t83\t2\n[/skill levelup]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "能量萃取+2、隐鼠之袭+5、光焰枪/光焰囚杀各+3、龙鳞碎割+2，以及攻10/施放17；多层专属技能成长有效，不替换成同一增伤。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/demoniclancer/weapon/beamspear/114020116.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "[能量萃取]技能等级 +2。\n[隐鼠之袭]技能等级 +5。\n[光焰枪]、[光焰囚杀]技能等级 +3。\n[龙鳞碎割]技能等级 +2。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 60,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=114020116",
+            "field": "Fields.[minimum level][0].value",
+            "level": 60,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_114020116>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\beamspear\\114020116.equ",
+            "entry": "equipment/character/demoniclancer/weapon/beamspear/114020116.equ",
+            "field": "[minimum level]",
+            "level": 60,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 114030108,
+      "root_path": "equipment/character/demoniclancer/weapon/javelin/114030108.equ",
+      "name": "蝶鸢",
+      "verdict": "keep",
+      "identity": "暗矛精通与觉醒体系的集中加级",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 29.2,
+        "unknown": [
+          "magical critical hit",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "蝶鸢",
+        "skill_bindings": [
+          {
+            "class": "demonic lancer",
+            "skill_id": 94,
+            "bonus": 2,
+            "name": "黑暗化身",
+            "path": "skill/demoniclancer/darkness.skl",
+            "original_maximum": [
+              20
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 93,
+            "bonus": 5,
+            "name": "暗矛精通",
+            "path": "skill/demoniclancer/darkjavelinmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 102,
+            "bonus": 3,
+            "name": "黑暗支配者",
+            "path": "skill/demoniclancer/rulerofdarkness.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          },
+          {
+            "class": "demonic lancer",
+            "skill_id": 103,
+            "bonus": 3,
+            "name": "无尽侵蚀 : 缚魂",
+            "path": "skill/demoniclancer/darkspearsuccessivethrowing.skl",
+            "original_maximum": [
+              50
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/114030108.equ",
+          "line": 49,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[demonic lancer]\n\t94\t2\n\t[demonic lancer]\n\t93\t5\n\t[demonic lancer]\n\t102\t3\n\t[demonic lancer]\n\t103\t3\n[/skill levelup]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "暗矛精通+5、黑暗化身+2、黑暗支配者及无尽侵蚀缚魂各+3；原四维49/73和攻施速为附加，已明确集中价值。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/demoniclancer/weapon/javelin/114030108.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "[黑暗化身]技能等级 +2。\n[暗矛精通]技能等级 +5。\n[黑暗支配者]、[无尽侵蚀 : 缚魂]技能等级 +3。",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 60,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=114030108",
+            "field": "Fields.[minimum level][0].value",
+            "level": 60,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_114030108>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\javelin\\114030108.equ",
+            "entry": "equipment/character/demoniclancer/weapon/javelin/114030108.equ",
+            "field": "[minimum level]",
+            "level": 60,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    },
+    {
+      "root_id": 114030109,
+      "root_path": "equipment/character/demoniclancer/weapon/javelin/114030109.equ",
+      "name": "黄金勇者",
+      "verdict": "revise",
+      "identity": "高速普攻末击与短霸体节奏",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 49.8711,
+        "unknown": [
+          "conditional coverage",
+          "functional stat",
+          "magical critical hit",
+          "unmodelled action: buff",
+          "unmodelled action: restore"
+        ],
+        "feature_tags": [
+          "if"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "所有速度 +30%；；攻击时， 有5%的几率发动霸体护甲， 效果持续30秒。；；普通攻击最后一击命中时， 恢复2%的MP， 并使自身攻击速度增加10%， 效果持续4秒。 (冷却时间6秒)",
+        "skill_bindings": [],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/114030109.equ",
+          "line": 95,
+          "tag": "if",
+          "text": "[if]\n[stat change]\n\t`hp`\n\t`>`\n\t`%`\n\t0\n[time]\n\t500\n\t1\n\t0\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t0\n[stat by condition]\n\t`attack speed`\n\t`+`\n\t300\n[stat by condition]\n\t`move speed`\n\t`+`\n\t300\n[stat by condition]\n\t`cast speed`\n\t`+`\n\t300\n[/then]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/114030109.equ",
+          "line": 125,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[cooltime]\n\t30000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t5\n[equipment duration]\n\t30000\n[buff]\n\t`superarmor`\n[/then]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/114030109.equ",
+          "line": 142,
+          "tag": "if",
+          "text": "[if]\n[attack success]\n\t1\n[my attack state]\n\t`final attack`\n[cooltime]\n\t6000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t4000\n[restore]\n\t`mp`\n\t`%`\n\t2\n\t0\n[stat by condition]\n\t`attack speed`\n\t`+`\n\t100\n[/then]"
+        }
+      ],
+      "reason": "原30%三速与普攻末击回蓝已有足够功能；原霸体5%/30秒不可靠，只改100%/8秒/CD16秒，保持原命中入口。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "只改原数字或说明，保原条件与身份。功能概率、冷却和持续分别计价，不宣称等同固定50%DPS；原技能加级/状态/资源收益另列，基础三攻和随机四条排除。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/demoniclancer/weapon/javelin/114030109.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [
+        {
+          "op": "replace",
+          "before": "[if]\n[attack success]\n\t1\n[cooltime]\n\t30000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t5\n[equipment duration]\n\t30000\n[buff]\n\t`superarmor`\n[/then]",
+          "after": "[if]\n[attack success]\n\t1\n[cooltime]\n\t16000\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[probability]\n\t100\n[equipment duration]\n\t8000\n[buff]\n\t`superarmor`\n[/then]"
+        },
+        {
+          "op": "replace",
+          "before": "[basic explain]\n\t`所有速度 +30%%\\n\\n攻击时， 有5%%的几率发动霸体护甲， 效果持续30秒。\\n\\n普通攻击最后一击命中时， 恢复2%%的MP， 并使自身攻击速度增加10%%， 效果持续4秒。 (冷却时间6秒)`",
+          "after": "[basic explain]\n\t`攻击速度、移动速度、施放速度 +30%%。\\n攻击命中时，进入霸体状态8秒。 (冷却时间16秒)\\n普通攻击最后一击命中时，恢复2%%的最大MP，攻击速度 +10%%，持续4秒。 (冷却时间6秒)`"
+        },
+        {
+          "op": "replace",
+          "before": "[detail explain]\n\t`所有速度 +30%%\\n\\n攻击时， 有5%%的几率发动霸体护甲， 效果持续30秒。 (冷却时间30秒； 。)\\n\\n普通攻击最后一击命中时， 恢复2%%的MP， 并使自身攻击速度增加10%%， 效果持续4秒。 (冷却时间6秒)`",
+          "after": "[detail explain]\n\t`攻击速度、移动速度、施放速度 +30%%。\\n攻击命中时，进入霸体状态8秒。 (冷却时间16秒)\\n普通攻击最后一击命中时，恢复2%%的最大MP，攻击速度 +10%%，持续4秒。 (冷却时间6秒)`"
+        }
+      ],
+      "final_description": "攻击速度、移动速度、施放速度 +30%。\n攻击命中时，进入霸体状态8秒。 (冷却时间16秒)\n普通攻击最后一击命中时，恢复2%的最大MP，攻击速度 +10%，持续4秒。 (冷却时间6秒)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 70,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=114030109",
+            "field": "Fields.[minimum level][0].value",
+            "level": 70,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_114030109>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\javelin\\114030109.equ",
+            "entry": "equipment/character/demoniclancer/weapon/javelin/114030109.equ",
+            "field": "[minimum level]",
+            "level": 70,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      },
+      "scope_review": {
+        "mode": "numeric",
+        "basis": "原30%三速与普攻末击回蓝已有足够功能；原霸体5%/30秒不可靠，只改100%/8秒/CD16秒，保持原命中入口。"
+      }
+    },
+    {
+      "root_id": 114030110,
+      "root_path": "equipment/character/demoniclancer/weapon/javelin/114030110.equ",
+      "name": "致命毒蜂",
+      "verdict": "keep",
+      "identity": "暗矛精通与独占增伤",
+      "current_payload": {
+        "known_intrinsic_gain_percent": 49.76,
+        "unknown": [
+          "magical critical hit",
+          "skill levelup"
+        ],
+        "feature_tags": [
+          "if",
+          "skill levelup"
+        ],
+        "appendage_ids": [],
+        "object_ids": [],
+        "description": "攻击时， 增加20%的伤害。",
+        "skill_bindings": [
+          {
+            "class": "demonic lancer",
+            "skill_id": 93,
+            "bonus": 4,
+            "name": "暗矛精通",
+            "path": "skill/demoniclancer/darkjavelinmastery.skl",
+            "original_maximum": [
+              30
+            ],
+            "binding_status": "current_skill_source_found"
+          }
+        ],
+        "source_review": "已逐件读取完整现役EQU；随机四条与LLA武器基础三攻不计入50%本体附加中心。"
+      },
+      "evidence": [
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/114030110.equ",
+          "line": 91,
+          "tag": "skill levelup",
+          "text": "[skill levelup]\n\t[demonic lancer]\n\t93\t4\n[/skill levelup]"
+        },
+        {
+          "path": "equipment/character/demoniclancer/weapon/javelin/114030110.equ",
+          "line": 95,
+          "tag": "if",
+          "text": "[if]\n[time]\n\t2000\n\t1\n\t0\n[/if]\n[then]\n[target]\n\t`myself`\n\t-1\n[equipment duration]\n\t5000\n[unique increase damage]\n\t0\n\t`%`\n\t20\n[/then]"
+        },
+        {
+          "path": "Server/server/content/talent-skills/design.json",
+          "note": "按精确职业/技能ID读取原maximum、真实技能名与来源；本分片不修改技能数据。"
+        }
+      ],
+      "reason": "智力62与原独占增伤20%在干净条件参考49.76%，另暗矛精通+4；已沿本体原轴到50%附近，不额外增加毒效果或通用壳。",
+      "set_relation": {
+        "set_id": 0,
+        "note": "本体独立审定；套装、随机四条及武器基础三攻均不计入本体附加属性50%中心。"
+      },
+      "budget_reason": "原本体已经具备足量的原数值/专属技能/功能组合；50%为武器额外设计中心，基础三攻、随机四条不计。详见本根reason与skill_bindings；不精确折算所有角色DPS，不把未量化原功能记零。",
+      "dependencies": [
+        {
+          "kind": "source_contract",
+          "status": "source_read_original_reference_preserved",
+          "source": "equipment/character/demoniclancer/weapon/javelin/114030110.equ",
+          "unknown_is_zero": false
+        }
+      ],
+      "changes": [],
+      "final_description": "[暗矛精通]技能等级 +4。\n攻击时，伤害增加20%。 (同类伤害增加效果取最高值)",
+      "original_level_review": {
+        "source": "知识区/归档/任务区必要原证/史诗本体特色复核_20261026/original-levels.json",
+        "original_level": 75,
+        "evidence": [
+          {
+            "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+            "entry": "rows.ID=114030110",
+            "field": "Fields.[minimum level][0].value",
+            "level": 75,
+            "identity": "exact registered ID, exact path, equipment type and native name_ID reference",
+            "name_reference": "<3::name_114030110>"
+          },
+          {
+            "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\javelin\\114030110.equ",
+            "entry": "equipment/character/demoniclancer/weapon/javelin/114030110.equ",
+            "field": "[minimum level]",
+            "level": 75,
+            "identity": "exact path, equipment type and rarity; localized name is not used as identity"
+          }
+        ]
+      }
+    }
+  ],
+  "appendages": [],
+  "resources": [],
+  "summary": {
+    "revise": 18,
+    "keep": 17
+  },
+  "source_guard_readback": {
+    "operation_count": 51,
+    "issues": [],
+    "scope": "read_only_source_text_unique_before_and_ordered_replacement",
+    "application_performed": false,
+    "tests_run": false
+  }
+}

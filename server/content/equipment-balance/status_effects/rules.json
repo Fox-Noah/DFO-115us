@@ -1,0 +1,14 @@
+{
+  "attack_power_status": [
+    {"item": 100310811, "block": 0, "percent": 3.0},
+    {"item": 100310552, "block": 0, "percent": 3.0}
+  ],
+  "status_vulnerability": [
+    {
+      "members": [100310811, 100310552, 100320624],
+      "minimum_pieces": 3,
+      "percent_per_status": 5.0,
+      "maximum_statuses": 3
+    }
+  ]
+}

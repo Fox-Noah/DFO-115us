@@ -1,0 +1,1 @@
+-- Retired: automatic giveaway rules removed on 2026-11-06.

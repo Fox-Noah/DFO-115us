@@ -1,0 +1,452 @@
+{
+  "schema": 1,
+  "request_id": "equipment-description-and-death-shadow-20261112",
+  "main_roots": {
+    "epic-design-armor.json": [
+      100160681,
+      100160813,
+      100160828,
+      100060758,
+      100060923,
+      100060942,
+      100110745,
+      100110895,
+      100110914,
+      100210705,
+      100210837,
+      100210852,
+      100070939,
+      100051221,
+      100190763,
+      100160874,
+      100220883,
+      100220932
+    ],
+    "epic-design-shoes.json": [
+      100260867,
+      100260886,
+      100251038,
+      100251042
+    ],
+    "epic-design-weapons.json": [
+      108000315,
+      106040284
+    ]
+  },
+  "families": [
+    {
+      "name": "死亡阴影护肩同名非MAIN版本",
+      "targets": [
+        {
+          "path": "equipment/character/common/shoulder/leather/500160066.equ",
+          "changes": [
+            {
+              "op": "replace",
+              "before": "[basic explain]\n\t`额外的临界伤害+18%%\\n\\n攻击时，创造3%%创造阴影瓷砖的机会。\\nCast技能创造5%%创造阴影瓷砖的机会。\\n\\n暗影地砖使物理/魔法/独立攻击力增加4%%。\\n\\n一旦你离开它，它就会被移除。\\n\\n（最多可以创建1个阴影瓷砖。）`",
+              "after": "[basic explain]\n\t`攻击时，有25%%几率生成阴影领域。位于阴影领域内时，攻击、施法、移动速度+30%%`"
+            },
+            {
+              "op": "replace",
+              "before": "[detail explain]\n\t`额外的致命一击+18%%\\n\\n攻击时，创造一个3%%的机会来创造一个阴影贴片。\\nCast技能创造一个5%%的机会来创造一个阴影贴片。\\n\\n此阴影贴片增加物理/魔法/独立攻击力+4%%（如果你被你正在使用的技能从贴片中移除，那么这个选项将一直有效，直到技能完成。）\\n\\n一旦你离开它，它就会被移除。\\n\\n（最多可以创建一个阴影贴片。）`",
+              "after": "[detail explain]\n\t`攻击时，有25%%几率生成阴影领域。位于阴影领域内时，攻击、施法、移动速度+30%%`"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t3\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t5\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t5\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": ""
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t7\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": ""
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/common/shoulder/leather/500160084.equ",
+          "changes": [
+            {
+              "op": "replace",
+              "before": "[basic explain]\n\t`额外的临界伤害+18%%\\n\\n攻击时，创造3%%创造阴影瓷砖的机会。\\nCast技能创造5%%创造阴影瓷砖的机会。\\n\\n暗影地砖使物理/魔法/独立攻击力增加4%%。\\n\\n一旦你离开它，它就会被移除。\\n\\n（最多可以创建1个阴影瓷砖。）`",
+              "after": "[basic explain]\n\t`攻击时，有25%%几率生成阴影领域。位于阴影领域内时，攻击、施法、移动速度+30%%`"
+            },
+            {
+              "op": "replace",
+              "before": "[detail explain]\n\t`额外的致命一击+18%%\\n\\n攻击时，创造一个3%%的机会来创造一个阴影贴片。\\nCast技能创造一个5%%的机会来创造一个阴影贴片。\\n\\n此阴影贴片增加物理/魔法/独立攻击力+4%%（如果你被你正在使用的技能从贴片中移除，那么这个选项将一直有效，直到技能完成。）\\n\\n一旦你离开它，它就会被移除。\\n\\n（最多可以创建一个阴影贴片。）`",
+              "after": "[detail explain]\n\t`攻击时，有25%%几率生成阴影领域。位于阴影领域内时，攻击、施法、移动速度+30%%`"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t3\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t5\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t5\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": ""
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t7\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t2000\n[appendage]\n\t7634\n[/then]\n",
+              "after": ""
+            }
+          ]
+        },
+        {
+          "path": "equipment/character/common/shoulder/leather/500160087.equ",
+          "changes": [
+            {
+              "op": "replace",
+              "before": "[basic explain]\n\t`附加暴击伤害+10%%\\n\\n攻击时，创造3%%创造阴影瓷砖的机会。\\n技能创造5%%创造阴影瓷砖的机会。\\n\\n此阴影瓷砖增加物理/魔法/独立属性。当你在上面的时候+4%%。\\nPHABZX你一离开它就被移除了。`",
+              "after": "[basic explain]\n\t`攻击时，有25%%几率生成阴影领域。位于阴影领域内时，攻击、施法、移动速度+30%%`"
+            },
+            {
+              "op": "replace",
+              "before": "[detail explain]\n\t`暴击时额外增加伤害 +10%%\\n\\n攻击时，有3%%的几率生成暗影地板。\\n施放技能时，有5%%的几率生成暗影地板。\\n站在地板上时，物理/魔法/独立攻击力增加4%%。(因施放技能离开地板时，效果持续至该技能结束。)\\n\\n离开地板后，效果立即消失。\\n\\n(同时最多存在1块暗影地板。)`",
+              "after": "[detail explain]\n\t`攻击时，有25%%几率生成阴影领域。位于阴影领域内时，攻击、施法、移动速度+30%%`"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6682\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t3\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t1000\n[appendage]\n\t7634\n[/then]\n",
+              "after": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6682\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t1000\n[appendage]\n\t7634\n[/then]\n"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6682\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t5\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t1000\n[appendage]\n\t7634\n[/then]\n",
+              "after": "[if]\n[attack success]\n\t1\n[not my appendage]\n\t6682\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t25\n[remove appendage]\n\t6592\n[remove appendage]\n\t6593\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t1000\n[appendage]\n\t7634\n[/then]\n"
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[not my appendage]\n\t6682\n[not my appendage]\n\t6579\n[not my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t5\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t1000\n[appendage]\n\t7634\n[/then]\n",
+              "after": ""
+            },
+            {
+              "op": "replace",
+              "before": "[if]\n[event use skill]\n\tcommon\n\t-1\n[/event use skill]\n[not my appendage]\n\t6682\n[not my appendage]\n\t6579\n[my appendage]\n\t6589\n[not my appendage]\n\t7634\n[/if]\n[then]\n[target]\n\tmyself\n\t-1\n[probability]\n\t7\n[add check count]\n\t6588\n\t+\n\t-100\n[remove appendage]\n\t6590\n[duration]\n\t1000\n[appendage]\n\t7634\n[/then]\n",
+              "after": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "main_operations": {
+    "epic-design-armor.json": {
+      "100160681": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "100160813": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9
+      ],
+      "100160828": [
+        0,
+        1,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "main_display_edits": [
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100060758,
+      "path": "equipment/character/common/jacket/leather/100060758.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100060758,
+      "path": "equipment/character/common/jacket/leather/100060758.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100060923,
+      "path": "equipment/character/common/jacket/leather/100060923.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100060923,
+      "path": "equipment/character/common/jacket/leather/100060923.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100060942,
+      "path": "equipment/character/common/jacket/leather/100060942.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100060942,
+      "path": "equipment/character/common/jacket/leather/100060942.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100110745,
+      "path": "equipment/character/common/pants/leather/100110745.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100110745,
+      "path": "equipment/character/common/pants/leather/100110745.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100110895,
+      "path": "equipment/character/common/pants/leather/100110895.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100110895,
+      "path": "equipment/character/common/pants/leather/100110895.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100110914,
+      "path": "equipment/character/common/pants/leather/100110914.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100110914,
+      "path": "equipment/character/common/pants/leather/100110914.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击伤害额外增加8%%，暴击伤害额外增加6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100210705,
+      "path": "equipment/character/common/belt/leather/100210705.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100210705,
+      "path": "equipment/character/common/belt/leather/100210705.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100210837,
+      "path": "equipment/character/common/belt/leather/100210837.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击时附加8%%的伤害，最终伤害 +6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100210837,
+      "path": "equipment/character/common/belt/leather/100210837.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击时附加8%%的伤害，最终伤害 +6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100210852,
+      "path": "equipment/character/common/belt/leather/100210852.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`攻击时附加8%%的伤害，最终伤害 +6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100210852,
+      "path": "equipment/character/common/belt/leather/100210852.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`攻击时附加8%%的伤害，最终伤害 +6%%。\\n\\n攻击命中时，有20%%的几率生成阴影领域；施放技能时，有30%%的几率生成。\\n处于领域中时，攻击、施放、移动速度 +6%%。\\n离开领域后，当前技能结束时失去区域增益。\\n同族神话强化时，生成几率分别提升为30%%、40%%。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-shoes.json",
+      "root_id": 100260867,
+      "path": "equipment/character/common/shoes/leather/100260867.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`附加伤害 +9%%、最终伤害 +5%%。\\n攻击时有3%%、施放技能时有5%%的几率生成阴影领域，最多1个。\\n领域内攻击、施放、移动速度 +6%%；离开领域后领域消失，技能动作越出领域时按动作继续保留加速。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-shoes.json",
+      "root_id": 100260867,
+      "path": "equipment/character/common/shoes/leather/100260867.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`附加伤害 +9%%、最终伤害 +5%%。\\n攻击时有3%%、施放技能时有5%%的几率生成阴影领域，最多1个。\\n领域内攻击、施放、移动速度 +6%%；离开领域后领域消失，技能动作越出领域时按动作继续保留加速。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-shoes.json",
+      "root_id": 100260886,
+      "path": "equipment/character/common/shoes/leather/100260886.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`附加伤害 +9%%、最终伤害 +5%%。\\n攻击时有3%%、施放技能时有5%%的几率生成阴影领域，最多1个。\\n领域内攻击、施放、移动速度 +6%%；离开领域后领域消失，技能动作越出领域时按动作继续保留加速。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-shoes.json",
+      "root_id": 100260886,
+      "path": "equipment/character/common/shoes/leather/100260886.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`附加伤害 +9%%、最终伤害 +5%%。\\n攻击时有3%%、施放技能时有5%%的几率生成阴影领域，最多1个。\\n领域内攻击、施放、移动速度 +6%%；离开领域后领域消失，技能动作越出领域时按动作继续保留加速。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-shoes.json",
+      "root_id": 100251038,
+      "path": "equipment/character/common/shoes/cloth/100251038.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n<tst::common_basic_high1>[酷寒一击]<tst::default>\\n将[冰冻打击]属性变更为技能伤害 +5%%。\\n删除装备[永眠前的准备]的<tst::common_basic_high1>[灼伤冰冻]<tst::default>冷却时间。\\n灼伤持续时间 +4秒\\n每存在一名灼伤状态的对象， 物理、魔法和独立攻击力 +2%%  (最多叠加5次)\\n攻击普通怪物时， 使所有敌人进入冰冻状态。\\n对免疫冰冻的敌人施加冰冻状态时， 发动以下效果， 效果持续30秒。\\n- 技能伤害 +5%%\\n- 攻击冰冻状态的敌人时， 发动1/3效果的技能伤害增加属性。\\n每存在1名灼伤状态的对象， 物理、魔法和独立攻击力 +2%%\\n<tst::common_basic_high1>[冰冻打击]<tst::default>\\n攻击冰冻状态的敌人时， 技能伤害 +15%%， 效果持续30秒。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-shoes.json",
+      "root_id": 100251042,
+      "path": "equipment/character/common/shoes/cloth/100251042.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n<tst::common_basic_high1>[酷寒一击]<tst::default>\\n将[冰冻打击]属性变更为技能伤害 +5%%。\\n删除装备[永眠前的准备]的<tst::common_basic_high1>[灼伤冰冻]<tst::default>冷却时间。\\n灼伤持续时间 +4秒\\n每存在一名灼伤状态的对象， 物理、魔法和独立攻击力 +2%%  (最多叠加5次)\\n攻击普通怪物时， 使所有敌人进入冰冻状态。\\n对免疫冰冻的敌人施加冰冻状态时， 发动以下效果， 效果持续30秒。\\n- 技能伤害 +5%%\\n- 攻击冰冻状态的敌人时， 发动1/3效果的技能伤害增加属性。\\n每存在1名灼伤状态的对象， 物理、魔法和独立攻击力 +2%%\\n<tst::common_basic_high1>[冰冻打击]<tst::default>\\n攻击冰冻状态的敌人时， 技能伤害 +15%%， 效果持续30秒。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-weapons.json",
+      "root_id": 108000315,
+      "path": "equipment/character/priest/weapon/cross/108000315.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`技能伤害 +35%%\\n\\n对武器赋予自身属性强化值最高的攻击属性。\\n\\n每次攻击可吸收3点魔能， 最多可达100点。\\n\\n魔能吸收完成后， [装备属性指令]输入时， 释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。\\n释放结束时， 对敌人造成魔能爆炸伤害。\\n装备[源助力 - 玛特伽]时， 魔能释放后的技能攻击力增幅提高至35%%。\\n释放期间累计伤害的20%%， 结束时引爆；累计上限6000。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-weapons.json",
+      "root_id": 108000315,
+      "path": "equipment/character/priest/weapon/cross/108000315.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`技能伤害 +35%%\\n\\n对武器赋予自身属性强化值最高的攻击属性。\\n\\n每次攻击可吸收3点魔能， 最多可达100点。\\n若5秒内未攻击 (吸收魔能)， 则减少10点魔能值。\\n魔能吸收完成后， [装备属性指令]输入时， 释放“第七使徒 : 火焰吞噬者安徒恩”的魔能， 发动以下效果， 效果持续20秒。 (冷却时间30秒)\\n- 技能伤害 +20%%\\n- 无色小晶块消耗量增加2倍\\n\\n释放结束时， 对敌人造成魔能爆炸伤害， 爆炸伤害量为释放期间对敌人造成的总伤害量的10%%。 (伤害最高可达3000点)\\n装备[源助力 - 玛特伽]时， 魔能释放后的技能攻击力增幅提高至35%%。\\n释放期间累计伤害的20%%， 结束时引爆；累计上限6000。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-weapons.json",
+      "root_id": 106040284,
+      "path": "equipment/character/mage/weapon/broom/106040284.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`[禁术吟咏]物理、 魔法攻击力 +7\\n[禁术吟咏]力量、 智力增加量 +29\\n\\n[小魔女的偏爱]生命值增加量 +10%%\\n[爱之急救]范围 +20%%\\n[疯狂召唤]索敌范围 +20%%\\n\\n对武器赋予自身属性强化值最高的攻击属性。\\n\\n每次攻击可吸收3点魔能， 最多可达100点。\\n\\n魔能吸收完成后， [装备属性指令]输入时， 释放“第七使徒 : 火焰吞噬者安徒恩”的魔能。\\n释放结束时， 对敌人造成魔能爆炸伤害。\\n装备[源助力 - 艾格尼丝]时， 魔能释放后的技能攻击力增幅提高至1%%。\\n释放期间累计伤害的20%%， 结束时引爆；累计上限6000。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-weapons.json",
+      "root_id": 106040284,
+      "path": "equipment/character/mage/weapon/broom/106040284.equ",
+      "field": "detail explain",
+      "before_block": "[detail explain]\n\t`[禁术吟咏]物理、 魔法攻击力 +7\\n[禁术吟咏]力量、 智力增加量 +29\\n\\n[小魔女的偏爱]生命值增加量 +10%%\\n[爱之急救]范围 +20%%\\n[疯狂召唤]索敌范围 +20%%\\n\\n对武器赋予自身属性强化值最高的攻击属性。\\n\\n每次攻击可吸收3点魔能， 最多可达100点。\\n若5秒内未攻击 (吸收魔能)， 则减少10点魔能值。\\n魔能吸收完成后， [装备属性指令]输入时， 释放“第七使徒 : 火焰吞噬者安徒恩”的魔能， 发动以下效果， 效果持续20秒。 (冷却时间30秒)\\n- 无色小晶块消耗量增加2倍\\n- [禁术吟咏]力量、 智力增加量 +4\\n- [禁术吟咏]物理攻击力、 魔法攻击力增加量 +3\\n- [黑魔法扫把]施放速度 +75%%\\n\\n释放结束时， 对敌人造成魔能爆炸伤害， 爆炸伤害量为释放期间对敌人造成的总伤害量的10%%。 (最高3000)\\n装备[源助力 - 艾格尼丝]时， 魔能释放后的技能攻击力增幅提高至1%%。\\n释放期间累计伤害的20%%， 结束时引爆；累计上限6000。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100070939,
+      "path": "equipment/character/common/jacket/larmor/100070939.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n物理、魔法和独立攻击力 +15%%\\n\\n<tst::common_basic_high1>[最后的狂暴]<tst::default>\\n死亡判定时， 推迟死亡， 进入狂暴状态， 效果持续5秒。 (冷却时间180秒)\\n- 狂暴化结束后不会死亡， 恢复10%的生命值\\n\\n攻击速度 +15%%\\n施放速度 +22.5%%\\n\\n技能魔法值消耗量 -7%%\\n\\n施放无色小晶块技能时， 增加5%%的攻击速度和7.5%%的施放速度， 效果持续30秒。 (冷却时间5秒； 最多叠加3次)\\n单次施放技能消耗16个以上无色小晶块时， 增加5%%的技能伤害， 效果持续30秒。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100051221,
+      "path": "equipment/character/common/jacket/cloth/100051221.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n物理、魔法和独立攻击力 +15%%\\n\\n<tst::common_basic_high1>[最后的狂暴]<tst::default>\\n死亡判定时， 推迟死亡， 进入狂暴状态， 效果持续5秒。 (冷却时间180秒)\\n- 狂暴化结束后不会死亡， 恢复10%的生命值\\n\\n攻击速度 +15%%\\n施放速度 +22.5%%\\n\\n技能魔法值消耗量 -7%%\\n\\n施放无色小晶块技能时， 增加5%%的攻击速度和7.5%%的施放速度， 效果持续30秒。 (冷却时间5秒； 最多叠加3次)\\n单次施放技能消耗16个以上无色小晶块时， 增加5%%的技能伤害， 效果持续30秒。`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100190763,
+      "path": "equipment/character/common/shoulder/plate/100190763.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n出血伤害 +15%%\\n每存在1名出血状态的对象， 物理、魔法和独立攻击力 +3%% (最多叠加5次)\\n攻击时， 使所有敌人进入出血状态10秒。 (冷却时间5秒)\\n攻击时， 恢复2,200点生命值\\n出血抗性 +10%%\\n出血伤害 +15%%\\n出血抗性 +10%%\\n攻击时， 恢复2,200点生命值。\\n每存在1名出血状态的对象， 物理、魔法和独立攻击力 +3%%`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100160874,
+      "path": "equipment/character/common/shoulder/leather/100160874.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n出血伤害 +15%%\\n每存在1名出血状态的对象， 物理、魔法和独立攻击力 +3%% (最多叠加5次)\\n攻击时， 使所有敌人进入出血状态10秒。 (冷却时间5秒)\\n攻击时， 恢复2,200点生命值\\n出血抗性 +10%%\\n出血伤害 +15%%\\n出血抗性 +10%%\\n攻击时， 恢复2,200点生命值。\\n每存在1名出血状态的对象， 物理、魔法和独立攻击力 +3%%`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100220883,
+      "path": "equipment/character/common/belt/larmor/100220883.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n灼伤伤害 +15%%\\n<tst::common_basic_high1>[灼伤冰冻]<tst::default>\\n对敌人施加冰冻状态时， 一次性结算灼伤与冰冻伤害。\\n- 累积对敌人造成的灼伤伤害一次性结算\\n- 立即对冰冻状态的敌人赋予灼伤状态\\n灼伤持续时间 +50%%\\n灼伤持续时间 +2秒\\n每存在1名灼伤状态的对象， 物理、魔法和独立攻击力 +2%% (最多叠加5次)\\n所受物理/魔法伤害 -15%%\\n灼伤伤害 +15%%\\n自身对敌人施加的灼伤效果持续时间 +2秒\\n每存在1名灼伤状态的对象， 物理、魔法和独立攻击力 +2%%`",
+      "expected_occurrences": 1
+    },
+    {
+      "owner": "epic-design-armor.json",
+      "root_id": 100220932,
+      "path": "equipment/character/common/belt/larmor/100220932.equ",
+      "field": "basic explain",
+      "before_block": "[basic explain]\n\t`固有效果：\\n灼伤伤害 +15%%\\n<tst::common_basic_high1>[灼伤冰冻]<tst::default>\\n对敌人施加冰冻状态时， 一次性结算灼伤与冰冻伤害。\\n- 累积对敌人造成的灼伤伤害一次性结算\\n- 立即对冰冻状态的敌人赋予灼伤状态\\n灼伤持续时间 +50%%\\n灼伤持续时间 +2秒\\n每存在1名灼伤状态的对象， 物理、魔法和独立攻击力 +2%% (最多叠加5次)\\n所受物理/魔法伤害 -15%%\\n灼伤伤害 +15%%\\n自身对敌人施加的灼伤效果持续时间 +2秒\\n每存在1名灼伤状态的对象， 物理、魔法和独立攻击力 +2%%`",
+      "expected_occurrences": 1
+    }
+  ],
+  "scope": "此前有正式描述改写证据的史诗，以及用户明确指定的死亡阴影护肩数值；原生装备、原生词条、宠物与无来源候选不改。"
+}

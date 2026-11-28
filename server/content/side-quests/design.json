@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "dynamic_grades": ["side", "common unique", "common"],
+  "ignored_reward_types": ["[inferno challenge]", "[cosmo challenge]", "[evolve step up]"],
+  "chain_rewards": [[1, 15, "unique"], [16, 50, "legendary"], [51, 10000, "epic"]],
+  "standalone_common_rewards": [[1, 30, "unique"], [31, 80, "legendary"], [81, 10000, "epic"]],
+  "pots": {
+    "unique": {"id": 199994001, "rarity": 3, "name": "地区神器装备袖珍罐", "icon": 361},
+    "legendary": {"id": 199994002, "rarity": 6, "name": "地区传说装备袖珍罐", "icon": 362},
+    "epic": {"id": 199994003, "rarity": 4, "name": "地区史诗装备袖珍罐", "icon": 363}
+  }
+}

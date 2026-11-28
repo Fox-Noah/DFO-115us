@@ -1,0 +1,308 @@
+{
+  "schema": 1,
+  "duration_bonus_per_level": 0.05,
+  "maximum_duration_bonus": 0.25,
+  "skills": [
+    {
+      "path": "skill/swordman/autoguard.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 1,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/swordman/sacrifice.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/swordman/overdrive.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/swordman/reckless.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/fighter/lightenchantweapon.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 1,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/fighter/lighttoleranceup.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/fighter/slowdownpowerup.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/fighter/definitegrab.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/gunner/robotics.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/gunner/revolvercriticaldamageup.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/gunner/subweaponstuckdown.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/mage/magicaltempoup.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/mage/elementalchain.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/mage/summonmonsterreckless.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/mage/forbiddencurse.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/priest/fallingsoul.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 2,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atgunner/robotics.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atgunner/revolvercriticaldamageup.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atgunner/subweaponstuckdown.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atgunner/enchantarmor.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atgunner/enchantweapon.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atgunner/overclock.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/thief/darkritual.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 1,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atfighter/lighttoleranceup.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atfighter/slowdownpowerup.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atfighter/definitegrab.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atmage/manaburst.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 2,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atmage/resonance.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atmage/windiness.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atmage/delusion.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/demonicswordman/overflow.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 1,
+      "integer_seconds": true
+    },
+    {
+      "path": "skill/atswordman/overdrive.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atswordman/frenzy.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 2,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/knight/natureguardian.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/knight/warcry.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/knight/brainstorm.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/knight/foodfighting.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/demoniclancer/darkness.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 2,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atpriest/blessofcourage.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atpriest/blessofprotection.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/atpriest/fanaticism.skl",
+      "scope": "shared",
+      "ordinal": 0,
+      "column": 2,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/archer/mainstar.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    },
+    {
+      "path": "skill/archer/lovelytempo.skl",
+      "scope": "dungeon",
+      "ordinal": 0,
+      "column": 0,
+      "integer_seconds": false
+    }
+  ]
+}

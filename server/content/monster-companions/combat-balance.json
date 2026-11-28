@@ -1,0 +1,12 @@
+{
+  "format": "monster-companion-combat-balance-v1",
+  "attack": {
+    "hit_pause_ms": 20,
+    "recovery_max_ms": 180
+  },
+  "hp": {
+    "constant": 200,
+    "per_level_squared": 5,
+    "max_level": 100
+  }
+}

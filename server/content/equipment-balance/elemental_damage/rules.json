@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "rules": [
+    {
+      "name": "sea_god_heavy_five",
+      "members": [100080143, 100130137, 100180127, 100230127, 100280114],
+      "minimum_pieces": 5,
+      "target_status": 4,
+      "element": "water",
+      "percent": 15
+    }
+  ]
+}

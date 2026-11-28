@@ -1,0 +1,401 @@
+{
+  "scope": "功能、形态、动作、攻击附属收益及持续防护保留原本持续与冷却，不按BUFF标签分类",
+  "equipment_independent": true,
+  "skills": [
+    {
+      "path": "skill/knight/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/archer/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/demoniclancer/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/gunblader/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/creatormage/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/demonicswordman/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/knight/rosearmor.skl",
+      "name": "蔷薇护甲",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/knight/reignofterror.skl",
+      "name": "绝对魅力",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/archer/setupattack.skl",
+      "name": "装载 : 猛击",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/archer/painbringer.skl",
+      "name": "苦痛送行",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/gunblader/coreshield.skl",
+      "name": "源能护盾",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/knight/resonance.skl",
+      "name": "连锁共振",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/demoniclancer/impactsmash.skl",
+      "name": "战戟猛攻",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/swordman/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atswordman/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atfighter/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/swordman/autoguard.skl",
+      "name": "自动格挡",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atswordman/autoguard.skl",
+      "name": "自动招架",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/swordman/diehard.skl",
+      "name": "死亡抗拒",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/superarmor.skl",
+      "name": "霸体护甲",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/provocation.skl",
+      "name": "挑衅",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atfighter/superarmor.skl",
+      "name": "霸体护甲",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atfighter/provocation.skl",
+      "name": "挑衅",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/enchantpoison.skl",
+      "name": "涂毒",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/doublethrow.skl",
+      "name": "双重投掷",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/poisonsnake.skl",
+      "name": "万毒噬心诀",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atfighter/doublethrow.skl",
+      "name": "后街战术",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atfighter/spiralnenspin.skl",
+      "name": "念气环绕 : 御",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atfighter/flamelegs.skl",
+      "name": "烈焰焚步",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atswordman/blackmirror.skl",
+      "name": "魔镜幻影阵",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/fighter/tigerstrike.skl",
+      "name": "虎啸神拳",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/swordman/firewave.skl",
+      "name": "爆炎 · 波动剑",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/swordman/standalonewave.skl",
+      "name": "无双波",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/swordman/tombstoneswamp.skl",
+      "name": "冥祭之沼",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atswordman/flash.skl",
+      "name": "瞬影三绝斩",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/gunner/overcharge.skl",
+      "name": "超负荷装填",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/gunner/stayonjumpshoot.skl",
+      "name": "空中射击",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/gunner/camouflage.skl",
+      "name": "伪装",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atgunner/overcharge.skl",
+      "name": "超负荷装填",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atgunner/stayonjumpshoot.skl",
+      "name": "空中射击",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atgunner/camouflage.skl",
+      "name": "伪装",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/gunner/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atgunner/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atmage/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/warpondamage.skl",
+      "name": "替身草人",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/warpondamagebm.skl",
+      "name": "实战型替身草人",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/whip.skl",
+      "name": "鞭挞",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/disenchant.skl",
+      "name": "驱散魔法",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/favoritism.skl",
+      "name": "小魔女的偏爱",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/destinypuppet.skl",
+      "name": "疯狂召唤",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atgunner/quartermaster.skl",
+      "name": "无限补给",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atgunner/paramshield.skl",
+      "name": "保护模件 (缓冲)",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atmage/holonglight.skl",
+      "name": "幽冥火",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atmage/magicshield.skl",
+      "name": "元素环绕",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/aurashield.skl",
+      "name": "魔法护盾",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atmage/iceroad.skl",
+      "name": "冰霜之径",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/mage/mightyrune.skl",
+      "name": "圣灵符文",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atpriest/ariaofcourage.skl",
+      "name": "勇气颂歌",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atpriest/blessofangel.skl",
+      "name": "圣洁之翼",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atpriest/edification.skl",
+      "name": "神之教诲",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atpriest/holylight.skl",
+      "name": "圣光守护",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/atpriest/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/crosscrash.skl",
+      "name": "圣光十字",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/divineflash.skl",
+      "name": "神圣之光",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/divinelight.skl",
+      "name": "圣光守护",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/divinepunishment.skl",
+      "name": "神圣洗礼 : 信仰之翼",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/fountainoflife.skl",
+      "name": "生命源泉",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/hpmaxupparty.skl",
+      "name": "天堂谐音",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/revengeoflight.skl",
+      "name": "光之正义",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/priest/shadowboxer.skl",
+      "name": "幻影化身",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/thief/boneshield.skl",
+      "name": "骨盾",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/thief/chainreaction.skl",
+      "name": "幽冥链狱 : 瞬逝",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/thief/jumppowerup.skl",
+      "name": "跃翔",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/thief/phantomstrom.skl",
+      "name": "千魂祭",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/thief/shadowdancing.skl",
+      "name": "潜行领域",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    },
+    {
+      "path": "skill/thief/silverstream.skl",
+      "name": "月轮舞",
+      "reason": "功能、形态、动作或攻击技能的附属效果，恢复批改前已有参数"
+    }
+  ]
+}

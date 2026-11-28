@@ -1,0 +1,2677 @@
+{
+  "schema": 1,
+  "purpose": "Exact original-family scope overrides for already adapted local descendants; not a universal folder-name level rule.",
+  "decision_source": "知识区/归档/任务区文档原件_20261027/史诗本体特色复核_20261026/原级疑点.md",
+  "scope_rule": "Only these exact id/path pairs; preserve raw local snapshot minimum1 as evidence; scope uses canonical native90/ge80.",
+  "snapshot_source": {
+    "format": "dfo_20260901_inner",
+    "path": "runtime/pvf_source/Script.inner.pvf",
+    "size": 760530763,
+    "checksum": "7ef2db59331f7e5b18b2f250b8b907526bf2c94b17a7312036cf599644d88e80",
+    "loaded_at": "2026-09-11T06:29:50.4580548Z",
+    "file_count": 5650173,
+    "group_count": 82571,
+    "cached_chunks": 1580,
+    "cached_texts": 0
+  },
+  "entries": [
+    {
+      "id": 501000027,
+      "path": "equipment/character/swordman/weapon/ssword/501000027.equ",
+      "name": "双剑 - 百鬼乱舞",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 101000747,
+        "path": "equipment/character/swordman/weapon/ssword/101000747.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_101000747>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/swordman/weapon/ssword",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/swordman/sswd/sswd.img",
+          "frame": 157
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/swordman/sswd/sswd.img",
+          "frame": 157
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          932,
+          933,
+          934
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=501000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=101000747",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\ssword\\101000747.equ",
+          "entry": "equipment/character/swordman/weapon/ssword/101000747.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "050469a02426f815dcea8e5d777afe54a80857594efe6f56ba47aa4ef12006d1"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 101000747",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 501010027,
+      "path": "equipment/character/swordman/weapon/katana/501010027.equ",
+      "name": "血舞旋月刀",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 101010883,
+        "path": "equipment/character/swordman/weapon/katana/101010883.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_101010883>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/swordman/weapon/katana",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/swordman/katana/katana.img",
+          "frame": 166
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/swordman/katana/katana.img",
+          "frame": 166
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          972,
+          140215,
+          140216,
+          140217
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=501010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=101010883",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\katana\\101010883.equ",
+          "entry": "equipment/character/swordman/weapon/katana/101010883.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "ddb8c01f5b0d9b93f4712d15a58aad1075e3e3699a9a9a9c88265e08fbfc9cd8"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 101010883",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 501020027,
+      "path": "equipment/character/swordman/weapon/club/501020027.equ",
+      "name": "地狱邪目",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 101020693,
+        "path": "equipment/character/swordman/weapon/club/101020693.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_101020693>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/swordman/weapon/club",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/swordman/club/club.img",
+          "frame": 148
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/swordman/club/club.img",
+          "frame": 148
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140224
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=501020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=101020693",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\club\\101020693.equ",
+          "entry": "equipment/character/swordman/weapon/club/101020693.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "42a965891c329cd055de6588081ba1aa2c062da5af51d5f9a38c6355f0425101"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 101020693",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 501030027,
+      "path": "equipment/character/swordman/weapon/hsword/501030027.equ",
+      "name": "索德罗斯的抉择",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 101030760,
+        "path": "equipment/character/swordman/weapon/hsword/101030760.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_101030760>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/swordman/weapon/hsword",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/swordman/lswd/lswd.img",
+          "frame": 170
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/swordman/lswd/lswd.img",
+          "frame": 170
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140295,
+          140296,
+          140298,
+          140320,
+          140321
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=501030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=101030760",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\hsword\\101030760.equ",
+          "entry": "equipment/character/swordman/weapon/hsword/101030760.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "e74a5e8749c9eb11377a3d6bdf70a0fb0d9be52325a3b9eff238fe2c52410c6a"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 101030760",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 501040027,
+      "path": "equipment/character/swordman/weapon/beamsword/501040027.equ",
+      "name": "天脊乾坤剑",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 101040510,
+        "path": "equipment/character/swordman/weapon/beamsword/101040510.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_101040510>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/swordman/weapon/beamsword",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/swordman/beamswd/beamswd.img",
+          "frame": 139
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/swordman/beamswd/beamswd.img",
+          "frame": 139
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          927,
+          941,
+          983,
+          140222
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=501040027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=101040510",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\swordman\\weapon\\beamsword\\101040510.equ",
+          "entry": "equipment/character/swordman/weapon/beamsword/101040510.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "24b7091618c120986c494091804ae38d2455aac5657559cce0948d7d823a1308"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 101040510",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 502000027,
+      "path": "equipment/character/fighter/weapon/knuckle/502000027.equ",
+      "name": "千莲护元",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 102000532,
+        "path": "equipment/character/fighter/weapon/knuckle/102000532.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_102000532>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/fighter/weapon/knuckle",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/fighter/knuckle/knuckle.img",
+          "frame": 164
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/fighter/knuckle/knuckle.img",
+          "frame": 164
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140227,
+          140228
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=502000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=102000532",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\knuckle\\102000532.equ",
+          "entry": "equipment/character/fighter/weapon/knuckle/102000532.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "fad77a6c30765723507129ced38252336ba8b43b1db8540920dffecf8f4619b3"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 102000532",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 502010027,
+      "path": "equipment/character/fighter/weapon/gauntlet/502010027.equ",
+      "name": "青龙腾海臂铠",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 102010595,
+        "path": "equipment/character/fighter/weapon/gauntlet/102010595.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_102010595>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/fighter/weapon/gauntlet",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/fighter/gauntlet/gauntlet.img",
+          "frame": 149
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/fighter/gauntlet/gauntlet.img",
+          "frame": 149
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          943,
+          944,
+          140225,
+          140226
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=502010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=102010595",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\gauntlet\\102010595.equ",
+          "entry": "equipment/character/fighter/weapon/gauntlet/102010595.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "b72e8d99a74fed524375500e8db239db96a2bd540353d3aab6a1e2dac513c829"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 102010595",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 502020027,
+      "path": "equipment/character/fighter/weapon/claw/502020027.equ",
+      "name": "魔女残影爪",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 102020501,
+        "path": "equipment/character/fighter/weapon/claw/102020501.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_102020501>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/fighter/weapon/claw",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/fighter/claw/claw.img",
+          "frame": 153
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/fighter/claw/claw.img",
+          "frame": 153
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          937,
+          949,
+          982
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=502020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=102020501",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\claw\\102020501.equ",
+          "entry": "equipment/character/fighter/weapon/claw/102020501.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "6aeb71b27e1e5a8a5de703fee1c030183a0b421e0ee9968bd99e60b9538edf32"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 102020501",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 502030027,
+      "path": "equipment/character/fighter/weapon/boxglove/502030027.equ",
+      "name": "极皇拳套",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 102030501,
+        "path": "equipment/character/fighter/weapon/boxglove/102030501.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_102030501>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/fighter/weapon/boxglove",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/fighter/bglove/bglove.img",
+          "frame": 135
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/fighter/bglove/bglove.img",
+          "frame": 135
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          935,
+          936,
+          981
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=502030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=102030501",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\boxglove\\102030501.equ",
+          "entry": "equipment/character/fighter/weapon/boxglove/102030501.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "127e7db0917ea5ad2c0811537a4dc320e7392ba14178529d20b862353f322ce9"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 102030501",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 502040027,
+      "path": "equipment/character/fighter/weapon/tonfa/502040027.equ",
+      "name": "飞龙幻影棍",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 102040566,
+        "path": "equipment/character/fighter/weapon/tonfa/102040566.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_102040566>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/fighter/weapon/tonfa",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/fighter/tonfa/tonfa.img",
+          "frame": 148
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/fighter/tonfa/tonfa.img",
+          "frame": 148
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          961,
+          140272
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=502040027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=102040566",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\fighter\\weapon\\tonfa\\102040566.equ",
+          "entry": "equipment/character/fighter/weapon/tonfa/102040566.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "71c4b2ab8c3d75412ba3432625f2b353780cf75899f8a7bcf1ad70636c3b4ad5"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 102040566",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 504000027,
+      "path": "equipment/character/gunner/weapon/revolver/504000027.equ",
+      "name": "夕阳骑士",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 104000567,
+        "path": "equipment/character/gunner/weapon/revolver/104000567.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_104000567>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunner/weapon/revolver",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunner/revolver/revolver.img",
+          "frame": 143
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunner/revolver/revolver.img",
+          "frame": 143
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          938,
+          939,
+          984
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=504000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=104000567",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\revolver\\104000567.equ",
+          "entry": "equipment/character/gunner/weapon/revolver/104000567.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "7bf0c6391cc563869e5d1ee1936c3f16e0d222ecd4cf49d6568c1721053c413b"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 104000567",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 504010027,
+      "path": "equipment/character/gunner/weapon/automatic/504010027.equ",
+      "name": "枪械之神 - 闪",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 104010554,
+        "path": "equipment/character/gunner/weapon/automatic/104010554.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_104010554>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunner/weapon/automatic",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunner/automatic/automatic.img",
+          "frame": 152
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunner/automatic/automatic.img",
+          "frame": 152
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          956
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=504010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=104010554",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\automatic\\104010554.equ",
+          "entry": "equipment/character/gunner/weapon/automatic/104010554.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "897e79b8d77d0b43ab8908a7229acede3e5441144edf2bccf43c59cde0c91a89"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 104010554",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 504020027,
+      "path": "equipment/character/gunner/weapon/musket/504020027.equ",
+      "name": "死亡步枪",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 104020551,
+        "path": "equipment/character/gunner/weapon/musket/104020551.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_104020551>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunner/weapon/musket",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunner/musket/musket.img",
+          "frame": 148
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunner/musket/musket.img",
+          "frame": 148
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          942
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=504020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=104020551",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\musket\\104020551.equ",
+          "entry": "equipment/character/gunner/weapon/musket/104020551.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "f0c18dec2fbc054e76b93b1449c7bc4aa83a0dfa99811c9c77ad17980f6ac05e"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 104020551",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 504030027,
+      "path": "equipment/character/gunner/weapon/hcannon/504030027.equ",
+      "name": "觉醒技施放狂人",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 104030555,
+        "path": "equipment/character/gunner/weapon/hcannon/104030555.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_104030555>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunner/weapon/hcannon",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunner/hcannon/hcannon.img",
+          "frame": 148
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunner/hcannon/hcannon.img",
+          "frame": 148
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140221
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=504030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=104030555",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\hcannon\\104030555.equ",
+          "entry": "equipment/character/gunner/weapon/hcannon/104030555.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "ebb1d58695b5bc63f7137f6687f9ac4ae96069c354c99dd9e0a9479ef6daacad"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 104030555",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 504040027,
+      "path": "equipment/character/gunner/weapon/bowgun/504040027.equ",
+      "name": "旋风斗星弩",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 104040571,
+        "path": "equipment/character/gunner/weapon/bowgun/104040571.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_104040571>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunner/weapon/bowgun",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunner/bowgun/bowgun.img",
+          "frame": 144
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunner/bowgun/bowgun.img",
+          "frame": 144
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140274
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=504040027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=104040571",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunner\\weapon\\bowgun\\104040571.equ",
+          "entry": "equipment/character/gunner/weapon/bowgun/104040571.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "afd5ab87153950332c7b65252ed88633c488b1eee7ed365ec9099730bd580f2a"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 104040571",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 506000027,
+      "path": "equipment/character/mage/weapon/spear/506000027.equ",
+      "name": "赤龙守护矛",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 106000518,
+        "path": "equipment/character/mage/weapon/spear/106000518.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_106000518>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/mage/weapon/spear",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/mage/spear/spear.img",
+          "frame": 164
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/mage/spear/spear.img",
+          "frame": 164
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          945,
+          946,
+          947,
+          948
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=506000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=106000518",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\mage\\weapon\\spear\\106000518.equ",
+          "entry": "equipment/character/mage/weapon/spear/106000518.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "e96349503ff8888098e3257ba64ed0e6a3d8210b102a3cb2ae3c5440cd0e7912"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 106000518",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 506010027,
+      "path": "equipment/character/mage/weapon/pole/506010027.equ",
+      "name": "贤者屠魔棍",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 106010546,
+        "path": "equipment/character/mage/weapon/pole/106010546.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_106010546>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/mage/weapon/pole",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/mage/pole/pole.img",
+          "frame": 154
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/mage/pole/pole.img",
+          "frame": 154
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          962,
+          980,
+          140293,
+          140294,
+          140326,
+          140327
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=506010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=106010546",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\mage\\weapon\\pole\\106010546.equ",
+          "entry": "equipment/character/mage/weapon/pole/106010546.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "a5b00a9b20e1fb657c958a75c8cf5cf67bcc75110ddc793dea99624ad858eac6"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 106010546",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 506020027,
+      "path": "equipment/character/mage/weapon/rod/506020027.equ",
+      "name": "安格雷赫的召鼠笛",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 106020591,
+        "path": "equipment/character/mage/weapon/rod/106020591.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_106020591>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/mage/weapon/rod",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/mage/rod/rod.img",
+          "frame": 161
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/mage/rod/rod.img",
+          "frame": 161
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          959,
+          140262,
+          140263
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=506020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=106020591",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\mage\\weapon\\rod\\106020591.equ",
+          "entry": "equipment/character/mage/weapon/rod/106020591.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "9af9171a3c25d17136bcbe97a7043e4fee482347bfd743500fab2dc30996c8d1"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 106020591",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 506030027,
+      "path": "equipment/character/mage/weapon/staff/506030027.equ",
+      "name": "威利的戒言法杖",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 106030623,
+        "path": "equipment/character/mage/weapon/staff/106030623.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_106030623>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/mage/weapon/staff",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/mage/staff/staff.img",
+          "frame": 165
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/mage/staff/staff.img",
+          "frame": 165
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          963,
+          964,
+          973,
+          974,
+          975
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=506030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=106030623",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\mage\\weapon\\staff\\106030623.equ",
+          "entry": "equipment/character/mage/weapon/staff/106030623.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "32769522bc1ab789542fc2c4e70217170e3ff10558c134cdda135d8e19899a89"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 106030623",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 506040027,
+      "path": "equipment/character/mage/weapon/broom/506040027.equ",
+      "name": "领悟者的涂鸦笔",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 106040488,
+        "path": "equipment/character/mage/weapon/broom/106040488.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_106040488>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/mage/weapon/broom",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/mage/broom/broom.img",
+          "frame": 139
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/mage/broom/broom.img",
+          "frame": 139
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140258,
+          140259,
+          140260
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=506040027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=106040488",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\mage\\weapon\\broom\\106040488.equ",
+          "entry": "equipment/character/mage/weapon/broom/106040488.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "6979d665cea3fbd052f4a34a6951a067e0bef3ebefd2b451a379b5155bed7fa4"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 106040488",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 508000027,
+      "path": "equipment/character/priest/weapon/cross/508000027.equ",
+      "name": "席蒿待罪",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 108000520,
+        "path": "equipment/character/priest/weapon/cross/108000520.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_108000520>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/priest/weapon/cross",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/priest/cross/cross.img",
+          "frame": 142
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/priest/cross/cross.img",
+          "frame": 142
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          953,
+          954
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=508000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=108000520",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\cross\\108000520.equ",
+          "entry": "equipment/character/priest/weapon/cross/108000520.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "3d112688cd8671e99a3f70dad487a51d5e4429c58591d3ec61bb97250fbee361"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 108000520",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 508010027,
+      "path": "equipment/character/priest/weapon/rosary/508010027.equ",
+      "name": "卡拉斯 - 逐龙",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 108010509,
+        "path": "equipment/character/priest/weapon/rosary/108010509.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_108010509>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/priest/weapon/rosary",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/priest/rosary/rosary.img",
+          "frame": 136
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/priest/rosary/rosary.img",
+          "frame": 136
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          958,
+          965,
+          966
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=508010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=108010509",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\rosary\\108010509.equ",
+          "entry": "equipment/character/priest/weapon/rosary/108010509.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "cf5897163ab7a180a69fa43c9750877b65d7e7e7e44c1073fa8f6efa1339e82f"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 108010509",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 508020027,
+      "path": "equipment/character/priest/weapon/totem/508020027.equ",
+      "name": "班图族的五行图腾",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 108020427,
+        "path": "equipment/character/priest/weapon/totem/108020427.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_108020427>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/priest/weapon/totem",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/priest/totem/totem.img",
+          "frame": 155
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/priest/totem/totem.img",
+          "frame": 155
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          858
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=508020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=108020427",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\totem\\108020427.equ",
+          "entry": "equipment/character/priest/weapon/totem/108020427.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "e50610786edba0903cbb0933dbab04b98f592bfa1f76d4f321fbff2581991777"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 108020427",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 508030027,
+      "path": "equipment/character/priest/weapon/scythe/508030027.equ",
+      "name": "即死领悟 - 死神之镰",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 108030530,
+        "path": "equipment/character/priest/weapon/scythe/108030530.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_108030530>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/priest/weapon/scythe",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/priest/scythe/scythe.img",
+          "frame": 147
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/priest/scythe/scythe.img",
+          "frame": 147
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140255,
+          140256,
+          140257,
+          140277
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=508030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=108030530",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\scythe\\108030530.equ",
+          "entry": "equipment/character/priest/weapon/scythe/108030530.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "38b17e2994b338950fb96d212b2c7dc32fda173585cbed8039d5bde06b3ab1c8"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 108030530",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 508040027,
+      "path": "equipment/character/priest/weapon/axe/508040027.equ",
+      "name": "泰坦的疾风战斧",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 108040478,
+        "path": "equipment/character/priest/weapon/axe/108040478.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_108040478>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/priest/weapon/axe",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/priest/axe/axe.img",
+          "frame": 148
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/priest/axe/axe.img",
+          "frame": 148
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          955,
+          968
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=508040027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=108040478",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\priest\\weapon\\axe\\108040478.equ",
+          "entry": "equipment/character/priest/weapon/axe/108040478.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "006ef87628b5160748a3c12198f49e57f27382d652df215b216e9aa819f7b595"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 108040478",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 509000027,
+      "path": "equipment/character/thief/weapon/dagger/509000027.equ",
+      "name": "哈雷斯的疾光刃",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 109000488,
+        "path": "equipment/character/thief/weapon/dagger/109000488.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_109000488>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/thief/weapon/dagger",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/thief/dagger/dagger.img",
+          "frame": 170
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/thief/dagger/dagger.img",
+          "frame": 170
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          967,
+          993,
+          140280
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=509000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=109000488",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\dagger\\109000488.equ",
+          "entry": "equipment/character/thief/weapon/dagger/109000488.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "0e2fff8957e75ffaafaa38944d5cce66637f3685b1a7ebc5d223cdf2c3c7550c"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 109000488",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 509010027,
+      "path": "equipment/character/thief/weapon/twinsword/509010027.equ",
+      "name": "音速疾风刃",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 109010446,
+        "path": "equipment/character/thief/weapon/twinsword/109010446.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_109010446>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/thief/weapon/twinsword",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/thief/twinswd/twinswd.img",
+          "frame": 165
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/thief/twinswd/twinswd.img",
+          "frame": 165
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          969,
+          140276
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=509010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=109010446",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\twinsword\\109010446.equ",
+          "entry": "equipment/character/thief/weapon/twinsword/109010446.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "48a5748782b9bef3c6880b49379a1ccd7e28030e33794a3a7cbaec64cd53fcad"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 109010446",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 509030002,
+      "path": "equipment/character/thief/weapon/wand/509030002.equ",
+      "name": "千年蟾蜍",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 109030338,
+        "path": "equipment/character/thief/weapon/wand/109030338.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_109030338>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/thief/weapon/wand",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/thief/wand/wand.img",
+          "frame": 174
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/thief/wand/wand.img",
+          "frame": 174
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          971,
+          140278,
+          140279
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=509030002",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=109030338",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\wand\\109030338.equ",
+          "entry": "equipment/character/thief/weapon/wand/109030338.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "2e5541b2fc4b20b22d505f97b880e5c3d12741e4a6dea986e41f81f9b4b3be9a"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 109030338",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 509040027,
+      "path": "equipment/character/thief/weapon/chakraweapon/509040027.equ",
+      "name": "火之迦具土",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 109040321,
+        "path": "equipment/character/thief/weapon/chakraweapon/109040321.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_109040321>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/thief/weapon/chakraweapon",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/thief/chakraweapon/chakraweapon.img",
+          "frame": 129
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/thief/chakraweapon/chakraweapon.img",
+          "frame": 129
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          957,
+          140261
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=509040027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=109040321",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\thief\\weapon\\chakraweapon\\109040321.equ",
+          "entry": "equipment/character/thief/weapon/chakraweapon/109040321.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "55bd246896495e613707d7bfed60ea5eda79a9cd7efad0fb525e8a506acc3920"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 109040321",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 514000027,
+      "path": "equipment/character/demoniclancer/weapon/pike/514000027.equ",
+      "name": "影子猎人",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 114000243,
+        "path": "equipment/character/demoniclancer/weapon/pike/114000243.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_114000243>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/demoniclancer/weapon/pike",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/pike/pike.img",
+          "frame": 133
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/pike/pike.img",
+          "frame": 133
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          952
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=514000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=114000243",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\pike\\114000243.equ",
+          "entry": "equipment/character/demoniclancer/weapon/pike/114000243.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "6028ba37806c1f42257e0242cd4dd15df42d9214ecb8dc55d5bc6b9f67fd1ee4"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 114000243",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 514010027,
+      "path": "equipment/character/demoniclancer/weapon/halberd/514010027.equ",
+      "name": "魔枪 : 安德拉斯",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 114010226,
+        "path": "equipment/character/demoniclancer/weapon/halberd/114010226.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_114010226>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/demoniclancer/weapon/halberd",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/halberd/halberd.img",
+          "frame": 122
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/halberd/halberd.img",
+          "frame": 122
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          951,
+          960,
+          976,
+          977,
+          978,
+          979
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=514010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=114010226",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\halberd\\114010226.equ",
+          "entry": "equipment/character/demoniclancer/weapon/halberd/114010226.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "b2c1ca558b0e4247dc2ccfb38f7c5767eb5488841f65bbc140956c059071b443"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 114010226",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 514020027,
+      "path": "equipment/character/demoniclancer/weapon/beamspear/514020027.equ",
+      "name": "创世神之怒",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 114020124,
+        "path": "equipment/character/demoniclancer/weapon/beamspear/114020124.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_114020124>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/demoniclancer/weapon/beamspear",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/beamspear/beamspear.img",
+          "frame": 95
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/beamspear/beamspear.img",
+          "frame": 95
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          987,
+          140288,
+          140289
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=514020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=114020124",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\beamspear\\114020124.equ",
+          "entry": "equipment/character/demoniclancer/weapon/beamspear/114020124.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "c8d8408e038bcb988fd3bea795ccbc25500303891dfeb28d304d37076772e15b"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 114020124",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 514030027,
+      "path": "equipment/character/demoniclancer/weapon/javelin/514030027.equ",
+      "name": "纯真时代",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 114030115,
+        "path": "equipment/character/demoniclancer/weapon/javelin/114030115.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_114030115>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/demoniclancer/weapon/javelin",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/javelin/javelin.img",
+          "frame": 95
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/demoniclancer/javelin/javelin.img",
+          "frame": 95
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          140290
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=514030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=114030115",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\demoniclancer\\weapon\\javelin\\114030115.equ",
+          "entry": "equipment/character/demoniclancer/weapon/javelin/114030115.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "d4dd83701d5b74aa532aa72d88abafa7dff7b969e89104ab9d6bc457d9c4505c"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 114030115",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 516000027,
+      "path": "equipment/character/gunblader/weapon/lblade/516000027.equ",
+      "name": "轮回之悖论",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 116000143,
+        "path": "equipment/character/gunblader/weapon/lblade/116000143.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_116000143>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunblader/weapon/lblade",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/lblade/lblade.img",
+          "frame": 103
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/lblade/lblade.img",
+          "frame": 103
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          1052,
+          140362
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=516000027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=116000143",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunblader\\weapon\\lblade\\116000143.equ",
+          "entry": "equipment/character/gunblader/weapon/lblade/116000143.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "7b8b1b6423f6d983b06940d16ba7033267af2ad703fcdf2ddbca66d9529dbdf8"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 116000143",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 516010027,
+      "path": "equipment/character/gunblader/weapon/sblade/516010027.equ",
+      "name": "纳斯卡 : 禁忌的遗产",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 116010124,
+        "path": "equipment/character/gunblader/weapon/sblade/116010124.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_116010124>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunblader/weapon/sblade",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/sblade/sblade.img",
+          "frame": 96
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/sblade/sblade.img",
+          "frame": 96
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          1035,
+          140342,
+          140343,
+          140344
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=516010027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=116010124",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunblader\\weapon\\sblade\\116010124.equ",
+          "entry": "equipment/character/gunblader/weapon/sblade/116010124.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "d3f2e957ef9f694badede7e7e441c484eeccfd3dda62f2b7d88dd4bdf6100a6f"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 116010124",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 516020027,
+      "path": "equipment/character/gunblader/weapon/mswd/516020027.equ",
+      "name": "苍月伯爵",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 116020124,
+        "path": "equipment/character/gunblader/weapon/mswd/116020124.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_116020124>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunblader/weapon/mswd",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/mswd/mswd.img",
+          "frame": 96
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/mswd/mswd.img",
+          "frame": 96
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          1010,
+          140315,
+          140328
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=516020027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=116020124",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunblader\\weapon\\mswd\\116020124.equ",
+          "entry": "equipment/character/gunblader/weapon/mswd/116020124.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "2997543f2975b6d1c4f911152c202f892297d4a4fa0818e3f6049d25e916792f"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 116020124",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    },
+    {
+      "id": 516030027,
+      "path": "equipment/character/gunblader/weapon/coreswd/516030027.equ",
+      "name": "反乌托邦之终结",
+      "kind": "weapon",
+      "rarity": 4,
+      "scope_original_level": 90,
+      "snapshot_local_minimum_level": 1,
+      "reason": "本地复制件在current37之前已低阶化；正式自制原型为90级，范围从原生家族，不从本地复制件旧minimum1。",
+      "canonical_native": {
+        "id": 116030154,
+        "path": "equipment/character/gunblader/weapon/coreswd/116030154.equ",
+        "minimum_level": 90,
+        "snapshot_name_reference": "<3::name_116030154>",
+        "snapshot_grade": 96
+      },
+      "identity_witness": {
+        "same_weapon_directory": "equipment/character/gunblader/weapon/coreswd",
+        "icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/coreswd/coreswd.img",
+          "frame": 96
+        },
+        "reference_icon": {
+          "path": "item/new_equipment/01_weapon/gunblader/coreswd/coreswd.img",
+          "frame": 96
+        },
+        "custom_ability_type": "epic production",
+        "shared_appendage_or_passiveobject_ids": [
+          1011,
+          1015,
+          140317,
+          140319
+        ],
+        "not_identity_by_folder_or_name_alone": true
+      },
+      "evidence": [
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=516030027",
+          "field": "Fields.[minimum level][0].value",
+          "level": 1,
+          "role": "snapshot-local-adapted",
+          "grade_values": [
+            91,
+            7,
+            91
+          ]
+        },
+        {
+          "source_path": ".\\Server\\gm-tool\\configs\\equipment.current37.json",
+          "entry": "rows.ID=116030154",
+          "field": "Fields.[minimum level][0].value",
+          "level": 90,
+          "role": "canonical-native"
+        },
+        {
+          "source_path": "D:\\Game\\DNF\\90server\\script\\equipment\\character\\gunblader\\weapon\\coreswd\\116030154.equ",
+          "entry": "equipment/character/gunblader/weapon/coreswd/116030154.equ",
+          "field": "[minimum level]",
+          "level": 90,
+          "role": "90CN-canonical-crosscheck",
+          "sha256": "6de48e9ddf4052982205cf70bba0dff804ee186b6c17ff420c8e7dd2fe3f8741"
+        },
+        {
+          "source_path": "D:/Game/DNF/90server/script/etc/epicproduction/epicproduction.etc",
+          "entry": "[production item] indexes 116030154",
+          "field": "[production item]",
+          "role": "canonical-production-selection",
+          "system_level_limit": 55,
+          "note": "55为制作开放条件，不是装备穿戴等级；本地同路径ETC也仍选择正式原型ID。"
+        }
+      ]
+    }
+  ]
+}

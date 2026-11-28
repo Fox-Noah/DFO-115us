@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "policy": "Ordinary battle variants with stale HP data follow their current same-family canonical definition. Rank and difficulty keep their own HP multipliers.",
+  "variants": [
+    {
+      "template": 62916,
+      "path": "monster/newmonsters/cartel/silkhat/silkhat_2.mob",
+      "canonical_template": 61804,
+      "canonical_path": "monster/newmonsters/cartel/silkhat/silkhat.mob",
+      "tag": "HP MAX",
+      "ordinal": 0,
+      "before": 670,
+      "after": 100,
+      "reason": "Quest 3543 map 92380 kept 670% while all other registered same-family versions use 100%. The live 35-level King encounter had 61.64 Common-HP lines."
+    },
+    {
+      "template": 62917,
+      "path": "monster/newmonsters/cartel/peltshu/peltshu_2.mob",
+      "canonical_template": 61458,
+      "canonical_path": "monster/newmonsters/cartel/peltshu/peltshu.mob",
+      "tag": "HP MAX",
+      "ordinal": 0,
+      "before": 680,
+      "after": 100,
+      "reason": "Quest 3543 map 92380 kept 680% while all other registered same-family versions use 100%. The live 35-level King encounter had 62.56 Common-HP lines."
+    }
+  ]
+}

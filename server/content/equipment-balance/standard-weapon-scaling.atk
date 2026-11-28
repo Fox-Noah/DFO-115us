@@ -1,0 +1,21 @@
+#PVF_File
+[damage bonus new]
+	100
+[weapon damage apply]
+	1
+[attack type]
+[higher stat]
+[attack enemy]
+	1
+[elemental property]
+[no element]
+[damage reaction]
+[damage]
+[attack direction]
+[hit horizon]
+[hit info]
+[cut]
+[blood]
+	5	2
+[stuck]
+	-100

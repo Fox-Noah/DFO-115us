@@ -1,0 +1,221 @@
+package catalog
+
+import (
+	"dfolan/internal/catalog/pvf"
+	"encoding/json"
+	"fmt"
+	"os"
+)
+
+type QuestDefinition struct {
+	ID           uint32       `json:"id"`
+	Script       ScriptRecord `json:"script"`
+	MinimumLevel uint32       `json:"minimum_level"`
+	// ImagineLevel retains the current QST's recommendation as source metadata.
+	// It does not change acceptance levels or reward calculations.
+	ImagineLevel       uint32     `json:"imagine_level,omitempty"`
+	MaximumLevel       uint32     `json:"maximum_level"`
+	Jobs               []string   `json:"jobs"`
+	Prerequisites      []uint32   `json:"prerequisites"`
+	PrerequisiteGroups [][]uint32 `json:"prerequisite_groups,omitempty"`
+	// Collisions names every [collision quest] peer. Source quests mark the
+	// branches of a single choice (Silent City faction, job change, ...) as
+	// mutually exclusive: once a character accepts or completes one member,
+	// the others must leave the available list and refuse acceptance.
+	Collisions     []uint32    `json:"collisions,omitempty"`
+	Kind           string      `json:"kind"`
+	ObjectiveCells []pvf.Token `json:"objective_cells"`
+	RewardCells    []pvf.Token `json:"reward_cells"`
+	Pending        []string    `json:"pending,omitempty"`
+}
+type QuestCatalog struct {
+	Source                pvf.ArchiveSnapshot         `json:"source"`
+	Index                 ScriptRecord                `json:"index"`
+	Quests                map[uint32]QuestDefinition  `json:"quests"`
+	CinematicRewardDeaths []QuestCinematicRewardDeath `json:"cinematic_reward_deaths,omitempty"`
+	details               *ScriptDetails[uint32, ScriptRecord]
+}
+
+// Side quests and one-time ordinary quests keep their source unlock levels,
+// while their displayed/reward level follows the character's current level.
+func (d QuestDefinition) FollowsCharacterLevel() bool {
+	grade := sectionCells(d.Script.Cells, "[grade]")
+	return len(grade) == 1 && grade[0].Type == 6 &&
+		(grade[0].Text == "[side]" || grade[0].Text == "[common unique]" || grade[0].Text == "[common]")
+}
+
+func (d QuestDefinition) LevelForCharacter(level byte) uint32 {
+	if d.FollowsCharacterLevel() {
+		return uint32(level)
+	}
+	return d.MinimumLevel
+}
+
+func ImportQuests(a pvf.Reader) (QuestCatalog, error) {
+	q := QuestCatalog{Source: a.Snapshot(), Quests: map[uint32]QuestDefinition{}}
+	var e error
+	q.Index, e = ReadScript(a, "list/quest.lst")
+	if e != nil {
+		return q, e
+	}
+	index, e := ParseIndex(q.Index.Cells)
+	if e != nil {
+		return q, e
+	}
+	for _, row := range index {
+		d := QuestDefinition{ID: row.ID}
+		d.Script, e = ResolveScript(a, row.Path)
+		if e != nil {
+			d.Pending = append(d.Pending, e.Error())
+			q.Quests[row.ID] = d
+			continue
+		}
+		level := sectionCells(d.Script.Cells, "[level]")
+		if len(level) == 2 && level[0].Type == 0 && level[1].Type == 0 && level[0].Value >= 0 && level[1].Value >= level[0].Value {
+			d.MinimumLevel = uint32(level[0].Value)
+			d.MaximumLevel = uint32(level[1].Value)
+		} else {
+			d.Pending = append(d.Pending, "unsupported level condition")
+		}
+		for _, c := range sectionCells(d.Script.Cells, "[job]") {
+			if c.Type == 6 {
+				d.Jobs = append(d.Jobs, c.Text)
+			} else {
+				d.Pending = append(d.Pending, "unsupported job condition")
+			}
+		}
+		d.PrerequisiteGroups, d.Prerequisites, e = parsePrerequisiteGroups(d.Script.Cells)
+		if e != nil {
+			d.Pending = append(d.Pending, e.Error())
+		}
+		// The primary objective is the first [type] token; later tokens are
+		// sub-conditions. LoadQuests re-derives this for older catalogs.
+		for _, c := range sectionCells(d.Script.Cells, "[type]") {
+			if c.Type == 6 {
+				d.Kind = c.Text
+				break
+			}
+		}
+		d.ObjectiveCells = sectionCells(d.Script.Cells, "[int data]")
+		d.RewardCells = sectionCells(d.Script.Cells, "[reward int data]")
+		d.ImagineLevel = questImagineLevel(d.Script.Cells)
+		d.Collisions = parseCollisionQuests(d.Script.Cells)
+		q.Quests[row.ID] = d
+	}
+	q.CinematicRewardDeaths, e = importQuestCinematicRewardDeaths(a, q.Quests)
+	if e != nil {
+		return q, e
+	}
+	return q, nil
+}
+func LoadQuests(path string) (QuestCatalog, error) {
+	var q QuestCatalog
+	b, e := os.ReadFile(path)
+	if e != nil {
+		return q, e
+	}
+	if e = json.Unmarshal(b, &q); e != nil {
+		return q, e
+	}
+	if len(q.Quests) == 0 {
+		return q, fmt.Errorf("invalid quest source")
+	}
+	for id, d := range q.Quests {
+		if id != d.ID {
+			return q, fmt.Errorf("quest key mismatch")
+		}
+		// Reproject the current source tag for catalogs generated before this
+		// parser correction. Never treat an omitted stale projection as no gate.
+		d.PrerequisiteGroups, d.Prerequisites, e = parsePrerequisiteGroups(d.Script.Cells)
+		if e != nil {
+			d.Pending = append(d.Pending, e.Error())
+		}
+		// A compound [type] lists the primary objective first and appends
+		// sub-conditions ("arrive in town", "accept"). Catalogs generated
+		// before this correction baked the LAST token as the Kind, which hid
+		// the real objective: 34 quests - including the main story's level-22
+		// beat (21029, "[look cinematic] arrive in town") - looked like an
+		// unimplemented "arrive in town" type when their first token is an
+		// objective this build already settles. Re-derive from the first
+		// token; the [int data] the decoders read fits that primary objective.
+		for _, cell := range sectionCells(d.Script.Cells, "[type]") {
+			if cell.Type == 6 {
+				d.Kind = cell.Text
+				break
+			}
+		}
+		d.ImagineLevel = questImagineLevel(d.Script.Cells)
+		d.Collisions = parseCollisionQuests(d.Script.Cells)
+		q.Quests[id] = d
+	}
+	return q, nil
+}
+
+// Each repeated [pre required quest] section is an alternative. IDs within a
+// section must all be completed. Keep the flat projection for graph audits.
+func parsePrerequisiteGroups(cells []pvf.Token) ([][]uint32, []uint32, error) {
+	var groups [][]uint32
+	var flat []uint32
+	var group []uint32
+	active := false
+	flush := func() error {
+		if !active {
+			return nil
+		}
+		if len(group) == 0 {
+			// Source files also use an empty section for no prerequisite.
+			return nil
+		}
+		groups = append(groups, group)
+		group = nil
+		return nil
+	}
+	for _, cell := range cells {
+		if cell.Type == 3 {
+			if err := flush(); err != nil {
+				return nil, nil, err
+			}
+			active = cell.Text == "[pre required quest]"
+			continue
+		}
+		if !active {
+			continue
+		}
+		if cell.Type != 0 || cell.Value <= 0 {
+			return nil, nil, fmt.Errorf("unsupported prerequisite condition")
+		}
+		id := uint32(cell.Value)
+		group = append(group, id)
+		flat = append(flat, id)
+	}
+	if err := flush(); err != nil {
+		return nil, nil, err
+	}
+	return groups, flat, nil
+}
+
+// parseCollisionQuests reads every [collision quest] section: the plain quest
+// IDs it names are the peers of a mutually exclusive branch. Unlike the
+// prerequisite parser, an empty section is simply no constraint.
+func parseCollisionQuests(cells []pvf.Token) []uint32 {
+	var ids []uint32
+	on := false
+	for _, cell := range cells {
+		if cell.Type == 3 {
+			on = cell.Text == "[collision quest]"
+			continue
+		}
+		if on && cell.Type == 0 && cell.Value > 0 {
+			ids = append(ids, uint32(cell.Value))
+		}
+	}
+	return ids
+}
+
+func questImagineLevel(cells []pvf.Token) uint32 {
+	level := sectionCells(cells, "[imagine level]")
+	if len(level) == 1 && level[0].Type == 0 && level[0].Value > 0 {
+		return uint32(level[0].Value)
+	}
+	return 0
+}

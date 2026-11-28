@@ -1,0 +1,101 @@
+{
+  "description": "2026-10-31 天堂炮炮击槽0冷却已乘3；用户追加将当前warlike 150减半为75，冷却不再叠乘。",
+  "targets": [
+    {
+      "path": "monster/newmonsters/heaven/cannon/cannon.mob",
+      "before": [
+        4000,
+        0
+      ],
+      "after": [
+        12000,
+        0
+      ],
+      "blocks": 2,
+      "warlike": {
+        "before": 150,
+        "after": 75
+      }
+    },
+    {
+      "path": "monster/newmonsters/heaven/cannon/cannon_2.mob",
+      "before": [
+        3500,
+        0
+      ],
+      "after": [
+        10500,
+        0
+      ],
+      "blocks": 1,
+      "warlike": {
+        "before": 150,
+        "after": 75
+      }
+    },
+    {
+      "path": "monster/newmonsters/heaven/cannon/cannon_3.mob",
+      "before": [
+        3500,
+        0
+      ],
+      "after": [
+        10500,
+        0
+      ],
+      "blocks": 1,
+      "warlike": {
+        "before": 150,
+        "after": 75
+      }
+    },
+    {
+      "path": "monster/villageattacked2/cannon/cannon.mob",
+      "before": [
+        3500,
+        0
+      ],
+      "after": [
+        10500,
+        0
+      ],
+      "blocks": 1,
+      "warlike": {
+        "before": 150,
+        "after": 75
+      }
+    },
+    {
+      "path": "monster/villageattacked2/cannon/cannon_map.mob",
+      "before": [
+        3500,
+        0
+      ],
+      "after": [
+        10500,
+        0
+      ],
+      "blocks": 1,
+      "warlike": {
+        "before": 150,
+        "after": 75
+      }
+    },
+    {
+      "path": "monster/newmonsters/event/chn_carrier/cannon/cannon.mob",
+      "before": [
+        3500,
+        0
+      ],
+      "after": [
+        10500,
+        0
+      ],
+      "blocks": 1,
+      "warlike": {
+        "before": 150,
+        "after": 75
+      }
+    }
+  ]
+}
