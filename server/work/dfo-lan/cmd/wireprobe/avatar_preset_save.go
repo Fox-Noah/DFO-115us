@@ -143,23 +143,28 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 }
 
 // avatarPresetCommandPage 取命令对应的 1 起页号，用于即时 noti1585 的当前页字段。
+//
+// ★ 2064/1585/1586/1587 载荷里的页号已经是 1 起（实机 p=1 表示"预设1"），
+// 存档 key 与 noti1585 的页号同口径。之前一律 +1，导致玩家在预设1/3..10
+// 保存或改名时都落到 records["2"]、回显也跳到预设2 —— 表现就是"只有预设2
+// 被写"、"预设1莫名穿上背包装扮"。这里必须用载荷原值。
 func avatarPresetCommandPage(id uint16, p []byte) byte {
 	switch id {
 	case 2064:
 		if save, err := protocol.DecodeAvatarPresetSave(p); err == nil {
-			return save.Page + 1
+			return save.Page
 		}
 	case 1585:
 		if page, _, err := protocol.DecodeAvatarPresetRename(p); err == nil {
-			return page + 1
+			return page
 		}
 	case 1586:
 		if index, _, ok := protocol.DecodeAvatarPresetSelect(p); ok {
-			return index + 1
+			return index
 		}
 	case 1587:
 		if src, _, err := protocol.DecodeAvatarPresetExchange(p); err == nil {
-			return src + 1
+			return src
 		}
 	}
 	return 1
@@ -217,10 +222,9 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_rename_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetRenameSuccess(page, ""), nil, dispatchNext
 		}
-		// cmd1585 的页索引与 cmd2064/1586 同口径：0 起。存档 key、noti1585
-		// 当前页和 ACK 回显都用 1 起；回 0 起会让客户端把新名字落到预设1。
-		client.persistAvatarPresetName(uint16(page)+1, name, raw)
-		return protocol.AvatarPresetRenameSuccess(page+1, name), nil, dispatchNext
+		// 载荷页号已是 1 起，存档 key、noti1585 当前页与 ACK 回显同口径。
+		client.persistAvatarPresetName(uint16(page), name, raw)
+		return protocol.AvatarPresetRenameSuccess(page, name), nil, dispatchNext
 	case 1586:
 		index, remove, ok := protocol.DecodeAvatarPresetSelect(p)
 		if !ok {
@@ -228,11 +232,11 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			return protocol.AvatarPresetSelectSuccess(0), nil, dispatchNext
 		}
 		if remove {
-			client.persistAvatarPresetSelected(uint16(index)+1, remove, raw)
+			client.persistAvatarPresetSelected(uint16(index), remove, raw)
 			return protocol.AvatarPresetSelectSuccess(index), nil, dispatchNext
 		}
-		// 应用预设：index 是客户端 0 起预设号，存档 key 1 起。
-		packets := client.applyAvatarPreset(uint16(index)+1, raw)
+		// 应用预设：index 与存档 key 同口径（1 起）。
+		packets := client.applyAvatarPreset(uint16(index), raw)
 		return protocol.AvatarPresetSelectSuccess(index), packets, dispatchNext
 	case 1587:
 		src, dst, err := protocol.DecodeAvatarPresetExchange(p)
@@ -240,7 +244,7 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_exchange_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetExchangeSuccess(0, 0), nil, dispatchNext
 		}
-		client.persistAvatarPresetExchange(uint16(src)+1, uint16(dst)+1, raw)
+		client.persistAvatarPresetExchange(uint16(src), uint16(dst), raw)
 		return protocol.AvatarPresetExchangeSuccess(src, dst), nil, dispatchNext
 	}
 	return []byte{1}, nil, dispatchNext
@@ -491,7 +495,7 @@ func (client *gameConnection) commitPresetState(kind string, key string, apply f
 // 1=衣柜槽 Special[1]。预设格里从身上登记的就取穿戴槽，从衣柜拖进去的才取
 // 衣柜；二者不能混用，否则会把未穿戴的背包装扮写进预设。
 func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPresetSave, raw []byte) {
-	pageKey := fmt.Sprintf("%d", uint16(save.Page)+1)
+	pageKey := fmt.Sprintf("%d", save.Page)
 	encoded := base64.StdEncoding.EncodeToString(save.Payload)
 	client.commitPresetState("save", client.presetEventKey("avatar-preset-save", raw),
 		func(current database.Character) (json.RawMessage, error) {
