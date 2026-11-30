@@ -1105,29 +1105,34 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 			// mode0 只写模型索引 —— 不补这条 mode1，进副本后武器装扮就会错位、
 			// 不跟随角色动画，且脱掉后重新进场仍用旧对象的 +0x7440 look。
 			// 与 Clone 路径同口径：mode1 在前、非装扮槽 NOTI14 恢复在后。
-			bag, bagErr := inventory.ReadBag(w.role.State)
-			hasAvatar := bagErr == nil
-			if hasAvatar {
-				hasAvatar = false
-				for _, item := range bag.Worn {
-					if item.Slot <= 11 && item.Template != 0 && item.Template != 0xFFFFFFFF {
-						hasAvatar = true
-						break
-					}
-				}
-			}
-			if hasAvatar {
-				addition, addErr := w.characters.EntryAddition(w.networkRole())
+			avatarSlots := wornAvatarSlots(w.role.State, nil)
+			if len(avatarSlots) > 0 {
+				// NOTI14 全量刷新会重建穿戴对象；已存在的 ClearAvatar 实例
+				// 必须先卸载再重建，否则技能动画会叠上慢半拍的旧图层。
+				role := w.networkRole()
+				reset, addition, ok, addErr := w.characters.AvatarReattachPackets(role, avatarSlots)
 				if addErr != nil {
 					return nil, addErr
 				}
-				restore, restoreErr := inventory.NonAvatarWornSpaceUpdate(w.role.State)
-				if restoreErr != nil {
-					return nil, restoreErr
+				if !ok {
+					// 详细穿戴投影不可用时保留既有单包行为。
+					addition, addErr = w.characters.EntryAddition(role)
+					if addErr != nil {
+						return nil, addErr
+					}
+					reset = nil
 				}
-				plan = append(plan, outboundPacket{"dungeon_avatar_addition_reattached", 0, 2, addition})
-				if len(restore) > 0 {
-					plan = append(plan, outboundPacket{"dungeon_avatar_nonavatar_worn_restored", 0, 14, restore})
+				{
+					restore, restoreErr := inventory.NonAvatarWornSpaceUpdate(w.role.State)
+					if restoreErr != nil {
+						return nil, restoreErr
+					}
+					plan = append(plan,
+						outboundPacket{"dungeon_avatar_detached", 0, 2, reset},
+						outboundPacket{"dungeon_avatar_addition_reattached", 0, 2, addition})
+					if len(restore) > 0 {
+						plan = append(plan, outboundPacket{"dungeon_avatar_nonavatar_worn_restored", 0, 14, restore})
+					}
 				}
 			}
 		}

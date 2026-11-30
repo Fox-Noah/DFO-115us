@@ -7,6 +7,7 @@ import (
 	"dfolan/internal/game/protocol"
 	"dfolan/internal/inventory"
 	"dfolan/internal/workflow"
+	"encoding/json"
 	"fmt"
 	"time"
 )
@@ -267,6 +268,27 @@ func moveTouchesCreature(r protocol.ItemMoveRequest) bool {
 func moveNeedsCreatureActorAppearance(r protocol.ItemMoveRequest) bool {
 	return !moveTouchesWorn(r) && moveTouchesCreature(r) &&
 		(r.SourceSlot == 26 || r.DestinationSlot == 26)
+}
+
+// wornAvatarSlots returns the avatar slots present in the saved worn set.
+// When filter is non-nil only those slots are kept (used for the slots a
+// single CMD19 actually touched). Slot 10 is the weapon avatar.
+func wornAvatarSlots(state json.RawMessage, filter map[uint16]bool) map[uint16]bool {
+	out := map[uint16]bool{}
+	bag, err := inventory.ReadBag(state)
+	if err != nil {
+		return out
+	}
+	for _, item := range bag.WornBaseItems() {
+		if item.Slot > 11 || item.Template == 0 || item.Template == 0xFFFFFFFF {
+			continue
+		}
+		if filter != nil && !filter[item.Slot] {
+			continue
+		}
+		out[item.Slot] = true
+	}
+	return out
 }
 
 // The confirmed CMD37 repair must run again after a successful in-dungeon

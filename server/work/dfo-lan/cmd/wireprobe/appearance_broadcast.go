@@ -52,7 +52,13 @@ func (w *worldSession) publishAppearanceToScene(event func(map[string]any)) {
 	}
 	// mode1 必须按换装后的角色重新生成：addition 里是带装扮槽位的对象绑定，
 	// 沿用进场快照会让 B 端在新 mode0 之后立刻把旧装扮对象贴回来。
-	addition, err := w.characters.EntryAddition(role)
+	// B 端 actor 上已有 ClearAvatar 实例（槽10 武器装扮），单包 mode1 会先挂旧
+	// 图层后写新外观 ⇒ 技能动画双重错位。与本端换装同口径，先发省略装扮槽的
+	// reset 让 48 槽核对循环卸载旧实例，再发全量 mode1 重建。
+	reset, addition, ok, err := w.characters.AvatarReattachPackets(role, wornAvatarSlots(role.State, nil))
+	if err == nil && !ok {
+		addition, err = w.characters.EntryAddition(role)
+	}
 	if err != nil {
 		if event != nil {
 			event(map[string]any{"kind": "appearance_scene_addition_error",
@@ -81,6 +87,9 @@ func (w *worldSession) publishAppearanceToScene(event func(map[string]any)) {
 		}
 		if err := peer.send(0, 2, basic); err != nil {
 			continue
+		}
+		if len(reset) > 0 {
+			peer.send(0, 2, reset)
 		}
 		if len(addition) > 0 {
 			peer.send(0, 2, addition)

@@ -56,7 +56,7 @@ func (s *Service) entryAddition(role Character, visualOverrides map[uint16]uint3
 	if err != nil {
 		return nil, err
 	}
-	return s.entryAdditionWithStats(role, state, stats, visualOverrides, omitResolvedClones)
+	return s.entryAdditionWithStats(role, state, stats, visualOverrides, omitResolvedClones, nil)
 }
 
 // 玩家和队友使用同一份源属性及单位换算，避免复制成长公式。
@@ -99,7 +99,7 @@ func entryPackedStats(state State) (protocol.PackedEntryStats, error) {
 	return stats, failure
 }
 
-func (s *Service) entryAdditionWithStats(role Character, state State, stats protocol.PackedEntryStats, visualOverrides map[uint16]uint32, omitResolvedClones bool) ([]byte, error) {
+func (s *Service) entryAdditionWithStats(role Character, state State, stats protocol.PackedEntryStats, visualOverrides map[uint16]uint32, omitResolvedClones bool, omitAvatarSlots map[uint16]bool) ([]byte, error) {
 	var trees [2][]protocol.EntrySkill
 	for i := range trees {
 		known, e := s.knownSkills(role, state, i)
@@ -137,6 +137,16 @@ func (s *Service) entryAdditionWithStats(role Character, state State, stats prot
 			b := inventory.Bag{Worn: wornProjection.Inventory.Worn, Special: wornProjection.Inventory.Special}
 			for _, item := range b.WornBaseItems() {
 				if omitResolvedClones && item.Group == 0 && visualOverrides[item.Slot] != 0 {
+					continue
+				}
+				// The first half of a two-packet avatar reattach omits the
+				// changed slot entirely. Native sub_1452C1540 walks all 48
+				// slots and unloads instances absent from the snapshot; this
+				// is the only way to drop an existing CNClearAvatar before
+				// recreating it. Without the reset half the existing object
+				// attaches its layers before the new +0x5C0 look is written,
+				// leaving a second, slower animation over the character.
+				if omitAvatarSlots[item.Slot] && item.Group == 1 {
 					continue
 				}
 				// Avatar slots (<= 11) ride the avatar row layout; the creature
@@ -184,7 +194,7 @@ func (s *Service) entryAdditionWithStats(role Character, state State, stats prot
 					dw.AvatarSockets = item.AvatarSockets
 				}
 				dw.Period = item.Period
-				if item.Slot <= 11 && item.Group == 0 {
+				if item.Slot <= 11 && item.Group == 0 && !omitAvatarSlots[item.Slot] {
 					dw.HeaderTemplateA = b.CloneAvatarLook(item)
 					// Coexisting ordinary look: the row's primary template remains
 					// the clear avatar. Native sub_1452C1540 treats row+24 as the

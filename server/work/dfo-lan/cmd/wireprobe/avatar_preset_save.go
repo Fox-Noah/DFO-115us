@@ -365,10 +365,21 @@ func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([
 		}
 	}
 	// mode1 详情：装扮对象（槽10 武器装扮等 ClearAvatar）的 setter 只在这里
-	// 调用，mode0 只写模型索引。副本内虽不发 mode0，但 mode1 必须发，否则
-	// 应用预设脱下武器装扮后旧对象残留；用 networkRole 与进场 actor 同源。
-	if addition, e := client.characters.EntryAddition(client.worldState.networkRole()); e == nil && len(addition) > 0 {
-		out = append(out, outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
+	// 调用，mode0 只写模型索引。两包口径：先省略变化的装扮槽卸载旧实例，
+	// 再按新存档重建 —— 单包全量快照遇到已存在的 ClearAvatar 实例会先挂旧
+	// 图层再写新外观，技能动画因此双重错位。用 networkRole 与进场 actor 同源。
+	detailRole := client.worldState.networkRole()
+	detailRole.State = state
+	if slots := wornAvatarSlots(state, nil); len(slots) > 0 {
+		if reset, addition, ok, e := client.characters.AvatarReattachPackets(detailRole, slots); ok && e == nil {
+			out = append(out,
+				outboundPacket{"avatar_preset_appearance_reset", 0, 2, reset},
+				outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
+		} else if e == nil {
+			if addition, e := client.characters.EntryAddition(detailRole); e == nil && len(addition) > 0 {
+				out = append(out, outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
+			}
+		}
 	}
 	if client.worldState.activeDungeon != nil {
 		if restore, e := inventory.NonAvatarWornSpaceUpdate(state); e == nil && len(restore) > 0 {

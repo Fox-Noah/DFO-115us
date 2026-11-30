@@ -426,24 +426,36 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 				plan = append(plan, outboundPacket{"creature_actor_appearance_updated", 0, 2, visual})
 			}
 		}
-		// 脱下装扮槽（含槽 10 武器装扮）后必须重发 mode1：mode0 外观块是稀疏表，
-		// 只列还在的槽、不给清掉的槽发 u32=0，客户端 actor 的 48 槽外观绑定表因此
-		// 残留旧装扮模型 —— 武器装扮脱下后外观依旧在，与武器本体外观叠成两把。
-		// 副本里 mode0 重建还被 shouldSendEquipmentAppearanceRebuild 门禁，普通
-		// 武器装扮脱下又绕开 Clone 专用修复，于是一直没有帧去清槽 10。
-		// mode1 的 sub_1452C1540 会先按 48 槽全清、再按包内行重建：更新后的
-		// role.State 已不含槽 10 ⇒ 旧外观被清掉；再用 NOTI14 补回 mode1 故意
-		// 省略的槽 12..25（武器本体）等普通装备。与既有 Clone 修复共用这一对帧，
-		// !cloneRefreshed 避免重复下发。
-		avatarAdditionNeeded := decodeErr == nil && client.characters != nil && client.worldState != nil && !cloneRefreshed &&
-			(cloneAvatarRemoval(r, client.wearService.Catalog) ||
-				(client.worldState.activeDungeon != nil && r.SourceList == 3 && r.SourceSlot <= 11 &&
-					r.SourceItem != 0 && r.SourceItem != 0xFFFFFFFF))
-		if avatarAdditionNeeded {
-			// The mode-1 repair clears omitted slots across the actor's 48-slot
-			// table. Construct its non-avatar restore before appending either
-			// packet, and send that restore last, as the dungeon Clone paths do.
-			addition, additionErr := client.characters.EntryAddition(client.worldState.role)
+		// 装扮槽（含槽 10 武器装扮）变化必须用**两包 mode1**：
+		// sub_1452C1540 对已存在的 CNClearAvatar 实例是先挂图层、后写 +0x5C0
+		// 外观。单包全量快照在第二次穿同一槽时不会卸掉旧实例，于是旧动画慢半拍
+		// 叠在新模型上（技能贴图双重错位）。第一包省略变化槽让 48 槽核对循环
+		// 卸载旧实例，第二包再按新存档重建，与 Clone 的 detach/reattach 同口径。
+		// mode0 外观块是稀疏表且副本内被门禁，不能替代这两包。
+		avatarSlots := map[uint16]bool{}
+		if decodeErr == nil && client.worldState != nil {
+			for _, loc := range []struct {
+				list byte
+				slot uint16
+			}{{r.SourceList, r.SourceSlot}, {r.DestinationList, r.DestinationSlot}} {
+				if loc.list == 3 && loc.slot <= 11 {
+					avatarSlots[loc.slot] = true
+				}
+			}
+			if cloneAvatarRemoval(r, client.wearService.Catalog) {
+				for slot := range wornAvatarSlots(client.worldState.role.State, nil) {
+					avatarSlots[slot] = true
+				}
+			}
+		}
+		if len(avatarSlots) > 0 && client.characters != nil && client.worldState != nil && !cloneRefreshed {
+			detailRole := client.worldState.networkRole()
+			detailRole.State = client.worldState.role.State
+			reset, addition, ok, additionErr := client.characters.AvatarReattachPackets(detailRole, avatarSlots)
+			if !ok && additionErr == nil {
+				// 详细穿戴投影不可用时退回既有单包行为，不丢换装刷新。
+				addition, additionErr = client.characters.EntryAddition(detailRole)
+			}
 			var restore []byte
 			if additionErr == nil {
 				restore, additionErr = inventory.NonAvatarWornSpaceUpdate(client.worldState.role.State)
@@ -451,7 +463,9 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 			if additionErr != nil {
 				client.event(map[string]any{"kind": "equipment_avatar_addition_error", "error": additionErr.Error()})
 			} else {
-				plan = append(plan, outboundPacket{"equipment_avatar_addition_refreshed", 0, 2, addition})
+				plan = append(plan,
+					outboundPacket{"equipment_avatar_detached", 0, 2, reset},
+					outboundPacket{"equipment_avatar_addition_refreshed", 0, 2, addition})
 				if len(restore) > 0 {
 					plan = append(plan, outboundPacket{"equipment_nonavatar_worn_restored", 0, 14, restore})
 				}
