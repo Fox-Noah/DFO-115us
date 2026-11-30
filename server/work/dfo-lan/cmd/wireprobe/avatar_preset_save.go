@@ -10,6 +10,7 @@ import (
 
 	"dfolan/internal/database"
 	"dfolan/internal/game/protocol"
+	"dfolan/internal/inventory"
 )
 
 // 装扮预设（Avatar Preset）C→S 保存/改名/选中/换位（2026-12-01）。
@@ -33,8 +34,9 @@ import (
 const avatarPresetSaveModel = "avatar-preset-save-v1"
 
 type avatarPresetRecord struct {
-	Payload string `json:"payload"` // base64 原始 230B
-	Name    string `json:"name,omitempty"`
+	Payload string   `json:"payload"` // base64 原始 230B
+	Name    string   `json:"name,omitempty"`
+	Items   []uint32 `json:"items,omitempty"` // 0..11 槽位的装扮模板，0=空
 }
 
 // readAvatarPresetRecords 读整张预设表（顶层键），缺失返回空表。
@@ -200,7 +202,26 @@ func (client *gameConnection) commitPresetState(kind string, key string, apply f
 	client.event(map[string]any{"kind": "avatar_preset_" + kind + "_saved"})
 }
 
-// persistAvatarPresetRecord 保存一页的 230B 原始载荷。
+// wornAvatarTemplates 取当前穿戴的 12 个装扮槽模板号。
+//
+// cmd2064 的 230B 载荷里那 24 个 9B 组是客户端槽位对象的附加字段（+0x40/+0x49），
+// 不是模板号；官方 noti1585 的 50B 记录要的模板号得从角色当前穿戴取。
+// 槽号 0..11 与客户端 presetBtn_0..9 + 两个特殊槽一致。
+func wornAvatarTemplates(state json.RawMessage) []uint32 {
+	out := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
+	bag, err := inventory.ReadBag(state)
+	if err != nil {
+		return out
+	}
+	for _, item := range bag.Worn {
+		if item.Slot < uint16(len(out)) && item.Template != 0 {
+			out[item.Slot] = item.Template
+		}
+	}
+	return out
+}
+
+// persistAvatarPresetRecord 保存一页的 230B 原始载荷与当前穿戴模板。
 func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPresetSave, raw []byte) {
 	pageKey := fmt.Sprintf("%d", save.Page)
 	encoded := base64.StdEncoding.EncodeToString(save.Payload)
@@ -210,7 +231,11 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 			if err != nil {
 				return nil, err
 			}
-			records[pageKey] = avatarPresetRecord{Payload: encoded, Name: records[pageKey].Name}
+			items := wornAvatarTemplates(current.State)
+			rec := records[pageKey]
+			rec.Payload = encoded
+			rec.Items = items
+			records[pageKey] = rec
 			return writeAvatarPresetRecords(current.State, records)
 		})
 }

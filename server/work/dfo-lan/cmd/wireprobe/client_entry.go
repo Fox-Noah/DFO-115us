@@ -452,16 +452,21 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		if bag, bagErr := inventory.ReadBag(role.State); bagErr == nil && bag.AvatarPresetPages > 0 {
 			presetPages = bag.AvatarPresetCount()
 		}
-		// 页名改名（cmd1585）落库后经这里回显；记录内容仍用官方模板。
+		// 页名改名（cmd1585）与 12 槽装扮模板（cmd2064）落库后经这里回显。
+		// 只发名字、不发记录内容时，玩家看到的就是"保存成功但全是空预设"。
 		presetNames := map[string]string{}
+		presetItems := map[string][]uint32{}
 		if records, recErr := readAvatarPresetRecords(role.State); recErr == nil {
 			for k, rec := range records {
 				if rec.Name != "" {
 					presetNames[k] = rec.Name
 				}
+				if len(rec.Items) > 0 {
+					presetItems[k] = rec.Items
+				}
 			}
 		}
-		if list, listErr := protocol.AvatarPresetListNamed(presetPages, presetNames); listErr == nil {
+		if list, listErr := protocol.AvatarPresetListWithItems(presetPages, presetNames, presetItems); listErr == nil {
 			plan.AvatarPresetList = list
 		} else {
 			client.event(map[string]any{"kind": "avatar_preset_list_build_error", "character_id": role.ID, "error": listErr.Error()})

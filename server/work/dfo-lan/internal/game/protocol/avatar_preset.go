@@ -70,14 +70,26 @@ func AvatarPresetList(pages byte) ([]byte, error) {
 // cmd2064 保存的 230B 载荷逐字段语义尚未定案，原样存档、不在此重编码，
 // 避免写错字段让客户端崩溃。页名是 noti1585 里 100% 逆清的字段，可安全回显。
 func AvatarPresetListNamed(pages byte, names map[string]string) ([]byte, error) {
+	return AvatarPresetListWithItems(pages, names, nil)
+}
+
+// AvatarPresetListWithItems 在 AvatarPresetListNamed 基础上把每页 12 条记录
+// 的装扮模板写回 noti1585。
+//
+// items 的 key 与 names 一样是**1 起**的页号；value 下标是 0..11 的穿戴槽，
+// 0 表示该槽没有装扮。客户端 0x1410c5630 从记录的 u32[1]/u32[5]/u32[13]
+// 取模板号初始化 12 个槽位对象；官方默认帧这三处全 0，所以只存 230B 原始
+// 载荷、回包仍用空模板时，玩家看到的就是"保存成功但全是空预设"。
+func AvatarPresetListWithItems(pages byte, names map[string]string, items map[string][]uint32) ([]byte, error) {
 	if pages == 0 || pages > MaxAvatarPresetPages {
 		return nil, fmt.Errorf("invalid avatar preset pages %d", pages)
 	}
 	pageBytes := make([][]byte, 0, pages)
 	for i := byte(0); i < pages; i++ {
+		pageNo := fmt.Sprintf("%d", i+1)
 		name := AvatarPresetPageName
 		if names != nil {
-			if saved, ok := names[fmt.Sprintf("%d", i)]; ok && saved != "" && len(saved) <= 0x100 {
+			if saved, ok := names[pageNo]; ok && saved != "" && len(saved) <= 0x100 {
 				name = saved
 			}
 		}
@@ -86,9 +98,15 @@ func AvatarPresetListNamed(pages byte, names map[string]string) ([]byte, error) 
 		page = append(page, add32(nil, uint32(len(name)))...)
 		page = append(page, name...)
 		page = append(page, OfficialAvatarPresetRecordsPerPage)
-		record := make([]byte, avatarPresetRecordSize)
+		saved := items[pageNo]
 		for j := byte(0); j < OfficialAvatarPresetRecordsPerPage; j++ {
-			record[0] = j
+			record := make([]byte, avatarPresetRecordSize)
+			record[0] = j // 穿戴槽序号（官方 0..11）
+			if int(j) < len(saved) && saved[j] != 0 {
+				binary.LittleEndian.PutUint32(record[1:5], saved[j])
+				binary.LittleEndian.PutUint32(record[5:9], saved[j])
+				binary.LittleEndian.PutUint32(record[13:17], saved[j])
+			}
 			page = append(page, record...)
 		}
 		pageBytes = append(pageBytes, page)
