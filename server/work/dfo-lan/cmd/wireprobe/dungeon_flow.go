@@ -413,7 +413,11 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 		if err == nil {
 			plan = append(plan, outboundPacket{"dungeon_actor_appearance_sent", 0, 2, visual})
 		}
-		addition, err := w.characters.EntryAddition(w.role)
+		// mode0 与 mode1 必须绑定同一个 ActorServerID：mode0 用 networkRole()
+		// （WireID=actorServerID），这里若用 w.role 的存档 WireID，两者不一致，
+		// 客户端会把装扮对象（槽10 武器装扮等 ClearAvatar）绑到错误 actor，
+		// 表现就是武器装扮进副本错位、不跟随角色动画。与 mode0 同源。
+		addition, err := w.characters.EntryAddition(w.networkRole())
 		if err == nil {
 			plan = append(plan, outboundPacket{"dungeon_actor_addition_sent", 0, 2, addition})
 		}
@@ -1093,6 +1097,38 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 			)
 			if len(restore) > 0 {
 				plan = append(plan, outboundPacket{"dungeon_nonavatar_worn_restored", 0, 14, restore})
+			}
+		} else if !directEntry {
+			// 普通装扮（含槽10 武器装扮）没有 Clone 的 detach/reattach 补救，
+			// 但它同样会被上面的 NOTI14 全量穿戴刷新重建穿戴对象。装扮对象的
+			// setter（mode1 的 sub_1452C1540 → +0x5C0）是重建绑定的唯一通道，
+			// mode0 只写模型索引 —— 不补这条 mode1，进副本后武器装扮就会错位、
+			// 不跟随角色动画，且脱掉后重新进场仍用旧对象的 +0x7440 look。
+			// 与 Clone 路径同口径：mode1 在前、非装扮槽 NOTI14 恢复在后。
+			bag, bagErr := inventory.ReadBag(w.role.State)
+			hasAvatar := bagErr == nil
+			if hasAvatar {
+				hasAvatar = false
+				for _, item := range bag.Worn {
+					if item.Slot <= 11 && item.Template != 0 && item.Template != 0xFFFFFFFF {
+						hasAvatar = true
+						break
+					}
+				}
+			}
+			if hasAvatar {
+				addition, addErr := w.characters.EntryAddition(w.networkRole())
+				if addErr != nil {
+					return nil, addErr
+				}
+				restore, restoreErr := inventory.NonAvatarWornSpaceUpdate(w.role.State)
+				if restoreErr != nil {
+					return nil, restoreErr
+				}
+				plan = append(plan, outboundPacket{"dungeon_avatar_addition_reattached", 0, 2, addition})
+				if len(restore) > 0 {
+					plan = append(plan, outboundPacket{"dungeon_avatar_nonavatar_worn_restored", 0, 14, restore})
+				}
 			}
 		}
 		if inventory.HasEquippedCreature(w.role.State) && !relay {

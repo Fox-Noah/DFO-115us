@@ -356,12 +356,24 @@ func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([
 	if slots, e := inventory.WornSpaceUpdate(state); e == nil && len(slots) > 0 {
 		out = append(out, outboundPacket{"avatar_preset_equipment_slots", 0, 14, slots})
 	}
-	if visual, e := client.characters.AppearanceProbe(role, [2]byte{}); e == nil && len(visual) > 0 {
-		out = append(out, outboundPacket{"avatar_preset_appearance", 0, 2, visual})
+	// mode0 重建 actor 会卡住副本房间推进（CMD45 后停止），与
+	// shouldSendEquipmentAppearanceRebuild 同一门禁：副本内不发 mode0，
+	// AppearanceProbe 留给 next town/entry refresh。
+	if client.worldState.activeDungeon == nil {
+		if visual, e := client.characters.AppearanceProbe(role, [2]byte{}); e == nil && len(visual) > 0 {
+			out = append(out, outboundPacket{"avatar_preset_appearance", 0, 2, visual})
+		}
 	}
-	// mode1 详情：与 mode0 成对下发，避免 actor 只有模型没有装扮对象绑定。
-	if addition, e := client.characters.EntryAddition(role); e == nil && len(addition) > 0 {
+	// mode1 详情：装扮对象（槽10 武器装扮等 ClearAvatar）的 setter 只在这里
+	// 调用，mode0 只写模型索引。副本内虽不发 mode0，但 mode1 必须发，否则
+	// 应用预设脱下武器装扮后旧对象残留；用 networkRole 与进场 actor 同源。
+	if addition, e := client.characters.EntryAddition(client.worldState.networkRole()); e == nil && len(addition) > 0 {
 		out = append(out, outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
+	}
+	if client.worldState.activeDungeon != nil {
+		if restore, e := inventory.NonAvatarWornSpaceUpdate(state); e == nil && len(restore) > 0 {
+			out = append(out, outboundPacket{"avatar_preset_nonavatar_worn_restored", 0, 14, restore})
+		}
 	}
 	return out, nil
 }

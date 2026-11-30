@@ -558,6 +558,13 @@ func (p entryPayloads) packets() []outboundPacket {
 	)
 	out = append(out,
 		outboundPacket{"actor_appearance_ready", 0, 2, p.Basic},
+		// mode0 重建 actor 后必须紧跟 mode1：装扮对象（槽10 武器装扮等
+		// ClearAvatar）的 setter 只在 mode1 的 sub_1452C1540 里调用，mode0
+		// 只写模型索引。末帧这条 mode0 若没有配对 mode1，脱掉武器装扮后
+		// 重新进场，客户端仍用旧对象的 +0x7440 look 渲染 —— 表现就是
+		// 「脱掉了重新进入还是显示有武器装扮」。与前面的 basic 同源
+		// （同一 role/actorServerID），保证绑定到同一个 actor。
+		outboundPacket{"actor_appearance_detail_ready", 0, 2, p.Addition},
 		// 官服入场序列在末尾的 864B USERINFO basic（s4 #116）之后才发 NOTI342
 		// （#118）与 NOTI21（#121）。2.38.2 的 342 handler 只有在 QuestManager
 		// （[0x14E683D40]，init batch 0x145a21e40 创建）就绪后才会把完成列表
