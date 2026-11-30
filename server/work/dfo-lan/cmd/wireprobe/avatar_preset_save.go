@@ -112,13 +112,22 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	if id != 2064 && id != 1585 && id != 1586 && id != 1587 {
 		return dispatchNext
 	}
-	ack, action := client.commitAvatarPreset(id, requestData.plaintext, requestData.frame.Raw)
+	ack, packets, action := client.commitAvatarPreset(id, requestData.plaintext, requestData.frame.Raw)
 	if action != dispatchNext {
 		return action
 	}
 	if err := client.output.send(1, id, ack); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
+	}
+	// 应用预设（1586 非删除）的换装帧：ACK 之后立刻下发，让角色模型跟着换。
+	// 客户端 1586 回包 handler 只做本地 UI 刷新（0x143359170 → 0x1458dbc30
+	// case 0x10），不会重建 actor；模型换装完全依赖服务端 noti13/14/2。
+	if len(packets) > 0 {
+		if e := client.sendPlan(packets, client.logWorldResponseBody); e != nil {
+			client.event(map[string]any{"kind": "avatar_preset_apply_send_error", "id": id, "error": e.Error()})
+			return dispatchClose
+		}
 	}
 	// 客户端收到 ACK 会立即退出编辑态并重建预设格；如果此时没有新的
 	// noti1585，它只能按登录时那份空模板重绘 —— 表现就是"保存成功但全空"。
@@ -159,43 +168,202 @@ func (client *gameConnection) refreshAvatarPresetList() {
 	}
 }
 
-// commitAvatarPreset 落库并返回 ACK 正文；action != dispatchNext 表示解析失败需关闭。
-func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]byte, dispatchAction) {
+// commitAvatarPreset 落库并返回 ACK 正文 + 需要立即下发的换装帧；
+// action != dispatchNext 表示解析失败需关闭。
+func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]byte, []outboundPacket, dispatchAction) {
 	switch id {
 	case 2064:
 		save, err := protocol.DecodeAvatarPresetSave(p)
 		if err != nil {
 			client.event(map[string]any{"kind": "avatar_preset_save_decode_error", "error": err.Error()})
-			return protocol.AvatarPresetSaveSuccess(), dispatchNext
+			return protocol.AvatarPresetSaveSuccess(), nil, dispatchNext
 		}
 		client.persistAvatarPresetRecord(save, raw)
-		return protocol.AvatarPresetSaveSuccess(), dispatchNext
+		return protocol.AvatarPresetSaveSuccess(), nil, dispatchNext
 	case 1585:
 		page, name, err := protocol.DecodeAvatarPresetRename(p)
 		if err != nil {
 			client.event(map[string]any{"kind": "avatar_preset_rename_decode_error", "error": err.Error()})
-			return protocol.AvatarPresetRenameSuccess(page, ""), dispatchNext
+			return protocol.AvatarPresetRenameSuccess(page, ""), nil, dispatchNext
 		}
 		client.persistAvatarPresetName(page, name, raw)
-		return protocol.AvatarPresetRenameSuccess(page, name), dispatchNext
+		return protocol.AvatarPresetRenameSuccess(page, name), nil, dispatchNext
 	case 1586:
 		index, remove, ok := protocol.DecodeAvatarPresetSelect(p)
 		if !ok {
 			client.event(map[string]any{"kind": "avatar_preset_select_decode_error", "bytes": len(p)})
-			return protocol.AvatarPresetSelectSuccess(0), dispatchNext
+			return protocol.AvatarPresetSelectSuccess(0), nil, dispatchNext
 		}
-		client.persistAvatarPresetSelected(index, remove, raw)
-		return protocol.AvatarPresetSelectSuccess(index), dispatchNext
+		if remove {
+			client.persistAvatarPresetSelected(index, remove, raw)
+			return protocol.AvatarPresetSelectSuccess(index), nil, dispatchNext
+		}
+		// 应用预设：把该页存的 12 槽装扮模板写回 Worn 并生成换装帧。
+		packets := client.applyAvatarPreset(index, raw)
+		return protocol.AvatarPresetSelectSuccess(index), packets, dispatchNext
 	case 1587:
 		src, dst, err := protocol.DecodeAvatarPresetExchange(p)
 		if err != nil {
 			client.event(map[string]any{"kind": "avatar_preset_exchange_decode_error", "error": err.Error()})
-			return protocol.AvatarPresetExchangeSuccess(0, 0), dispatchNext
+			return protocol.AvatarPresetExchangeSuccess(0, 0), nil, dispatchNext
 		}
 		client.persistAvatarPresetExchange(src, dst, raw)
-		return protocol.AvatarPresetExchangeSuccess(src, dst), dispatchNext
+		return protocol.AvatarPresetExchangeSuccess(src, dst), nil, dispatchNext
 	}
-	return []byte{1}, dispatchNext
+	return []byte{1}, nil, dispatchNext
+}
+
+// applyAvatarPreset 把一页装扮预设"穿到身上"，并生成换装回包。
+//
+// ★ 为什么必须服务端换装（2026-12-01 反汇编 DFO.exe 钉死）：
+//   cmd1586 回包 handler 0x143359170 成功后只调用 0x1458dbc30(..., 0x10, index)，
+//   后者 0x1458a4330 仅把预设记录写进本地 UI 对象、刷新装扮栏窗口，**不发任何
+//   C→S 装备移动包、也不重建 actor**。所以客户端表现就是"提示已穿戴、模型没换"，
+//   只有重选角色重新进场拿到新的 noti2 才更新。真正的模型换装与 CMD1102 衣柜换装
+//   同一条最后一公里：服务端改 bag.Worn + 下发 noti13/14/2（见 avatar_closet_change.go）。
+//
+// 存档口径：items 下标 0..11 是穿戴槽，值是模板号（0=空）。装扮实例优先从装扮栏
+// （space 1）取完整行（保留染色/徽章/耐久），没有则用当前 Worn 里同槽同模板的行；
+// 都没有就按模板造最小行。非装扮槽（武器/首饰/宠物等）原样保留。
+func (client *gameConnection) applyAvatarPreset(index byte, raw []byte) []outboundPacket {
+	if client == nil || client.gameStore == nil || client.worldState == nil ||
+		client.characters == nil || client.worldState.role.ID == 0 {
+		return nil
+	}
+	role := client.worldState.role
+	pageKey := fmt.Sprintf("%d", index)
+	key := client.presetEventKey("avatar-preset-apply", raw)
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	var packets []outboundPacket
+	saved, applied, err := client.gameStore.CommitCharacterEvent(ctx, role.AccountID, role.ID, role.ConfigVersion,
+		key, avatarPresetSaveModel,
+		func(current database.Character) (json.RawMessage, json.RawMessage, error) {
+			records, e := readAvatarPresetRecords(current.State)
+			if e != nil {
+				return nil, nil, e
+			}
+			rec, ok := records[pageKey]
+			if !ok || len(rec.Items) == 0 {
+				return nil, nil, fmt.Errorf("avatar preset %s has no saved items", pageKey)
+			}
+			state, changed, e := wearAvatarPresetItems(current.State, rec.Items)
+			if e != nil {
+				return nil, nil, e
+			}
+			selected, e := readAvatarPresetSelected(current.State)
+			if e != nil {
+				return nil, nil, e
+			}
+			selected[pageKey] = index
+			state, e = writeAvatarPresetSelected(state, selected)
+			if e != nil {
+				return nil, nil, e
+			}
+			packets, e = client.avatarPresetApplyPackets(state)
+			if e != nil {
+				return nil, nil, e
+			}
+			receipt, _ := json.Marshal(map[string]any{"kind": "apply", "page": pageKey, "changed": changed})
+			return state, receipt, nil
+		})
+	if err != nil {
+		client.event(map[string]any{"kind": "avatar_preset_apply_refused", "page": pageKey, "reason": err.Error()})
+		return nil
+	}
+	if !applied {
+		client.event(map[string]any{"kind": "avatar_preset_apply_replayed", "page": pageKey})
+		return nil
+	}
+	if saved.ID != 0 {
+		saved.WireID = role.WireID
+		client.worldState.role = saved
+	}
+	client.event(map[string]any{"kind": "avatar_preset_apply_saved", "page": pageKey, "packets": len(packets)})
+	// 城镇内广播新外观给同场景玩家（副本内不动，避免 mode0 重建卡房间推进）。
+	if client.worldState.activeDungeon == nil {
+		client.worldState.publishAppearanceToScene(client.event)
+	}
+	return packets
+}
+
+// wearAvatarPresetItems 把 12 槽模板号写回 Worn。返回新 state 和实际替换的槽数。
+func wearAvatarPresetItems(state json.RawMessage, items []uint32) (json.RawMessage, int, error) {
+	bag, err := inventory.ReadBag(state)
+	if err != nil {
+		return nil, 0, err
+	}
+	// 装扮栏按模板号索引，取完整行（含染色/徽章/耐久）。
+	barByTemplate := map[uint32]inventory.BagEquipment{}
+	for _, row := range bag.Special[protocol.AvatarContainerID] {
+		if row.Template != 0 {
+			barByTemplate[row.Template] = row
+		}
+	}
+	wornBySlot := map[uint16]inventory.BagEquipment{}
+	for _, row := range bag.Worn {
+		if row.Slot < uint16(protocol.AvatarClosetSlotsPerSet) {
+			wornBySlot[row.Slot] = row
+		}
+	}
+
+	next := make([]inventory.BagEquipment, 0, len(bag.Worn))
+	for _, row := range bag.Worn {
+		if row.Slot >= uint16(protocol.AvatarClosetSlotsPerSet) {
+			next = append(next, row) // 武器/首饰/宠物等原样保留
+		}
+	}
+	changed := 0
+	for slot, template := range items {
+		if slot >= int(protocol.AvatarClosetSlotsPerSet) {
+			break
+		}
+		s := uint16(slot)
+		if template == 0 {
+			if _, wasWorn := wornBySlot[s]; wasWorn {
+				changed++
+			}
+			continue
+		}
+		row, ok := wornBySlot[s]
+		if !ok || row.Template != template {
+			if bar, found := barByTemplate[template]; found {
+				row = bar
+			} else {
+				row = inventory.BagEquipment{Slot: s, Template: template, Group: 1}
+			}
+			changed++
+		}
+		row.Slot = s
+		row.Group = 1
+		next = append(next, row)
+	}
+	bag.Worn = next
+	state, err = inventory.SaveBag(state, bag)
+	return state, changed, err
+}
+
+// avatarPresetApplyPackets 生成应用预设后的回包：穿戴快照 + 装备槽位 + mode0 外观。
+// 与 CMD19/CMD1102 换装同口径（client_dispatch_inventory.go / avatar_closet_change.go）。
+func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([]outboundPacket, error) {
+	role := client.worldState.role
+	role.State = state
+	out := make([]outboundPacket, 0, 6)
+	if worn, e := inventory.WornPayload(state); e == nil && len(worn) > 0 {
+		out = append(out, outboundPacket{"avatar_preset_worn_restored", 0, 13, worn})
+	}
+	if slots, e := inventory.WornSpaceUpdate(state); e == nil && len(slots) > 0 {
+		out = append(out, outboundPacket{"avatar_preset_equipment_slots", 0, 14, slots})
+	}
+	if visual, e := client.characters.AppearanceProbe(role, [2]byte{}); e == nil && len(visual) > 0 {
+		out = append(out, outboundPacket{"avatar_preset_appearance", 0, 2, visual})
+	}
+	// mode1 详情：与 mode0 成对下发，避免 actor 只有模型没有装扮对象绑定。
+	if addition, e := client.characters.EntryAddition(role); e == nil && len(addition) > 0 {
+		out = append(out, outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
+	}
+	return out, nil
 }
 
 // presetEventKey 生成幂等键：会话 nonce + 帧摘要（与装备线同口径）。
