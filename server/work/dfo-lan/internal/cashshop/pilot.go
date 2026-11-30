@@ -197,7 +197,11 @@ func ordinaryHandler(item catalog.ScriptRecord, release bool) (deliveryType, err
 	switch h.Kind {
 	case "[material]":
 		h.Slots = [2]uint16{121, 176}
-	case "[etc]", "[waste]", "[throw]", "[hp]", "[mp]", "[hp mp]", "[expert town potion]":
+	// [dye] 来自 [avatar dye] 段的染色剂脚本（3000819..3000888）。
+	// 它们是普通消耗品，不是装扮/宠物用品：按 [etc]/[waste] 同一套
+	// 消耗品槽 65..120 发放即可；此前缺这一项导致商品虽进了目录，
+	// 购买时仍在 deliver 阶段以 unimplemented delivery type [dye] 被拒。
+	case "[etc]", "[waste]", "[throw]", "[hp]", "[mp]", "[hp mp]", "[expert town potion]", "[dye]":
 		h.Slots = [2]uint16{65, 120}
 	case "[material expert job]":
 		if !release && !openAll {
