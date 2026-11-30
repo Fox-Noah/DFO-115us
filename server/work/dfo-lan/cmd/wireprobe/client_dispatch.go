@@ -90,6 +90,9 @@ var commandDispatch = [...]clientDispatchStage{
 	(*gameConnection).dispatchBoostEvent,
 	// dispatchAvatarCloset 处理衣柜（寄存衣柜）的 cmd1102/1103。
 	(*gameConnection).dispatchAvatarCloset,
+	// dispatchAvatarPreset 处理装扮预设的 cmd2064(保存)/1585(改名)/1586(选中/删除)/1587(换位)。
+	// 上游只实现了 noti1585 列表，四条 C→S 从未落地 ⇒ "装扮预设无法保存"。
+	(*gameConnection).dispatchAvatarPreset,
 	// 本地独立修复移植批（CMD1499 公会排行 zlib 应答 / CMD120 空黑名单），
 	// 排在 fixture 预设应答之前。
 	(*gameConnection).dispatchLocalExtras,

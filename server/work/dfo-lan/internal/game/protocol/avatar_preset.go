@@ -1,6 +1,9 @@
 package protocol
 
-import "fmt"
+import (
+	"encoding/binary"
+	"fmt"
+)
 
 // —— Avatar Preset（装扮预设 / ENUM_NOTIPACKET_AVATAR_PRESET_LIST, noti 1585）——
 //
@@ -59,25 +62,136 @@ func DefaultAvatarPresetPages() byte { return OfficialAvatarPresetPages }
 // pages 是**页签数**（1..MaxAvatarPresetPages）。每页都用官方页名与官方条目数，
 // 第 1 字节固定为第 1 页 —— 不做"自动跳到新解锁页"，免得改变客户端的选中态。
 func AvatarPresetList(pages byte) ([]byte, error) {
+	return AvatarPresetListNamed(pages, nil)
+}
+
+// AvatarPresetListNamed 与 AvatarPresetList 相同，但允许按页索引覆盖页名
+// （names 的 key 是十进制页索引字符串，例如 "1"）。记录内容仍用官方模板：
+// cmd2064 保存的 230B 载荷逐字段语义尚未定案，原样存档、不在此重编码，
+// 避免写错字段让客户端崩溃。页名是 noti1585 里 100% 逆清的字段，可安全回显。
+func AvatarPresetListNamed(pages byte, names map[string]string) ([]byte, error) {
 	if pages == 0 || pages > MaxAvatarPresetPages {
 		return nil, fmt.Errorf("invalid avatar preset pages %d", pages)
 	}
-	name := AvatarPresetPageName
-	page := make([]byte, 0, 1+4+len(name)+1+int(OfficialAvatarPresetRecordsPerPage)*avatarPresetRecordSize)
-	page = append(page, 1) // 页状态，官方定值
-	page = append(page, add32(nil, uint32(len(name)))...)
-	page = append(page, name...)
-	page = append(page, OfficialAvatarPresetRecordsPerPage)
-	record := make([]byte, avatarPresetRecordSize)
-	for i := byte(0); i < OfficialAvatarPresetRecordsPerPage; i++ {
-		record[0] = i
-		page = append(page, record...)
-	}
-	out := make([]byte, 0, 2+int(pages)*len(page)+avatarPresetListTrailer)
-	out = append(out, 1, pages) // 当前页索引=1、页数
+	pageBytes := make([][]byte, 0, pages)
 	for i := byte(0); i < pages; i++ {
-		out = append(out, page...)
+		name := AvatarPresetPageName
+		if names != nil {
+			if saved, ok := names[fmt.Sprintf("%d", i)]; ok && saved != "" && len(saved) <= 0x100 {
+				name = saved
+			}
+		}
+		page := make([]byte, 0, 1+4+len(name)+1+int(OfficialAvatarPresetRecordsPerPage)*avatarPresetRecordSize)
+		page = append(page, 1) // 页状态，官方定值
+		page = append(page, add32(nil, uint32(len(name)))...)
+		page = append(page, name...)
+		page = append(page, OfficialAvatarPresetRecordsPerPage)
+		record := make([]byte, avatarPresetRecordSize)
+		for j := byte(0); j < OfficialAvatarPresetRecordsPerPage; j++ {
+			record[0] = j
+			page = append(page, record...)
+		}
+		pageBytes = append(pageBytes, page)
+	}
+	size := 2 + avatarPresetListTrailer
+	for _, p := range pageBytes {
+		size += len(p)
+	}
+	out := make([]byte, 0, size)
+	out = append(out, 1, pages) // 当前页索引=1、页数
+	for _, p := range pageBytes {
+		out = append(out, p...)
 	}
 	// 官方尾部 5 字节：弹窗标志 + 4 字节未消费字段，原样补 0。
 	return append(out, make([]byte, avatarPresetListTrailer)...), nil
+}
+
+// —— 以下为 C→S 载荷解码与 ACK（2026-12-01）——
+//
+// 这些 opcode 的发送函数由客户端 DFO.exe .text 段反汇编定位（写包原语
+// 0x146D746E0 的全部 3370 个调用点扫描），载荷形状来自各 sender 尾部：
+//
+//	cmd 2064 SAVE_AVATAR_PRESET           sender 0x1410C4E30  固定 230B(0xE6)
+//	cmd 1585 CHANGE_AVATAR_PRESET_NAME    sender 0x14345F530  u8 页索引 + u32 长度 + 名字
+//	cmd 1586 SELECT_OR_DELETE_AVATAR_PRESET（4 处 sender）取 p[13] 索引 / p[14] 标志
+//	cmd 1587 EXCHANGE_AVATAR_PRESET_POSITION sender 0x1410CB950 u8 源 + u8 目标
+//	cmd 1588 SELECT_AVATAR_PRESET 只有 S→C handler（0x143352040），客户端不发上行
+//
+// 命令回包统一：通用分发先消费一个「成功字节」，非 0 即成功；随后是各 handler
+// 自己读的字段（见 df33c_cmd_dispatch / 各 ACK handler 反汇编）。失败时成功字节
+// 写成 0，客户端按 r8w 错误码弹 dstr；本项目一律回成功，正文原样回填。
+
+// AvatarPresetSave 是 cmd2064 的持久化部分：230B 原始载荷按页保密存储，
+// 逐字段语义（哪 9 字节是装扮模板、哪组是染色/徽章）尚未定案，原样保存即可，
+// 待拿到"存过预设"的 noti1585 抓包再逐字段对照重建。
+type AvatarPresetSave struct {
+	Page    byte
+	Payload []byte // 230B，原样
+}
+
+func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
+	var out AvatarPresetSave
+	const want = 14 + 2*12*9 // = 230
+	if len(p) < want {
+		return out, fmt.Errorf("short avatar preset save: %d < %d", len(p), want)
+	}
+	// sender 里 0x1410c5b22 把选中预设对象首字节写进载荷 +0x61E（偏移 13）。
+	out.Page = p[13]
+	out.Payload = append([]byte(nil), p[:want]...)
+	return out, nil
+}
+
+// DecodeAvatarPresetRename 解 cmd1585：u8 页索引 + u32 字节长度 + 名字（max 0x100）。
+func DecodeAvatarPresetRename(p []byte) (page byte, name string, err error) {
+	if len(p) < 5 {
+		return 0, "", fmt.Errorf("short avatar preset rename")
+	}
+	page = p[0]
+	n := binary.LittleEndian.Uint32(p[1:5])
+	if n > 0x100 || uint64(len(p)-5) < uint64(n) {
+		return 0, "", fmt.Errorf("invalid avatar preset rename name length %d", n)
+	}
+	return page, string(p[5 : 5+int(n)]), nil
+}
+
+// DecodeAvatarPresetSelect 解 cmd1586 的两种形状：
+//   - 15B 变体：客户端栈残留前 13 字节，索引在 p[13]、标志在 p[14]；
+//   - 6B 变体：u32 0 | u8 值 | u8 0，索引在 p[4]。
+// 返回 (索引, 删除标志, 是否解析成功)。标志非 0 表示删除，0 表示选中。
+func DecodeAvatarPresetSelect(p []byte) (index byte, remove bool, ok bool) {
+	if len(p) >= 15 {
+		return p[13], p[14] != 0, true
+	}
+	if len(p) >= 6 {
+		return p[4], p[5] != 0, true
+	}
+	return 0, false, false
+}
+
+// DecodeAvatarPresetExchange 解 cmd1587：u8 源索引 + u8 目标索引。
+func DecodeAvatarPresetExchange(p []byte) (src, dst byte, err error) {
+	if len(p) < 2 {
+		return 0, 0, fmt.Errorf("short avatar preset exchange")
+	}
+	return p[0], p[1], nil
+}
+
+// AvatarPresetSaveSuccess 是 cmd2064 的成功 ACK。该 handler 不读任何字段。
+func AvatarPresetSaveSuccess() []byte { return []byte{1} }
+
+// AvatarPresetRenameSuccess 是 cmd1585 的成功 ACK：成功字节 + 页索引 + u32 长度 + 名字。
+func AvatarPresetRenameSuccess(page byte, name string) []byte {
+	out := []byte{1, page}
+	out = append(out, add32(nil, uint32(len(name)))...)
+	return append(out, name...)
+}
+
+// AvatarPresetSelectSuccess 是 cmd1586 的成功 ACK：成功字节 + 6 字节（前 4=0、[4]=索引、[5]=0）。
+func AvatarPresetSelectSuccess(index byte) []byte {
+	return []byte{1, 0, 0, 0, 0, index, 0}
+}
+
+// AvatarPresetExchangeSuccess 是 cmd1587 的成功 ACK：成功字节 + 源 + 目标。
+func AvatarPresetExchangeSuccess(src, dst byte) []byte {
+	return []byte{1, src, dst}
 }

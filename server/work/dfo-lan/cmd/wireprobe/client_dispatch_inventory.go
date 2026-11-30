@@ -486,6 +486,14 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 			client.event(map[string]any{"kind": "equipment_write_error", "error": e.Error()})
 			return dispatchClose
 		}
+		// 换装实时同步（2026-12-01）：上面的 mode0 外观包只发给发起连接本人，
+		// peer.info 一直停在进场快照 ⇒ 别人要等重选角色/切城才看得到新装扮。
+		// 城镇里换装成功后刷新 hub 档案并广播给同场景所有玩家；副本内沿用
+		// shouldSendEquipmentAppearanceRebuild 的门禁不动，避免卡房间推进。
+		if decodeErr == nil && moveTouchesWorn(r) && client.worldState != nil &&
+			client.worldState.activeDungeon == nil {
+			client.worldState.publishAppearanceToScene(client.event)
+		}
 		return dispatchHandled
 	}
 	if requestData.frame.ID == 20 && client.bootstrapped && requestData.verified && client.worldState != nil && len(requestData.plaintext) > 0 {

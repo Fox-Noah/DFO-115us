@@ -452,7 +452,16 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		if bag, bagErr := inventory.ReadBag(role.State); bagErr == nil && bag.AvatarPresetPages > 0 {
 			presetPages = bag.AvatarPresetCount()
 		}
-		if list, listErr := protocol.AvatarPresetList(presetPages); listErr == nil {
+		// 页名改名（cmd1585）落库后经这里回显；记录内容仍用官方模板。
+		presetNames := map[string]string{}
+		if records, recErr := readAvatarPresetRecords(role.State); recErr == nil {
+			for k, rec := range records {
+				if rec.Name != "" {
+					presetNames[k] = rec.Name
+				}
+			}
+		}
+		if list, listErr := protocol.AvatarPresetListNamed(presetPages, presetNames); listErr == nil {
 			plan.AvatarPresetList = list
 		} else {
 			client.event(map[string]any{"kind": "avatar_preset_list_build_error", "character_id": role.ID, "error": listErr.Error()})

@@ -57,6 +57,12 @@ func (client *gameConnection) dispatchAvatarCloset(requestData *clientRequest) d
 				client.event(map[string]any{"kind": "avatar_closet_change_send_error", "error": e.Error()})
 				return dispatchClose
 			}
+			// 换装实时同步（2026-12-01）：change 里的 mode0 外观包只发给自己，
+			// 别人要等重选角色/切城才看得到。城镇里成功后刷新 hub 档案并广播
+			// 给同场景玩家；副本内不动，避免 mode0 重建 actor 卡住房间推进。
+			if client.worldState != nil && client.worldState.activeDungeon == nil {
+				client.worldState.publishAppearanceToScene(client.event)
+			}
 		}
 		// ★ 这里**不补推 NOTI1077**（2026-10-14 缺口②定案）：反汇编客户端
 		//   reader（0x1449e8100 + 0x145af7970）证实 mode 1 条目是"柜槽↔装扮栏槽"
