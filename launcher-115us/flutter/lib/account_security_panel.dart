@@ -58,8 +58,8 @@ class _AccountSecurityPanelState extends State<AccountSecurityPanel> {
       return;
     }
     if (widget.changing &&
-        (next.text.length < 6 || next.text != confirmation.text)) {
-      setState(() => message = '新密码至少 6 位，两次输入需一致');
+        (next.text.length < 3 || next.text != confirmation.text)) {
+      setState(() => message = '新密码至少 3 位，两次输入需一致');
       return;
     }
     setState(() {

@@ -819,6 +819,8 @@ func (c *coreServer) writeLine(value any) {
 
 func (c *coreServer) shutdownOnExit() {
 	_, _ = c.gmStop()
+	// 再按镜像路径兜底一次：启动途中拉起但没登记成功的后台也必须随启动器退出。
+	c.stopStaleGMBackends()
 	c.mu.Lock()
 	initialized, role, active := c.initialized, c.role, c.clientActive
 	c.mu.Unlock()

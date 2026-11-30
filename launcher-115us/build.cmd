@@ -194,7 +194,13 @@ if errorlevel 8 (
   exit /b 27
 )
 if exist "%UI_TARGET%\GM_Tool.exe" move /Y "%UI_TARGET%\GM_Tool.exe" "%BUILD_DIR%\GM_Tool.retired.exe" >nul
-copy /Y "%GM_BACKEND%" "%UI_TARGET%\gmtool-backend.exe" >nul || exit /b 28
+copy /Y "%GM_BACKEND%" "%UI_TARGET%\gmtool-backend.exe" >nul 2>nul
+if errorlevel 1 (
+  rem 旧后台仍占用主文件名时写替身；核心优先启动 .next，退出时再收掉旧进程。
+  copy /Y "%GM_BACKEND%" "%UI_TARGET%\gmtool-backend.next.exe" >nul || exit /b 28
+) else (
+  if exist "%UI_TARGET%\gmtool-backend.next.exe" del /F /Q "%UI_TARGET%\gmtool-backend.next.exe" >nul 2>nul
+)
 copy /Y "%STAGED_CORE%" "%OUTPUT%" >nul || exit /b 29
 
 echo.

@@ -27,13 +27,14 @@ import (
 // 状态机 phase 走 "" -> "starting" -> "ready"/"error"，由 state 推送，
 // 前端等状态而不是阻塞一次 stdio 调用。
 type gmHost struct {
-	mu       sync.Mutex
-	cmd      *exec.Cmd
-	endpoint string
-	token    string
-	starting bool
-	phase    string
-	message  string
+	mu         sync.Mutex
+	cmd        *exec.Cmd
+	endpoint   string
+	token      string
+	starting   bool
+	phase      string
+	message    string
+	generation uint64 // 每次启动/停止自增，防止已取消的启动 goroutine 复活后台
 }
 
 // setPhase 更新 GM 后台状态；状态变化立刻推送，前端据此显示进度文案。
@@ -57,11 +58,25 @@ func (c *coreServer) gmPhaseNow() (string, string) {
 	return phase, message
 }
 
+// gmGenerationActive 判断一次后台启动是否仍是当前意图。
+func (c *coreServer) gmGenerationActive(gen uint64) bool {
+	c.gm.mu.Lock()
+	defer c.gm.mu.Unlock()
+	return c.gm.generation == gen
+}
+
 var gmReadyPattern = regexp.MustCompile(`http://127\.0\.0\.1:[0-9]+/#([a-f0-9]{32})`)
 var gmSecretPattern = regexp.MustCompile(`(?i)(token[=: ]+|#)[a-f0-9]{16,}`)
 
 func (c *coreServer) gmBackendPath() string {
-	return filepath.Join(c.p.exeDir, "DNF_Start_UI", "gmtool-backend.exe")
+	dir := filepath.Join(c.p.exeDir, "DNF_Start_UI")
+	// 正常部署写 gmtool-backend.exe；若上次后台还在运行导致文件被占用，
+	// build.cmd 会写 .next 替身。核心优先用它，随后退出清理会收掉旧后台。
+	next := filepath.Join(dir, "gmtool-backend.next.exe")
+	if regularFile(next) {
+		return next
+	}
+	return filepath.Join(dir, "gmtool-backend.exe")
 }
 
 func gmRedact(line string) string {
@@ -103,6 +118,8 @@ func (c *coreServer) gmStart() (map[string]any, error) {
 		return map[string]any{"ready": false, "starting": true, "phase": "starting"}, nil
 	}
 	c.gm.mu.Unlock()
+	// 上次异常退出可能留下未被当前核心记下的后台，启动前先按镜像路径清掉。
+	c.stopStaleGMBackends()
 	// 服务没起就绝不拉 GM 后台：那会拿不到在线桥，8 秒后 log.Fatal，
 	// 前端只看到「正在启动 GM」→「后台尚未就绪」。先开服，再连 GM。
 	c.mu.Lock()
@@ -113,7 +130,10 @@ func (c *coreServer) gmStart() (map[string]any, error) {
 	}
 	c.gm.mu.Lock()
 	// 上一轮可能失败或被判定失联：先清掉残留进程和地址，避免复用到死连接。
+	// generation 让仍在启动中的旧 goroutine 自动作废，不能晚到复活后台。
 	stale := c.gm.cmd
+	c.gm.generation++
+	gen := c.gm.generation
 	c.gm.cmd = nil
 	c.gm.endpoint = ""
 	c.gm.token = ""
@@ -158,14 +178,23 @@ func (c *coreServer) gmStart() (map[string]any, error) {
 	}
 	c.gmPhaseUpdate("starting", "正在准备 GM 数据，首次读取物品目录约一分钟…")
 	c.lg.line("gm backend starting: %s", backend)
-	go c.gmBoot(backend, args)
+	go c.gmBoot(backend, args, gen)
 	return map[string]any{"ready": false, "starting": true, "phase": "starting"}, nil
 }
 
 // gmBoot 拉起 GM 后台并等它打印带 token 的本地地址。
 // 全程只更新状态、不占用 dispatch；失败时把最后一行日志（脱敏）作为原因上报。
-func (c *coreServer) gmBoot(backend string, args []string) {
+// gen 与 gmHost.generation 绑定：启动器关闭/重启后台时旧 goroutine 立刻失效，
+// 不能再把自己的进程挂回新状态，也不能覆盖新状态。
+func (c *coreServer) gmBoot(backend string, args []string, gen uint64) {
+	var cmd *exec.Cmd
 	fail := func(message string) {
+		if cmd != nil && cmd.Process != nil {
+			_ = cmd.Process.Kill()
+		}
+		if !c.gmGenerationActive(gen) {
+			return
+		}
 		c.gm.mu.Lock()
 		c.gm.starting = false
 		c.gm.cmd = nil
@@ -175,8 +204,13 @@ func (c *coreServer) gmBoot(backend string, args []string) {
 		c.gmPhaseUpdate("error", message)
 		c.lg.line("gm backend failed: %s", message)
 	}
+	progress := func(message string) {
+		if c.gmGenerationActive(gen) {
+			c.gmPhaseUpdate("starting", message)
+		}
+	}
 
-	cmd := exec.Command(backend, args...)
+	cmd = exec.Command(backend, args...)
 	cmd.Dir = c.p.serverDir
 	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000}
 	cmd.Stdout = io.Discard
@@ -195,6 +229,18 @@ func (c *coreServer) gmBoot(backend string, args []string) {
 	}
 	if err := cmd.Start(); err != nil {
 		fail("启动 GM 后台失败：" + err.Error())
+		return
+	}
+	// 关键：进程一拉起就登记，不等 ready！以前只在就绪后写 c.gm.cmd，
+	// 启动途中关闭启动器时 gmStop 看不到进程，后台就变成孤儿。
+	c.gm.mu.Lock()
+	active := c.gm.generation == gen
+	if active {
+		c.gm.cmd = cmd
+	}
+	c.gm.mu.Unlock()
+	if !active {
+		_ = cmd.Process.Kill()
 		return
 	}
 
@@ -219,7 +265,7 @@ func (c *coreServer) gmBoot(backend string, args []string) {
 			last = gmRedact(line)
 			// 目录读完后 gmtool 会打印索引统计，用它把「读目录」和「建服务」分开显示。
 			if strings.Contains(line, "物品索引") || strings.Contains(line, "GM原生目录") {
-				c.gmPhaseUpdate("starting", "正在装载物品索引…")
+				progress("正在装载物品索引…")
 			}
 		}
 		message := "GM 后台已退出，请检查配套文件和存档位置。"
@@ -237,7 +283,6 @@ func (c *coreServer) gmBoot(backend string, args []string) {
 	select {
 	case result := <-ready:
 		if result.err != nil {
-			_ = cmd.Process.Kill()
 			fail(result.err.Error())
 			return
 		}
@@ -250,31 +295,35 @@ func (c *coreServer) gmBoot(backend string, args []string) {
 		}
 		return
 	case <-timer.C:
-		_ = cmd.Process.Kill()
 		fail("GM 物品目录准备超时，后台已清理，可重新连接。")
+		return
+	}
+	if !c.gmGenerationActive(gen) {
+		_ = cmd.Process.Kill()
 		return
 	}
 
 	readyURL := matched[0]
 	hash := strings.IndexByte(readyURL, '#')
 	if hash < 0 {
-		_ = cmd.Process.Kill()
 		fail("GM 后台返回的地址格式无效。")
 		return
 	}
 	endpoint := readyURL[:hash]
 	token := matched[1]
-	c.gmPhaseUpdate("starting", "正在连接 GM 后台…")
+	progress("正在连接 GM 后台…")
 	status, err := gmHTTP(context.Background(), endpoint, token, http.MethodGet, "/api/gm/status", nil, nil)
 	if err != nil {
-		_ = cmd.Process.Kill()
 		fail(err.Error())
 		return
 	}
 	statusMap, _ := status.(map[string]any)
 	if value(statusMap, "edition") != "local" {
-		_ = cmd.Process.Kill()
 		fail("拒绝非本地 GM 后台。")
+		return
+	}
+	if !c.gmGenerationActive(gen) {
+		_ = cmd.Process.Kill()
 		return
 	}
 
@@ -300,6 +349,7 @@ func (c *coreServer) gmBoot(backend string, args []string) {
 func (c *coreServer) gmMarkDead(message string) {
 	c.gm.mu.Lock()
 	cmd := c.gm.cmd
+	c.gm.generation++
 	c.gm.cmd = nil
 	c.gm.endpoint = ""
 	c.gm.token = ""
@@ -323,6 +373,7 @@ func (c *coreServer) gmStatus() (map[string]any, error) {
 func (c *coreServer) gmStop() (map[string]any, error) {
 	c.gm.mu.Lock()
 	cmd := c.gm.cmd
+	c.gm.generation++
 	c.gm.cmd = nil
 	c.gm.endpoint = ""
 	c.gm.token = ""
@@ -333,6 +384,25 @@ func (c *coreServer) gmStop() (map[string]any, error) {
 		_ = cmd.Process.Kill()
 	}
 	return map[string]any{"stopped": true}, nil
+}
+
+// gmBackendKillRule 只匹配本包 UI 目录里的 GM 后台镜像，避免误杀别处的同名程序。
+func gmBackendKillRule(exeDir string) killRule {
+	return killRule{
+		dir:   filepath.Join(exeDir, "DNF_Start_UI"),
+		exact: []string{"gmtool-backend.exe", "gmtool-backend.next.exe"},
+	}
+}
+
+// stopStaleGMBackends 收掉任何没被当前核心记下的 GM 后台——历史上启动途中
+// 关启动器会留下孤儿，即使这次会话也没启动过 GM，退出时也要一并清理。
+func (c *coreServer) stopStaleGMBackends() {
+	targets := matchingProcesses([]killRule{gmBackendKillRule(c.p.exeDir)})
+	if len(targets) == 0 {
+		return
+	}
+	c.lg.line("core exit: stopping %d stale GM backend process(es)", len(targets))
+	terminateProcesses(targets, c.lg)
 }
 
 func (c *coreServer) gmProxy(args map[string]any) (map[string]any, error) {

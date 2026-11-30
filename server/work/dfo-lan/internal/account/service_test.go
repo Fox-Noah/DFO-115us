@@ -194,7 +194,7 @@ func TestLoginRefusesWithoutLeakingAccountExistence(t *testing.T) {
 	}
 	// 新口令不合规则时也不许绕过旧口令校验（先验旧口令的次序在规则之后，
 	// 这里确认两条判据都在）。
-	if _, err := service.SetPassword(ctx, "probe", "swordmaster2027", "short"); err != ErrInvalidPassword {
+	if _, err := service.SetPassword(ctx, "probe", "swordmaster2027", "ab"); err != ErrInvalidPassword {
 		t.Fatalf("新口令过短应返回 ErrInvalidPassword，拿到 %v", err)
 	}
 }
@@ -208,7 +208,7 @@ func TestRegisterInputRules(t *testing.T) {
 			t.Errorf("账号名 %q：Register = %v，want ErrInvalidUsername", name, err)
 		}
 	}
-	for _, password := range []string{"", "short87", strings.Repeat("x", 65), "has space 8"} {
+	for _, password := range []string{"", "ab", strings.Repeat("x", 65), "has space 8"} {
 		if _, err := service.Register(ctx, "duke", password); err != ErrInvalidPassword {
 			t.Errorf("口令 %q：Register = %v，want ErrInvalidPassword", password, err)
 		}

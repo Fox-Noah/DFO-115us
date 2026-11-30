@@ -31,7 +31,7 @@ import (
 
 // 账号名规则见 internal/accountname；这里只定义口令的长度边界与票据长度。
 const (
-	MinPasswordLength = 8
+	MinPasswordLength = 3
 	MaxPasswordLength = 64
 )
 
