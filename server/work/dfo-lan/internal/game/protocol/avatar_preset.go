@@ -153,8 +153,27 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 	if len(p) < want {
 		return out, fmt.Errorf("short avatar preset save: %d < %d", len(p), want)
 	}
-	// sender 里 0x1410c5b22 把选中预设对象首字节写进载荷 +0x61E（偏移 13）。
-	out.Page = p[13]
+	// 目标预设号藏在每组 9B 的第 2 字节（0 起），不是 p[13]。
+	// 实机 2064 载荷里 p[13] 恒为 1，而保存预设1时有效槽该字节全 0、
+	// 保存预设2时全 1 —— 用 p[13] 会让所有页都写进 records["1"]，
+	// 表现就是"只能存预设1，存预设2会覆盖预设1"。取第一个有效槽的
+	// 该字节（空槽为 0xFF），+1 转成 noti1585 的 1 起页号。
+	page := byte(0xFF)
+	for j := 0; j < 2*12; j++ {
+		group := p[14+9*j : 14+9*(j+1)]
+		if group[0] == 0 {
+			continue
+		}
+		if group[1] != 0xFF {
+			page = group[1]
+			break
+		}
+	}
+	if page == 0xFF {
+		out.Page = 1 // 全是空槽时回退到第 1 页，不丢保存
+	} else {
+		out.Page = page + 1
+	}
 	out.Payload = append([]byte(nil), p[:want]...)
 	return out, nil
 }
