@@ -120,7 +120,43 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
 	}
+	// 客户端收到 ACK 会立即退出编辑态并重建预设格；如果此时没有新的
+	// noti1585，它只能按登录时那份空模板重绘 —— 表现就是"保存成功但全空"。
+	// 每次成功写入后主动重发一帧完整列表，把刚落库的页名/装扮回显给客户端。
+	client.refreshAvatarPresetList()
 	return dispatchHandled
+}
+
+// refreshAvatarPresetList 把当前角色存档里的预设页立即重发给客户端。
+func (client *gameConnection) refreshAvatarPresetList() {
+	if client == nil || client.worldState == nil || client.worldState.role.ID == 0 {
+		return
+	}
+	state := client.worldState.role.State
+	pages := protocol.DefaultAvatarPresetPages()
+	if bag, err := inventory.ReadBag(state); err == nil && bag.AvatarPresetPages > 0 {
+		pages = bag.AvatarPresetCount()
+	}
+	names := map[string]string{}
+	items := map[string][]uint32{}
+	if records, err := readAvatarPresetRecords(state); err == nil {
+		for k, rec := range records {
+			if rec.Name != "" {
+				names[k] = rec.Name
+			}
+			if len(rec.Items) > 0 {
+				items[k] = rec.Items
+			}
+		}
+	}
+	list, err := protocol.AvatarPresetListWithItems(pages, names, items)
+	if err != nil {
+		client.event(map[string]any{"kind": "avatar_preset_list_build_error", "error": err.Error()})
+		return
+	}
+	if err := client.output.send(1, 1585, list); err != nil {
+		client.event(map[string]any{"kind": "avatar_preset_list_send_error", "error": err.Error()})
+	}
 }
 
 // commitAvatarPreset 落库并返回 ACK 正文；action != dispatchNext 表示解析失败需关闭。
