@@ -447,6 +447,17 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 					avatarSlots[slot] = true
 				}
 			}
+			// 武器装扮（槽 10）的 ClearAvatar 实例按当前武器本体（槽 12）的
+			// 动画脚本驱动贴图。穿/脱本体时槽 10 本身没变，走不到上面的
+			// 变化槽集合，旧实例不会被卸载，于是旧脚本继续驱动新贴图，
+			// 表现为装扮动画与角色对不齐。把仍在穿戴的槽 10 一并纳入
+			// 两包 mode1：先卸载旧实例，再按脱掉本体后的存档重建。
+			if (r.SourceList == 3 && r.SourceSlot == inventory.WeaponSlot) ||
+				(r.DestinationList == 3 && r.DestinationSlot == inventory.WeaponSlot) {
+				for slot := range wornAvatarSlots(client.worldState.role.State, map[uint16]bool{10: true}) {
+					avatarSlots[slot] = true
+				}
+			}
 		}
 		if len(avatarSlots) > 0 && client.characters != nil && client.worldState != nil && !cloneRefreshed {
 			detailRole := client.worldState.networkRole()
