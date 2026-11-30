@@ -116,6 +116,13 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	if action != dispatchNext {
 		return action
 	}
+	// 先把刚落库的预设列表以 noti1585（kind=0）推给客户端，再回 ACK。
+	// 客户端的几个 preset C→S 回包 handler 在收到 ACK 后立即退出编辑态、按
+	// 本地列表对象重绘格子；列表通知必须在 ACK 之前到达，否则重绘用的是
+	// 登录时那份空模板，表现就是"保存成功但预设1全是空格子"，要重选角色
+	// 拿到登录帧 noti1585 才正常。kind 必须是 0：kind=1 会被当成命令响应
+	// 消费掉（改名 cmd1585 的 ACK 也是 1585），不会走列表 handler。
+	client.refreshAvatarPresetList()
 	if err := client.output.send(1, id, ack); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
@@ -129,10 +136,6 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 			return dispatchClose
 		}
 	}
-	// 客户端收到 ACK 会立即退出编辑态并重建预设格；如果此时没有新的
-	// noti1585，它只能按登录时那份空模板重绘 —— 表现就是"保存成功但全空"。
-	// 每次成功写入后主动重发一帧完整列表，把刚落库的页名/装扮回显给客户端。
-	client.refreshAvatarPresetList()
 	return dispatchHandled
 }
 
@@ -163,7 +166,9 @@ func (client *gameConnection) refreshAvatarPresetList() {
 		client.event(map[string]any{"kind": "avatar_preset_list_build_error", "error": err.Error()})
 		return
 	}
-	if err := client.output.send(1, 1585, list); err != nil {
+	// kind=0 是通知（登录帧同款），客户端列表 handler 才会消费；kind=1 会
+	// 被当成命令响应（改名 ACK 也是 opcode 1585）走掉，格子仍是空的。
+	if err := client.sendPlan([]outboundPacket{{"avatar_preset_list", 0, 1585, list}}, client.logWorldResponseBody); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_list_send_error", "error": err.Error()})
 	}
 }
