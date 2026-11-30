@@ -81,8 +81,19 @@ func AvatarPresetListNamed(pages byte, names map[string]string) ([]byte, error) 
 // 取模板号初始化 12 个槽位对象；官方默认帧这三处全 0，所以只存 230B 原始
 // 载荷、回包仍用空模板时，玩家看到的就是"保存成功但全是空预设"。
 func AvatarPresetListWithItems(pages byte, names map[string]string, items map[string][]uint32) ([]byte, error) {
+	return AvatarPresetListWithItemsOnPage(pages, names, items, 1)
+}
+
+// AvatarPresetListWithItemsOnPage 与 AvatarPresetListWithItems 相同，但可指定首字节
+// 的当前页索引（1 起）。改名/保存后即时刷新必须回显用户正在编辑的页；固定写 1
+// 会把客户端切回预设1，随后 cmd1585 ACK 把新名字落到预设1，表现就是"改预设2却
+// 看到预设1被改名，重选角色后预设1又没变"。
+func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items map[string][]uint32, current byte) ([]byte, error) {
 	if pages == 0 || pages > MaxAvatarPresetPages {
 		return nil, fmt.Errorf("invalid avatar preset pages %d", pages)
+	}
+	if current == 0 || current > pages {
+		current = 1
 	}
 	pageBytes := make([][]byte, 0, pages)
 	for i := byte(0); i < pages; i++ {
@@ -116,7 +127,7 @@ func AvatarPresetListWithItems(pages byte, names map[string]string, items map[st
 		size += len(p)
 	}
 	out := make([]byte, 0, size)
-	out = append(out, 1, pages) // 当前页索引=1、页数
+	out = append(out, current, pages) // 当前页索引（1 起）、页数
 	for _, p := range pageBytes {
 		out = append(out, p...)
 	}
@@ -141,20 +152,28 @@ func AvatarPresetListWithItems(pages byte, names map[string]string, items map[st
 
 // AvatarPresetSave 是 cmd2064 的持久化部分。
 //
-// 230B 载荷 = 14B 头 + 2 组 × 12 槽 × 9B。实机（DFO.exe 0x1410C4E30 sender）
-// 每个 9B 槽组已解出：
+// 230B 载荷 = 14B 头 + 2 组 × 12 槽 × 9B。DFO.exe 0x1410C4E30 sender 把
+// 预设窗口里 12 个格对象（步长 0x38）的字段 +0x40/+0x48 与 +0x49/+0x51
+// 写进载荷，所以 9B 组必须按 [u8][u32][u32] 拆：
 //
-//	u8  有效标志（1=该槽在预设窗口里放了装扮，0/0xFF=空）
-//	u32 presetIndex —— 目标预设号（**0 起**，与 cmd1586 的 index 同口径）
-//	u32 sourceSlot  —— 装扮栏（space1）槽号，0xFFFFFFFF=空
+//	group[0]          固定 1（对象有效）
+//	group[1:5]        sourceKind —— 0=预设格里的穿戴装扮，1=衣柜里的装扮
+//	group[5:9]        sourceSlot —— sourceKind 对应容器里的槽号（0xFFFFFFFF=空）
 //
-// 前 12 组是 12 个穿戴槽，后 12 组是对应的第二组附加字段（实机同为 sourceSlot）。
-// 载荷里没有装扮模板号：预设窗口里放的是玩家从装扮栏挑的装扮，服务端必须按
-// sourceSlot 去 Special[1] 取模板与染色/徽章，不能用"当前穿在身上的装扮"。
+// 之前把 sourceKind 当目标页号、把 sourceSlot 一律当衣柜槽，导致点"保存预设"
+// 时把衣柜里未穿戴的装扮写进预设，而预设格里真正选的穿戴装扮丢失。
+// 目标页号由载荷 +13 的当前预设号给出；异常时回退到第一个有效格的 kind
+// （旧载荷里它恰好与目标页一致），保持老存档行为。
+const (
+	AvatarPresetSourceWorn   uint32 = 0
+	AvatarPresetSourceCloset uint32 = 1
+)
+
 type AvatarPresetSave struct {
-	Page    byte     // 目标预设号（0 起），持久化时 +1 转存档 key
-	Payload []byte   // 230B，原样
-	Sources []uint32 // 下标 0..11 = 穿戴槽，值 = 装扮栏槽号；0xFFFFFFFF=空
+	Page       byte     // 目标预设号（0 起），持久化时 +1 转存档 key
+	Payload    []byte   // 230B，原样
+	Sources    []uint32 // 下标 0..11 = 预设格，值 = 来源容器槽号；0xFFFFFFFF=空
+	SourceKind []uint32 // 下标 0..11：AvatarPresetSourceWorn / AvatarPresetSourceCloset
 }
 
 func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
@@ -164,26 +183,36 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 		return out, fmt.Errorf("short avatar preset save: %d < %d", len(p), want)
 	}
 	out.Sources = make([]uint32, OfficialAvatarPresetRecordsPerPage)
+	out.SourceKind = make([]uint32, OfficialAvatarPresetRecordsPerPage)
 	for j := range out.Sources {
 		out.Sources[j] = 0xFFFFFFFF
+		out.SourceKind[j] = AvatarPresetSourceCloset
 	}
+	// 当前预设号（0 起）在载荷 +13；0xFF 视为未选中。
 	page := uint32(0xFFFFFFFF)
-	for j := 0; j < 2*12; j++ {
+	if p[13] < MaxAvatarPresetPages {
+		page = uint32(p[13])
+	}
+	for j := 0; j < int(OfficialAvatarPresetRecordsPerPage); j++ {
 		group := p[14+9*j : 14+9*(j+1)]
-		if group[0] == 0 {
+		sourceKind := binary.LittleEndian.Uint32(group[1:5])
+		sourceSlot := binary.LittleEndian.Uint32(group[5:9])
+		if sourceSlot == 0xFFFFFFFF {
 			continue
 		}
-		presetIndex := binary.LittleEndian.Uint32(group[1:5])
-		sourceSlot := binary.LittleEndian.Uint32(group[5:9])
-		if presetIndex != 0xFFFFFFFF && page == 0xFFFFFFFF {
-			page = presetIndex
+		out.Sources[j] = sourceSlot
+		if sourceKind == AvatarPresetSourceWorn || sourceKind == AvatarPresetSourceCloset {
+			out.SourceKind[j] = sourceKind
+		} else {
+			out.SourceKind[j] = AvatarPresetSourceCloset
 		}
-		if j < len(out.Sources) && sourceSlot != 0xFFFFFFFF {
-			out.Sources[j] = sourceSlot
+		if page == 0xFFFFFFFF {
+			// 老帧兼容：+13 无效时沿用原先口径（第一个有效格的 kind）。
+			page = out.SourceKind[j]
 		}
 	}
-	if page == 0xFFFFFFFF || page > 0xFF {
-		page = 0 // 全空或异常时回退到第 1 个预设，不丢保存
+	if page == 0xFFFFFFFF || page >= uint32(MaxAvatarPresetPages) {
+		page = 0
 	}
 	out.Page = byte(page)
 	out.Payload = append([]byte(nil), p[:want]...)

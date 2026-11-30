@@ -34,10 +34,11 @@ import (
 const avatarPresetSaveModel = "avatar-preset-save-v1"
 
 type avatarPresetRecord struct {
-	Payload string   `json:"payload"` // base64 原始 230B
-	Name    string   `json:"name,omitempty"`
-	Items   []uint32 `json:"items,omitempty"` // 0..11 槽位的装扮模板，0=空
-	Sources []uint32 `json:"sources,omitempty"` // 0..11 槽对应的装扮栏(space1)槽号，0xFFFFFFFF=空
+	Payload    string   `json:"payload"` // base64 原始 230B
+	Name       string   `json:"name,omitempty"`
+	Items      []uint32 `json:"items,omitempty"` // 0..11 槽位的装扮模板，0=空
+	Sources    []uint32 `json:"sources,omitempty"` // 0..11 槽的来源槽号，0xFFFFFFFF=空
+	SourceKind []uint32 `json:"source_kind,omitempty"` // 0=穿戴槽，1=衣柜槽；老档缺省按衣柜处理
 }
 
 // readAvatarPresetRecords 读整张预设表（顶层键），缺失返回空表。
@@ -123,7 +124,8 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	// 登录时那份空模板，表现就是"保存成功但预设1全是空格子"，要重选角色
 	// 拿到登录帧 noti1585 才正常。kind 必须是 0：kind=1 会被当成命令响应
 	// 消费掉（改名 cmd1585 的 ACK 也是 1585），不会走列表 handler。
-	client.refreshAvatarPresetList()
+	// 即时列表必须保留用户正在编辑的页；固定回第 1 页会让改名 ACK 落到预设1。
+	client.refreshAvatarPresetList(avatarPresetCommandPage(id, requestData.plaintext))
 	if err := client.output.send(1, id, ack); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
@@ -140,8 +142,31 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	return dispatchHandled
 }
 
+// avatarPresetCommandPage 取命令对应的 1 起页号，用于即时 noti1585 的当前页字段。
+func avatarPresetCommandPage(id uint16, p []byte) byte {
+	switch id {
+	case 2064:
+		if save, err := protocol.DecodeAvatarPresetSave(p); err == nil {
+			return save.Page + 1
+		}
+	case 1585:
+		if page, _, err := protocol.DecodeAvatarPresetRename(p); err == nil {
+			return page + 1
+		}
+	case 1586:
+		if index, _, ok := protocol.DecodeAvatarPresetSelect(p); ok {
+			return index + 1
+		}
+	case 1587:
+		if src, _, err := protocol.DecodeAvatarPresetExchange(p); err == nil {
+			return src + 1
+		}
+	}
+	return 1
+}
+
 // refreshAvatarPresetList 把当前角色存档里的预设页立即重发给客户端。
-func (client *gameConnection) refreshAvatarPresetList() {
+func (client *gameConnection) refreshAvatarPresetList(current byte) {
 	if client == nil || client.worldState == nil || client.worldState.role.ID == 0 {
 		return
 	}
@@ -162,7 +187,7 @@ func (client *gameConnection) refreshAvatarPresetList() {
 			}
 		}
 	}
-	list, err := protocol.AvatarPresetListWithItems(pages, names, items)
+	list, err := protocol.AvatarPresetListWithItemsOnPage(pages, names, items, current)
 	if err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_list_build_error", "error": err.Error()})
 		return
@@ -192,9 +217,10 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_rename_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetRenameSuccess(page, ""), nil, dispatchNext
 		}
-		// cmd1585 的页索引与 cmd2064/1586 同口径：0 起。存档 key 1 起。
+		// cmd1585 的页索引与 cmd2064/1586 同口径：0 起。存档 key、noti1585
+		// 当前页和 ACK 回显都用 1 起；回 0 起会让客户端把新名字落到预设1。
 		client.persistAvatarPresetName(uint16(page)+1, name, raw)
-		return protocol.AvatarPresetRenameSuccess(page, name), nil, dispatchNext
+		return protocol.AvatarPresetRenameSuccess(page+1, name), nil, dispatchNext
 	case 1586:
 		index, remove, ok := protocol.DecodeAvatarPresetSelect(p)
 		if !ok {
@@ -297,25 +323,31 @@ func (client *gameConnection) applyAvatarPreset(page uint16, raw []byte) []outbo
 
 // wearAvatarPresetItems 把预设里选的 12 槽装扮写回 Worn。返回新 state 与实际替换槽数。
 //
-// ★ 预设里放的是玩家从装扮栏挑的那一件（保存时记录了 space1 槽号）。穿上时
-// 必须复用装扮栏里的**原件行**（含 avatar_options 染色/徽章、耐久、CloneSource），
-// 而不是拿模板号造一个全新行 —— 后者就是"又复制一套新的穿上"，外观/染色全丢。
-// 优先按 sources 的槽号精确取；老存档没有 sources 时再按模板号找；两者都找不到
-// 就跳过那一格（宁可少一件，也不凭空造假件）。
+// ★ 保存时记录了来源容器：0=预设格里的穿戴装扮（Worn），1=衣柜未穿戴装扮
+// （Special[1]）。应用时按同一容器、同一槽号取原件行，保留 avatar_options
+// 染色/徽章、耐久、CloneSource；拿模板号造新行就是"又复制一套新的穿上"。
+// 老存档没有 source_kind 时按衣柜处理，保持旧行为。
 func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.RawMessage, int, error) {
 	bag, err := inventory.ReadBag(state)
 	if err != nil {
 		return nil, 0, err
 	}
 	bar := bag.Special[protocol.AvatarContainerID]
-	barBySlot := map[uint16]inventory.BagEquipment{}
-	barByTemplate := map[uint32]inventory.BagEquipment{}
-	for _, row := range bar {
-		if row.Template == 0 {
-			continue
+	findBySlot := func(rows []inventory.BagEquipment, slot uint16, template uint32) (inventory.BagEquipment, bool) {
+		for _, row := range rows {
+			if row.Slot == slot && row.Template == template && row.Template != 0 {
+				return row, true
+			}
 		}
-		barBySlot[row.Slot] = row
-		barByTemplate[row.Template] = row
+		return inventory.BagEquipment{}, false
+	}
+	findByTemplate := func(rows []inventory.BagEquipment, template uint32) (inventory.BagEquipment, bool) {
+		for _, row := range rows {
+			if row.Template == template && row.Template != 0 {
+				return row, true
+			}
+		}
+		return inventory.BagEquipment{}, false
 	}
 
 	next := make([]inventory.BagEquipment, 0, len(bag.Worn))
@@ -330,20 +362,33 @@ func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.
 			continue
 		}
 		s := uint16(slot)
+		kind := protocol.AvatarPresetSourceCloset
+		if slot < len(rec.SourceKind) {
+			kind = rec.SourceKind[slot]
+		}
+		primary := bar
+		if kind == protocol.AvatarPresetSourceWorn {
+			primary = bag.Worn
+		}
 		var row inventory.BagEquipment
 		found := false
 		if slot < len(rec.Sources) && rec.Sources[slot] != 0xFFFFFFFF && rec.Sources[slot] <= 0xFFFF {
-			row, found = barBySlot[uint16(rec.Sources[slot])]
+			row, found = findBySlot(primary, uint16(rec.Sources[slot]), template)
+			if !found {
+				row, found = findBySlot(bar, uint16(rec.Sources[slot]), template)
+			}
+		}
+		if !found && kind == protocol.AvatarPresetSourceWorn {
+			row, found = findByTemplate(bag.Worn, template)
 		}
 		if !found {
-			row, found = barByTemplate[template]
+			row, found = findByTemplate(bar, template)
 		}
 		if !found {
-			continue // 装扮栏里已经没有这件：不造假件
+			continue // 原件已经不在：不造假件
 		}
 		row.Slot = s
-		// 装扮栏原件是 Group 0（未穿戴）；穿到身上必须是 Group 1。
-		// CloneSource 保留，指向装扮栏里的那件实体，外观/染色都来自它。
+		// 原件可能是衣柜 Group 0（未穿戴），穿到身上必须是 Group 1。
 		row.Group = 1
 		next = append(next, row)
 		changed++
@@ -442,9 +487,9 @@ func (client *gameConnection) commitPresetState(kind string, key string, apply f
 // persistAvatarPresetRecord 保存一个预设的 230B 原始载荷与窗口里选中的装扮。
 //
 // ★ save.Page 是客户端 0 起预设号，存档 key 与 noti1585 都是 1 起，必须 +1。
-// 装扮来源不是"当前穿在身上的装扮"，而是 2064 载荷里每个槽指向的装扮栏
-// （space1）槽号：玩家在预设窗口里把装扮栏的某件拖到槽里，客户端就把那个
-// 槽号写进载荷。按槽号查 Special[1] 得到模板，回显与穿戴都用它。
+// 装扮来源是 2064 载荷里每个预设格记录的（容器类型, 槽号）：0=穿戴槽 Worn，
+// 1=衣柜槽 Special[1]。预设格里从身上登记的就取穿戴槽，从衣柜拖进去的才取
+// 衣柜；二者不能混用，否则会把未穿戴的背包装扮写进预设。
 func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPresetSave, raw []byte) {
 	pageKey := fmt.Sprintf("%d", uint16(save.Page)+1)
 	encoded := base64.StdEncoding.EncodeToString(save.Payload)
@@ -454,43 +499,54 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 			if err != nil {
 				return nil, err
 			}
-			items, sources := presetItemsFromSources(current.State, save.Sources)
+			items, sources, kinds := presetItemsFromSources(current.State, save.Sources, save.SourceKind)
 			rec := records[pageKey]
 			rec.Payload = encoded
 			rec.Items = items
 			rec.Sources = sources
+			rec.SourceKind = kinds
 			records[pageKey] = rec
 			return writeAvatarPresetRecords(current.State, records)
 		})
 }
 
-// presetItemsFromSources 把 2064 载荷里的装扮栏槽号映射成模板号。
-// 取不到（槽被腾空/删掉）时该槽留 0，而不是退回"当前穿戴"——预设窗口里的
-// 选择才是权威，混进当前穿戴会让预设1/预设2互相串货。
-func presetItemsFromSources(state json.RawMessage, sources []uint32) ([]uint32, []uint32) {
+// presetItemsFromSources 把 2064 载荷里的来源槽映射成模板号。
+// sourceKind=0 表示预设格里放的是当前穿戴装扮，去 Worn 按槽号取；
+// sourceKind=1 才去衣柜 Special[1]。取不到时该槽留 0，不造新行。
+func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]uint32, []uint32, []uint32) {
 	items := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
 	kept := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
+	keptKind := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
 	for j := range kept {
 		kept[j] = 0xFFFFFFFF
+		keptKind[j] = protocol.AvatarPresetSourceCloset
 	}
 	bag, err := inventory.ReadBag(state)
 	if err != nil {
-		return items, kept
+		return items, kept, keptKind
 	}
-	bar := bag.Special[protocol.AvatarContainerID]
 	for j, src := range sources {
 		if j >= len(items) || src == 0xFFFFFFFF || src > 0xFFFF {
 			continue
 		}
-		for _, row := range bar {
-			if uint32(row.Slot) == src {
+		kind := protocol.AvatarPresetSourceCloset
+		if j < len(kinds) {
+			kind = kinds[j]
+		}
+		rows := bag.Special[protocol.AvatarContainerID]
+		if kind == protocol.AvatarPresetSourceWorn {
+			rows = bag.Worn
+		}
+		for _, row := range rows {
+			if uint32(row.Slot) == src && row.Template != 0 {
 				items[j] = row.Template
 				kept[j] = src
+				keptKind[j] = kind
 				break
 			}
 		}
 	}
-	return items, kept
+	return items, kept, keptKind
 }
 
 // persistAvatarPresetName 保存页名（改名）。
