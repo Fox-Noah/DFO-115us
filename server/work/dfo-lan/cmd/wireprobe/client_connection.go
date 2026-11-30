@@ -43,10 +43,6 @@ type gameConnection struct {
 	event                func(map[string]any)
 	bodySamples          map[uint16]int
 	bootstrapped         bool
-	// avatarPresetCurrentPage 是客户端点选预设格子/页签时由 CMD1586 通知的
-	// 当前页（1 起）。CMD2064/1585 载荷里的页号在实机恒为 1，不能当作
-	// 用户实际选择的页；保存/改名必须用这里记录的会话态。
-	avatarPresetCurrentPage byte
 	buffEnhancementState    buffEnhancementSession
 	channelNotice        []byte
 	comboState           comboSkillSession

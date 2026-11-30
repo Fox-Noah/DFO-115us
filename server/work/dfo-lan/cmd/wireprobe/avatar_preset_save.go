@@ -114,14 +114,8 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	if id != 2064 && id != 1585 && id != 1586 && id != 1587 {
 		return dispatchNext
 	}
-	// CMD1586 flag=0 是客户端点选预设格子/页签时发来的选中通知（反汇编
-	// 0x1410bd480 / 0x1410ca380：15B 载荷 p[13]=页号、p[14]=0）；flag=1
-	// 才是删除。先记会话当前页，随后 2064 保存 / 1585 改名都按它落库。
-	if id == 1586 {
-		if index, remove, ok := protocol.DecodeAvatarPresetSelect(requestData.plaintext); ok && !remove {
-			client.avatarPresetCurrentPage = index
-		}
-	}
+	// 页号一律以命令载荷为准。旧客户端 2064/1585 的页号恒为 1；打过
+	// DNFLua 预设补丁的客户端会在发包前把真实页号写回同一字段。
 	ack, packets, action := client.commitAvatarPreset(id, requestData.plaintext, requestData.frame.Raw)
 	if action != dispatchNext {
 		return action
@@ -133,7 +127,7 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	// 拿到登录帧 noti1585 才正常。kind 必须是 0：kind=1 会被当成命令响应
 	// 消费掉（改名 cmd1585 的 ACK 也是 1585），不会走列表 handler。
 	// 即时列表必须保留用户正在编辑的页；固定回第 1 页会让改名 ACK 落到预设1。
-	client.refreshAvatarPresetList(client.avatarPresetTargetPage(avatarPresetCommandPage(id, requestData.plaintext)))
+	client.refreshAvatarPresetList(avatarPresetCommandPage(id, requestData.plaintext))
 	if err := client.output.send(1, id, ack); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
@@ -176,19 +170,6 @@ func avatarPresetCommandPage(id uint16, p []byte) byte {
 		}
 	}
 	return 1
-}
-
-// avatarPresetTargetPage 返回本次写操作真正要落的预设页（1 起）。
-// CMD2064/1585 的载荷页号实机恒为 1，只有 CMD1586 选中通知能区分玩家
-// 当前点的是哪一格；没收到过选中帧时回退到载荷页号，兼容老客户端。
-func (client *gameConnection) avatarPresetTargetPage(fallback byte) byte {
-	if client != nil && client.avatarPresetCurrentPage > 0 {
-		return client.avatarPresetCurrentPage
-	}
-	if fallback == 0 {
-		return 1
-	}
-	return fallback
 }
 
 // refreshAvatarPresetList 把当前角色存档里的预设页立即重发给客户端。
@@ -235,8 +216,7 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_save_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetSaveSuccess(), nil, dispatchNext
 		}
-		// 保存目标页以客户端选中通知为准，不用载荷里恒为 1 的页号。
-		save.Page = client.avatarPresetTargetPage(save.Page)
+		// 页号直接取载荷：DNFLua 预设补丁会在发包前写回真实页号。
 		client.persistAvatarPresetRecord(save, raw)
 		return protocol.AvatarPresetSaveSuccess(), nil, dispatchNext
 	case 1585:
@@ -245,9 +225,7 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_rename_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetRenameSuccess(page, ""), nil, dispatchNext
 		}
-		// 改名目标页同样以选中通知为准；ACK 也回这个页，让客户端把新名字
-		// 写到玩家正在编辑的那一格，而不是载荷里恒为 1 的页。
-		page = client.avatarPresetTargetPage(page)
+		// ACK 回载荷里的页号，让客户端把新名字写到玩家正在编辑的格子。
 		client.persistAvatarPresetName(uint16(page), name, raw)
 		return protocol.AvatarPresetRenameSuccess(page, name), nil, dispatchNext
 	case 1586:
@@ -260,9 +238,7 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.persistAvatarPresetSelected(uint16(index), remove, raw)
 			return protocol.AvatarPresetSelectSuccess(index), nil, dispatchNext
 		}
-		// 应用预设：index 与存档 key 同口径（1 起）。应用本身也等价于
-		// 一次选中，后续保存/改名都跟着这一页走。
-		client.avatarPresetCurrentPage = index
+		// 应用预设：index 与存档 key 同口径（1 起）。
 		packets := client.applyAvatarPreset(uint16(index), raw)
 		return protocol.AvatarPresetSelectSuccess(index), packets, dispatchNext
 	case 1587:
