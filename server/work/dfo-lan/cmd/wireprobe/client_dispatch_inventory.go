@@ -426,11 +426,23 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 				plan = append(plan, outboundPacket{"creature_actor_appearance_updated", 0, 2, visual})
 			}
 		}
-		if decodeErr == nil && client.characters != nil && !cloneRefreshed && cloneAvatarRemoval(r, client.wearService.Catalog) {
-			// The existing mode-1 repair restores the Avatar association but
-			// clears omitted slots across the actor's 48-slot table. Construct
-			// its non-avatar restore before appending either packet, and send
-			// that restore last, as the dungeon Clone paths already do.
+		// 脱下装扮槽（含槽 10 武器装扮）后必须重发 mode1：mode0 外观块是稀疏表，
+		// 只列还在的槽、不给清掉的槽发 u32=0，客户端 actor 的 48 槽外观绑定表因此
+		// 残留旧装扮模型 —— 武器装扮脱下后外观依旧在，与武器本体外观叠成两把。
+		// 副本里 mode0 重建还被 shouldSendEquipmentAppearanceRebuild 门禁，普通
+		// 武器装扮脱下又绕开 Clone 专用修复，于是一直没有帧去清槽 10。
+		// mode1 的 sub_1452C1540 会先按 48 槽全清、再按包内行重建：更新后的
+		// role.State 已不含槽 10 ⇒ 旧外观被清掉；再用 NOTI14 补回 mode1 故意
+		// 省略的槽 12..25（武器本体）等普通装备。与既有 Clone 修复共用这一对帧，
+		// !cloneRefreshed 避免重复下发。
+		avatarAdditionNeeded := decodeErr == nil && client.characters != nil && client.worldState != nil && !cloneRefreshed &&
+			(cloneAvatarRemoval(r, client.wearService.Catalog) ||
+				(client.worldState.activeDungeon != nil && r.SourceList == 3 && r.SourceSlot <= 11 &&
+					r.SourceItem != 0 && r.SourceItem != 0xFFFFFFFF))
+		if avatarAdditionNeeded {
+			// The mode-1 repair clears omitted slots across the actor's 48-slot
+			// table. Construct its non-avatar restore before appending either
+			// packet, and send that restore last, as the dungeon Clone paths do.
 			addition, additionErr := client.characters.EntryAddition(client.worldState.role)
 			var restore []byte
 			if additionErr == nil {
