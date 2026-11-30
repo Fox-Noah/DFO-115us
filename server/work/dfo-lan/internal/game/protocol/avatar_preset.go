@@ -162,15 +162,15 @@ func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items 
 //
 // 之前把 sourceKind 当目标页号、把 sourceSlot 一律当衣柜槽，导致点"保存预设"
 // 时把衣柜里未穿戴的装扮写进预设，而预设格里真正选的穿戴装扮丢失。
-// 目标页号由载荷 +13 的当前预设号给出；异常时回退到第一个有效格的 kind
-// （旧载荷里它恰好与目标页一致），保持老存档行为。
+// 目标页号不能只用载荷 +13：实机无论点哪一格它都恒为 1。服务端以 CMD1586
+// 选中通知记录的会话当前页为准，+13 只作老帧回退。
 const (
 	AvatarPresetSourceWorn   uint32 = 0
 	AvatarPresetSourceCloset uint32 = 1
 )
 
 type AvatarPresetSave struct {
-	Page       byte     // 目标预设号（0 起），持久化时 +1 转存档 key
+	Page       byte     // 目标预设号（1 起），与 noti1585 当前页同口径
 	Payload    []byte   // 230B，原样
 	Sources    []uint32 // 下标 0..11 = 预设格，值 = 来源容器槽号；0xFFFFFFFF=空
 	SourceKind []uint32 // 下标 0..11：AvatarPresetSourceWorn / AvatarPresetSourceCloset
@@ -188,7 +188,7 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 		out.Sources[j] = 0xFFFFFFFF
 		out.SourceKind[j] = AvatarPresetSourceCloset
 	}
-	// 当前预设号（0 起）在载荷 +13；0xFF 视为未选中。
+	// 当前预设号（1 起）在载荷 +13；实机恒为 1，仅作老帧回退，0xFF 视为未选中。
 	page := uint32(0xFFFFFFFF)
 	if p[13] < MaxAvatarPresetPages {
 		page = uint32(p[13])

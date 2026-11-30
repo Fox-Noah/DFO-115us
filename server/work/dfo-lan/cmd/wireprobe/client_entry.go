@@ -466,6 +466,9 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 				}
 			}
 		}
+		// 进场列表首字节固定是第 1 页；会话选中态同步归零，避免上次选过
+		// 预设2后重新进场、没点格子就直接保存时串到预设2。
+		client.avatarPresetCurrentPage = 0
 		if list, listErr := protocol.AvatarPresetListWithItems(presetPages, presetNames, presetItems); listErr == nil {
 			plan.AvatarPresetList = list
 		} else {
