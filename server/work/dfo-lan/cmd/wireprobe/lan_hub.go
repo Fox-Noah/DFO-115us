@@ -105,6 +105,25 @@ func (h *lanHub) updatePeerInfo(p *lanPeer, basic []byte) []*lanPeer {
 	return h.sharedLocked(p)
 }
 
+// updatePeerProfile 换装时原子替换 mode0 + mode1。
+//
+// 只更新 info（CMD2423 装备分数那条路够用）不够：N2 的 mode1 才是把具体装扮
+// 对象绑到 ActorServerID 的那一份。换装后若沿用进场时缓存的旧 addition，B 端
+// 会在收到新 mode0 之后立刻被旧 mode1 恢复成进场时的外观 —— 症状就是"换装
+// 没同步，重选角色重新进场后才生效"（2026-12-01 实机反馈）。
+func (h *lanHub) updatePeerProfile(p *lanPeer, basic, addition []byte) []*lanPeer {
+	if h == nil || p == nil || len(basic) == 0 {
+		return nil
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	p.info = basic
+	if len(addition) > 0 {
+		p.addition = addition
+	}
+	return h.sharedLocked(p)
+}
+
 // presenceOf 在锁内克隆这个 actor 的 mode0/mode1 档案。组队进图必须读当前值：
 // 用 CMD15 选图时冻结的快照会让整场副本里看到的队友装扮停留在进图前。
 func (h *lanHub) presenceOf(p *lanPeer) (info, addition []byte) {

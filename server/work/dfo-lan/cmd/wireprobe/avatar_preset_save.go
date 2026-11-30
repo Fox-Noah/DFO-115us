@@ -170,6 +170,10 @@ func (client *gameConnection) presetEventKey(model string, raw []byte) string {
 func (client *gameConnection) commitPresetState(kind string, key string, apply func(database.Character) (json.RawMessage, error)) {
 	role := client.worldState.role
 	if client.gameStore == nil || role.ID == 0 || role.AccountID == 0 {
+		// 客户端已经收到成功 ACK，这里若静默不落库，重登后预设就"消失"且
+		// 日志没有线索。留一条明确的诊断事件（不是探针，只是既有事件流）。
+		client.event(map[string]any{"kind": "avatar_preset_" + kind + "_not_persisted",
+			"character_id": role.ID, "account_id": role.AccountID})
 		return
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

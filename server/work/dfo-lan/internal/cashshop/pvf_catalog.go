@@ -144,7 +144,10 @@ func importShopScripts(source pvf.ArchiveSnapshot, shop, index catalog.ScriptRec
 	// These sections share 14-cell price rows, but only the ordinary families
 	// have delivery handlers. Retain special rows for diagnostics, never infer
 	// delivery semantics from their price layout or stackable type.
-	for _, section := range []string{"[item]", "[item etc]", "[item second]", "[item event]", "[item mod or ext]", "[item period or contract]", "[creature]", "[package related]"} {
+	// [avatar dye] 用同一套 14 列价格行（Cera 在 r[5]）。此前导入白名单漏了它，
+	// 70 个染色剂（3000819–3000888）全都不在 Products 里，CMD64 一律
+	// "not enabled for cash delivery"，点了确认没任何反应。
+	for _, section := range []string{"[item]", "[item etc]", "[item second]", "[item event]", "[item mod or ext]", "[item period or contract]", "[creature]", "[package related]", "[avatar dye]"} {
 		cells := sections[section]
 		if len(cells)%14 != 0 {
 			return c, fmt.Errorf("%s has incomplete price row", section)
@@ -240,10 +243,16 @@ func isCreatureEgg(v OrdinaryProduct) bool {
 // server does not implement (purchase limits, non-stackable buys, immediate
 // application, mileage pricing, auto-open). Template 1 (Cera coin) is exempt
 // from the two markers the ordinary path explicitly permits.
-func (c PilotConfig) checkPolicies(productID, template int32) error {
+func (c PilotConfig) checkPolicies(productID, template int32, dedicated ...bool) error {
+	// 专用购买即生效通道（装扮栏/衣柜扩展券）自己实现了"立即生效"，
+	// 不能再用通用 "unimplemented purchase policy [immediately adaptive product]" 拦掉。
+	skipImmediate := len(dedicated) > 0 && dedicated[0]
 	for _, name := range []string{"[purchasing limit]", "[not stackable buy]", "[immediately adaptive product]", "[specific product mileage]", "[auto open booster item]"} {
 		// 发布模式保留本地销售限制策略，立即生效及自动开启仍需真实处理器。
 		if c.Release && (name == "[purchasing limit]" || name == "[not stackable buy]" || name == "[specific product mileage]") {
+			continue
+		}
+		if skipImmediate && name == "[immediately adaptive product]" {
 			continue
 		}
 		for _, t := range c.Policies[name] {
@@ -412,6 +421,12 @@ func (c PilotConfig) classifyPackage(v OrdinaryProduct) (Product, deliveryType, 
 }
 
 func (c PilotConfig) classify(v OrdinaryProduct) (Product, deliveryType, error) {
+	return c.classifyWithPolicies(v, false)
+}
+
+// classifyWithPolicies 与 classify 相同；skipImmediate 只给"购买即生效"的
+// 专用扩展券通道用，其余商品仍按原策略门禁处理。
+func (c PilotConfig) classifyWithPolicies(v OrdinaryProduct, skipImmediate bool) (Product, deliveryType, error) {
 	var p Product
 	var h deliveryType
 	fail := func(reason string) (Product, deliveryType, error) { return p, h, fmt.Errorf("%s", reason) }
@@ -487,7 +502,7 @@ func (c PilotConfig) classify(v OrdinaryProduct) (Product, deliveryType, error) 
 				}
 
 			}
-			if v.Section != "[item]" && v.Section != "[item etc]" && v.Section != "[item second]" && v.Section != "[item event]" && v.Section != "[package related]" {
+			if v.Section != "[item]" && v.Section != "[item etc]" && v.Section != "[item second]" && v.Section != "[item event]" && v.Section != "[package related]" && v.Section != "[avatar dye]" {
 				if v.Section != "[creature]" || !isCreatureEgg(v) {
 					return fail("unimplemented shop family")
 				}
@@ -518,17 +533,19 @@ func (c PilotConfig) classify(v OrdinaryProduct) (Product, deliveryType, error) 
 		if v.Item.Path != v.IndexPath && v.Item.Path != alternate {
 			return fail("script does not match index path")
 		}
-		if e := c.checkPolicies(r[0].Value, r[1].Value); e != nil {
+		if e := c.checkPolicies(r[0].Value, r[1].Value, skipImmediate); e != nil {
 			return fail(e.Error())
 		}
 		// An immediately-applied item remains special when another SKU sells a
 		// multipack of the same template (for example account counters).
-		immediate := c.immediateTemplates
-		if immediate == nil {
-			immediate = c.deriveImmediateTemplates()
-		}
-		if r[1].Value != 1 && immediate[r[1].Value] {
-			return fail("template requires immediate-effect delivery")
+		if !skipImmediate {
+			immediate := c.immediateTemplates
+			if immediate == nil {
+				immediate = c.deriveImmediateTemplates()
+			}
+			if r[1].Value != 1 && immediate[r[1].Value] {
+				return fail("template requires immediate-effect delivery")
+			}
 		}
 	}
 	var e error

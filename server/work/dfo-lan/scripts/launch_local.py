@@ -177,6 +177,27 @@ def _clear_dead_lease():
         guard.unlink(missing_ok=True)
 
 
+def _repair_profile():
+    """本机可选的 --repair-profile：让 launcher.local.json 覆盖 profile 写死的网关二进制。
+
+    PVF 默认 profile 里 "binary" 写死了 bin/wireprobe-pvf.exe；早先 launcher.local.json
+    的 "server_binary" 只在 --json-mode 才生效，导致重建后的网关始终没被启动。
+    本机配置加 repair_profile 指向一份同内容的本地 profile（只改 binary），原生宿主
+    就会按它选程序；不配置时行为与原来完全一致。
+    """
+    try:
+        local = json.loads((ROOT / 'server' / 'launcher.local.json').read_text(encoding='utf-8-sig'))
+    except (OSError, ValueError):
+        return None
+    value = local.get('repair_profile')
+    if not isinstance(value, str) or not value.strip():
+        return None
+    path = pathlib.Path(value.strip())
+    if not path.is_absolute():
+        path = ROOT / path
+    return path if path.is_file() else None
+
+
 def _start_server():
     existing = _existing_server()
     if existing:
@@ -187,10 +208,14 @@ def _start_server():
     out.mkdir(parents=True, exist_ok=True)
     # A new server session replaces the previous logs and readiness state.
     (out / 'run.json').unlink(missing_ok=True)
+    argv = [str(NATIVE), 'launch', '--root', str(ROOT),
+            '--server-only', '--tag', tag,
+            '--owner-pid', str(os.getppid())]
+    profile = _repair_profile()
+    if profile is not None:
+        argv.extend(['--repair-profile', str(profile)])
     with (out / 'native-launch.out').open('wb') as stdout, (out / 'native-launch.err').open('wb') as stderr:
-        process = subprocess.Popen([str(NATIVE), 'launch', '--root', str(ROOT),
-                                    '--server-only', '--tag', tag,
-                                    '--owner-pid', str(os.getppid())], cwd=ROOT,
+        process = subprocess.Popen(argv, cwd=ROOT,
                                    stdout=stdout, stderr=stderr, stdin=subprocess.DEVNULL,
                                    creationflags=FLAGS)
     # This helper returns after readiness. The GUI (or invoking shell), rather

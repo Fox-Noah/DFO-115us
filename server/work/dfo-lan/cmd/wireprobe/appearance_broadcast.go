@@ -50,10 +50,31 @@ func (w *worldSession) publishAppearanceToScene(event func(map[string]any)) {
 		}
 		return
 	}
-	others := w.hub.updatePeerInfo(w.peer, basic)
-	// addition 在锁内取快照：回城后刚重建的 actor 必须同时收到 mode0 与 mode1，
-	// 否则 mode0 只写模型字段、装扮对象没有绑定到新 actor。
-	_, addition := w.hub.presenceOf(w.peer)
+	// mode1 必须按换装后的角色重新生成：addition 里是带装扮槽位的对象绑定，
+	// 沿用进场快照会让 B 端在新 mode0 之后立刻把旧装扮对象贴回来。
+	addition, err := w.characters.EntryAddition(role)
+	if err != nil {
+		if event != nil {
+			event(map[string]any{"kind": "appearance_scene_addition_error",
+				"character_id": w.role.ID, "error": err.Error()})
+		}
+		// 没拿到新 mode1 时仍把 mode0 与旧档案发布出去，至少和进场行为一致。
+		others := w.hub.updatePeerInfo(w.peer, basic)
+		_, stale := w.hub.presenceOf(w.peer)
+		for _, peer := range others {
+			if peer.send == nil || peer.send(0, 2, basic) != nil {
+				continue
+			}
+			if len(stale) > 0 {
+				peer.send(0, 2, stale)
+			}
+		}
+		return
+	}
+	// 锁内同时替换 mode0/mode1，再取快照发给同场景玩家；回城后刚重建的
+	// actor 必须同时收到两份档案，否则装扮对象没有绑定到新 actor。
+	others := w.hub.updatePeerProfile(w.peer, basic, addition)
+	_, addition = w.hub.presenceOf(w.peer)
 	for _, peer := range others {
 		if peer.send == nil {
 			continue

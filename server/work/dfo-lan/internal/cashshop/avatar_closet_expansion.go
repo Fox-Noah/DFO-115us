@@ -68,7 +68,8 @@ func (p *Pilot) TryPurchaseAvatarClosetExpansion(ctx context.Context, ledger Bag
 		if err := p.Config.Validate(); err != nil {
 			return fail(err)
 		}
-		product, _, err := p.Config.classify(entry)
+		// 购买即生效就是这张券的官方语义，跳过通用 immediate 策略门禁。
+		product, _, err := p.Config.classifyWithPolicies(entry, true)
 		if err != nil {
 			return fail(err)
 		}

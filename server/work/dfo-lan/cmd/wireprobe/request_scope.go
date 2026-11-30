@@ -53,6 +53,11 @@ func observedGameRequest(id uint16) bool {
 		return true
 	case 857, 1301, 1395, 1406, 1417, 1418, 1421, 1422, 1426, 1438, 1461, 1462, 1551, 1554, 1565, 1592, 1719:
 		return true
+	case 1585, 1586, 1587, 2064:
+		// 装扮预设保存/改名/选中删除/换位（dispatchAvatarPreset）：已实现且必须
+		// 全量留存正文；否则第 8 次之后被误标成 unimplemented_sample，排查时
+		// 看不出客户端是否真的发了请求。
+		return true
 	case 120, 1499, 1759:
 		// 本地移植（dispatchLocalExtras）：120=黑名单查询、1499=公会排行查询
 		// （SEARCH_GUILD_RANKING，zlib+压缩标志应答）、1759=回归系统/CharBG
