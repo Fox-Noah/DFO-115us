@@ -101,7 +101,13 @@ type entryPayloads struct {
 	// the equipment upgrade arrows.
 	WornSlots        []byte
 	WornUpdate       []byte
-	WeaponEquipped   bool
+	// NonAvatarWornSlots is the id-14 restore that must follow the final
+	// mode-1 USERINFO. The native 48-slot reconcile in sub_1452C1540 clears
+	// every row the detail packet omits (ordinary weapon/armour/oath slots),
+	// so without this frame the equipment window stays blank until the next
+	// CMD19 happens to re-feed those rows.
+	NonAvatarWornSlots []byte
+	WeaponEquipped     bool
 	WeaponAppearance []byte
 	// SkinCargo is the NOTI1545 body that refills the skin storage (weapon
 	// appearance tab). The client keeps that container as session state and only
@@ -565,6 +571,11 @@ func (p entryPayloads) packets() []outboundPacket {
 		// 「脱掉了重新进入还是显示有武器装扮」。与前面的 basic 同源
 		// （同一 role/actorServerID），保证绑定到同一个 actor。
 		outboundPacket{"actor_appearance_detail_ready", 0, 2, p.Addition},
+		// 末帧 mode1 走 sub_1452C1540 的 48 槽核对，会把包里没列到的普通装备
+		// （槽12..25、誓约 36..47）从客户端穿戴对象表里删掉。它前面的 WornSlots/
+		// WornUpdate 因此被覆盖，实机表现是「进城后装备栏全空，随便穿脱一次
+		// 装扮才恢复」。按副本 Clone 重建同口径，在 mode1 之后只补非装扮槽。
+		outboundPacket{"equipment_nonavatar_worn_restored_after_detail", 0, 14, p.NonAvatarWornSlots},
 		// 官服入场序列在末尾的 864B USERINFO basic（s4 #116）之后才发 NOTI342
 		// （#118）与 NOTI21（#121）。2.38.2 的 342 handler 只有在 QuestManager
 		// （[0x14E683D40]，init batch 0x145a21e40 创建）就绪后才会把完成列表

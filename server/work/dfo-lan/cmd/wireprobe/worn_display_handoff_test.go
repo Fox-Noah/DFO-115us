@@ -16,9 +16,24 @@ func TestHandoffWornVisualsAfterEntry(t *testing.T) {
 	if len(p) > 0 && p[len(p)-1].ID == 2827 {
 		end--
 	}
-	if end < 4 || p[end-4].Kind != 0 || p[end-4].ID != 2 ||
-		p[end-3].ID != 342 || p[end-2].ID != 21 || p[end-1].ID != 2310 {
-		t.Fatal("entry tail must be actor appearance followed by the quest block 342/21/2310")
+	// The final mode-1 clears the client's 48-slot equipment table, so a
+	// non-avatar id-14 restore now rides immediately after it, before the
+	// quest block. Locate the quest block rather than assuming a fixed tail.
+	questAt := -1
+	for i := 0; i+2 < end; i++ {
+		if p[i].ID == 342 && p[i+1].ID == 21 && p[i+2].ID == 2310 {
+			questAt = i
+			break
+		}
+	}
+	detailAt := -1
+	for i, q := range p[:questAt+1] {
+		if q.Name == "actor_appearance_detail_ready" {
+			detailAt = i
+		}
+	}
+	if questAt < 0 || detailAt < 0 || detailAt+1 >= questAt || p[detailAt+1].ID != 14 {
+		t.Fatal("entry tail must be actor appearance, non-avatar worn restore, then quest block 342/21/2310")
 	}
 	complete := -1
 	for i, q := range p[:end] {

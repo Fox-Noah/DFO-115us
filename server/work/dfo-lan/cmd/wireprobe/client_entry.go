@@ -945,6 +945,11 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 				}
 			}
 			if e == nil {
+				// 末帧 mode1 会清掉 48 槽中的普通装备行；在它之后按同一份存档
+				// 只补非装扮槽，避免入场后装备栏空白。
+				plan.NonAvatarWornSlots, e = inventory.NonAvatarWornSpaceUpdate(role.State)
+			}
+			if e == nil {
 				plan.WeaponEquipped = inventory.HasWornWeapon(role.State)
 				if plan.WeaponEquipped {
 					plan.WeaponAppearance, e = client.characters.AppearanceProbe(role, [2]byte{})

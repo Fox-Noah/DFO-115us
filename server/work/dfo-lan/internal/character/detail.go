@@ -139,14 +139,18 @@ func (s *Service) entryAdditionWithStats(role Character, state State, stats prot
 				if omitResolvedClones && item.Group == 0 && visualOverrides[item.Slot] != 0 {
 					continue
 				}
-				// The first half of a two-packet avatar reattach omits the
-				// changed slot entirely. Native sub_1452C1540 walks all 48
-				// slots and unloads instances absent from the snapshot; this
-				// is the only way to drop an existing CNClearAvatar before
-				// recreating it. Without the reset half the existing object
-				// attaches its layers before the new +0x5C0 look is written,
-				// leaving a second, slower animation over the character.
-				if omitAvatarSlots[item.Slot] && item.Group == 1 {
+				// The first half of a two-packet avatar reattach omits EVERY
+				// row of the changed slot, independent of its group. Native
+				// sub_1452C1540 walks all 48 slots and unloads instances
+				// absent from the snapshot; this is the only way to drop an
+				// existing CNClearAvatar before recreating it. Slot 10 weapon
+				// avatars are normally stored as Group 0 rows, so filtering
+				// only Group 1 left the live instance in place — exactly the
+				// stuck effect / doubled weapon animation being reported.
+				// Without a real reset half the existing object attaches its
+				// layers before the new +0x5C0 look is written, leaving a
+				// second, slower animation over the character.
+				if omitAvatarSlots[item.Slot] {
 					continue
 				}
 				// Avatar slots (<= 11) ride the avatar row layout; the creature

@@ -381,10 +381,11 @@ func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([
 			}
 		}
 	}
-	if client.worldState.activeDungeon != nil {
-		if restore, e := inventory.NonAvatarWornSpaceUpdate(state); e == nil && len(restore) > 0 {
-			out = append(out, outboundPacket{"avatar_preset_nonavatar_worn_restored", 0, 14, restore})
-		}
+	// 两包 mode1 之后必须补非装扮槽：48 槽核对会清掉包里没列到的普通装备，
+	// 城镇同样会中招（实机：应用预设后装备栏整片空白，直到手动穿脱一次）。
+	// 与入场末帧、副本 Clone 重建同口径，放在所有 mode1 之后。
+	if restore, e := inventory.NonAvatarWornSpaceUpdate(state); e == nil && len(restore) > 0 {
+		out = append(out, outboundPacket{"avatar_preset_nonavatar_worn_restored", 0, 14, restore})
 	}
 	return out, nil
 }
