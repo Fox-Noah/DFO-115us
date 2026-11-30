@@ -1,9 +1,7 @@
-// app.go — 图形启动器的状态机与操作编排。
+// app.go — 账号登录页的状态机与局域网操作编排。
 //
-// 界面提供开始游戏（游戏中变关闭游戏）、重启服务端与更新服务器数据。启动操作在
-// 后台 goroutine 里复用既有链路（verify → clean → startChain → waitForClient
-// → 观察退出；stop 走 shutdown），进度通过 progressReporter 适配进界面；
-// 关闭时按本包服务进程的实际状态决定直接退出或停止环境。
+// 登录页按本机地址自动准备主机服务端或连接客机。游戏运行期间可从设置中关闭游戏、
+// 重启主机服务端或更新服务器数据；关闭时按本包服务进程状态决定是否收尾。
 package main
 
 import (
@@ -24,55 +22,63 @@ type app struct {
 	lg     *logger
 	assets *uiAssets
 
-	hwnd              uintptr
-	dpi               float32
-	cw, ch            int
-	regions           layoutRegions
-	hover             hoverKind
-	pressed           hoverKind
-	spin              float32
-	exitSt            int32
-	modScrollDragging bool
-	modScrollGrab     float32
-	paintDirty        atomic.Bool
-	frame, backdrop   paintBuffer
-	drawnOverlay      *overlay
+	hwnd                  uintptr
+	dpi                   float32
+	cw, ch                int
+	regions               layoutRegions
+	hover                 hoverKind
+	pressed               hoverKind
+	spin                  float32
+	exitSt                int32
+	modScrollDragging     bool
+	modScrollGrab         float32
+	paintDirty            atomic.Bool
+	frame, backdrop       paintBuffer
+	drawnOverlay          *overlay
+	loginControls         lanLoginControls
+	settingLANLoginFields bool
 
-	mu           sync.Mutex
-	polling      bool
-	opSerial     uint64
-	closePending bool
-	warm         *derivedWarmup
-	srv          srvState
-	cli          cliState
-	busy         opKind
-	stage        string
-	progTarget   int
-	progShown    int
-	detail       string
-	note         string
-	noteErr      bool
-	noteTill     time.Time
-	noteGone     bool
-	overlay      *overlay
-	mods         *modManagerView
-	cliPids      []uint32
-	verText      string
+	mu             sync.Mutex
+	polling        bool
+	opSerial       uint64
+	closePending   bool
+	warm           *derivedWarmup
+	srv            srvState
+	cli            cliState
+	busy           opKind
+	stage          string
+	progTarget     int
+	progShown      int
+	detail         string
+	note           string
+	noteErr        bool
+	noteTill       time.Time
+	noteGone       bool
+	overlay        *overlay
+	mods           *modManagerView
+	cliPids        []uint32
+	verText        string
+	lanHostMode    bool
+	lanHostActive  bool
+	lanGatewayPort int
+	lanLogin       *lanLoginForm
+	settingsOpen   bool
 }
 
-func newApp(p paths, cfg config, lg *logger, opts options) *app {
+func newApp(p paths, cfg config, lg *logger, _ options) *app {
 	short := releaseTag
 	if fields := strings.Fields(releaseTag); len(fields) > 0 {
 		short = fields[0]
 	}
 	return &app{
-		p:       p,
-		cfg:     cfg,
-		lg:      lg,
-		assets:  newUIAssets(),
-		srv:     srvDetecting,
-		cli:     cliNone,
-		verText: "115US 本地环境 · " + appName + " " + short,
+		p:              p,
+		cfg:            cfg,
+		lg:             lg,
+		assets:         newUIAssets(),
+		srv:            srvDetecting,
+		cli:            cliNone,
+		verText:        short,
+		lanGatewayPort: gatewayPort,
 	}
 }
 
@@ -82,22 +88,30 @@ func (a *app) snapshot(cw, ch int) *uiState {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	st := &uiState{
-		S:        float32(cw) / 960.0,
-		srv:      a.srv,
-		cli:      a.cli,
-		busy:     a.busy,
-		stage:    a.stage,
-		detail:   a.detail,
-		progress: a.progShown,
-		note:     a.note,
-		noteErr:  a.noteErr,
-		noteTill: a.noteTill,
-		now:      time.Now(),
-		overlay:  a.overlay,
-		hover:    a.hover,
-		pressed:  a.pressed,
-		spin:     a.spin,
-		ver:      a.verText,
+		S:             float32(cw) / 960.0,
+		srv:           a.srv,
+		cli:           a.cli,
+		busy:          a.busy,
+		stage:         a.stage,
+		detail:        a.detail,
+		progress:      a.progShown,
+		note:          a.note,
+		noteErr:       a.noteErr,
+		noteTill:      a.noteTill,
+		now:           time.Now(),
+		overlay:       a.overlay,
+		lanHostActive: a.lanHostActive,
+		lanHostMode:   a.lanHostMode,
+		settingsOpen:  a.settingsOpen,
+		lanLogin:      nil,
+		hover:         a.hover,
+		pressed:       a.pressed,
+		spin:          a.spin,
+		ver:           a.verText,
+	}
+	if a.lanLogin != nil {
+		form := *a.lanLogin
+		st.lanLogin = &form
 	}
 	if a.mods != nil {
 		copy := *a.mods
@@ -302,25 +316,30 @@ func (a *app) refreshServerState() {
 
 // onOpen 在窗口创建后发起后台体检与状态识别。
 func (a *app) onOpen() {
+	a.openLANLogin(lanHostIP, gatewayPort)
 	a.pollStatus()
 	go a.initialDetect()
 }
 
 func (a *app) initialDetect() {
 	a.lg.line("gui open: dpi=%.2f size=%dx%d", a.dpi, a.cw, a.ch)
-	problems, _ := verify(a.p, a.cfg)
-	healConfigs(a.p, a.lg)
-	a.lg.line("open check: problems=%d", len(problems))
-	if len(problems) > 0 {
-		a.mu.Lock()
-		if a.opSerial == 0 && a.overlay == nil {
-			a.overlay = errorOverlay("运行环境检查未通过", problems)
-		}
-		a.mu.Unlock()
-		a.invalidateView()
+	role, err := detectLANRole()
+	if err != nil {
+		a.setLANLoginReadiness(false, "本机地址需为 192.168.1.2 或 192.168.1.3", true)
+		a.lg.line("gui open: LAN role detection failed: %v", err)
 		return
 	}
-	a.prefetchDerivedCache()
+	if role == lanRoleGuest {
+		a.setLANLoginReadiness(true, "", false)
+		a.lg.line("gui open: LAN guest client; host=%s", lanHostIP)
+		return
+	}
+	a.mu.Lock()
+	a.lanHostMode = true
+	a.mu.Unlock()
+	a.setLANLoginReadiness(false, "正在启动服务…", false)
+	a.lg.line("gui open: LAN host; starting service automatically")
+	go a.opStartLANHost()
 }
 
 func (a *app) observeClientExit(pids []uint32) {
@@ -340,6 +359,15 @@ func (a *app) clientEnded(text string, abnormal bool) {
 	a.noteErr = abnormal
 	a.noteTill = time.Now().Add(10 * time.Second)
 	a.noteGone = false
+	if form := a.lanLogin; form != nil && form.launched {
+		form.launched = false
+		form.submitting = false
+		form.status = "游戏已退出"
+		if abnormal {
+			form.status = "游戏异常退出"
+		}
+		form.statusError = abnormal
+	}
 	if busy == opStopGame || busy == opStart {
 		a.busy = opNone
 		a.stage = ""
@@ -375,8 +403,8 @@ func (a *app) endOp(kind opKind) {
 		a.stage = ""
 		a.detail = ""
 	}
-	if kind == opStart && a.cli == cliLaunching {
-		// 开始游戏在失败路径结束：客户端状态回到未启动。
+	if kind == opLANJoin && a.cli == cliLaunching {
+		// 登录失败路径结束：客户端状态回到未启动。
 		a.cli = cliNone
 	}
 	a.mu.Unlock()
@@ -432,8 +460,47 @@ func (a *app) onClick(hv hoverKind) {
 		a.minimize()
 	case hvClose:
 		a.requestClose()
-	case hvMain:
-		a.mainAction()
+	case hvSettings:
+		a.mu.Lock()
+		a.settingsOpen = !a.settingsOpen
+		a.mu.Unlock()
+		a.invalidateView()
+	case hvSettingsCloseGame:
+		a.closeSettingsMenu()
+		go a.opCloseGame()
+	case hvSettingsRestart:
+		a.closeSettingsMenu()
+		a.mu.Lock()
+		hostActive := a.lanHostActive
+		a.mu.Unlock()
+		if hostActive {
+			a.restartAction()
+		} else {
+			go a.opStartLANHost()
+		}
+	case hvSettingsRefreshData:
+		a.closeSettingsMenu()
+		a.refreshDataAction()
+	case hvSettingsMods:
+		a.closeSettingsMenu()
+		a.openModManager()
+	case hvLANLoginTab:
+		a.switchLANLoginMode(false)
+	case hvLANRegisterTab:
+		a.switchLANLoginMode(true)
+	case hvLANRememberAccount:
+		a.toggleLANRememberAccount()
+	case hvLANRememberPassword:
+		a.toggleLANRememberPassword()
+	case hvLANPasswordVisibility:
+		a.toggleLANPasswordVisibility()
+	case hvLANModeSwitch:
+		a.mu.Lock()
+		registering := a.lanLogin != nil && !a.lanLogin.registering
+		a.mu.Unlock()
+		a.switchLANLoginMode(registering)
+	case hvLANSubmit:
+		a.submitLANLogin()
 	case hvRestart:
 		a.restartAction()
 	case hvRefreshData:
@@ -457,6 +524,13 @@ func (a *app) onClick(hv hoverKind) {
 	}
 }
 
+func (a *app) closeSettingsMenu() {
+	a.mu.Lock()
+	a.settingsOpen = false
+	a.mu.Unlock()
+	a.invalidateView()
+}
+
 func (a *app) toggleCheckbox() {
 	a.mu.Lock()
 	if a.overlay != nil && a.overlay.checkbox != "" {
@@ -466,18 +540,98 @@ func (a *app) toggleCheckbox() {
 	a.invalidateView()
 }
 
-func (a *app) mainAction() {
+func (a *app) opStartLANHost() {
+	if !a.beginOp(opStart, srvStarting, true, cliNone, false) {
+		return
+	}
+	defer a.endOp(opStart)
+	a.stopDerivedWarmup()
+	p, cfg, lg, pr := a.p, a.cfg, a.lg, a.pr()
+
 	a.mu.Lock()
-	busy, ov, cli := a.busy, a.overlay, a.cli
+	active := a.lanHostActive
+	activePort := a.lanGatewayPort
 	a.mu.Unlock()
-	if busy != opNone || ov != nil {
+	if active && serverReady(p, cfg) {
+		a.setStage("正在打开主机登录")
+		a.setLANLoginPort(activePort)
+		a.setLANLoginReadiness(true, "", false)
 		return
 	}
-	if cli == cliRunning || cli == cliClosing {
-		go a.opCloseGame()
+	if serverReady(p, cfg) {
+		if len(clientProcesses(p.clientDir)) > 0 {
+			a.setLANLoginReadiness(false, "请先关闭正在运行的游戏", true)
+			a.showOpError("本机服务端已在运行。", "请先关闭当前游戏，再启动服务。")
+			a.refreshServerState()
+			return
+		}
+		a.setStage("正在切换服务模式")
+		if err := shutdown(p, cfg, lg, pr); err != nil {
+			a.setLANLoginReadiness(false, "无法切换服务模式", true)
+			a.showOpError("无法切换服务模式。", err.Error())
+			a.refreshServerState()
+			return
+		}
+	}
+	a.setStage("正在检查服务")
+	problems, _ := verify(p, cfg)
+	if len(problems) > 0 {
+		a.setLANLoginReadiness(false, "运行环境检查未通过", true)
+		a.showOverlay(errorOverlay("运行环境检查未通过", problems))
+		a.refreshServerState()
 		return
 	}
-	go a.opStartGame()
+	healConfigs(p, lg)
+	if err := configureLANFirewall(filepath.Join(p.serverBinDir, "wireprobe-pvf.exe")); err != nil {
+		a.setLANLoginReadiness(false, "服务防火墙配置失败", true)
+		a.showOpError("服务防火墙配置失败。", err.Error())
+		a.refreshServerState()
+		return
+	}
+
+	a.setStage("正在清理上一局残留")
+	if err := clean(p, cfg, lg, pr); err != nil {
+		a.setLANLoginReadiness(false, "清理未完成，已拒绝启动", true)
+		a.showOpError("清理未完成，已拒绝启动。", err.Error())
+		a.refreshServerState()
+		return
+	}
+	lg.line("script sync: skipped (manual packaging policy)")
+
+	a.setStage("正在启动服务")
+	hostGatewayPort := gatewayPort
+	err := withLANHostEnvironment(func() error {
+		if err := startChain(p, cfg, lg, pr, options{progress: true, serverOnly: true, lanHost: lanHostIP}); err != nil {
+			return err
+		}
+		port, _ := findGatewaySession(p, cfg)
+		if port > 0 {
+			hostGatewayPort = port
+		}
+		return nil
+	})
+	if err != nil {
+		a.setStage("服务启动失败，正在关闭服务")
+		a.setLANLoginReadiness(false, "服务启动失败", true)
+		_ = shutdown(p, cfg, lg, pr)
+		a.showOpError("服务启动失败。", err.Error()+"\n最近一次会话日志：\n"+recentSessionLog(p))
+		a.refreshServerState()
+		return
+	}
+	a.mu.Lock()
+	a.srv = srvRunning
+	a.cli = cliNone
+	a.lanHostActive = true
+	a.lanGatewayPort = hostGatewayPort
+	a.note = "服务已启动，登录界面已就绪"
+	a.noteErr = false
+	a.noteTill = time.Now().Add(8 * time.Second)
+	a.noteGone = false
+	a.mu.Unlock()
+	a.invalidateView()
+	a.setLANLoginPort(hostGatewayPort)
+	a.setLANLoginReadiness(true, "", false)
+	lg.line("LAN host ready: host=%s guest=%s", lanHostIP, lanGuestIP)
 }
 
 func (a *app) restartAction() {
@@ -694,80 +848,6 @@ func (a *app) saveSetting(field, mode string) bool {
 
 // ---------------------------------------------------------------- 操作
 
-// opStartGame 是「开始游戏」：环境未就绪时先清理并拉起服务端，再等客户端
-// 出现并纳入观察；任何失败都会把已启动的部分收掉并给出可执行的错误面板。
-func (a *app) opStartGame() {
-	if !a.beginOp(opStart, srvStarting, true, cliLaunching, true) {
-		return
-	}
-	defer a.endOp(opStart)
-	a.stopDerivedWarmup()
-	p, cfg, lg, pr := a.p, a.cfg, a.lg, a.pr()
-
-	a.setStage("正在检查运行环境")
-	problems, _ := verify(p, cfg)
-	if len(problems) > 0 {
-		a.showOverlay(errorOverlay("运行环境检查未通过", problems))
-		a.refreshServerState()
-		return
-	}
-	healConfigs(p, lg)
-
-	wasReady := serverReady(p, cfg)
-	var coldInputs string
-	if !wasReady {
-		a.setStage("正在清理上一局残留")
-		if err := clean(p, cfg, lg, pr); err != nil {
-			a.showOpError("清理未完成，已拒绝启动。", err.Error())
-			a.refreshServerState()
-			return
-		}
-		// 2026-10-18 用户裁定：启动链不再自动检测/打包脚本源变更（与 runSession 一致）。
-		// script/ 由 AI 交付时用 pvf-sync --paths 主动打进 Script.pvf，启动器只消费现成 PVF。
-		lg.line("script sync: skipped (manual packaging policy)")
-		coldInputs = warmFingerprint(p, cfg)
-	}
-
-	a.setStage("正在启动数据库与游戏服务端")
-	if err := startChain(p, cfg, lg, pr, options{progress: true}); err != nil {
-		a.setStage("启动失败，正在关闭本地环境")
-		_ = shutdown(p, cfg, lg, pr)
-		a.showOpError("启动数据库或游戏服务端失败。",
-			err.Error()+"\n最近一次会话日志：\n"+recentSessionLog(p))
-		a.refreshServerState()
-		return
-	}
-	if coldInputs != "" {
-		recordWarmInputs(warmStateDir(p), coldInputs, lg)
-	}
-
-	a.setStage("正在启动游戏客户端")
-	pids, err := waitForClient(p, pr)
-	if err != nil {
-		a.setStage("未找到游戏客户端，正在关闭环境")
-		_ = shutdown(p, cfg, lg, pr)
-		a.showOpError("游戏客户端没有出现。",
-			err.Error()+"\n最近一次会话日志：\n"+recentSessionLog(p))
-		a.refreshServerState()
-		return
-	}
-	lg.line("client pid(s): %v", pids)
-
-	a.mu.Lock()
-	a.cli = cliRunning
-	a.cliPids = append([]uint32(nil), pids...)
-	a.busy = opNone
-	a.stage = ""
-	a.srv = srvRunning
-	a.note = "游戏客户端已启动"
-	a.noteErr = false
-	a.noteTill = time.Now().Add(6 * time.Second)
-	a.noteGone = false
-	a.mu.Unlock()
-	a.invalidateView()
-	go a.observeClientExit(pids)
-}
-
 // opRestartDo 是「重启服务端」的执行体：结束本包网关后重跑 server-only 链，
 // 存储保持原状（未运行会被链路拉起）。
 func (a *app) opRestartDo() {
@@ -777,6 +857,9 @@ func (a *app) opRestartDo() {
 	defer a.endOp(opRestart)
 	a.stopDerivedWarmup()
 	p, cfg, lg, pr := a.p, a.cfg, a.lg, a.pr()
+	a.mu.Lock()
+	lanHost := a.lanHostActive
+	a.mu.Unlock()
 
 	a.setStage("正在重启服务端")
 	if targets := matchingProcesses(gatewayKillRules(p, cfg)); len(targets) > 0 {
@@ -784,7 +867,25 @@ func (a *app) opRestartDo() {
 		terminateProcesses(targets, lg)
 	}
 	coldInputs := warmFingerprint(p, cfg)
-	if err := startChain(p, cfg, lg, pr, options{progress: true, serverOnly: true}); err != nil {
+	start := func() error {
+		if lanHost {
+			if err := configureLANFirewall(filepath.Join(p.serverBinDir, "wireprobe-pvf.exe")); err != nil {
+				return err
+			}
+		}
+		opts := options{progress: true, serverOnly: true}
+		if lanHost {
+			opts.lanHost = lanHostIP
+		}
+		return startChain(p, cfg, lg, pr, opts)
+	}
+	var err error
+	if lanHost {
+		err = withLANHostEnvironment(start)
+	} else {
+		err = start()
+	}
+	if err != nil {
 		a.showOpError("重启服务端失败。", err.Error()+"\n最近一次会话日志：\n"+recentSessionLog(p))
 		a.refreshServerState()
 		return

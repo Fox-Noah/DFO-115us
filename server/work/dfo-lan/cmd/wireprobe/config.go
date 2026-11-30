@@ -22,6 +22,11 @@ import (
 // not-zero options which are disabled only by "0". byte bounds apply only to
 // environment defaults; explicit flags retain the standard flag.Int behavior.
 type Config struct {
+	PartyRelayHost                string `koanf:"party-relay-host" env:"DFO_PARTY_RELAY_HOST" help:"IPv4 reachable by every party member; empty uses advertise-host or game-listen address"`
+	PartyRelayPortMin             int    `koanf:"party-relay-port-min" default:"20000" env:"DFO_PARTY_RELAY_PORT_MIN" help:"first UDP relay port; open and forward the entire configured range without port translation"`
+	PartyRelayPortMax             int    `koanf:"party-relay-port-max" default:"20999" env:"DFO_PARTY_RELAY_PORT_MAX" help:"last UDP relay port; both port bounds zero select OS-assigned ports"`
+	AccountAuth                   bool   `koanf:"account-auth" default:"false" env:"DFO_ACCOUNT_AUTH" help:"require account login tickets"`
+	AccountListen                 string `koanf:"account-listen" env:"DFO_ACCOUNT_LISTEN" help:"account HTTP listen address"`
 	ServerMods                    bool   `koanf:"server-mods" default:"false" env:"DFO_SERVER_MODS" help:"load explicitly installed server mods and external Lua rules; disabled by default"`
 	MoonSoloConfig                string `koanf:"moon-solo-config" env:"DFO_MOON_SOLO_CONFIG" help:"opt-in Moon Lake solo candidate, explicitly validated 2.38.3.25 profile"`
 	Fixture                       string `koanf:"fixture" help:"verified-format server fixture to send after accept"`

@@ -29,6 +29,16 @@ import (
 )
 
 type worldSession struct {
+	partyRoomSeed         *uint32
+	lastPartyRoomSeed     uint32
+	partyCombatRun        *partyDungeonRun
+	partyCombatCursor     int
+	lastPartyCardSnapshot string
+	partyRoomRevision     uint64
+	// partyCardResult 是组队结算时暂存的批次：等全员牌位冻结后统一替换 N35 发出。
+	partyCardResult         *partyPendingCardResult
+	partyEntry              *partyDungeonRun
+	lastDungeonEntrySeed    uint32
 	classExperience         bool
 	advancementCommandReset advancementCommandReset
 	monsterDeathRetries     map[monsterSettlementKey]*monsterDeathRetry
@@ -46,8 +56,13 @@ type worldSession struct {
 	mcollection     *catalog.MonsterCollection
 	lastFame        uint32
 	fameInitialized bool
-	moonConfig      *moonSoloConfig
-	moon            moonSoloState
+	// equipScore/supportBonus 是客户端 CMD2423 上报的 +83920/+83928
+	// （面板「装备分数」/「支援兵加成」）。NOTI7 组队申请弹窗读的正是这两格，
+	// 变化后必须用 EntryBasicProbeWithScores 重发 mode0 给同场景用户。
+	equipScore   uint64
+	supportBonus uint64
+	moonConfig   *moonSoloConfig
+	moon         moonSoloState
 	// azureFlipCfg 是蔚蓝号（征服频道 102）的**源驱动翻牌策略**，与 moonConfig 同一
 	// 装配与注入口径（bootstrap 装配 → gatewayRuntime → 会话）。nil = 未装配，
 	// 蔚蓝号退回原先的通用翻牌（FreezeAzureMainCards）。
@@ -62,6 +77,10 @@ type worldSession struct {
 	store                        *database.Store
 	account                      int64
 	serverID                     uint32
+	// actorServerID 是上线时分配给本连接的全局唯一 actor id。存档里的 WireID
+	// 只是账号内占位值，角色重载后必须从这里恢复，否则组队时两个角色会共用
+	// 同一个 N2 ActorServerID，客户端把不同玩家的外观写到同一个 actor 上。
+	actorServerID                uint16
 	role                         database.Character
 	level                        byte
 	adventureSnapshot            [32]byte
@@ -343,6 +362,20 @@ type worldSession struct {
 
 }
 
+// networkRole returns a copy safe for N2/N24 encoding. Many item flows reload
+// the durable character record, whose WireID is only a per-account placeholder;
+// the live LAN actor id must come from the connection allocation instead.
+func (w *worldSession) networkRole() character.Character {
+	if w == nil {
+		return character.Character{}
+	}
+	role := w.role
+	if w.actorServerID != 0 && w.actorServerID != 65535 {
+		role.WireID = w.actorServerID
+	}
+	return role
+}
+
 func (w *worldSession) enter(role database.Character, spawn database.WorldPosition) error {
 	// Recover after character selection and before preparing its inventory.
 	// Preserve the selected scene identity, including on partial recovery.
@@ -521,11 +554,11 @@ func (w *worldSession) enterArea() {
 
 // leaveScene unpublishes this actor while it is somewhere nobody else can see,
 // such as inside a dungeon, and removes it from the town it left.
-func (w *worldSession) leaveScene() {
+func (w *worldSession) leaveScene(keepActors ...uint16) {
 	if w.hub == nil || w.peer == nil {
 		return
 	}
-	w.hub.retire(w.peer)
+	w.hub.retire(w.peer, keepActors...)
 }
 
 // introducePeers introduces the players already standing in the scene to this

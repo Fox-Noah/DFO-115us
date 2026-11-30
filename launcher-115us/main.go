@@ -1,12 +1,8 @@
-// DNF_Start — 115US 本地环境一键启动器。
+// DNF_Start — 115US 局域网账号登录器。
 //
-// 一条主链：检查 → 清理上一局残留 → 拉起存储与服务端 → 等客户端出现 →
-// 保留状态窗口 → 客户端退出 → 收尾 → 用户关闭窗口。生命周期是对称且幂等的：每一步都容忍
-// 「本来就没有」，所以崩局、被杀、正常退出之后的启动路径完全一致。
-//
-// 本程序不直接启动 DFO.exe——启动、WFP 隔离与参数构造由本包自己的启动链
-// (server/work/dfo-lan/scripts/launch_local.py → channel_probe.py → probe.exe)
-// 负责；本程序按实际存储驱动与镜像归属执行停止。
+// 无参数打开账号登录页。启动器按本机地址自动识别 .2 主机或 .3 客机；主机自动
+// 准备局域网服务端，客机直接连接主机。账号登录取得服务端票据后拉起 DFO.exe。
+// 本程序按实际存储驱动与镜像归属执行停止。
 package main
 
 import (
@@ -29,7 +25,7 @@ import (
 
 const (
 	appName    = "DNF_Start"
-	releaseTag = "v3.5.5 (2026-11-09 启动缓存准备)"
+	releaseTag = "v3.5.9 (2026-11-30 任务栏显示与界面文案精简)"
 
 	logName      = "DNF_Start.log"
 	checkName    = "DNF_Start.check.txt"
@@ -54,6 +50,8 @@ const (
 // ---------------------------------------------------------------- 选项
 
 type options struct {
+	lanHost      string
+	lanJoin      string
 	check        bool
 	quiet        bool
 	stop         bool
@@ -73,25 +71,27 @@ func usage() string {
 		appName + " " + releaseTag,
 		"",
 		"用法：",
-		"  （无参数）        打开图形启动器：开始游戏 / 关闭游戏 / 重启服务端 / 更新服务器数据",
+		"  （无参数）        打开账号登录页：主机自动开服，客机自动连接主机",
 		"  --check          只读检查文件、路径配置、存储与服务端依赖、端口与残留进程",
 		"  --check --quiet  同上，只写 " + checkName + "，不弹窗（脚本用）",
 		"  --stop           停止本包客户端、服务端与所选存储依赖",
 		"  --clean-only     只做启动前清理：结束残留进程、停止存储、校验端口释放",
 		"  --init-store     初始化新的所选存储（已有存档时拒绝重建）",
 		"  --server-only    只拉起存储与游戏服务端，不启动客户端；完成后环境保持运行",
+		"  --lan-host=IP    仅启动服务端（图形界面内完成账号登录）",
+		"  --lan-join=IP    打开图形登录页并连接指定主机",
 		"  --keep-services  客户端退出后保留存储与服务端（仅命令行会话模式）",
 		"  --progress       显示阶段进度窗口（仅命令行会话模式，默认开启）",
 		"  --no-progress    不显示进度窗口（脚本用）",
 		"  --no-elevate     诊断：不提权，按当前权限运行",
 		"  --help           显示本说明",
 		"",
-		"图形启动器（无参数双击）说明：",
-		"  开始游戏＝清理残留（需要时）→ 存储 → 服务端 → 客户端，按钮上显示真实检查点进度；",
-		"  游戏运行中按钮变「关闭游戏」（先优雅退出，超时再按镜像归属结束）；",
-		"  重启服务端＝结束本包网关后重跑 server-only 链，存储保持原状；",
+		"图形登录器（无参数双击）说明：",
+		"  192.168.1.2 自动启动服务端，192.168.1.3 自动连接主机；",
+		"  输入账号密码登录后，使用服务端票据启动游戏；",
+		"  游戏运行中可在设置内关闭游戏或重启服务；",
 		"  点关闭＝直接停止本地环境并退出启动器，不再询问；",
-		"  想留在后台请用标题栏「–」最小化或托盘图标（左键恢复）。",
+		"  想留在后台请用标题栏「–」最小化到任务栏。",
 		"",
 		"可选覆盖：" + settingsName + "（与本程序同目录，字段全可省，相对值按本程序目录解析）",
 		`  { "clientDir": "", "serverDir": "", "stopOnExit": true }`,
@@ -101,6 +101,18 @@ func usage() string {
 func parseArgs(args []string) (options, error) {
 	o := options{progress: true}
 	for _, arg := range args {
+		if name, host, ok := strings.Cut(arg, "="); ok && (name == "--lan-host" || name == "--lan-join") {
+			if host == "" || o.lanHost != "" || o.lanJoin != "" {
+				return o, errors.New("请为一次连接操作提供一个主机地址")
+			}
+			if name == "--lan-host" {
+				o.lanHost = host
+				o.serverOnly = true
+			} else {
+				o.lanJoin = host
+			}
+			continue
+		}
 		switch arg {
 		case "--check", "-check":
 			o.check = true
@@ -130,6 +142,9 @@ func parseArgs(args []string) (options, error) {
 		default:
 			return o, errors.New("无法识别的参数：" + arg)
 		}
+	}
+	if err := validateLANOptions(o); err != nil {
+		return o, err
 	}
 	return o, nil
 }
@@ -547,6 +562,10 @@ func gatewayKillRules(p paths, cfg config) []killRule {
 }
 
 func main() {
+	if len(os.Args) == 2 && os.Args[1] == "--core-stdio" {
+		runCoreStdio()
+		return
+	}
 	opts, err := parseArgs(os.Args[1:])
 	exeDir := executableDir()
 	lg := newLogger(filepath.Join(exeDir, logName), exeDir)
@@ -570,9 +589,16 @@ func main() {
 	if opts.check {
 		os.Exit(runCheck(exeDir, p, cfg, opts))
 	}
+	guiMode := guiRequested(os.Args[1:]) || opts.lanJoin != ""
+	skipElevation := opts.lanJoin != ""
+	if guiMode && !skipElevation {
+		if role, roleErr := detectLANRole(); roleErr == nil && role == lanRoleGuest {
+			skipElevation = true
+		}
+	}
 
 	// 清理与停止都不需要把整局跑起来，但清理存储要提权。
-	if !opts.noElevate && !isElevated() {
+	if !opts.noElevate && !skipElevation && !isElevated() {
 		if opts.elevated {
 			// 已经带着内部标记提权过一次，仍不是管理员：报错退出，
 			// 否则会无限弹授权框。
@@ -590,7 +616,7 @@ func main() {
 
 	// 图形启动器：默认双击路径。同一时刻只允许一个实例，二次启动把已开的
 	// 窗口带回前台。
-	if guiRequested(os.Args[1:]) {
+	if guiMode {
 		release, err := acquireSingleInstance(`Local\DNF_Start_115US`)
 		if err != nil {
 			lg.line("single instance refused: %v (focusing existing window)", err)
@@ -634,6 +660,12 @@ func main() {
 		}
 		pr.Close()
 		return
+	}
+	if opts.lanHost != "" {
+		if err := configureLANHost(opts.lanHost); err != nil {
+			fail(lg, "无法配置主机。", err.Error())
+			os.Exit(6)
+		}
 	}
 	if code := runSession(p, cfg, lg, opts); code != 0 {
 		os.Exit(code)
@@ -895,6 +927,9 @@ func startChain(p paths, cfg config, lg *logger, pr progressReporter, opts optio
 	}
 	if err := os.Setenv("DFO_GATEWAY_PORT", strconv.Itoa(gwPort)); err != nil {
 		return err
+	}
+	if opts.lanHost != "" && gwPort != gatewayPort {
+		return fmt.Errorf("频道端口 %d 已被占用", gatewayPort)
 	}
 	lg.line("gateway port = %d", gwPort)
 	argv := append(append([]string{}, prefix...), p.launchScript)

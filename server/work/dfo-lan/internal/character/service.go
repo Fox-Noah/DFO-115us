@@ -400,6 +400,14 @@ func (s *Service) Select(ctx context.Context, account int64, p []byte) (Characte
 // post-move refresh. This packet also rebuilds the actor at the end of entry,
 // so it must preserve the weapon binding installed before NOTI24.
 func (s *Service) EntryBasicProbe(role Character, channelContext [2]byte) ([]byte, error) {
+	return s.EntryBasicProbeWithScores(role, channelContext, 0, 0)
+}
+
+// EntryBasicProbeWithScores carries the two client-computed panel values into
+// fixed160 +0x90/+0x98. CMD2423 UPDATE_NEW_COMBAT_VALUE is the only channel
+// that reports them; NOTI7 copies the pair into the party application dialog,
+// so leaving them out makes 装备分数 read 0 for every peer.
+func (s *Service) EntryBasicProbeWithScores(role Character, channelContext [2]byte, equipScore, supportBonus uint64) ([]byte, error) {
 	if s.ChannelContext != [2]byte{} {
 		channelContext = s.ChannelContext
 	}
@@ -448,6 +456,8 @@ func (s *Service) EntryBasicProbe(role Character, channelContext [2]byte) ([]byt
 		SeasonLevel:   seasonLevel(state.SeasonLevel),
 		BasePercent:   entryBasePercent,
 		SkillTreeType: state.SkillTreeType,
+		EquipScore:    equipScore,
+		SupportBonus:  supportBonus,
 		ActorServerID: role.WireID, Context: channelContext,
 		Character:  protocol.CharacterRow{Name: role.Name, Profession: role.Profession, Advancement: advancement, Level: state.Level, Odyssey: odyssey, CreatureItemID: creatureItemID, CreatureName: creatureName, ContentClearFlags: contentFlags, GrowthEffectFlags: effectFlags},
 		Appearance: appearance,

@@ -432,7 +432,7 @@ func (client *gameConnection) bakalStandbyPartyCreate(p []byte) (bool, []outboun
 	if err != nil {
 		return true, nil, err
 	}
-	basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 	if err != nil {
 		return true, nil, err
 	}

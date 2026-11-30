@@ -159,7 +159,7 @@ func (w *worldSession) ispinsStandbyPartyHandle(id uint16, p []byte) (bool, []ou
 	if err != nil {
 		return fail(err)
 	}
-	basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 	if err != nil {
 		return fail(err)
 	}
@@ -426,7 +426,7 @@ func (w *worldSession) enterIspinsStage(p []byte) ([]outboundPacket, []map[strin
 	// 私有视觉/装备/宠物段（dungeonEntryPlan 同源数据，官服此处为 N2/N14/
 	// N105/N102 各自携带的当次角色数据）。
 	if w.characters != nil {
-		visual, err := w.characters.EntryBasicProbe(w.role, [2]byte{})
+		visual, err := w.characters.EntryBasicProbe(w.networkRole(), [2]byte{})
 		if err == nil {
 			plan = append(plan, outboundPacket{"dungeon_actor_appearance_sent", 0, 2, visual})
 		}
@@ -745,7 +745,7 @@ func (w *worldSession) completeIspinsStage() ([]outboundPacket, error) {
 		plan = append(plan, outboundPacket{"ispins_saved_inventory_refreshed", 0, 13, body})
 	}
 	if w.characters != nil {
-		basicInfo, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+		basicInfo, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		if err != nil {
 			return nil, err
 		}

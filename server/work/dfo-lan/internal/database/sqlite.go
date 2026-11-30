@@ -220,6 +220,7 @@ var sqliteMigrationSections = []string{
 	"0038_character_capacity.sql",
 	"0040_character_return_system.sql",
 	"0041_local_quest_progress.sql",
+	"0043_account_tickets.sql",
 }
 
 // migrateSQLiteAll brings a fresh (or already migrated) SQLite database up to the

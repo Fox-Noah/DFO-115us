@@ -29,6 +29,25 @@ func (w *worldSession) pickup(p []byte) ([]outboundPacket, error) {
 	return w.finishPickup(ctx, saved, receipt, applied, true)
 }
 
+// pickupRefusal 在拾取失败应答里回传物品模板号，而不是 CMD43 的场景对象号。
+// 客户端原生 handler 用模板号匹配地面物品的 item-record+0x18，匹配成功才摘掉
+// entity+0x2e79；传对象号永远匹配不上，提示弹完后地面物品会一直卡住。
+// 只从当前房间的权威掉落解析，无法解析时回 0（不匹配任何物品），避免把客户端
+// 报上来的对象号误当成模板号泄漏出去。
+func (w *worldSession) pickupRefusal(p []byte) ([]byte, error) {
+	r, err := protocol.DecodePickup(p)
+	if err != nil {
+		return nil, err
+	}
+	var template uint32
+	if w.drops != nil && w.activeDungeon != nil {
+		if drop, err := w.drops.Owned(w.activeDungeon, w.account, w.role.ID, w.role.WireID, r.Object); err == nil {
+			template = drop.Award.Template
+		}
+	}
+	return protocol.PickupRefused(template)
+}
+
 // mailedPickupPackets 是「背包满 ⇒ 这一件改走邮箱」之后的应答集：背包一格都没动，所以不能发
 // NOTI14（那会在客户端造出玩家其实没有的行）；NOTI39 用中性体 —— 八条 (flag=0, amount) 行、
 // 不带普通尾，只把场景物摘掉，不写任何物品或货币增量（分支判据见 protocol.PickupConfirmed）。

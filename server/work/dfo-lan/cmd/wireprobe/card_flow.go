@@ -15,9 +15,143 @@ import (
 func (w *worldSession) resetCards() {
 	w.cardPlan = nil
 	w.cardReceipt = nil
+	w.partyCardResult = nil
+	w.lastPartyCardSnapshot = ""
 	w.cardScrolled = false
 	w.cardLayoutSent = false
 	w.cardAutoPickAt = time.Time{}
+}
+
+// partyPendingCardResult 暂存本连接已经结算完成、但还在等其它队员冻结牌位的
+// 完整结算批次。N35 必须一次性带上全员牌位，早到的连接先按兵不动；等齐后
+// 由 readyPartyCardResult 把 N35 换成全员汇总再整批发出（与参考端
+// dfo115-server 的 partyCards 协调器同形，载体换成共享的 partyDungeonRun）。
+type partyPendingCardResult struct {
+	run      *partyDungeonRun
+	rewards  protocol.ClearRewardState
+	plan     []outboundPacket
+	frozenAt time.Time
+}
+
+// freezeCardRewards 把本 seat 的牌位写进共享 run（幂等）。
+func (run *partyDungeonRun) freezeCardRewards(seat int, rows []protocol.CardReward) {
+	if run == nil || seat < 0 || seat >= len(run.cardRewards) {
+		return
+	}
+	run.combat.mu.Lock()
+	defer run.combat.mu.Unlock()
+	if run.cardFrozen[seat] {
+		return
+	}
+	run.cardRewards[seat] = append([]protocol.CardReward(nil), rows...)
+	run.cardFrozen[seat] = true
+}
+
+// allCardRewardsFrozen 判断本局所有实际进本的队员是否都已冻结牌位。
+// 只认进本快照 selection.members 中以 group.Seat 存在的席位，稀疏席位不算。
+func (run *partyDungeonRun) allCardRewardsFrozen() bool {
+	if run == nil || run.selection == nil {
+		return true
+	}
+	run.combat.mu.Lock()
+	defer run.combat.mu.Unlock()
+	for actor := range run.selection.members {
+		seat, ok := run.selection.group.Seat(actor)
+		if !ok || seat < 0 || seat >= len(run.cardFrozen) {
+			continue
+		}
+		if !run.cardFrozen[seat] {
+			return false
+		}
+	}
+	return true
+}
+
+// mergedCardRewards 读出全员牌位（按 seat 对齐到 N35 的 8 个牌位）。
+func (run *partyDungeonRun) mergedCardRewards() [8][]protocol.CardReward {
+	var out [8][]protocol.CardReward
+	if run == nil {
+		return out
+	}
+	run.combat.mu.Lock()
+	defer run.combat.mu.Unlock()
+	for seat := 0; seat < len(run.cardFrozen) && seat < len(out); seat++ {
+		if run.cardFrozen[seat] {
+			out[seat] = append([]protocol.CardReward(nil), run.cardRewards[seat]...)
+		}
+	}
+	return out
+}
+
+// coordinatePartyCardResult 由本连接的结算路径调用：冻结本 seat、暂存批次，
+// 全员到齐则当场返回含全员牌位的批次，否则返回 nil 交给 tick 补发。
+func (w *worldSession) coordinatePartyCardResult(plan []outboundPacket, rewards protocol.ClearRewardState, seat int) ([]outboundPacket, error) {
+	run := w.currentPartyCombat()
+	if run == nil {
+		return plan, nil
+	}
+	run.freezeCardRewards(seat, rewards.Cards[seat])
+	w.partyCardResult = &partyPendingCardResult{
+		run:      run,
+		rewards:  rewards,
+		plan:     cloneCardPackets(plan),
+		frozenAt: time.Now(),
+	}
+	return w.readyPartyCardResult()
+}
+
+// readyPartyCardResult 在全员牌位到齐（或 3 秒兜底超时）后，把暂存的 N35
+// 载荷换成全员汇总，返回完整结算批次。未就绪返回 nil；已发出返回 nil。
+func (w *worldSession) readyPartyCardResult() ([]outboundPacket, error) {
+	pending := w.partyCardResult
+	if pending == nil || w.resultSent {
+		return nil, nil
+	}
+	if !pending.run.allCardRewardsFrozen() && time.Since(pending.frozenAt) < 3*time.Second {
+		return nil, nil
+	}
+	rewards := pending.rewards
+	rewards.Cards = pending.run.mergedCardRewards()
+	body, err := protocol.ClearReward(rewards)
+	if err != nil {
+		return nil, err
+	}
+	plan := cloneCardPackets(pending.plan)
+	for i := range plan {
+		if plan[i].Name == "dungeon_clear_reward" {
+			plan[i].Payload = body
+		}
+	}
+	return plan, nil
+}
+
+// flushPartyCardResult 供 1 秒 tick 调用，补发已经到齐的组队结算批次。
+func (client *gameConnection) flushPartyCardResult() error {
+	w := client.worldState
+	if w == nil || w.partyCardResult == nil || w.resultSent {
+		return nil
+	}
+	plan, err := w.readyPartyCardResult()
+	if err != nil {
+		return err
+	}
+	if len(plan) == 0 {
+		return nil
+	}
+	if err := client.sendPlan(plan, client.logWorldResponseBody); err != nil {
+		return err
+	}
+	w.resultSent = true
+	w.partyCardResult = nil
+	return nil
+}
+
+func cloneCardPackets(plan []outboundPacket) []outboundPacket {
+	out := append([]outboundPacket(nil), plan...)
+	for i := range out {
+		out[i].Payload = append([]byte(nil), out[i].Payload...)
+	}
+	return out
 }
 func (w *worldSession) cardsReady() error {
 	if w == nil || w.loot == nil || w.activeDungeon == nil || !w.activeDungeon.Completed() || !w.resultSent {
@@ -33,7 +167,42 @@ func (w *worldSession) cardsReady() error {
 	}
 	return nil
 }
+func (client *gameConnection) syncPartyCardOwners() error {
+	w := client.worldState
+	run := w.currentPartyCombat()
+	if run == nil || !w.resultSent || !w.cardLayoutSent || !client.partyMembershipCurrent(run.selection) {
+		return nil
+	}
+	body := w.cardSnapshot()
+	empty, _ := protocol.CardSelected(-1)
+	if string(body) == string(empty) {
+		return nil
+	}
+	if string(body) == w.lastPartyCardSnapshot {
+		return nil
+	}
+	if err := client.sendPlan([]outboundPacket{{"party_card_owners", 1, 71, body}}, client.logWorldResponseBody); err != nil {
+		return err
+	}
+	w.lastPartyCardSnapshot = string(body)
+	return nil
+}
+
 func (w *worldSession) cardSnapshot() []byte {
+	if run := w.currentPartyCombat(); run != nil {
+		run.combat.mu.Lock()
+		defer run.combat.mu.Unlock()
+		owners := [8]byte{255, 255, 255, 255, 255, 255, 255, 255}
+		for index, actor := range run.cardOwners {
+			for seat, member := range run.selection.group.Seats {
+				if actor != 0 && member == actor {
+					owners[index] = byte(seat)
+					break
+				}
+			}
+		}
+		return protocol.CardSelectedOwners(owners)
+	}
 	index := -1
 	if w.cardReceipt != nil {
 		index = int(w.cardReceipt.Index)
@@ -68,6 +237,14 @@ func (w *worldSession) grantFreeCard(index byte) ([]outboundPacket, error) {
 		// **不能在这里空手返回**：玩家点牌那条 CMD71 会因此拿不到任何应答。
 		return w.azureClaim(index)
 	}
+	run := w.currentPartyCombat()
+	if run != nil {
+		var err error
+		index, err = run.reserveCard(w.role.WireID, index)
+		if err != nil {
+			return nil, err
+		}
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	role, receipt, _, e := (&workflow.LootService{Store: w.store, Loot: w.loot}).PickCard(ctx, w.role, w.activeDungeon, *w.cardPlan, index)
@@ -75,6 +252,11 @@ func (w *worldSession) grantFreeCard(index byte) ([]outboundPacket, error) {
 		return nil, e
 	}
 	w.role = role
+	if run != nil {
+		run.combat.mu.Lock()
+		run.cardOwners[receipt.Index] = role.WireID
+		run.combat.mu.Unlock()
+	}
 	bag, e := w.items.Bootstrap(workflow.InventoryRole(role))
 	if e != nil {
 		return nil, e
@@ -84,6 +266,32 @@ func (w *worldSession) grantFreeCard(index byte) ([]outboundPacket, error) {
 	packets := []outboundPacket{{"card_inventory_committed", 0, 13, bag}, {"card_selection_ack", 1, 71, w.cardSnapshot()}}
 	balance, err := w.clearVoucherBalancePackets(ctx)
 	return append(packets, balance...), err
+}
+
+func (run *partyDungeonRun) reserveCard(actor uint16, index byte) (byte, error) {
+	run.combat.mu.Lock()
+	defer run.combat.mu.Unlock()
+	if int(index) >= len(run.cardPlayers) || actor == 0 {
+		return 0, fmt.Errorf("invalid party card reservation")
+	}
+	for i, owner := range run.cardPlayers {
+		if owner == actor {
+			return byte(i), nil
+		}
+	}
+	if run.cardPlayers[index] != 0 {
+		for i, owner := range run.cardPlayers {
+			if owner == 0 {
+				index = byte(i)
+				break
+			}
+		}
+	}
+	if run.cardPlayers[index] != 0 {
+		return 0, fmt.Errorf("party free cards exhausted")
+	}
+	run.cardPlayers[index] = actor
+	return index, nil
 }
 
 // autoPickSettlementCard 在「翻牌布局已发出、玩家一直没选」时替他选**第一张免费牌**。
@@ -541,6 +749,9 @@ func (w *worldSession) restartDungeon() (*dungeon.Session, []outboundPacket, err
 	}
 	copy := *w
 	copy.activeDungeon = nil
+	if copy.partyEntry == nil && w.currentPartyCombat() != nil {
+		copy.partyEntry = w.partyCombatRun
+	}
 	sel := protocol.DungeonSelection{ID: old.Definition.ID, Party: 65535, Quest: uint32(old.Maze.Quest)}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
@@ -576,5 +787,6 @@ func (w *worldSession) restartDungeon() (*dungeon.Session, []outboundPacket, err
 	// 官服抓包里同一个副本冷进场是 0x00、两次继续都是 0x01（next178 §3），
 	// 而本仓此前恒为 0（客户端因此一直走「新副本」那条加载路径）。
 	// 选项 0（普通重开）保持 relay = 0。
+	w.lastDungeonEntrySeed = copy.lastDungeonEntrySeed
 	return s, append(dungeonSelectionHeadFor(copy.dungeonRelayFlag() != 0), entry...), nil
 }

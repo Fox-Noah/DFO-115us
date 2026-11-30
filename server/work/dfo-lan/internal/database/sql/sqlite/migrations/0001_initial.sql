@@ -740,3 +740,22 @@ CREATE TABLE IF NOT EXISTS character_sequence_room_clears (
  cleared_at TIMESTAMP NOT NULL DEFAULT (CAST((julianday('now') - 2440587.5) * 86400000000 AS INTEGER)),
  PRIMARY KEY(character_id,run_id,child_quest,map_id));
 -- end migration
+
+-- migration: 0043_account_tickets.sql
+-- Login tickets for account authentication. The parallel reference tree kept them
+-- in Redis; SQLite is the only engine here (root AGENTS.md 0.6), so a ticket is
+-- part of the save file. accounts already carries password_hash and
+-- development_only from 0001, so this section adds one table and rewrites no
+-- existing column: older binaries keep working against the same save.
+-- One row per account (the unique index) models "the ticket that account still
+-- holds": issuing a new one deletes the previous row, which is the drop-the-old
+-- login path. expires_at NULL never expires; used_from is bound on first use.
+CREATE TABLE IF NOT EXISTS account_tickets (
+ ticket TEXT PRIMARY KEY CHECK(length(ticket)=32),
+ account_id BIGINT NOT NULL REFERENCES accounts(id),
+ issued_at INTEGER NOT NULL DEFAULT (CAST((julianday('now') - 2440587.5) * 86400000000 AS INTEGER)),
+ expires_at INTEGER,
+ used_from TEXT
+);
+CREATE UNIQUE INDEX IF NOT EXISTS account_tickets_current ON account_tickets(account_id);
+-- end migration

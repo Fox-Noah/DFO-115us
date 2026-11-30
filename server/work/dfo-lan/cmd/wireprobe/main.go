@@ -5,8 +5,10 @@
 package main
 
 import (
+	"context"
 	"dfolan/internal/catalog"
 	"dfolan/internal/channelrefresh"
+	"dfolan/internal/localgm"
 	"dfolan/internal/modpolicy"
 	"dfolan/internal/servermod"
 	"dfolan/mods"
@@ -273,6 +275,18 @@ func runGateway(startup Config) error {
 		}
 	}
 	fmt.Println(string(ready))
+	if os.Getenv("DFO_LOCAL_GM") == "1" && prepared.gameStore != nil {
+		db, e := prepared.gameStore.DatabaseName(context.Background())
+		if e != nil {
+			return e
+		}
+		prepared.onlineGM = &onlineGMRegistry{database: db}
+		closeGM, e := localgm.Serve(db, prepared.onlineGM.execute)
+		if e != nil {
+			return fmt.Errorf("local GM: %w", e)
+		}
+		defer closeGM()
+	}
 	if endpoints != nil {
 		cl, e := channelrefresh.Serve(channelCfg, endpoints, event)
 		if e != nil {

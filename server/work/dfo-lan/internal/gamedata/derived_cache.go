@@ -28,13 +28,16 @@ func (s *Source) DerivedCacheStats() DerivedCacheStats {
 	return DerivedCacheStats{c.hits.Load(), c.misses.Load(), c.invalid.Load(), c.writes.Load(), c.writeErrors.Load()}
 }
 
-// Binding to the exact executable also invalidates caches for uncommitted
-// parser changes, embedded rules and dependency/toolchain changes. Tests may
-// override it with DFO_PVF_CACHE_IDENTITY so a test-binary rebuild does not
-// discard the parsed-projection cache between runs.
+// Release builds bind the cache to the PVF parser's dependency build IDs.
+// Builds outside the release script keep the executable hash as a fallback.
+var releaseParserIdentity string
+
 var derivedParserIdentity = sync.OnceValues(func() (string, error) {
 	if id := strings.TrimSpace(os.Getenv("DFO_PVF_CACHE_IDENTITY")); id != "" {
 		return id, nil
+	}
+	if releaseParserIdentity != "" {
+		return releaseParserIdentity, nil
 	}
 	p, err := os.Executable()
 	if err != nil {

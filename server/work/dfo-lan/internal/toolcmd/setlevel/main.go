@@ -3,8 +3,8 @@
 // 为什么不能只改 state.level：character/growth_rules.go 用累计经验校验升级，
 // 孤立的等级会在下一次结算时报 `level exceeds cumulative experience`。
 // 本工具写 level = N 且 experience = Thresholds[N-2]（恰好是该等级的起点，
-// 既不会立刻再升一级，也不会触发上面那条校验）。阈值定义见
-// character/growth_rules.go 的 growthExperienceBasis。
+// 既不会立刻再升一级，也不会触发上面那条校验）。既有范式见
+// character/odyssey.go 的 ApplyOdysseyTarget（它同样用 Thresholds[target-2]）。
 //
 // 默认只预览；写库要显式 -apply，并需要一个 -grant-id 作幂等键——重复执行同一个
 // grant-id 不会二次生效（与 GM 发放点券/金币同一条审计路径）。
@@ -195,4 +195,13 @@ func levelThreshold(progression catalog.Progression, target byte) (uint64, error
 		return 0, fmt.Errorf("setlevel: level %d is outside the native progression table (%d thresholds)", target, len(progression.Thresholds))
 	}
 	return progression.Thresholds[int(target)-2], nil
+}
+
+// LevelThreshold and ApplyLevel expose the existing PVF-driven administrative
+// operation to the GM dashboard without duplicating level/experience rules.
+func LevelThreshold(progression catalog.Progression, target byte) (uint64, error) {
+	return levelThreshold(progression, target)
+}
+func ApplyLevel(current database.Character, target byte, threshold uint64) (json.RawMessage, json.RawMessage, error) {
+	return applyLevel(current, target, threshold)
 }

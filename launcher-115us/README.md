@@ -1,10 +1,16 @@
 # DNF_Start 源码
 
+v3.5.8 将 PurpleMagic Flutter 登录界面完整接入 115US：主客机按本机地址自动识别，使用同一账号登录与注册流程；主机登录页在“开始游戏”左侧提供 GM 工具按钮，客机不显示。GM 工具读取当前客户端 `Script.pvf` 并连接本地 `DFO/Server` 服务端。
+
+v3.5.7 将启动器首页统一为 PurpleMagic 风格的账号登录页，移除单机启动入口和局域网模式选择。打开后按本机地址自动识别：`192.168.1.2` 自动准备局域网服务端，`192.168.1.3` 直接连接主机。账号登录/注册调用主机 `7301` 账号 API，登录后通过服务端票据启动客户端。记住的密码由当前 Windows 用户的 DPAPI 加密保存。重启服务端、更新数据和模组管理收在右上角设置菜单。
+
 v3.5.5 将目录缓存准备接入窗口空闲阶段。`cache_warm.go` 启动所属的 prepare-only 任务，点击开始、重启服务端或关闭窗口时收尾。已发布缓存供实际启动使用，未完成文件随暂存目录清理。准备模式在打开存档前结束。进度继续显示实际完成阶段。[实施记录](../../知识区/维护记录/启动延迟与词条句号_20261109/调查与实施.md)
 
 v3.5.4 修正复用会话目录时进度停在 26% 的问题。`main.go` 按各自日志的修改时间定位活动会话，错误汇总同样按实际日志活动选择。[续修记录](../../知识区/维护记录/启动进度26停滞_20261108/调查与实施.md)
 
-现役源码归 `Server/launcher-115us`，成品位于客户端根 `DNF_Start.exe`。GUI 背景、三按钮、托盘、进度、日志与 CLI 保留。`main.go` 编排，`app.go` 管状态，`gui.go`/`ui.go`/`window.go` 绘制，`proc.go`/`ports.go` 管镜像归属，`storage.go` 按驱动检查存档，`data_refresh.go` 接 PVF 消费者刷新。
+现役源码归 `Server/launcher-115us`，成品位于客户端根 `DNF_Start.exe`。GUI 背景、操作按钮、托盘、进度、日志与 CLI 保留。`main.go` 编排，`app.go` 管状态，`gui.go`/`ui.go`/`window.go` 绘制，`proc.go`/`ports.go` 管镜像归属，`storage.go` 按驱动检查存档，`data_refresh.go` 接 PVF 消费者刷新。
+
+默认双击路径直接打开登录页，不显示单机或主客机选择。主机启动就绪后可在同一登录页输入账号；客机输入同一主机创建的账号并直接连接 `192.168.1.2`。登录失败留在登录页显示错误，不会切换到其他启动链。设置菜单只在主机上显示服务端重启与数据更新操作；关闭游戏和模组管理也从该菜单进入。
 
 v3.5.3 的状态复核从后台单次读取网关候选段，结果以操作代次校验。窗口线程复用尺寸相符的背景和帧缓冲，只在界面变更时重画控件。退出按本包网关、编排器与存储进程判断是否收尾，无会话时直接关闭。见[窗口响应与退出实施](../../知识区/维护记录/启动器窗口响应与退出_20261104/实施与交付.md)。
 
@@ -47,7 +53,7 @@ GUI 收进托盘时所有者仍在，服务端继续运行；“停止并退出�
 
 `runtime/storage/local.json` 的 `driver=sqlite` 只依赖本包 7001 网关与有效 `sqlite_path`；相对路径按 **local.json 所在目录**解析。首次创建由启动脚本负责，已有存档不得覆盖；主库缺失但存在 WAL/SHM/journal 或旧 pgdata 时拒绝建立替代存档。存档路径不自动改写。`--init-store` 显式调用 `bootstrap_local.py --driver sqlite --sqlite-path ABS`，仅允许不存在且无旧状态的新库。缺省 driver 且已有 sqlite_path 时按 SQLite；缺省 driver 的旧 PG 配置及 postgres/postgresql 继续使用旧 PostgreSQL/Redis 依赖与端口（需要相应旧服务端启动链）。SQLite 模式不启动、停止或清理 PG/Redis。
 
-开始游戏、重启、清理与收尾只匹配本包目录和镜像名称。端口被包外监听者占用时报告端口、PID、镜像路径并保留该进程；包外监听不能当作就绪。Redis 优雅关闭也先确认该端口由本包 Redis 持有。
+游戏启动、服务端重启、清理与收尾只匹配本包目录和镜像名称。端口被包外监听者占用时报告端口、PID、镜像路径并保留该进程；包外监听不能当作就绪。Redis 优雅关闭也先确认该端口由本包 Redis 持有。
 
 “更新服务器数据”调用 `scripts/refresh_server_data.py --storage-config ABS --client-dir ABS --server-binary ABS`，由脚本连接当前网关的 `/data/refresh`，刷新已接入的 PVF 装备消费者并保留客户端。stdout 为 NDJSON：`kind=progress` 带 stage，`kind=error` 带 error，`kind=complete` 带 result（mode/message 以及可选 generation/registered/changed/removed/reused/parsed）。只有完成回执、成功退出、7001 本包网关就绪同时成立才显示完成，不调用退役 JSON 生成器，不按历史 PVF 哈希拒绝当前数据；本按钮不声明刷新全部脚本机制。
 

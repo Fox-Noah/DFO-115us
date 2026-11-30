@@ -35,15 +35,19 @@ func CardSelected(index int) ([]byte, error) {
 	if index < -1 || index > 3 {
 		return nil, fmt.Errorf("invalid selected card")
 	}
-	p := []byte{1}
-	for i := 0; i < 8; i++ {
-		a := byte(255)
-		if i == index {
-			a = 0
-		}
-		p = append(p, a, 255, 0, 0)
+	owners := [8]byte{255, 255, 255, 255, 255, 255, 255, 255}
+	if index >= 0 {
+		owners[index] = 0
 	}
-	return p, nil
+	return CardSelectedOwners(owners), nil
+}
+
+func CardSelectedOwners(owners [8]byte) []byte {
+	p := []byte{1}
+	for _, owner := range owners {
+		p = append(p, owner, 255, 0, 0)
+	}
+	return p
 }
 
 type SettlementExit struct{ State, Option byte }

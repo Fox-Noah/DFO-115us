@@ -345,7 +345,7 @@ func (w *worldSession) moonEnterPackets(floor bool) ([]outboundPacket, error) {
 	if e != nil {
 		return nil, e
 	}
-	basic, e := w.characters.EntryBasicProbe(w.role, w.moonContext())
+	basic, e := w.characters.EntryBasicProbe(w.networkRole(), w.moonContext())
 	if e != nil {
 		return nil, e
 	}
@@ -587,7 +587,7 @@ func (w *worldSession) moonHandle(id uint16, p []byte, now time.Time, event func
 		if e != nil {
 			return fail(e)
 		}
-		basic, e := w.characters.EntryBasicProbe(w.role, w.moonContext())
+		basic, e := w.characters.EntryBasicProbe(w.networkRole(), w.moonContext())
 		if e != nil {
 			return fail(e)
 		}
@@ -1253,7 +1253,7 @@ func (w *worldSession) moonLeaveFrames(success bool) ([]outboundPacket, error) {
 	if e != nil {
 		return nil, e
 	}
-	basic, e := w.characters.EntryBasicProbe(w.role, w.moonContext())
+	basic, e := w.characters.EntryBasicProbe(w.networkRole(), w.moonContext())
 	if e != nil {
 		return nil, e
 	}

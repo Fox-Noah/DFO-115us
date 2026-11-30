@@ -42,6 +42,26 @@ type PartyCreateOptions115 struct {
 // PartyInfoType 是 N9 名册头的第二个 u16（当前客户端读流实证；0x270F = 9999）。
 const PartyInfoType uint16 = 0x270f
 
+// OrdinaryPartyFatigue115 writes the ordinary roster tail in member row order.
+func OrdinaryPartyFatigue115(roster []byte, fatigue [][2]uint16) ([]byte, error) {
+	n := len(fatigue)
+	if n == 0 || n > 4 || len(roster) != 90+17*n || int(roster[69]) != n {
+		return nil, fmt.Errorf("invalid ordinary party fatigue rows")
+	}
+	start := 85 + 17*n
+	out := make([]byte, start+14+5*n)
+	copy(out, roster)
+	binary.LittleEndian.PutUint32(out[start:], uint32(n))
+	at := start + 4
+	for _, pair := range fatigue {
+		binary.LittleEndian.PutUint16(out[at:], pair[0])
+		binary.LittleEndian.PutUint16(out[at+2:], pair[1])
+		at += 4
+	}
+	binary.LittleEndian.PutUint32(out[at+1:], uint32(n))
+	return out, nil
+}
+
 // N9 tail+3 writes party+0x50, the native leader slot (1452F43C3/4931).
 // Omitted slots become FFFF in the reader; never compact survivors on leave.
 func PartyRosterSeats115(partyID uint16, context [2]byte, seats [4]uint16, leader uint16, capacity byte) ([]byte, error) {

@@ -48,7 +48,7 @@ func (client *gameConnection) dispatchCashshopAndBoxes(requestData *clientReques
 	}
 	if requestData.frame.Type == 1 && client.bootstrapped && requestData.verified && client.characters != nil && requestData.frame.ID == 63 {
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		payload, e := ceraQuery(ctx, client.gameStore, client.developmentAccount, requestData.plaintext)
+		payload, e := ceraQuery(ctx, client.gameStore, client.accountID(), requestData.plaintext)
 		cancel()
 		if e != nil {
 			client.event(map[string]any{"kind": "cera_query_error", "error": e.Error()})
@@ -57,18 +57,18 @@ func (client *gameConnection) dispatchCashshopAndBoxes(requestData *clientReques
 		if e = client.output.send(0, 53, payload); e != nil {
 			return dispatchClose
 		}
-		client.event(map[string]any{"kind": "cera_balance_response", "account_id": client.developmentAccount, "plain_hex": hex.EncodeToString(payload)})
+		client.event(map[string]any{"kind": "cera_balance_response", "account_id": client.accountID(), "plain_hex": hex.EncodeToString(payload)})
 		return dispatchHandled
 	}
 	if requestData.frame.Type == 1 && client.bootstrapped && requestData.verified && requestData.frame.ID == 64 {
 		if client.shopPilot != nil && client.characters != nil && client.worldState != nil && client.selectedCharacterID != 0 && client.worldState.activeDungeon == nil {
 			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-			receipt, applied, buyErr := client.purchaseSession.purchase(ctx, client.shopPilot, client.gameStore, client.developmentAccount, client.selectedCharacterID, requestData.plaintext, requestData.frame.Raw)
+			receipt, applied, buyErr := client.purchaseSession.purchase(ctx, client.shopPilot, client.gameStore, client.accountID(), client.selectedCharacterID, requestData.plaintext, requestData.frame.Raw)
 			cancel()
 			if buyErr == nil {
 				client.worldState.role.State = receipt.CharacterState
 				ctx, cancel = context.WithTimeout(context.Background(), 5*time.Second)
-				balance, readErr := client.gameStore.AccountCera(ctx, client.developmentAccount)
+				balance, readErr := client.gameStore.AccountCera(ctx, client.accountID())
 				cancel()
 				if readErr != nil {
 					client.event(map[string]any{"kind": "cera_committed_sync_error", "order": receipt.Order, "error": readErr.Error()})
@@ -421,7 +421,7 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 		// Only an actual creature-list move may use this separate refresh.
 		if decodeErr == nil && client.characters != nil && moveNeedsCreatureActorAppearance(r) {
 			var visual []byte
-			visual, e = client.characters.EntryBasicProbe(client.worldState.role, [2]byte{})
+			visual, e = client.characters.EntryBasicProbe(client.worldState.networkRole(), [2]byte{})
 			if e == nil {
 				plan = append(plan, outboundPacket{"creature_actor_appearance_updated", 0, 2, visual})
 			}
@@ -457,7 +457,7 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 		if decodeErr == nil && client.characters != nil && client.worldState != nil &&
 			((r.SourceList == 3 && r.SourceSlot == 47) || (r.DestinationList == 3 && r.DestinationSlot == 47)) {
 			oathCtx, oathCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			selection, oathErr := client.gameStore.EquippedOathSelection(oathCtx, client.developmentAccount, client.worldState.role.ID)
+			selection, oathErr := client.gameStore.EquippedOathSelection(oathCtx, client.accountID(), client.worldState.role.ID)
 			oathCancel()
 			if oathErr != nil {
 				client.event(map[string]any{"kind": "oath_selection_refresh_error", "character_id": client.worldState.role.ID, "reason": oathErr.Error()})

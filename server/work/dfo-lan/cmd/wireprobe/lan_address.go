@@ -51,3 +51,28 @@ func outgoingIPv4() (string, error) {
 	}
 	return a.IP.String(), nil
 }
+
+func partyRelayHost(c Config) (string, error) {
+	host := c.PartyRelayHost
+	if host == "" {
+		host = c.AdvertiseHost
+	}
+	if host == "" {
+		var err error
+		host, _, err = net.SplitHostPort(c.GameListen)
+		if err != nil {
+			return "", fmt.Errorf("party relay game-listen: %w", err)
+		}
+		if ip := net.ParseIP(host); host == "" || (ip != nil && ip.IsUnspecified()) {
+			host, err = outgoingIPv4()
+			if err != nil {
+				return "", fmt.Errorf("party relay: set party-relay-host to a reachable IPv4: %w", err)
+			}
+		}
+	}
+	ip := net.ParseIP(host).To4()
+	if ip == nil || ip.IsUnspecified() || ip.IsMulticast() || ip.Equal(net.IPv4bcast) {
+		return "", fmt.Errorf("party-relay-host / advertise-host must be a reachable unicast IPv4")
+	}
+	return ip.String(), nil
+}

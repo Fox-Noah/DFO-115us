@@ -334,3 +334,28 @@ func (s *Store) commitAdventureExperience(ctx context.Context, tx txHandle, role
 	p.Data.Points[0] = uint32(min(uint64(shop.MaxPoints), uint64(p.Data.Points[0])+points))
 	return saveAdventure(ctx, tx, role.AccountID, p)
 }
+
+// LoadAdventureReadOnly 只读账号档，不执行 EnsureOwnedAdventure 的 upsert，避免
+// 在"只为算幂等键"的预读路径上产生写入副作用。没有账号档时返回零值。调用方
+// 据此拿到当前签到周期（LoginProgress.Cycle）来预测领取回执键，而非改写任何数据。
+func (s *Store) LoadAdventureReadOnly(ctx context.Context, account, character int64) (AccountAdventure, error) {
+	row, err := s.queries.LoadAdventure(ctx, sqlcgen.LoadAdventureParams{AccountID: account, CharacterID: character})
+	if isNoRows(err) {
+		return AccountAdventure{}, nil
+	}
+	if err != nil {
+		return AccountAdventure{}, storageError(err)
+	}
+	var p AccountAdventure
+	p.Name = row.Name
+	p.Level = uint32(row.Level)
+	p.Experience = uint64(row.Experience)
+	p.CreatedAt = row.CreatedAt
+	if err = json.Unmarshal(row.Data, &p.Data); err != nil {
+		return AccountAdventure{}, err
+	}
+	if p.Data.Purchases == nil {
+		p.Data.Purchases = map[uint32]uint32{}
+	}
+	return p, nil
+}

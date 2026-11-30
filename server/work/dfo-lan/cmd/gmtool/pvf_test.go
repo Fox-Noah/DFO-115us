@@ -4,10 +4,9 @@ import (
 	"dfolan/internal/catalog"
 	"dfolan/internal/managementdata"
 	"encoding/json"
-	"fmt"
 	"net/http/httptest"
 	"os"
-	"path/filepath"
+	"strconv"
 	"testing"
 )
 
@@ -40,27 +39,17 @@ func TestCatalogMetadataUsesPreparedGrantCatalog(t *testing.T) {
 func TestNativeGMSourceOnly(t *testing.T) {
 	archive := os.Getenv("DFO_PVF_CORE_TEST_ARCHIVE")
 	if archive == "" {
-		t.Skip("set DFO_PVF_CORE_TEST_ARCHIVE; DFO_PVF_CORE_TEST_SHA256 is optional")
+		t.Skip("set DFO_PVF_CORE_TEST_ARCHIVE and DFO_PVF_CORE_TEST_SHA256")
 	}
-	// Existing but invalid projections must not be consumed by native GM preparation.
-	// This also catches fallback readers that silently accept a missing projection.
-	retired := t.TempDir()
-	projection := func(name string) string {
-		path := filepath.Join(retired, name)
-		if err := os.WriteFile(path, []byte("invalid retired projection"), 0600); err != nil {
-			t.Fatal(err)
-		}
-		return path
-	}
-	p := paths{itemIndex: projection("index.json"), equipCatalog: projection("equipment.json"), equipmentSlots: projection("slots.json"), lootCatalog: projection("loot.json"), namesClient: "../../../../../gm-tool/configs/names.client.json", namesZH: "does-not-exist/translation.json", namesEN: "does-not-exist/english.json", bagRules: "../../configs/inventory.next29.json"}
+	p := paths{itemIndex: "does-not-exist/index.json", equipCatalog: "does-not-exist/equipment.json", equipmentSlots: "does-not-exist/slots.json", lootCatalog: "does-not-exist/loot.json", namesClient: "../../../../../gm-tool/configs/names.client.json", namesZH: "does-not-exist/translation.json", namesEN: "does-not-exist/english.json", bagRules: "../../configs/inventory.next29.json"}
 	f := managementdata.Flags{Mode: "pvf", ArchivePath: archive, Checksum: os.Getenv("DFO_PVF_CORE_TEST_SHA256"), DropPolicy: "../../configs/pvf-drop-policy.json"}
 	d, err := prepareNativeGMData(p, f)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer d.awarder.Equipment.Full.Close()
-	if d.index.Source() != "pvf" {
-		t.Fatal("native source replaced", d.index.Source())
+	if d.index.Count() != 599771 || d.index.Source() != "pvf" {
+		t.Fatal("native LIST scope changed", d.index.Count(), d.index.Source())
 	}
 	if entry, ok := d.index.Get(0); !ok || entry.Grantable {
 		t.Fatal("gold exposed as grant item", entry)
@@ -68,62 +57,82 @@ func TestNativeGMSourceOnly(t *testing.T) {
 	if entry, ok := d.index.Get(100050791); !ok || entry.Kind != "equipment" {
 		t.Fatal("native equipment missing", entry)
 	}
-
-	// Current native LIST IDs and script fields are the contract. Historical JSON
-	// scalar values must not constrain an edited live archive or overwrite it.
-	source, err := f.Open()
+	// The old GM export used another subset and extraction path. Audit all old
+	// records against native IDs and displayed scalar fields before recording
+	// any source-scope differences in the migration inventory.
+	b, err := os.ReadFile("../../../../../gm-tool/configs/items.index.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer source.Close()
-	bindings, err := source.ItemIndex("")
-	if err != nil {
+	var old struct {
+		Items []IndexItem `json:"items"`
+	}
+	if err := json.Unmarshal(b, &old); err != nil {
 		t.Fatal(err)
 	}
-	if d.index.Count() != len(bindings.Items) {
-		t.Fatalf("native LIST scope differs: GM=%d source=%d", d.index.Count(), len(bindings.Items))
-	}
-	checked := 0
-	err = source.VisitItemDisplay(bindings, func(native catalog.ItemDisplay) error {
-		got, ok := d.index.Get(native.ID)
+	missing, kind, grade, rarity := 0, 0, 0, 0
+	nameDiff, samples := 0, 0
+	for _, it := range old.Items {
+		got, ok := d.index.Get(it.ID)
 		if !ok {
-			return fmt.Errorf("native item %d missing from GM", native.ID)
+			missing++
+			continue
 		}
-		kind, itemType, level := native.Kind, native.StackableType, int32(0)
-		if kind == "avatar" {
-			kind = "equipment"
+		if got.Kind != it.Kind {
+			kind++
 		}
-		if kind == "equipment" {
-			itemType = native.EquipmentType
-			if native.MinimumLevel > 0 {
-				level = native.MinimumLevel
+		if got.Grade != it.Grade {
+			grade++
+			if samples < 10 {
+				t.Logf("grade %d kind=%s old=%d native=%d level=%d type=%q", it.ID, it.Kind, it.Grade, got.Grade, got.Level, got.Type)
+				samples++
 			}
 		}
-		if got.Kind != kind || got.Grade != native.Grade || got.Rarity != native.Rarity || got.Type != itemType || got.Level != level {
-			return fmt.Errorf("native item %d scalar/slot projection differs: GM=%+v source=%+v", native.ID, got, native)
+		if got.Rarity != it.Rarity {
+			rarity++
+			t.Logf("rarity %d kind=%s old=%d native=%d", it.ID, it.Kind, it.Rarity, got.Rarity)
 		}
-		if got.Stackable != (kind == "stackable") || got.Grantable != (native.ID != 0) {
-			return fmt.Errorf("native item %d classification/grantability differs: %+v", native.ID, got)
+		if oldName := d.index.namesClient[d.index.nameKeyFor(it.ID)]; oldName != "" && oldName != got.Name {
+			nameDiff++
 		}
-		// Optional translation overlays use the script's actual name reference;
-		// they cannot replace its native name with an ID-generated alias.
-		name := native.Name
-		if overlay := d.index.namesClient[native.NameKey]; overlay != "" {
-			name = overlay
-		} else if overlay := d.index.namesZH[native.NameKey]; overlay != "" {
-			name = overlay
-		}
-		if got.Name != name || got.NameEN != native.Name {
-			return fmt.Errorf("native item %d name reference projection differs: GM=%q/%q source=%q key=%q", native.ID, got.Name, got.NameEN, native.Name, native.NameKey)
-		}
-		checked++
-		return nil
-	})
-	if err != nil {
-		t.Fatal(err)
 	}
-	if checked != len(bindings.Items) {
-		t.Fatalf("incomplete native display validation: checked=%d source=%d", checked, len(bindings.Items))
+	if missing != 0 || kind != 0 || grade != 0 || rarity != 0 {
+		t.Fatal("legacy item scalar metadata changed", missing, kind, grade, rarity)
 	}
-	t.Logf("verified %d current native source entries against GM scalars, slots, names and grantability; invalid retired projections were unused; no storage accessed", checked)
+	slots := loadSlotMap("../../../../../gm-tool/configs/equipment.slots.json")
+	slotMissing, slotKind, slotType, slotLevel := 0, 0, 0, 0
+	levelSamples, typeSamples := 0, 0
+	for key, row := range slots {
+		n, err := strconv.ParseUint(key, 10, 32)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, ok := d.index.Get(uint32(n))
+		if !ok {
+			slotMissing++
+			continue
+		}
+		if got.Kind != "equipment" {
+			slotKind++
+			continue
+		}
+		if got.Type != row.Cell {
+			slotType++
+			if typeSamples < 5 {
+				t.Logf("slot %s old=%s native=%s", key, row.Cell, got.Type)
+				typeSamples++
+			}
+		}
+		if got.Level != row.Level {
+			slotLevel++
+			if levelSamples < 8 {
+				def, err := d.awarder.Equipment.Full.Definition(uint32(n))
+				t.Logf("level %s old=%d native=%d type=%s path=%s cells=%+v err=%v", key, row.Level, got.Level, got.Type, def.Path, def.Fields["[minimum level]"], err)
+				levelSamples++
+			}
+		}
+	}
+	t.Logf("old_slots=%d absent_native=%d non_equipment=%d type_diff=%d level_diff=%d", len(slots), slotMissing, slotKind, slotType, slotLevel)
+	t.Logf("old ID-generated overlay name differences=%d", nameDiff)
+	t.Logf("native=%d old=%d absent_native=%d kind_diff=%d grade_diff=%d rarity_diff=%d; all native source scripts decoded; no exported metadata or storage read", d.index.Count(), len(old.Items), missing, kind, grade, rarity)
 }

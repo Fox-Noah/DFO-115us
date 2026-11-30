@@ -12,9 +12,9 @@ import (
 )
 
 const metadataCacheMagic = "PVFMET01"
-const metadataRawLimit = 1 << 30
+const metadataRawLimit uint64 = 2 << 30
 
-var metadataCacheFormat = derivedcache.Format{Magic: metadataCacheMagic, PackedLimit: 512 << 20, RawLimit: metadataRawLimit}
+var metadataCacheFormat = derivedcache.Format{Magic: metadataCacheMagic, PackedLimit: 768 << 20, RawLimit: int64(metadataRawLimit)}
 
 // Metadata caches contain no source descriptor, body chunks, decoded scripts
 // or runtime caches. The original immutable PVF remains open for every read.

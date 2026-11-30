@@ -88,6 +88,11 @@ func (w *worldSession) dungeonResult(p []byte) ([]outboundPacket, error) {
 	if w.resultSent {
 		return nil, nil
 	}
+	// 组队结算批次已暂存：后续重复的 CMD46 不再重跑发奖事务，只尝试把
+	// 全员牌位到齐的批次发出去（参考端同形守卫）。
+	if w.partyCardResult != nil {
+		return w.readyPartyCardResult()
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	tower := w.activeDungeon.Definition.Tower
@@ -135,6 +140,9 @@ func (w *worldSession) dungeonResult(p []byte) ([]outboundPacket, error) {
 		return nil, e
 	}
 	rewards := protocol.ClearRewardState{BaseExperience: receipt.Base, ScoreExperience: receipt.Score, MonsterExperience: receipt.MonsterExperience}
+	// cardSeat 是本角色在队伍里的牌位（Seats 下标）；组队结算冻结牌位时用。
+	// 单人时保持 0，与旧行为完全一致。
+	cardSeat := 0
 	// 蔚蓝号（征讨族）：奖单改走**源声明驱动**，与沉月湖同一套产出模型（azure_flip.go）。
 	// 判据是策略自己记的结算层（= 频道 [guide dungeon index]），不是频道号 ——
 	// 这个频道里出现别的副本时照旧走通用翻牌。
@@ -161,17 +169,24 @@ func (w *worldSession) dungeonResult(p []byte) ([]outboundPacket, error) {
 			}
 			w.cardPlan = &p
 		}
-		// Solo participant0: physical card choice is reported separately by71.
+		if run := w.currentPartyCombat(); run != nil {
+			for i, actor := range run.selection.group.Seats {
+				if actor == role.WireID {
+					cardSeat = i
+					break
+				}
+			}
+		}
 		if w.cardPlan.Gold > 0 {
-			rewards.Cards[0] = append(rewards.Cards[0], protocol.CardReward{Template: 0, Amount: w.cardPlan.Gold})
+			rewards.Cards[cardSeat] = append(rewards.Cards[cardSeat], protocol.CardReward{Template: 0, Amount: w.cardPlan.Gold})
 		}
 		for _, item := range w.cardPlan.Items {
 			if item.Amount > 0 {
-				rewards.Cards[0] = append(rewards.Cards[0], protocol.CardReward{Template: item.Template, Amount: item.Amount})
+				rewards.Cards[cardSeat] = append(rewards.Cards[cardSeat], protocol.CardReward{Template: item.Template, Amount: item.Amount})
 			}
 		}
 		if item := w.cardPlan.Voucher; item.Amount > 0 {
-			rewards.Cards[0] = append(rewards.Cards[0], protocol.CardReward{Template: item.Template, Amount: item.Amount})
+			rewards.Cards[cardSeat] = append(rewards.Cards[cardSeat], protocol.CardReward{Template: item.Template, Amount: item.Amount})
 		}
 	}
 	var reward []byte
@@ -311,5 +326,7 @@ func (w *worldSession) dungeonResult(p []byte) ([]outboundPacket, error) {
 	} else {
 		plan = append(plan, catchUp...)
 	}
-	return plan, nil
+	// 组队结算：本连接先冻结自己的牌位，批次暂存；等全员冻结后由这里或 1 秒
+	// tick 把 N35 换成全员汇总再整批发出。单人（无共享 run）原样直接返回。
+	return w.coordinatePartyCardResult(plan, rewards, cardSeat)
 }

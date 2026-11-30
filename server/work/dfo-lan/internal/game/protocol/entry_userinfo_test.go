@@ -77,3 +77,37 @@ func TestEntryBasicWithCreature(t *testing.T) {
 		t.Fatal("creature present byte must be 1 when a creature item id is set")
 	}
 }
+
+// 组队申请弹窗的装备分数/支援兵加成来自 mode0 fixed160 +0x90/+0x98，
+// NOTI7 再把这两格抄进 [24:40]。留零会让所有申请人都显示 0。
+func TestPartyApplicationScoresAndFatigue(t *testing.T) {
+	basic, err := UserInfoBasicProbe(EntryBasicProbe{
+		ActorServerID: 503,
+		Context:       [2]byte{4, 7},
+		EquipScore:    1234,
+		SupportBonus:  56,
+		Character:     CharacterRow{Name: "LanTest01", Profession: 3, Level: 1},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := binary.LittleEndian.Uint64(basic[149:]); got != 1234 {
+		t.Fatalf("mode0 equip score = %d, want 1234", got)
+	}
+	if got := binary.LittleEndian.Uint64(basic[157:]); got != 56 {
+		t.Fatalf("mode0 support bonus = %d, want 56", got)
+	}
+	notice, err := PartyInviteNotice115(503, [2]byte{4, 7}, basic, 97)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := binary.LittleEndian.Uint64(notice[24:]); got != 1234 {
+		t.Fatalf("invitation equip score = %d, want 1234", got)
+	}
+	if got := binary.LittleEndian.Uint64(notice[32:]); got != 56 {
+		t.Fatalf("invitation support bonus = %d, want 56", got)
+	}
+	if got := binary.LittleEndian.Uint16(notice[14:]); got != 97 {
+		t.Fatalf("invitation fatigue = %d, want 97", got)
+	}
+}

@@ -2,6 +2,7 @@ package main
 
 import (
 	"dfolan/internal/game/protocol"
+	"slices"
 	"sort"
 	"sync"
 )
@@ -57,7 +58,8 @@ type lanPeer struct {
 	// safe to call from another player's goroutine.
 	send func(kind byte, id uint16, payload []byte) error
 	// 邮件提醒由收件连接自身读取存储并发送，避免跨协程操作角色状态。
-	mailChanged chan struct{}
+	mailChanged       chan struct{}
+	partyDungeonInbox chan partyDungeonMessage
 }
 
 // visible reports whether two actors share a scene. Both directions have to
@@ -65,6 +67,10 @@ type lanPeer struct {
 // must not see that player.
 func visible(a, b *lanPeer) bool {
 	return a != nil && b != nil && a != b && a.info != nil && b.info != nil &&
+		// Actor ids must differ: the client keys NOTI2 by that id, so introducing
+		// two characters under one id makes each client apply the other's info
+		// to its own actor (the characters swap on screen).
+		a.actorID != b.actorID &&
 		a.placed && b.placed && !a.private && !b.private &&
 		a.channel == b.channel && a.town == b.town && a.area == b.area
 }
@@ -85,6 +91,18 @@ type lanHub struct {
 
 func newLanHub() *lanHub {
 	return &lanHub{peers: map[*lanPeer]struct{}{}}
+}
+
+// updatePeerInfo 替换某个真人的 N2 档案，并返回需要收到新档案的同场景用户。
+// 装备分数/支援兵加成随 CMD2423 变化时用它重新发布，组队申请弹窗才会读到新值。
+func (h *lanHub) updatePeerInfo(p *lanPeer, basic []byte) []*lanPeer {
+	if h == nil || p == nil || len(basic) == 0 {
+		return nil
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	p.info = basic
+	return h.sharedLocked(p)
 }
 
 // 外观设置会替换基础资料；读写均持锁，返回的载荷不再原地修改。
@@ -223,7 +241,7 @@ func (h *lanHub) posesOf(peers []*lanPeer) []peerPose {
 // The departure is announced with NOTI 6, which deletes an actor outright.
 // Neither NOTI 24 nor NOTI 23 removes one - the client only places actors -
 // which is why a departure used to leave the actor standing in place.
-func (h *lanHub) retire(p *lanPeer) {
+func (h *lanHub) retire(p *lanPeer, keepActors ...uint16) {
 	if h == nil || p == nil {
 		return
 	}
@@ -235,6 +253,11 @@ func (h *lanHub) retire(p *lanPeer) {
 	leaving := h.sharedLocked(p)
 	p.placed = false
 	pushes := h.leaveLocked(leaving, p.actorID)
+	if len(keepActors) != 0 {
+		pushes = slices.DeleteFunc(pushes, func(push peerPush) bool {
+			return slices.Contains(keepActors, push.to.actorID)
+		})
+	}
 	h.mu.Unlock()
 	h.flush(pushes)
 }

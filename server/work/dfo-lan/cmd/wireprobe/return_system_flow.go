@@ -40,12 +40,12 @@ func (client *gameConnection) cmd1759Packets(p []byte) ([]outboundPacket, error)
 	if req.SelectorA != protocol.CharacViewEntryPageReturnSystem {
 		return []outboundPacket{{"characview_entry_marked", 1, returnSystemCommand, protocol.CharacViewEntryAck(protocol.CharacViewEntryMark{Page: req.SelectorA, Entry: req.SelectorB})}}, nil
 	}
-	if client.returnSystemService == nil || client.worldState == nil || client.worldState.role.ID == 0 {
+	if client.accountReturnSystem() == nil || client.worldState == nil || client.worldState.role.ID == 0 {
 		return []outboundPacket{{"return_system_refused", 1, returnSystemCommand, protocol.ReturnSystemRefused(req)}}, nil
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	res, e := client.returnSystemService.Open(ctx, client.worldState.role.ID, req)
+	res, e := client.accountReturnSystem().Open(ctx, client.worldState.role.ID, req)
 	if e != nil {
 		return nil, e
 	}
@@ -61,12 +61,12 @@ func (client *gameConnection) cmd1759Packets(p []byte) ([]outboundPacket, error)
 // ErrDuplicateEvent 表示"这次行为没有推进任何回归任务"，是正常结果，
 // 不发通知也不报错；真正的仓储失败才回错误。
 func (client *gameConnection) returnSystemEventPackets(characterID int64, ev returnsys.Event) ([]outboundPacket, error) {
-	if client.returnSystemService == nil || characterID <= 0 {
+	if client.accountReturnSystem() == nil || characterID <= 0 {
 		return nil, nil
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	res, e := client.returnSystemService.ApplyEvent(ctx, characterID, ev)
+	res, e := client.accountReturnSystem().ApplyEvent(ctx, characterID, ev)
 	switch {
 	case errors.Is(e, returnsys.ErrNoMissionRule),
 		errors.Is(e, returnsys.ErrUnknownMission),

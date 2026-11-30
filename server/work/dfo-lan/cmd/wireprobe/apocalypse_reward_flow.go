@@ -363,7 +363,7 @@ func (w *worldSession) apocalypseTerminalReward(id uint16, name string) (apocaly
 		"apocalypse_basic_clear_reward", 0, legion.NotiClearRewardBasic, basic,
 	})
 	if w.characters != nil {
-		if info, e := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext); e == nil {
+		if info, e := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext); e == nil {
 			plan = append(plan, outboundPacket{"apocalypse_settlement_character_info", 0, 2, info})
 		}
 		if detail, e := w.characters.EntryAddition(w.role); e == nil {

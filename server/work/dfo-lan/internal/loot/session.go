@@ -587,7 +587,7 @@ func (s *Session) Death(d *dungeon.Session, entity uint16) ([]protocol.SceneDrop
 			ordinaryDurability[award.Template] = durability
 		}
 	}
-	if d.NextEntity == 0 || uint64(d.NextEntity)+uint64(len(result.Awards)) >= 65535 || uint64(s.next)+uint64(len(result.Awards)) >= 65535 {
+	if (d.SharedEntities == nil && (d.NextEntity == 0 || uint64(d.NextEntity)+uint64(len(result.Awards)) >= 65535)) || uint64(s.next)+uint64(len(result.Awards)) >= 65535 {
 		return nil, fmt.Errorf("drop identity exhausted")
 	}
 	// Roll once while materialising the drop. Retry, pickup and full-bag mail
@@ -610,6 +610,14 @@ func (s *Session) Death(d *dungeon.Session, entity uint16) ([]protocol.SceneDrop
 		}
 		preparedGear[n] = gear
 	}
+	var sharedIDs []uint16
+	if d.SharedEntities != nil {
+		var err error
+		sharedIDs, err = d.AllocateDropEntities(len(result.Awards))
+		if err != nil {
+			return nil, err
+		}
+	}
 	// Commit once all fallible award validation and capacity checks passed.
 	if omenPending != nil {
 		if err := s.Omen.commit(s.Character, *omenPending); err != nil {
@@ -620,8 +628,13 @@ func (s *Session) Death(d *dungeon.Session, entity uint16) ([]protocol.SceneDrop
 	for awardIndex, a := range result.Awards {
 		// Scene drops and monsters share the native object namespace. Consume
 		// the run's allocator so a later room cannot reuse a drop identity.
-		object := uint32(d.NextEntity)
-		d.NextEntity++
+		var object uint32
+		if d.SharedEntities != nil {
+			object = uint32(sharedIDs[awardIndex])
+		} else {
+			object = uint32(d.NextEntity)
+			d.NextEntity++
+		}
 		slot := uint16(s.next)
 		s.next++
 		drop := Drop{Run: s.Run, Map: d.Room.Map, Owner: s.Actor, Object: object, Slot: slot, Award: a}

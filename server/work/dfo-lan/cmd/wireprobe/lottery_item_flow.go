@@ -9,6 +9,7 @@ import (
 	"dfolan/internal/game/protocol"
 	"dfolan/internal/inventory"
 	"dfolan/internal/workflow"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -30,7 +31,19 @@ type lotteryItemPool struct {
 var lotterySourcePVFSHA256 = "7ef2db59331f7e5b18b2f250b8b907526bf2c94b17a7312036cf599644d88e80"
 
 // SetLotterySource 由直读目录准备阶段调用，把来源身份令牌切到当次内层 checksum。
-func SetLotterySource(checksum string) { lotterySourcePVFSHA256 = checksum }
+func SetLotterySource(checksum string) {
+	if len(checksum) != sha256.Size*2 {
+		return
+	}
+	if _, err := hex.DecodeString(checksum); err != nil {
+		return
+	}
+	lotterySourcePVFSHA256 = checksum
+}
+
+func lotterySourceAccepts(checksum string) bool {
+	return checksum == "" || checksum == lotterySourcePVFSHA256
+}
 
 type lotteryItemCatalog struct {
 	SourcePVFSHA256 string             `json:"source_pvf_sha256"`

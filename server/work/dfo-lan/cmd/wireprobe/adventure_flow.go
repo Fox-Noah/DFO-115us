@@ -87,7 +87,14 @@ func (w *worldSession) adventureInfo(ctx context.Context, selected int64) (proto
 	if err != nil {
 		return info, err
 	}
-	identity := w.characters.ChannelContext
+	return w.adventureInfoForRoles(profile, roles, w.characters.ChannelContext)
+}
+
+func (w *worldSession) adventureInfoForRoles(profile database.AccountAdventure, roles []database.Character, identity [2]byte) (protocol.AdventureInfo, error) {
+	var info protocol.AdventureInfo
+	if len(roles) == 0 || len(roles) > math.MaxUint16 {
+		return info, fmt.Errorf("invalid adventure roster size")
+	}
 	info = protocol.AdventureInfo{Name: profile.Name, Level: profile.Level, Experience: profile.Experience,
 		CharacterCount: uint16(len(roles)), ConnectionDays: profile.Data.ConnectionDays,
 		RecommendedDungeonClears: profile.Data.RecommendedDungeonClears,

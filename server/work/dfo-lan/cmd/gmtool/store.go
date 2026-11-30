@@ -17,6 +17,7 @@ type gmStore interface {
 	Close()
 	MigrateGMMail(context.Context) error
 	Accounts(context.Context) ([]database.Account, error)
+	ClearAccounts(context.Context) (int, error)
 	AdminCharacters(context.Context, int64) ([]database.Character, error)
 	AdminCharacter(context.Context, int64) (database.Character, error)
 	AccountCera(context.Context, int64) (uint64, error)

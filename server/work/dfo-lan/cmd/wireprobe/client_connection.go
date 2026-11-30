@@ -6,6 +6,8 @@ import (
 	"dfolan/internal/character"
 	"dfolan/internal/game/protocol"
 	"dfolan/internal/game/wire"
+	"dfolan/internal/party"
+	"dfolan/internal/returnsys"
 	"encoding/hex"
 	"fmt"
 	"net"
@@ -16,7 +18,24 @@ import (
 // gameConnection owns mutable state for exactly one client. Runtime services
 // are shared; characters shadows the shared service when channel context differs.
 type gameConnection struct {
+	gmCalls                    chan onlineGMCall
+	partyDungeonInbox          chan partyDungeonMessage
+	partyDungeonSelection      *partyDungeonSelection
+	pendingPartySelectionClose *partyDungeonSelection
+	lastPartySelectionReturn   time.Time
+	pendingPartySettlement     *partyDungeonSettlement
 	*gatewayRuntime
+	partyNetworkChanges  <-chan struct{}
+	partyNetworkGroup    uint16
+	partyNetworkSeats    [4]uint16
+	partyNetworkNotices  map[string]struct{}
+	partyLease           party.Lease
+	actorServerID        uint16
+	loginRoutingKey      uint32
+	loginRoutingBound    bool
+	udpReport            *protocol.ClientUDPEndpoint115
+	loginAccountID       int64
+	loginReturnSystem    *returnsys.Service
 	characters           *character.Service
 	channel              uint32
 	channelCfg           channelrefresh.Config
@@ -68,6 +87,15 @@ func (gateway *gameGateway) handleClient(c net.Conn, channel uint32) {
 		client.event(v)
 	})
 	defer c.Close()
+	defer client.releaseLoginRoutingKey()
+	actorServerID, err := client.actorServerIDs.Acquire()
+	if err != nil {
+		client.event(map[string]any{"kind": "actor_server_id_error", "error": err.Error()})
+		return
+	}
+	client.actorServerID = actorServerID
+	defer client.actorServerIDs.Release(actorServerID)
+	defer client.releasePartyLease()
 	client.peer = c.RemoteAddr().String()
 	if client.config.ChannelIdentity || client.channelCfg.SynchronizeIdentity {
 		ctx, notice, identityErr := channelIdentity(client.channelCfg, client.channel)
@@ -100,7 +128,7 @@ func (gateway *gameGateway) handleClient(c net.Conn, channel uint32) {
 	client.legionState.clock = client.apocalypseClock
 	client.legionState.channelType = client.channelTypes[client.channel]
 	if client.worldService != nil {
-		client.worldState = &worldSession{characters: client.characters, service: client.worldService, store: client.gameStore, account: client.developmentAccount, flags: client.townPolicy.Flags, dungeons: client.dungeonCatalog, townArrivalScenes: client.townArrivalScenes, tutorials: client.tutorialRoutes, tutorialDungeons: client.tutorialDungeons, professions: client.characters.Catalog, fatigue: client.fatigueService, quests: client.questService, progression: client.progressionService, loot: client.lootService, items: client.itemService, shop: client.shopService, selectionBoxes: client.selectionBoxes, vault: client.vaultService, skinCatalog: client.skinCatalog, soloPartyBootstrap: client.config.SoloPartyBootstrap, hub: client.hub, oathGrades: client.oathGradePair, oathTable: client.oathGradeTable, oathFromGear: client.config.OathGradesFromGear, oathProgressClears: client.config.OathProgressClears, oathProgressDungeons: client.oathProgressSet, omenState: client.omenState}
+		client.worldState = &worldSession{characters: client.characters, service: client.worldService, store: client.gameStore, account: client.accountID(), flags: client.townPolicy.Flags, dungeons: client.dungeonCatalog, townArrivalScenes: client.townArrivalScenes, tutorials: client.tutorialRoutes, tutorialDungeons: client.tutorialDungeons, professions: client.characters.Catalog, fatigue: client.fatigueService, quests: client.questService, progression: client.progressionService, loot: client.lootService, items: client.itemService, shop: client.shopService, selectionBoxes: client.selectionBoxes, vault: client.vaultService, skinCatalog: client.skinCatalog, soloPartyBootstrap: client.config.SoloPartyBootstrap, hub: client.hub, oathGrades: client.oathGradePair, oathTable: client.oathGradeTable, oathFromGear: client.config.OathGradesFromGear, oathProgressClears: client.config.OathProgressClears, oathProgressDungeons: client.oathProgressSet, omenState: client.omenState}
 		// 启动器自动拾取只对本机回环连接生效，避免把本地便利开关扩散给局域网玩家。
 		if addr, ok := c.RemoteAddr().(*net.TCPAddr); ok {
 			client.worldState.autoPickup = addr.IP.IsLoopback() && os.Getenv("DFO_AUTO_PICKUP") == "1"
@@ -167,6 +195,14 @@ func (gateway *gameGateway) handleClient(c net.Conn, channel uint32) {
 	defer client.connection.close()
 	client.frames = clientFrames(c, client.connection.done)
 	client.mailChanges = client.connection.mailChanges
+	if client.onlineGM != nil {
+		client.gmCalls = make(chan onlineGMCall)
+		remove := client.onlineGM.add(client)
+		defer remove()
+	}
+	if client.partyHub != nil {
+		client.partyDungeonInbox = make(chan partyDungeonMessage, 4)
+	}
 	client.serve()
 }
 
@@ -175,9 +211,39 @@ func (client *gameConnection) serve() {
 	for {
 		var incoming clientRead
 		select {
+		case call := <-client.gmCalls:
+			client.handleOnlineGM(call)
+			continue
 		case incoming = <-client.frames:
+		case message := <-client.partyDungeonInbox:
+			if err := client.receivePartyDungeon(message); err != nil {
+				client.event(map[string]any{"kind": "party_dungeon_delivery_error", "error": err.Error()})
+				return
+			}
+			continue
+		case _, ok := <-client.partyNetworkChanges:
+			if ok {
+				if err := client.applyPartyDungeonCombat(); err != nil {
+					client.event(map[string]any{"kind": "party_dungeon_death_sync_error", "error": err.Error()})
+					return
+				}
+				if err := client.processPendingPartySettlement(); err != nil {
+					client.event(map[string]any{"kind": "party_dungeon_settlement_error", "error": err.Error()})
+					return
+				}
+			}
+			if !ok {
+				client.partyNetworkChanges = nil
+			} else if err := client.sendPartyCoordination(); err != nil {
+				return
+			}
+			continue
 		case now := <-client.connection.mineTicker.C:
 			if client.bootstrapped && client.selectedCharacterID != 0 && client.worldState != nil {
+				if err := client.applyPartyDungeonCombat(); err != nil {
+					client.event(map[string]any{"kind": "party_dungeon_death_sync_error", "character_id": client.selectedCharacterID, "error": err.Error()})
+					return
+				}
 				if client.retryMonsterDeathSettlement(now) != nil {
 					return
 				}
@@ -192,6 +258,20 @@ func (client *gameConnection) serve() {
 					client.event(map[string]any{"kind": "月湖自动翻牌待重试", "character_id": client.selectedCharacterID, "error": moonCardErr.Error()})
 				}
 				if client.sendPlan(append(cardPackets, moonCardPackets...), client.logCharacterResponseBody) != nil {
+					return
+				}
+				// 组队结算批次等全员牌位冻结后才发 N35；早到的连接把批次暂存在
+				// partyCardResult，这里每秒尝试补发（全员到齐或 3 秒兜底）。
+				if err := client.flushPartyCardResult(); err != nil {
+					client.event(map[string]any{"kind": "party_card_result_write_error", "character_id": client.selectedCharacterID, "error": err.Error()})
+					return
+				}
+				if err := client.syncPartyCardOwners(); err != nil {
+					client.event(map[string]any{"kind": "party_card_owners_write_error", "character_id": client.selectedCharacterID, "error": err.Error()})
+					return
+				}
+				if err := client.processPendingPartySettlement(); err != nil {
+					client.event(map[string]any{"kind": "party_dungeon_settlement_error", "error": err.Error()})
 					return
 				}
 				quotaPackets, quotaErr := client.worldState.refreshBlackPurgatoryQuota(now)
@@ -449,7 +529,7 @@ func (client *gameConnection) serve() {
 			verified = decodeErr == nil
 			if decodeErr == nil {
 				plaintext = p
-				if retainRequestBody(frame.ID, client.bodySamples) {
+				if !(client.config.AccountAuth && frame.ID == 1) && retainRequestBody(frame.ID, client.bodySamples) {
 					entry["hex"] = hex.EncodeToString(frame.Raw)
 					entry["plain_hex"] = hex.EncodeToString(p)
 					entry["checksum_ok"] = wire.Checksum(append(append([]byte{}, frame.Raw[11:13]...), p...)) == frame.Raw[7]
@@ -458,7 +538,7 @@ func (client *gameConnection) serve() {
 					}
 				}
 			} else {
-				if retainRequestBody(frame.ID, client.bodySamples) {
+				if !(client.config.AccountAuth && frame.ID == 1) && retainRequestBody(frame.ID, client.bodySamples) {
 					entry["hex"] = hex.EncodeToString(frame.Raw)
 				}
 				entry["decode_error"] = decodeErr.Error()

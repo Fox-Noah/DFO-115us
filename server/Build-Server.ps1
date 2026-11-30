@@ -27,7 +27,16 @@ if (-not $SkipEnvEnsure -and -not (Test-Path -LiteralPath $PackPath)) {
 Push-Location (Join-Path $PSScriptRoot 'work/dfo-lan')
 try {
     # 正式构建仅使用现役生成源码并编译，不附带测试或 vet。
-    & $Go build -trimpath -o bin/wireprobe-handoff-source.exe ./cmd/wireprobe
+    $parserPackages = @(& $Go list -trimpath -deps -export -f '{{.ImportPath}} {{.BuildID}}' ./internal/gamedata)
+    if ($LASTEXITCODE -ne 0 -or $parserPackages.Count -eq 0) { throw 'PVF parser identity unavailable' }
+    $parserBytes = [System.Text.Encoding]::UTF8.GetBytes(($parserPackages | Sort-Object -CaseSensitive) -join "`n")
+    $parserHasher = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $parserIdentity = [System.BitConverter]::ToString($parserHasher.ComputeHash($parserBytes)).Replace('-', '').ToLowerInvariant()
+    } finally {
+        $parserHasher.Dispose()
+    }
+    & $Go build -trimpath -ldflags "-X dfolan/internal/gamedata.releaseParserIdentity=$parserIdentity" -o bin/wireprobe-handoff-source.exe ./cmd/wireprobe
     if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
     & $Go build -trimpath -o bin/dfolauncher.exe ./cmd/dfolauncher
     if ($LASTEXITCODE -ne 0) { throw 'Native launcher build failed' }

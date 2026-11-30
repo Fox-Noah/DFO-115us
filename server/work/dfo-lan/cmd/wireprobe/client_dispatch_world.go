@@ -23,7 +23,7 @@ func (client *gameConnection) dispatchSpecialContent(requestData *clientRequest)
 			return dispatchHandled
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		payload, roster, err := client.characters.AllServerRoster(ctx, client.developmentAccount, client.fatigueService, time.Now())
+		payload, roster, err := client.characters.AllServerRoster(ctx, client.accountID(), client.fatigueService, time.Now())
 		cancel()
 		if err != nil {
 			client.event(map[string]any{"kind": "账号角色资料读取失败", "error": err.Error()})
@@ -353,6 +353,10 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 			return dispatchHandled
 		}
 		requested, decodeErr := protocol.DecodeDungeonGate(requestData.plaintext)
+		if decodeErr == nil && requested == 0 && time.Since(client.lastPartySelectionReturn) < time.Second {
+			client.event(map[string]any{"kind": "party_gate_reopen_suppressed", "character_id": client.selectedCharacterID})
+			return dispatchHandled
+		}
 		if decodeErr == nil {
 			// A story sender supplies its target even when the town/tutorial
 			// gate refuses it. This hint grants no entry permission.
@@ -360,8 +364,21 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 		}
 		plan, e := client.worldState.dungeonGate(requestData.plaintext)
 		ordinaryTownGate := requested == 0 && client.worldState.channelType != 73
+		var partySelection *partyDungeonSelection
 		if e == nil && ordinaryTownGate {
-			plan, e = client.worldState.townDungeonSelectionEntry()
+			partySelection, e = client.gatherPartyDungeonSelection()
+			if e == nil {
+				if partySelection == nil {
+					plan, e = client.worldState.townDungeonSelectionEntry()
+				} else {
+					if client.partyUDP != nil && client.udpReport != nil {
+						if coordination, err := client.partyUDP.Coordination(client.partyLease); err != nil || coordination.Final == nil {
+							e = fmt.Errorf("party network is not ready")
+						}
+					}
+					plan = append([]outboundPacket{client.partySelectionHost(partySelection)}, plan...)
+				}
+			}
 		}
 		if e != nil {
 			client.worldState.approvedDungeonGate = 0
@@ -382,8 +399,20 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 			client.event(map[string]any{"kind": "dungeon_write_error", "error": e.Error()})
 			return dispatchClose
 		}
+		if partySelection != nil {
+			client.partyDungeonSelection = partySelection
+			if e = partySelection.publish(partyDungeonMessage{selection: partySelection}); e != nil {
+				client.event(map[string]any{"kind": "party_dungeon_selection_delivery_error", "error": e.Error()})
+				return dispatchClose
+			}
+		}
 		if ordinaryTownGate {
-			client.worldState.leaveScene()
+			if partySelection != nil {
+				client.worldState.leaveScene(partySelection.group.Seats[:]...)
+				client.event(map[string]any{"kind": "party_dungeon_leader_selection", "party_id": partySelection.group.ID, "character_id": client.selectedCharacterID, "town_peer_removal_excluded": partySelection.group.Seats})
+			} else {
+				client.worldState.leaveScene()
+			}
 		}
 		client.worldState.selectingDungeon = true
 		client.worldState.approvedDungeonGate, _ = protocol.DecodeDungeonGate(requestData.plaintext)
@@ -398,13 +427,15 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 		var plan []outboundPacket
 		var pending *dungeon.Session
 		var townArrivalLoading bool
+		var sharedPartyRun *partyDungeonRun
+		var partySettlement *partyDungeonSettlement
 		var e error
 		if probeErr := client.worldState.eliteEntryProbeRequest(requestData.frame.ID); probeErr != nil {
 			e = probeErr
 		} else {
 			switch requestData.frame.ID {
 			case 16:
-				pending, plan, e = client.worldState.selectDungeon(requestData.plaintext)
+				pending, plan, sharedPartyRun, e = client.preparePartyDungeon(requestData.plaintext)
 			case 1852:
 				ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 				pending, plan, e = client.worldState.startBlackPurgatory(ctx, requestData.plaintext)
@@ -476,12 +507,12 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 			case 43:
 				plan, e = client.worldState.pickup(requestData.plaintext)
 			case 117:
-				plan, e = client.worldState.bossCheck(requestData.plaintext, client.event)
+				plan, e = client.handlePartyBossCheck(requestData.plaintext)
 			case 45:
 				if client.worldState.pilotDeath != nil && client.worldState.activeDungeon != nil && client.worldState.pilotDeath.Run == client.worldState.activeDungeon.RunID && client.worldState.pilotDeath.Dead {
 					e = fmt.Errorf("room movement requires living player")
 				} else {
-					pending, plan, e = client.worldState.moveDungeonRoom(requestData.plaintext)
+					pending, plan, e = client.movePartyDungeonRoom(requestData.plaintext)
 				}
 			case 1654:
 				// 蔚蓝号的「清关信息应答」（配 s2c 1658）。官服尾段：N1658(空) → 客户端
@@ -502,13 +533,18 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 			case 1426:
 				plan, e = client.worldState.cardSkip(requestData.plaintext)
 			case 72:
-				pending, plan, e = client.worldState.settlementExit(requestData.plaintext)
+				pending, plan, partySettlement, e = client.preparePartyDungeonSettlement(requestData.plaintext)
 			case 449:
 				plan, e = client.worldState.tournamentSelectState(requestData.plaintext)
 			case 450:
 				plan, e = client.worldState.tournamentSelect(requestData.plaintext)
 			case 132:
+				selection := client.partyDungeonSelection
 				plan, e = client.worldState.returnFromDungeonSelection(requestData.plaintext)
+				if e == nil && selection != nil {
+					client.pendingPartySelectionClose = selection
+					client.partyDungeonSelection = nil
+				}
 			case 2319:
 				plan, e = client.worldState.giveUpBleedingMine(requestData.plaintext)
 			case 1461:
@@ -607,11 +643,9 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 				return dispatchHandled
 			}
 			if requestData.frame.ID == 43 {
-				if request, decodeErr := protocol.DecodePickup(requestData.plaintext); decodeErr == nil {
-					body, encodeErr := protocol.PickupRefused(request.Object)
-					if encodeErr != nil || client.output.send(1, 43, body) != nil {
-						return dispatchClose
-					}
+				body, encodeErr := client.worldState.pickupRefusal(requestData.plaintext)
+				if encodeErr != nil || client.output.send(1, 43, body) != nil {
+					return dispatchClose
 				}
 				return dispatchHandled
 			}
@@ -643,6 +677,15 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 			// Domain state may already be committed. Close this failed
 			// transport and restore from storage on reconnect.
 			return dispatchClose
+		}
+		if requestData.frame.ID == 42 {
+			if run := client.worldState.currentPartyCombat(); run != nil && client.partyMembershipCurrent(run.selection) {
+				if err := client.leaveTownParty(); err != nil {
+					client.event(map[string]any{"kind": "party_dungeon_abandon_leave_error", "party_id": run.selection.group.ID, "character_id": client.selectedCharacterID, "error": err.Error()})
+				} else {
+					client.event(map[string]any{"kind": "party_dungeon_abandoned", "party_id": run.selection.group.ID, "character_id": client.selectedCharacterID})
+				}
+			}
 		}
 		if e = client.output.writePrepared(prepared, func(p preparedPacket) {
 			client.event(map[string]any{"kind": p.Name, "id": p.ID, "character_id": client.selectedCharacterID, "plain_hex": hex.EncodeToString(p.Payload)})
@@ -684,6 +727,14 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 				client.worldState.resetCards()
 			}
 			client.worldState.activeDungeon = pending
+			if sharedPartyRun != nil {
+				client.worldState.partyCombatRun, client.worldState.partyCombatCursor, client.worldState.partyRoomRevision = sharedPartyRun, 0, 0
+				client.partyDungeonSelection = nil
+				if e := sharedPartyRun.selection.publish(partyDungeonMessage{selection: sharedPartyRun.selection, run: sharedPartyRun}); e != nil {
+					client.event(map[string]any{"kind": "party_dungeon_delivery_error", "error": e.Error()})
+					return dispatchClose
+				}
+			}
 			loyaltyCtx, loyaltyCancel := context.WithTimeout(context.Background(), 5*time.Second)
 			loyaltyPackets, loyaltyErr := client.worldState.refreshCreatureLoyalty(loyaltyCtx, time.Now(), true)
 			loyaltyCancel()
@@ -705,6 +756,13 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 		}
 		if requestData.frame.ID == 37 && client.worldState.activeDungeon != nil {
 			client.worldState.activeDungeon.Loaded = true
+			if err := client.applyPartyDungeonCombat(); err != nil {
+				client.event(map[string]any{"kind": "party_dungeon_death_sync_error", "error": err.Error()})
+				return dispatchClose
+			}
+			if !client.worldState.activeDungeon.Loaded {
+				return dispatchHandled
+			}
 			client.worldState.activeDungeon.TryComplete()
 			if completed, err := client.worldState.completeDungeon(); err != nil {
 				client.event(map[string]any{"kind": "dungeon_completion_error", "map": client.worldState.activeDungeon.Room.Map, "error": err.Error()})
@@ -744,6 +802,10 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 			if (p.Name == "settlement_exit_ack" || p.Name == "dungeon_leave_ack" || mineEnded) && pending == nil {
 				client.worldState.bleedingMineStart = nil
 				client.worldState.activeDungeon = nil
+				client.worldState.partyCombatRun = nil
+				client.worldState.partyCombatCursor = 0
+				client.worldState.partyRoomRevision = 0
+				client.pendingPartySettlement = nil
 				loyaltyCtx, loyaltyCancel := context.WithTimeout(context.Background(), 5*time.Second)
 				loyaltyPackets, loyaltyErr := client.worldState.refreshCreatureLoyalty(loyaltyCtx, time.Now(), false)
 				loyaltyCancel()
@@ -802,6 +864,10 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 		}
 		if requestData.frame.ID == 42 {
 			client.worldState.activeDungeon = nil
+			client.worldState.partyCombatRun = nil
+			client.worldState.partyCombatCursor = 0
+			client.worldState.partyRoomRevision = 0
+			client.pendingPartySettlement = nil
 			loyaltyCtx, loyaltyCancel := context.WithTimeout(context.Background(), 5*time.Second)
 			loyaltyPackets, loyaltyErr := client.worldState.refreshCreatureLoyalty(loyaltyCtx, time.Now(), false)
 			loyaltyCancel()
@@ -820,6 +886,49 @@ func (client *gameConnection) dispatchDungeon(requestData *clientRequest) dispat
 		if requestData.frame.ID == 42 || requestData.frame.ID == 132 {
 			client.worldState.selectingDungeon = false
 			client.worldState.approvedDungeonGate = 0
+			if requestData.frame.ID == 132 && client.partyDungeonSelection != nil &&
+				client.partyLease.Actor == client.partyDungeonSelection.group.Leader {
+				client.lastPartySelectionReturn = time.Now()
+				client.pendingPartySelectionClose = client.partyDungeonSelection
+				client.partyDungeonSelection = nil
+			}
+		}
+		if partySettlement != nil {
+			if pending != nil && partySettlement.next != nil {
+				client.worldState.partyCombatRun = partySettlement.next
+				client.worldState.partyCombatCursor = 0
+				client.worldState.partyRoomRevision = 0
+				client.partyDungeonSelection = nil
+			} else {
+				client.worldState.partyCombatRun = nil
+				client.worldState.partyCombatCursor = 0
+				client.worldState.partyRoomRevision = 0
+				if client.worldState.selectingDungeon {
+					client.partyDungeonSelection = partySettlement.selection
+					client.worldState.enterArea()
+				} else {
+					client.partyDungeonSelection = nil
+				}
+			}
+			if e = client.publishPartyDungeonSettlement(partySettlement); e != nil {
+				client.event(map[string]any{"kind": "party_dungeon_settlement_delivery_error", "party_id": partySettlement.selection.group.ID, "error": e.Error()})
+				return dispatchClose
+			}
+			client.event(map[string]any{"kind": "party_dungeon_settlement_published", "party_id": partySettlement.selection.group.ID, "option": partySettlement.request.Option, "members": len(partySettlement.selection.members)})
+		}
+		if selection := client.pendingPartySelectionClose; selection != nil {
+			client.pendingPartySelectionClose = nil
+			if e = selection.publish(partyDungeonMessage{selection: selection, closeSelection: true}); e != nil {
+				client.event(map[string]any{"kind": "party_dungeon_selection_close_error", "party_id": selection.group.ID, "error": e.Error()})
+			} else {
+				client.event(map[string]any{"kind": "party_dungeon_selection_closed", "party_id": selection.group.ID, "reason": "content-specific entry"})
+			}
+		}
+		if requestData.frame.ID == 46 || requestData.frame.ID == 69 || requestData.frame.ID == 70 || requestData.frame.ID == 71 || requestData.frame.ID == 1426 {
+			if e = client.processPendingPartySettlement(); e != nil {
+				client.event(map[string]any{"kind": "party_dungeon_settlement_error", "error": e.Error()})
+				return dispatchClose
+			}
 		}
 		if returnedToTown(plan) {
 			client.worldState.deliverMaxLevelRewardAtTown()
@@ -1054,9 +1163,9 @@ func (client *gameConnection) dispatchWorldAndQuests(requestData *clientRequest)
 			response = protocol.QuestAccepted(qid, state.Progress)
 		} else {
 			if client.questService.Local != nil {
-				e = client.gameStore.AbandonLocalQuest(ctx, client.developmentAccount, client.worldState.role.ID, qid)
+				e = client.gameStore.AbandonLocalQuest(ctx, client.accountID(), client.worldState.role.ID, qid)
 			} else {
-				e = client.gameStore.AbandonQuest(ctx, client.developmentAccount, client.worldState.role.ID, qid)
+				e = client.gameStore.AbandonQuest(ctx, client.accountID(), client.worldState.role.ID, qid)
 			}
 			response = protocol.QuestAbandoned(qid)
 		}

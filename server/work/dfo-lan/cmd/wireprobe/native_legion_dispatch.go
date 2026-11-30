@@ -101,7 +101,7 @@ func (s *legionSession) nativeParty(w *worldSession, p []byte, id uint16) (legio
 		if err != nil {
 			return legionResult{}, true, err
 		}
-		basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+		basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		if err != nil {
 			return legionResult{}, true, err
 		}

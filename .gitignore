@@ -210,3 +210,8 @@ server/work/client-build/Script.inner.manifest.json
 .env
 .env.*
 !.env.example
+
+# GM 工作台从 PVF 派生的时装缓存（体积大、可重建，不入库）
+/avatar.appearance-v7.json
+/avatar.sets.json
+/server/work/dfo-lan/configs/appearance.anim.json

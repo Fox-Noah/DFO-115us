@@ -82,7 +82,7 @@ func (w *worldSession) apocalypseStandbyPartyHandle(id uint16, p []byte) (bool, 
 	if err != nil {
 		return fail(err)
 	}
-	basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 	if err != nil {
 		return fail(err)
 	}

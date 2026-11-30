@@ -102,6 +102,13 @@ type EntryBasicProbe struct {
 	// UserInfoSubtype0Builder 也在 MoodValue 之后写 SkillTreeIndex。
 	SkillTreeType byte
 
+	// fixed160 头部的 +0x90/+0x98 是客户端 CharacterData +1728/+1736：
+	// 面板「装备分数」与「支援兵加成」。NOTI7 的组队申请弹窗会把这两格
+	// 原样抄进 [24:40]，留零时弹窗恒显示装备分数 0。值来自客户端 CMD2423
+	// 上报的实体 +83920/+83928，服务端只做保存与转发。
+	EquipScore   uint64
+	SupportBonus uint64
+
 	// Appearance is the per-slot state the native 0x145639840 block carries,
 	// one entry per slot the packet speaks about. Slots the packet does not
 	// mention are left as the block's zero count implies, so an absent slot
@@ -183,6 +190,9 @@ func UserInfoBasicProbe(s EntryBasicProbe) ([]byte, error) {
 	copy(p[5+0x34:5+0x34+28], r.ContentClearFlags[:])
 	// 14563ecd2 读取到 14dc67340；145640f2c 从 +0x80 取名望并调用 145f05f60。
 	binary.LittleEndian.PutUint32(p[5+0x80:], s.Fame)
+	// 组队申请弹窗的装备分数/支援兵加成就在 fixed160 的 +0x90/+0x98。
+	binary.LittleEndian.PutUint64(p[5+0x90:], s.EquipScore)
+	binary.LittleEndian.PutUint64(p[5+0x98:], s.SupportBonus)
 	p = addName(add16(p, s.ActorServerID), r.Name)
 	p = append(p, r.Profession, r.Advancement, r.Level, 0, 0)
 	p = append(p, appearance...) // 0x145639840: equipped appearance block (incl. mandatory blob lengths)

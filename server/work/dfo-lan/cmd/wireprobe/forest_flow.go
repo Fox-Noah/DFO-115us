@@ -85,7 +85,7 @@ func (w *worldSession) forestStandbyPartyHandle(id uint16, p []byte) (bool, []ou
 	if err != nil {
 		return fail(err)
 	}
-	basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 	if err != nil {
 		return fail(err)
 	}
@@ -711,7 +711,7 @@ func (w *worldSession) completeForestStage() ([]outboundPacket, error) {
 	plan = append(plan, outboundPacket{"forest_basic_clear_reward", 0, legion.NotiIspinsBasicClearReward, flip})
 	// N2 角色资料（队长资料 op=2 对；官服为单帧 USERINFO，实机复核点）。
 	if w.characters != nil {
-		basicInfo, e := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+		basicInfo, e := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		if e != nil {
 			return nil, e
 		}

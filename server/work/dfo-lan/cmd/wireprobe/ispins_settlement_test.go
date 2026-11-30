@@ -33,7 +33,7 @@ func TestIspinsSettlementNativeRewardDelivery(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		basicInfo, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+		basicInfo, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		if err != nil {
 			t.Fatal(err)
 		}

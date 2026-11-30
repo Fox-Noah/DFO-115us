@@ -31,7 +31,7 @@ func (client *gameConnection) dispatchAccountQueries(requestData *clientRequest)
 			return dispatchHandled
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		payload, err := client.worldState.handleAdventure(ctx, client.selectedCharacterID, requestData.plaintext)
+		payload, _, err := client.handleAdventureQuery(ctx, requestData.plaintext)
 		cancel()
 		if err != nil {
 			client.event(map[string]any{"kind": "adventure_request_rejected", "character_id": client.selectedCharacterID, "reason": err.Error()})
@@ -193,7 +193,7 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 		client.event(map[string]any{"kind": "unified_option_accepted", "character_id": client.selectedCharacterID, "scope": opt.Scope, "subtype": opt.Subtype, "entries": len(opt.Entries) + len(opt.WarpFavorites)})
 		switch opt.Subtype {
 		case protocol.UnifiedOptionWarpFavorites:
-			if client.gameStore == nil || client.characters == nil || client.worldState == nil || client.worldState.role.ID == 0 || client.worldState.role.ID != client.selectedCharacterID || client.worldState.role.AccountID != client.developmentAccount {
+			if client.gameStore == nil || client.characters == nil || client.worldState == nil || client.worldState.role.ID == 0 || client.worldState.role.ID != client.selectedCharacterID || client.worldState.role.AccountID != client.accountID() {
 				client.event(map[string]any{"kind": "warp_favorites_rejected", "reason": "requires the owned selected character", "character_id": client.selectedCharacterID})
 				return dispatchHandled
 			}
@@ -252,7 +252,7 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 				client.event(map[string]any{"kind": "account_settings_rejected", "reason": "账号设置存储不可用或作用域无效"})
 				return dispatchHandled
 			}
-			accountID := client.developmentAccount
+			accountID := client.accountID()
 			ownedRole := client.worldState != nil && client.worldState.role.ID != 0 && client.worldState.role.ID == client.selectedCharacterID
 			if ownedRole {
 				accountID = client.worldState.role.AccountID
@@ -285,7 +285,7 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 				if e = client.output.send(0, 343, effect); e != nil {
 					return dispatchClose
 				}
-				basic, refreshErr := client.characters.EntryBasicProbe(client.worldState.role, [2]byte{})
+				basic, refreshErr := client.characters.EntryBasicProbe(client.worldState.networkRole(), [2]byte{})
 				if refreshErr != nil {
 					client.event(map[string]any{"kind": "growth_effect_cache_error", "reason": refreshErr.Error()})
 				} else {
@@ -303,7 +303,7 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 			if charID == 0 && client.worldState != nil && client.worldState.role.ID != 0 {
 				charID = client.worldState.role.ID
 			}
-			accountID := client.developmentAccount
+			accountID := client.accountID()
 			if client.worldState != nil && client.worldState.role.AccountID != 0 {
 				accountID = client.worldState.role.AccountID
 			}
@@ -369,10 +369,10 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 			var err error
 			var hotPayload []byte
 			if scope == 1 {
-				err = client.gameStore.SaveAccountGamepadKeys(ctx, client.developmentAccount, tsv)
+				err = client.gameStore.SaveAccountGamepadKeys(ctx, client.accountID(), tsv)
 				if err == nil {
-					_ = client.gameStore.ClearAccountCharacterGamepadSettings(ctx, client.developmentAccount)
-					hotPayload, _ = client.gameStore.AccountGamepadPayload(ctx, client.developmentAccount)
+					_ = client.gameStore.ClearAccountCharacterGamepadSettings(ctx, client.accountID())
+					hotPayload, _ = client.gameStore.AccountGamepadPayload(ctx, client.accountID())
 				}
 			} else {
 				if charID == 0 {
@@ -380,9 +380,9 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 					client.event(map[string]any{"kind": "gamepad_keys_rejected", "reason": "requires selected character", "bytes": len(requestData.plaintext)})
 					return dispatchHandled
 				}
-				err = client.gameStore.SaveCharacterGamepadKeys(ctx, client.developmentAccount, charID, tsv)
+				err = client.gameStore.SaveCharacterGamepadKeys(ctx, client.accountID(), charID, tsv)
 				if err == nil {
-					hotPayload, _ = client.gameStore.ResolveGamepadPayload(ctx, client.developmentAccount, charID)
+					hotPayload, _ = client.gameStore.ResolveGamepadPayload(ctx, client.accountID(), charID)
 				}
 			}
 			cancel()
@@ -400,10 +400,10 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 				if err := client.output.send(0, 2128, hotPayload); err != nil {
 					client.event(map[string]any{"kind": "gamepad_hot_reload_error", "error": err.Error()})
 				} else {
-					client.event(map[string]any{"kind": "gamepad_hot_reloaded", "account_id": client.developmentAccount, "character_id": charID, "scope": scope, "bytes": len(hotPayload)})
+					client.event(map[string]any{"kind": "gamepad_hot_reloaded", "account_id": client.accountID(), "character_id": charID, "scope": scope, "bytes": len(hotPayload)})
 				}
 			}
-			client.event(map[string]any{"kind": "gamepad_keys_saved", "account_id": client.developmentAccount, "character_id": charID, "scope": scope, "bytes": len(tsv)})
+			client.event(map[string]any{"kind": "gamepad_keys_saved", "account_id": client.accountID(), "character_id": charID, "scope": scope, "bytes": len(tsv)})
 		} else if requestData.frame.ID == 1951 {
 			if len(requestData.plaintext) < 24 {
 				client.event(map[string]any{"kind": "gamepad_options_rejected", "reason": "payload too short", "bytes": len(requestData.plaintext)})
@@ -414,9 +414,9 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 			var err error
 			if scope == 1 {
-				err = client.gameStore.SaveAccountGamepadOptions(ctx, client.developmentAccount, opts)
+				err = client.gameStore.SaveAccountGamepadOptions(ctx, client.accountID(), opts)
 				if err == nil {
-					_ = client.gameStore.ClearAccountCharacterGamepadSettings(ctx, client.developmentAccount)
+					_ = client.gameStore.ClearAccountCharacterGamepadSettings(ctx, client.accountID())
 				}
 			} else {
 				if charID == 0 {
@@ -424,7 +424,7 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 					client.event(map[string]any{"kind": "gamepad_options_rejected", "reason": "requires selected character", "bytes": len(requestData.plaintext)})
 					return dispatchHandled
 				}
-				err = client.gameStore.SaveCharacterGamepadOptions(ctx, client.developmentAccount, charID, opts)
+				err = client.gameStore.SaveCharacterGamepadOptions(ctx, client.accountID(), charID, opts)
 			}
 			cancel()
 			if err != nil {
@@ -436,7 +436,7 @@ func (client *gameConnection) dispatchUnifiedOptions(requestData *clientRequest)
 				client.event(map[string]any{"kind": "gamepad_options_ack_error", "error": err.Error()})
 				return dispatchHandled
 			}
-			client.event(map[string]any{"kind": "gamepad_options_saved", "account_id": client.developmentAccount, "character_id": charID, "scope": scope})
+			client.event(map[string]any{"kind": "gamepad_options_saved", "account_id": client.accountID(), "character_id": charID, "scope": scope})
 		}
 		return dispatchHandled
 	}

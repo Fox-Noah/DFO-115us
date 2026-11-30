@@ -61,12 +61,17 @@ func PlanMapObjectItems(d *dungeon.Session, maps *catalog.DungeonCatalog, items 
 			out = append(out, protocol.MapObjectItem{Source: source.Index, Template: selected, Amount: 1})
 		}
 	}
-	if len(out) > 255 || (len(out) > 0 && (d.NextEntity == 0 || uint64(d.NextEntity)+uint64(len(out)) >= 65535)) {
+	if len(out) > 255 {
 		return nil, fmt.Errorf("map object item identity exhausted")
 	}
-	for i := range out {
-		out[i].Object = uint32(d.NextEntity)
-		d.NextEntity++
+	if len(out) > 0 {
+		ids, err := d.AllocateDropEntities(len(out))
+		if err != nil {
+			return nil, err
+		}
+		for i := range out {
+			out[i].Object = uint32(ids[i])
+		}
 	}
 	if d.MapObjectItems == nil {
 		d.MapObjectItems = map[uint32][]protocol.MapObjectItem{}

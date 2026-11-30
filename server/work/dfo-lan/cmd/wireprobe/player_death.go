@@ -188,6 +188,10 @@ func (c *gameConnection) deathLeave(reason byte, sendFailClear bool) {
 		return
 	}
 	w.activeDungeon = nil
+	w.partyCombatRun = nil
+	w.partyCombatCursor = 0
+	w.partyRoomRevision = 0
+	c.pendingPartySettlement = nil
 	w.bleedingMineStart = nil
 	c.event(map[string]any{"kind": "death_fail_leave", "run": d.Run, "reason": reason, "steps": len(leave) + 1})
 }

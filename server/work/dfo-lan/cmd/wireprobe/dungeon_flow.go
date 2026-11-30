@@ -315,7 +315,14 @@ func (w *worldSession) prepareDungeonEntry(r protocol.DungeonSelection) (*dungeo
 			if w.boostGuideSelection(r.ID) {
 				s, e = dungeon.SelectGuide(*w.dungeons, r, w.level, accepted)
 			} else {
-				s, e = dungeon.Select(*w.dungeons, r, w.level, accepted)
+				if w.partyEntry != nil {
+					s, e = dungeon.SelectMaze(*w.dungeons, r, w.level, accepted, w.partyEntry.maze)
+					if e == nil {
+						s.SharedEntities = w.partyEntry.entities
+					}
+				} else {
+					s, e = dungeon.Select(*w.dungeons, r, w.level, accepted)
+				}
 			}
 		}
 	}
@@ -365,6 +372,10 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 	if s.Tournament != nil {
 		seed = s.Tournament.Seed
 	}
+	if w.partyEntry != nil {
+		seed = w.partyEntry.seed
+	}
+	w.lastDungeonEntrySeed = seed
 	start, e := w.startMapPacket(s, protocol.StartMapState{Position: s.Maze.Start, Seed: seed, Map: s.Room.Map, Monsters: s.Monsters, HellPartyMode: s.HellPartyMode(), EncodeCreateTrigger: monsterCreateTriggerEnabled()})
 	if e != nil {
 		return nil, e
@@ -398,7 +409,7 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 		} else if w.channelType == 73 && w.blackPurgatory.created {
 			channel = w.characters.ChannelContext
 		}
-		visual, err := w.characters.EntryBasicProbe(w.role, channel)
+		visual, err := w.characters.EntryBasicProbe(w.networkRole(), channel)
 		if err == nil {
 			plan = append(plan, outboundPacket{"dungeon_actor_appearance_sent", 0, 2, visual})
 		}
@@ -426,7 +437,7 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 		}
 	}
 	// 黑鸦已在大厅建立原生小队，入图不能用普通队伍通知覆盖模式和开场状态。
-	if w.soloPartyBootstrap && !(w.channelType == 73 && w.blackPurgatory.created) && w.bakal == nil {
+	if w.partyEntry == nil && w.soloPartyBootstrap && !(w.channelType == 73 && w.blackPurgatory.created) && w.bakal == nil {
 		party, e := protocol.SoloPartyInfo(w.role.WireID)
 		if e != nil {
 			return nil, e
@@ -956,6 +967,9 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 			// 再立刻把角色完整送回城镇。
 			log.Printf("dungeon %d 进本记费失败（%v）：已放行加载并立即退回城镇，避免卡死", d.Definition.ID, e)
 			w.activeDungeon = nil
+			w.partyCombatRun = nil
+			w.partyCombatCursor = 0
+			w.partyRoomRevision = 0
 			leave, le := w.leaveDungeon()
 			if le != nil {
 				return nil, le
@@ -1275,13 +1289,30 @@ func (w *worldSession) leaveDungeon() ([]outboundPacket, error) {
 	if e != nil {
 		return nil, e
 	}
-	plan := []outboundPacket{{"dungeon_leave_ack", 1, 42, []byte{1}}, {"town_actor_state", 0, 3, state}, {"dungeon_return_area", 0, 23, ua}, {"dungeon_return_users", 0, 24, area}}
+	plan := []outboundPacket{
+		{"dungeon_leave_ack", 1, 42, []byte{1}},
+		{"town_actor_state", 0, 3, state},
+		{"dungeon_return_area", 0, 23, ua},
+	}
+	// N24 会让客户端按 area 列表重建场景里的所有 actor。必须在 N24 之前把每个
+	// peer 的真实 N2 basic 逐个发下来，否则客户端手里只有自己那一份档案，会把
+	// 其他人全渲染成本人的模型和名字（换地图再回来才正常，就是因为那条路径
+	// 走了 introducePeers）。
+	if w.hub != nil {
+		for _, peer := range w.joinedPeers {
+			plan = append(plan, outboundPacket{"town_return_peer_info", 0, 2, w.hub.basicInfo(peer)})
+			if len(peer.addition) > 0 {
+				plan = append(plan, outboundPacket{"town_return_peer_addition", 0, 2, peer.addition})
+			}
+		}
+	}
+	plan = append(plan, outboundPacket{"dungeon_return_users", 0, 24, area})
 	if w.characters != nil {
 		channel := [2]byte{}
 		if w.channelType == 73 && w.blackPurgatory.created {
 			channel = w.characters.ChannelContext
 		}
-		visual, err := w.characters.EntryBasicProbe(w.role, channel)
+		visual, err := w.characters.EntryBasicProbe(w.networkRole(), channel)
 		if err == nil {
 			plan = append(plan, outboundPacket{"town_actor_appearance_restored", 0, 2, visual})
 		}
@@ -1374,21 +1405,54 @@ func (w *worldSession) leaveDungeon() ([]outboundPacket, error) {
 	return appendBuffEnhancementRestore(plan, w.characters, w.role, "town_buff_enhancement_restored")
 }
 
+// townAreaEntryX 从世界目录取本人所在区域的进入坐标（第一个可行走矩形的左边界）。
+// 选图页回城时客户端固定落到这个坐标；申报存档坐标会触发下一拍自发 CMD15 重开选图页。
+func (w *worldSession) townAreaEntryX() (uint16, bool) {
+	if w == nil || w.service == nil {
+		return 0, false
+	}
+	a, ok := w.service.Catalog.Areas[catalog.AreaKey(w.state.Position.Town, w.state.Position.Area)]
+	if !ok || len(a.Walkable) == 0 || a.Walkable[0][0] < 0 || a.Walkable[0][0] > 0xffff {
+		return 0, false
+	}
+	return uint16(a.Walkable[0][0]), true
+}
+
 func (w *worldSession) returnFromDungeonSelection(p []byte) ([]outboundPacket, error) {
 	if len(p) != 0 || !w.selectingDungeon || w.activeDungeon != nil {
 		return nil, fmt.Errorf("return requires owned dungeon selection")
+	}
+	// 退出选图时申报该区域自己的进入坐标，不是玩家进选图前走到的位置：
+	// 申报值与客户端落点不等时，下一拍客户端会自发 CMD15 把选图页拉回来，
+	// 表现就是“返回城镇要点两次”。改 X 会同时修正 N23 与 N24 的本人行。
+	if x, ok := w.townAreaEntryX(); ok {
+		w.state.Position.X = x
 	}
 	plan, e := w.leaveDungeon()
 	if e != nil {
 		return nil, e
 	}
-	// GF115 C132 (wire 20628/31677/31831) is bodyless and has no same-ID
-	// response: N23 then N24 restores the owned town. N132 is a different
-	// selection-state notification (1452aee40 sets the selection object's
-	// state to 5/6); sending it here changes selection before the town load.
-	// Keep the shared actor/appearance restoration after the town head,
-	// without the C42 acknowledgement used by the in-dungeon give-up path.
-	return append([]outboundPacket{plan[2], plan[3], plan[1]}, plan[4:]...), nil
+	// GF115 C132 is bodyless and has no same-ID response. Keep the existing
+	// frame order (N23, peer N2 before N24, N3, rest) without the C42 ack.
+	// Locate N24 by name because leaveDungeon now inserts per-peer N2 frames
+	// before it; hard-coded indexes would move those peer frames after N24.
+	users := -1
+	for i := range plan {
+		if plan[i].Name == "dungeon_return_users" {
+			users = i
+			break
+		}
+	}
+	if users < 3 || users >= len(plan) {
+		return nil, fmt.Errorf("town return plan missing area users")
+	}
+	head := make([]outboundPacket, 0, len(plan))
+	head = append(head, plan[2])
+	head = append(head, plan[3:users]...)
+	head = append(head, plan[users])
+	head = append(head, plan[1])
+	head = append(head, plan[users+1:]...)
+	return head, nil
 }
 
 // fatalDropFailure classifies a failed drop roll for an already-confirmed death.
@@ -1867,9 +1931,17 @@ func (w *worldSession) bossCheck(p []byte, event func(map[string]any)) ([]outbou
 	if err != nil {
 		return nil, err
 	}
-	if err = w.activeDungeon.BossCheck(r, w.role.WireID); err != nil {
+	return w.bossCheckDecoded(r, event)
+}
+
+func (w *worldSession) bossCheckDecoded(r protocol.BossCheckRequest, event func(map[string]any)) ([]outboundPacket, error) {
+	if err := w.activeDungeon.BossCheck(r, w.role.WireID); err != nil {
 		return nil, err
 	}
+	return w.finishBossCheck(event)
+}
+
+func (w *worldSession) finishBossCheck(event func(map[string]any)) ([]outboundPacket, error) {
 	// 末世录的阶段投影就挂在这里（不是死亡确认那一批）：客户端在 CMD117 被受理
 	// 之后才认权威 N2895 并去发 CMD2062 直进下一间。参考抓包 47.51 N38 →
 	// 47.53 CMD117 → 47.54 N2895 → 47.56 CMD2062，顺序就是这个。
@@ -2005,6 +2077,7 @@ func (w *worldSession) completeDungeon() ([]outboundPacket, error) {
 			log.Printf("Odyssey honor mail pending: character=%d: %v", gifted.ID, mailErr)
 		}
 		cancel()
+		gifted.WireID = w.role.WireID
 		w.role = gifted
 		if applied {
 			bag, e := inventory.ReadBag(gifted.State)
@@ -2204,9 +2277,12 @@ func (w *worldSession) moveDungeonRoomDecoded(r protocol.DungeonRoomTransition) 
 		return nil, nil, e
 	}
 	var seed uint32
-	if e = binary.Read(rand.Reader, binary.LittleEndian, &seed); e != nil {
+	if w.partyRoomSeed != nil {
+		seed = *w.partyRoomSeed
+	} else if e = binary.Read(rand.Reader, binary.LittleEndian, &seed); e != nil {
 		return nil, nil, e
 	}
+	w.lastPartyRoomSeed = seed
 	// [MERGE-20260928-LAYER-SEQUENCE-EXIT] Position 取**目标房间自己的坐标**，而不是
 	// 请求里的 r.Position。两者在正常路径上一致（Move/MoveScene/MoveScript 都只改
 	// Map、不改 X/Y），但在「多张层图序列走完后改用 Move 前进到相邻房间」这条新路径

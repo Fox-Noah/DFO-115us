@@ -49,6 +49,12 @@ var beforeClientTypeDispatch = [...]clientDispatchStage{
 	(*gameConnection).dispatchCashshopAndBoxes,
 	(*gameConnection).dispatchStoryAndAdvancement,
 	(*gameConnection).dispatchSpecialEquipment,
+	(*gameConnection).dispatchPartyEndpoint,
+	(*gameConnection).dispatchPartyConnectionCheck,
+	(*gameConnection).dispatchPartyTown,
+	// CMD2423 上报的 +83920/+83928 是组队申请弹窗里的装备分数/支援兵加成：
+	// 先记值并重发 mode0，再让通用链继续把它当成普通命令处理。
+	(*gameConnection).dispatchActorCombatValues,
 	(*gameConnection).dispatchLegion,
 	(*gameConnection).dispatchAccountVault,
 	(*gameConnection).dispatchEquipmentSkillsAndMoves,
@@ -91,6 +97,9 @@ var commandDispatch = [...]clientDispatchStage{
 }
 
 func (client *gameConnection) dispatch(requestData *clientRequest) dispatchAction {
+	if action := client.authenticateLogin(requestData); action != dispatchNext {
+		return action
+	}
 	// server 层 mod 的 protocol.request 接入点：内置分发之前的唯一咽喉。
 	// 这里拿到的是**已解密、已判校验和**的报文（client_connection.go 的读循环负责），
 	// 所以钩子看到的内容与内置 handler 看到的完全一致。
@@ -158,6 +167,16 @@ func (client *gameConnection) dispatchFixtureResponse(requestData *clientRequest
 			response, e = moonLoginResponse(response, client.keys)
 			if e != nil {
 				client.event(map[string]any{"kind": "moon_login_error", "error": e.Error()})
+				return dispatchClose
+			}
+		}
+		if requestData.frame.ID == 1 && client.partyUDP != nil {
+			response, requestData.err = client.prepareLoginRoutingKey(response)
+			if requestData.err == nil {
+				requestData.err = client.bindLoginRoutingKey()
+			}
+			if requestData.err != nil {
+				client.event(map[string]any{"kind": "party_login_relay_error", "error": requestData.err.Error()})
 				return dispatchClose
 			}
 		}

@@ -101,7 +101,7 @@ func (w *worldSession) blackPurgatoryHandle(ctx context.Context, id uint16, p []
 		if err != nil {
 			return fail(err)
 		}
-		basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+		basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		if err != nil {
 			return fail(err)
 		}

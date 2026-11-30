@@ -109,7 +109,18 @@ func (client *gameConnection) sendMonsterDeathPrefix(plan []outboundPacket) erro
 
 func (client *gameConnection) processMonsterDeath(body []byte) ([]outboundPacket, error) {
 	w := client.worldState
-	plan, err := w.monsterDeathWithEmitter(body, client.event, client.sendMonsterDeathPrefix)
+	if run := w.currentPartyCombat(); run != nil {
+		if err := client.validatePartyDeath(body); err != nil {
+			return nil, err
+		}
+	}
+	plan, err := w.monsterDeathWithEmitter(body, client.event, func(prefix []outboundPacket) error {
+		if err := client.sendMonsterDeathPrefix(prefix); err != nil {
+			return err
+		}
+		client.publishPartyDungeonDeaths(prefix)
+		return nil
+	})
 	if err != nil && !errors.Is(err, errMonsterDeathTransport) {
 		if r, decodeErr := protocol.DecodeMonsterDeath(body); decodeErr == nil && w.activeDungeon != nil && w.monsterDeathRetries[w.monsterSettlementKey(uint16(r.Entity))] != nil {
 			client.event(map[string]any{"kind": "monster_settlement_pending", "entity": r.Entity, "map": w.activeDungeon.Room.Map, "error": err.Error()})

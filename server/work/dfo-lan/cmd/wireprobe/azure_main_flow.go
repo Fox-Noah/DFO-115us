@@ -304,7 +304,7 @@ func (w *worldSession) azureCreateParty(p []byte) (bool, []outboundPacket, error
 	}
 	// 与沉月湖同一帧序（2026-10-02 实测：把 N9 提前会让客户端闪退）——
 	// 同一个客户端 build，M2 先沿用这个顺序；蔚蓝号自己的顺序若不同，实机会暴露。
-	basic, err := w.characters.EntryBasicProbe(w.role, w.azureContext())
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.azureContext())
 	if err != nil {
 		return true, nil, err
 	}

@@ -332,6 +332,9 @@ func buildGatewayCommand(in gatewayCommandInput) (gatewayCommand, error) {
 			}
 		}
 	}
+	if listen := env.Get("DFO_GAME_LISTEN"); listen != "" {
+		command = SetOptionValue(command, "-game-listen", listen)
+	}
 	// 覆盖登录应答：Python 在这里直接改 responses.json。
 	if responses := commandFlagValue(command, "-responses"); responses != "" {
 		OverrideLoginResponse(responses, project, env.Get("DFO_LOGIN_RESPONSE"))

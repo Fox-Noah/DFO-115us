@@ -504,7 +504,7 @@ func (s *legionSession) dimCloisterCreateParty(w *worldSession, p []byte) (legio
 	if err != nil {
 		return legionResult{}, err
 	}
-	basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 	if err != nil {
 		return legionResult{}, err
 	}

@@ -135,3 +135,23 @@ func TestCurrentInventoryNativeFixtures(t *testing.T) {
 		t.Fatal("unsupported pickup mode accepted")
 	}
 }
+
+func TestPickupRefusedCarriesItemTemplateNotSceneObject(t *testing.T) {
+	const template uint32 = 700
+	p, err := PickupRefused(template)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(p) != 7 || !bytes.Equal(p[:3], []byte{0, 4, 0}) || binary.LittleEndian.Uint32(p[3:]) != template {
+		t.Fatal("failure must release the item template, not the scene object", p)
+	}
+	// No owned drop resolves to zero: an unmatched index that clears nothing
+	// instead of leaking a client-supplied scene object as a template.
+	zero, err := PickupRefused(0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if binary.LittleEndian.Uint32(zero[3:]) != 0 {
+		t.Fatal("unresolved refusal must carry zero")
+	}
+}

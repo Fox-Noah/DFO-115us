@@ -62,13 +62,14 @@ type Session struct {
 	PhaseHistory                      []MoonCompletedPhase
 	// Unowned marks a monster this character did not kill. It dies and the
 	// room clears, but it pays no loot and no experience.
-	Unowned       map[uint16]bool
-	Visited       map[uint32][]protocol.DungeonMonster
-	ScriptWarps   map[uint32]bool
-	NextEntity    uint16
-	Extra         uint16
-	WeeklyRewards [100]byte
-	SeasonRewards [100]byte
+	Unowned        map[uint16]bool
+	Visited        map[uint32][]protocol.DungeonMonster
+	ScriptWarps    map[uint32]bool
+	NextEntity     uint16
+	SharedEntities *SharedEntities
+	Extra          uint16
+	WeeklyRewards  [100]byte
+	SeasonRewards  [100]byte
 	// companions are friendly map-native APCs already encountered in this
 	// run. A later room that does not declare the same AIC receives a dynamic
 	// NOTI29 row through the client's native SourceIndex=10000 branch.
@@ -96,7 +97,11 @@ type Session struct {
 }
 
 func Select(c catalog.DungeonCatalog, r protocol.DungeonSelection, level byte, accepted map[uint16]bool) (*Session, error) {
-	return selectRun(c, r, level, accepted, false)
+	return selectRun(c, r, level, accepted, false, nil)
+}
+
+func SelectMaze(c catalog.DungeonCatalog, r protocol.DungeonSelection, level byte, accepted map[uint16]bool, maze catalog.DungeonMaze) (*Session, error) {
+	return selectRun(c, r, level, accepted, false, &maze)
 }
 
 // SelectGuide 只放开「普通选图不许进 [tutorial dungeon]」这一条：662 新手成长活动的
@@ -112,10 +117,10 @@ func SelectGuide(c catalog.DungeonCatalog, r protocol.DungeonSelection, level by
 	if !d.Tutorial {
 		return nil, fmt.Errorf("dungeon %d is not a source tutorial dungeon", r.ID)
 	}
-	return selectRun(c, r, level, accepted, true)
+	return selectRun(c, r, level, accepted, true, nil)
 }
 
-func selectRun(c catalog.DungeonCatalog, r protocol.DungeonSelection, level byte, accepted map[uint16]bool, allowTutorial bool) (*Session, error) {
+func selectRun(c catalog.DungeonCatalog, r protocol.DungeonSelection, level byte, accepted map[uint16]bool, allowTutorial bool, forced *catalog.DungeonMaze) (*Session, error) {
 	d, ok := c.Dungeons[r.ID]
 	if !ok {
 		return nil, fmt.Errorf("dungeon absent from imported source")
@@ -161,9 +166,23 @@ func selectRun(c catalog.DungeonCatalog, r protocol.DungeonSelection, level byte
 	if err != nil {
 		return nil, err
 	}
-	chosen, err := chooseMaze(d, mazeQuest)
-	if err != nil {
-		return nil, err
+	var chosen catalog.DungeonMaze
+	if forced == nil {
+		chosen, err = chooseMaze(d, mazeQuest)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		found := false
+		for _, maze := range d.Mazes {
+			if maze.Index == forced.Index && maze.Quest == forced.Quest && len(maze.Pending) == 0 {
+				chosen, found = maze, true
+				break
+			}
+		}
+		if !found || uint32(chosen.Quest) != mazeQuest {
+			return nil, fmt.Errorf("shared maze %d is not eligible for dungeon %d", forced.Index, d.ID)
+		}
 	}
 	selected := chosen
 	if r.Mode == 1 {
@@ -521,6 +540,16 @@ func (s *Session) enterRoom(c catalog.DungeonCatalog, room catalog.DungeonRoom) 
 	monsters, e = appendMissingCompanions(monsters, next.companions, &next.NextEntity)
 	if e != nil {
 		return nil, e
+	}
+	if next.SharedEntities != nil {
+		ids, err := next.SharedEntities.room(room.Map, len(monsters))
+		if err != nil {
+			return nil, err
+		}
+		monsters = append([]protocol.DungeonMonster(nil), monsters...)
+		for i := range monsters {
+			monsters[i].Entity = ids[i]
+		}
 	}
 	next.Visited[room.Map] = monsters
 	next.Monsters = monsters

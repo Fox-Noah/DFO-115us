@@ -8,7 +8,8 @@ package main
 
 import (
 	"fmt"
-	"runtime"
+	"os/exec"
+	"path/filepath"
 	"sync"
 	"syscall"
 	"unsafe"
@@ -17,26 +18,27 @@ import (
 // guiApps 把窗口句柄映射到 app 实例（窗口消息只带句柄，不带 Go 指针）。
 var guiApps sync.Map
 
-// runGUI 阻塞运行图形启动器，返回进程退出码。
+// runGUI starts the copied Flutter frontend and waits for it. The Go process
+// remains the elevated bootstrapper and is also the single LAN login core.
 func runGUI(p paths, cfg config, lg *logger, opts options) int {
-	// 窗口归属创建它的 OS 线程：GetMessage 只取本线程消息，goroutine 一旦
-	// 迁移到无线程队列消息的 M 上就永远取不到，窗口即「未响应」。
-	runtime.LockOSThread()
-	a := newApp(p, cfg, lg, opts)
-	if err := a.assets.start(); err != nil {
-		fail(lg, "图形组件初始化失败，请确认系统 GDI+ 可用。", err.Error())
+	frontend := filepath.Join(p.exeDir, "DNF_Start_UI", "DNF_Start_UI.exe")
+	if !regularFile(frontend) {
+		fail(lg, "缺少 Flutter 登录界面。", "请使用 launcher-115us/build.cmd 完整构建并部署 DNF_Start_UI。")
 		return 1
 	}
-	defer a.assets.stop()
-	defer a.frame.close()
-	defer a.backdrop.close()
-	if !a.createWindow() {
-		fail(lg, "启动器窗口创建失败。", "CreateWindowEx 调用未成功。")
+	cmd := exec.Command(frontend)
+	cmd.Dir = p.exeDir
+	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	if err := cmd.Start(); err != nil {
+		fail(lg, "Flutter 登录界面启动失败。", err.Error())
 		return 1
 	}
-	a.onOpen()
-	a.runLoop()
-	return a.exitCode()
+	lg.line("flutter frontend started: %s", lg.rel(frontend))
+	if err := cmd.Wait(); err != nil {
+		lg.line("flutter frontend exited: %v", err)
+		return 1
+	}
+	return 0
 }
 
 func systemDPI() float32 {
@@ -86,8 +88,8 @@ func (a *app) createWindow() bool {
 	if y < 0 {
 		y = 0
 	}
-	titlePtr, _ := syscall.UTF16PtrFromString(appName + " · 115US 本地环境")
-	style := uintptr(wsPopup | wsMinimizeBox | wsSysmenu)
+	titlePtr, _ := syscall.UTF16PtrFromString(appName + " · 115US")
+	style := uintptr(wsPopup | wsMinimizeBox | wsSysmenu | wsClipChildren)
 	exStyle := uintptr(wsExAppWindow)
 	hwnd, _, e := procCreateWindowExW.Call(exStyle, uintptr(unsafe.Pointer(classNamePtr)),
 		uintptr(unsafe.Pointer(titlePtr)), style,
@@ -124,6 +126,15 @@ func (a *app) runLoop() {
 		if r == 0 || r == ^uintptr(0) {
 			return
 		}
+		if a.hasLANLogin() {
+			if m.message == wmKeyDown && m.wParam == 0x0D { // VK_RETURN
+				a.submitLANLogin()
+				continue
+			}
+			if handled, _, _ := procIsDialogMessageW.Call(a.hwnd, uintptr(unsafe.Pointer(&m))); handled != 0 {
+				continue
+			}
+		}
 		procTranslateMessage.Call(uintptr(unsafe.Pointer(&m)))
 		procDispatchMessageW.Call(uintptr(unsafe.Pointer(&m)))
 	}
@@ -139,6 +150,13 @@ func guiWndProc(hwnd, message, wp, lp uintptr) uintptr {
 	case wmPaint:
 		a.paint()
 		return 0
+	case wmCommand:
+		if wp>>16 == enChange {
+			a.onLANEditChanged(wp&0xFFFF, lp)
+		}
+		return 0
+	case wmCtlColorEdit:
+		return a.loginEditBackground(wp)
 	case wmEraseBkgnd:
 		return 1
 	case wmNCHitTest:
@@ -196,6 +214,7 @@ func guiWndProc(hwnd, message, wp, lp uintptr) uintptr {
 		procDestroyWindow.Call(hwnd)
 		return 0
 	case wmDestroy:
+		a.destroyLANLoginControls()
 		a.removeTrayIcon()
 		guiApps.Delete(hwnd)
 		procKillTimer.Call(hwnd, timerAnim)
@@ -238,7 +257,7 @@ func (a *app) hitTestCaption(lp uintptr) bool {
 	if lr.min.hit(x, y) || lr.close.hit(x, y) {
 		return false
 	}
-	if lr.hasOverlay {
+	if lr.hasOverlay || lr.lanLoginPanel.hit(x, y) {
 		return false
 	}
 	return true
@@ -247,11 +266,18 @@ func (a *app) hitTestCaption(lp uintptr) bool {
 func (a *app) viewDrawn() bool {
 	a.mu.Lock()
 	defer a.mu.Unlock()
-	return a.overlay == a.drawnOverlay && (a.mods != nil) == a.regions.hasMods
+	loginVisible := a.lanLogin != nil && a.mods == nil
+	return a.overlay == a.drawnOverlay && (a.mods != nil) == a.regions.hasMods && loginVisible == a.regions.hasLANLogin
 }
 
 func (a *app) hitRegion(x, y float32) hoverKind {
 	lr := a.regions
+	if lr.close.hit(x, y) {
+		return hvClose
+	}
+	if lr.min.hit(x, y) {
+		return hvMin
+	}
 	if lr.hasOverlay {
 		for i := 0; i < 3; i++ {
 			if br, ok := lr.overlayButtonRect(i); ok && br.hit(x, y) {
@@ -272,10 +298,6 @@ func (a *app) hitRegion(x, y float32) hoverKind {
 	}
 	if lr.hasMods {
 		switch {
-		case lr.close.hit(x, y):
-			return hvClose
-		case lr.min.hit(x, y):
-			return hvMin
 		case lr.modsBack.hit(x, y):
 			return hvModsBack
 		case lr.modsScrollThumb.hit(x, y):
@@ -296,13 +318,48 @@ func (a *app) hitRegion(x, y float32) hoverKind {
 		}
 		return hvNone
 	}
+	if lr.settings.hit(x, y) {
+		return hvSettings
+	}
+	if lr.hasSettingsMenu {
+		switch {
+		case lr.settingsCloseGame.hit(x, y):
+			return hvSettingsCloseGame
+		case lr.settingsRestart.hit(x, y):
+			return hvSettingsRestart
+		case lr.settingsRefreshData.hit(x, y):
+			return hvSettingsRefreshData
+		case lr.settingsMods.hit(x, y):
+			return hvSettingsMods
+		case lr.settingsMenu.hit(x, y):
+			return hvNone
+		default:
+			return hvSettings
+		}
+	}
+	if lr.hasLANLogin {
+		if lr.lanSubmit.hit(x, y) && lr.lanSubmitEnabled {
+			return hvLANSubmit
+		}
+		if lr.loginControlsEnabled {
+			switch {
+			case lr.lanLoginTab.hit(x, y):
+				return hvLANLoginTab
+			case lr.lanRegisterTab.hit(x, y):
+				return hvLANRegisterTab
+			case lr.lanRememberAccount.hit(x, y):
+				return hvLANRememberAccount
+			case lr.lanRememberPassword.hit(x, y):
+				return hvLANRememberPassword
+			case lr.lanPasswordVisibility.hit(x, y):
+				return hvLANPasswordVisibility
+			case lr.lanModeSwitch.hit(x, y):
+				return hvLANModeSwitch
+			}
+		}
+		return hvNone
+	}
 	switch {
-	case lr.close.hit(x, y):
-		return hvClose
-	case lr.min.hit(x, y):
-		return hvMin
-	case lr.main.hit(x, y):
-		return hvMain
 	case lr.refreshData.hit(x, y):
 		return hvRefreshData
 	case lr.restart.hit(x, y):
@@ -392,7 +449,12 @@ func (a *app) onEscape() {
 	if a.modScrollPointerUp() && a.hwnd != 0 {
 		procReleaseCapture.Call()
 	}
-	if a.hasOverlay() {
+	a.mu.Lock()
+	settingsOpen := a.settingsOpen
+	a.mu.Unlock()
+	if settingsOpen {
+		a.closeSettingsMenu()
+	} else if a.hasOverlay() {
 		a.overlayAction(actCancel)
 	} else {
 		a.modManagerAction(hvModsBack)
@@ -507,6 +569,8 @@ func (a *app) paint() {
 		procGdipDeleteGraphics.Call(g)
 	}
 	procBitBlt.Call(ps.hdc, 0, 0, uintptr(cw), uintptr(ch), a.frame.dc, 0, 0, bitbltSrcCopy)
+	st := a.snapshot(cw, ch)
+	a.syncLANLoginControls(st.lanLogin, a.regions)
 }
 
 // renderPreview 把一个界面状态离线渲染成 PNG，供测试与视觉审查使用；
@@ -541,8 +605,12 @@ func renderPreviewWithRegions(as *uiAssets, st *uiState, cw, ch int, file string
 // focusExistingLauncher 把已经在运行的启动器窗口带回前台（二次双击场景）。
 // 窗口可能收进了托盘（隐藏），先恢复显示再置前台。
 func focusExistingLauncher() {
-	cls, _ := syscall.UTF16PtrFromString(launcherWindowClass)
-	hwnd, _, _ := procFindWindowW.Call(uintptr(unsafe.Pointer(cls)), 0)
+	title, _ := syscall.UTF16PtrFromString("DNF_Start · 115US")
+	hwnd, _, _ := procFindWindowW.Call(0, uintptr(unsafe.Pointer(title)))
+	if hwnd == 0 {
+		cls, _ := syscall.UTF16PtrFromString(launcherWindowClass)
+		hwnd, _, _ = procFindWindowW.Call(uintptr(unsafe.Pointer(cls)), 0)
+	}
 	if hwnd == 0 {
 		return
 	}
@@ -579,7 +647,7 @@ func (a *app) addTrayIcon() {
 	d.flags = nifMessage | nifIcon | nifTip | nifShowTip
 	d.cbMsg = wmTrayIcon
 	d.icon = trayIconHandle()
-	tip, _ := syscall.UTF16FromString(appName + " · 115US 本地环境")
+	tip, _ := syscall.UTF16FromString(appName + " · 115US")
 	copy(d.tip[:], tip)
 	procShellNotifyIcon.Call(nimAdd, uintptr(unsafe.Pointer(&d)))
 }
@@ -592,7 +660,7 @@ func (a *app) removeTrayIcon() {
 	procShellNotifyIcon.Call(nimDelete, uintptr(unsafe.Pointer(&d)))
 }
 
-// onTray 处理托盘回调：左键恢复窗口，右键弹菜单（开始/重启/退出）。
+// onTray 处理托盘回调：左键恢复窗口，右键弹菜单。
 func (a *app) onTray(lp uintptr) {
 	switch lp {
 	case wmLButtonUp:
@@ -615,7 +683,7 @@ func (a *app) restoreWindow() {
 // showTrayMenu 在光标处弹右键菜单并同步派发命令；操作进行中禁用两个动作项。
 func (a *app) showTrayMenu() {
 	a.mu.Lock()
-	busy, cli := a.busy, a.cli
+	busy, cli, hostActive := a.busy, a.cli, a.lanHostActive
 	a.mu.Unlock()
 
 	menu, _, _ := procCreatePopupMenu.Call()
@@ -631,18 +699,19 @@ func (a *app) showTrayMenu() {
 		}
 		procAppendMenuW.Call(menu, flags, id, uintptr(unsafe.Pointer(t)))
 	}
-	mainLabel := "开始游戏"
-	if cli == cliRunning || cli == cliClosing {
-		mainLabel = "关闭游戏"
+	gameRunning := cli == cliRunning || cli == cliClosing
+	if gameRunning {
+		add(trayCmdCloseGame, "关闭游戏", busy == opNone)
 	}
 	opOK := busy == opNone
 	add(trayCmdOpen, "打开启动器", true)
-	add(trayCmdStart, mainLabel, opOK)
-	add(trayCmdRestart, "重启服务端", opOK)
-	a.mu.Lock()
-	refreshOK := opOK && a.srv == srvRunning
-	a.mu.Unlock()
-	add(trayCmdRefreshData, "更新服务器数据", refreshOK)
+	if hostActive {
+		add(trayCmdRestart, "重启服务", opOK)
+		a.mu.Lock()
+		refreshOK := opOK && a.srv == srvRunning
+		a.mu.Unlock()
+		add(trayCmdRefreshData, "更新服务器数据", refreshOK)
+	}
 	procAppendMenuW.Call(menu, mfSeparator, 0, 0)
 	add(trayCmdExit, "退出", true)
 
@@ -668,8 +737,8 @@ func (a *app) trayCommand(cmd uintptr) {
 	}
 	a.restoreWindow()
 	switch cmd {
-	case trayCmdStart:
-		a.mainAction()
+	case trayCmdCloseGame:
+		go a.opCloseGame()
 	case trayCmdRestart:
 		a.restartAction()
 	case trayCmdRefreshData:

@@ -187,7 +187,7 @@ func (w *worldSession) venusStandbyPartyHandle(id uint16, p []byte) (bool, []out
 	if err != nil {
 		return fail(err)
 	}
-	basic, err := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+	basic, err := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 	if err != nil {
 		return fail(err)
 	}
@@ -988,7 +988,7 @@ func (w *worldSession) completeVenusStage() ([]outboundPacket, error) {
 	// N2 角色信息：结算翻牌期间客户端需要角色资料刷新（照伊斯链序，在
 	// N2252 之后、N2253 之前）。
 	if w.characters != nil {
-		basicInfo, e := w.characters.EntryBasicProbe(w.role, w.characters.ChannelContext)
+		basicInfo, e := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		if e != nil {
 			return nil, e
 		}

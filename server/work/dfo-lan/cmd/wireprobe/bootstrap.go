@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"dfolan/internal/account"
 	"dfolan/internal/achievement"
 	"dfolan/internal/aradpass"
 	"dfolan/internal/attendance"
@@ -20,6 +21,8 @@ import (
 	"dfolan/internal/legion"
 	"dfolan/internal/loot"
 	"dfolan/internal/oracleresearch"
+	"dfolan/internal/party"
+	"dfolan/internal/partyudp"
 	"dfolan/internal/quest"
 	"dfolan/internal/returnsys"
 	"dfolan/internal/workflow"
@@ -42,6 +45,7 @@ import (
 type gatewayRuntime struct {
 	// Wire team sequences are unique across connections in this runtime.
 	bakalTeamSequence     atomic.Uint32
+	actorServerIDs        actorIDAllocator
 	config                Config
 	accountOptionsPayload []byte
 	apocalypseCatalog     *catalog.ApocalypseCatalog
@@ -75,7 +79,10 @@ type gatewayRuntime struct {
 	fatigueService     *character.FatigueService
 	gameHost           string
 	gameStore          *database.Store
+	onlineGM           *onlineGMRegistry
 	hub                *lanHub
+	partyHub           *party.Hub
+	partyUDP           *partyudp.Relay
 	itemService        *inventory.ItemService
 	journalRules       *catalog.EquipmentJournalRules
 	lootService        *loot.Service
@@ -630,6 +637,29 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 			return nil, nil, e
 		}
 		log.Printf("login account: %s (id=%d)", startup.Account, developmentAccount)
+	}
+	if startup.AccountAuth {
+		if gameStore == nil {
+			return nil, nil, errors.New("account authentication requires SQLite character storage")
+		}
+		service, err := account.NewService(gameStore, account.DefaultConfig())
+		if err != nil {
+			return nil, nil, err
+		}
+		cfg := account.DefaultHTTPConfig()
+		cfg.Listen = startup.AccountListen
+		if cfg.Listen == "" {
+			cfg.Listen = "127.0.0.1:7301"
+		}
+		server, err := service.StartHTTP(cfg)
+		if err != nil {
+			return nil, nil, err
+		}
+		resources.add(func() {
+			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+			defer cancel()
+			_ = server.Shutdown(ctx)
+		})
 	}
 	// 回归系统只在持久化开启时装配：仓库按登录账号绑定，缺库时 CMD1759
 	// 走显式拒绝（dispatchLocalExtras），不默认成功。
@@ -1648,6 +1678,26 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 		}
 	}
 	hub := newLanHub()
+	var partyHub *party.Hub
+	var partyUDP *partyudp.Relay
+	if startup.AccountAuth {
+		host, err := partyRelayHost(startup)
+		if err != nil {
+			return nil, nil, err
+		}
+		partyHub = party.NewHub()
+		partyUDP, err = partyudp.NewConfigured(partyHub, partyudp.Config{
+			Host: host, PortMin: startup.PartyRelayPortMin, PortMax: startup.PartyRelayPortMax,
+		})
+		if err != nil {
+			return nil, nil, fmt.Errorf("party relay: %w", err)
+		}
+		partyUDP.SetFirstForwardHook(partyHub.NetworkChanged)
+		resources.add(partyUDP.Close)
+		if _, err = partyUDP.ListenNativeTCP(uint16(startup.PartyRelayPortMin)); err != nil {
+			return nil, nil, fmt.Errorf("native party TCP relay: %w", err)
+		}
+	}
 	// 沉月湖单人配置一律从**直读**推导（业主 2026-10-02：直读模式下不新增 JSON，
 	// 也不再需要 -moon-solo-config 这种手工配置档）。频道/城镇/翻牌张数与**翻牌池**
 	// 全部来自 PVF（池 = 第二层声明的掉落组里可结算的堆叠物品，权重照抄源里）；
@@ -1792,6 +1842,8 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 		gameHost:              gameHost,
 		gameStore:             gameStore,
 		hub:                   hub,
+		partyHub:              partyHub,
+		partyUDP:              partyUDP,
 		itemService:           itemService,
 		journalRules:          journalRules,
 		lootService:           lootService,

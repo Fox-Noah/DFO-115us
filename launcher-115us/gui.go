@@ -1,9 +1,9 @@
-// gui.go — 图形启动器窗口：GDI+ 绘制的仿官方登录器界面。
+// gui.go — 图形启动器窗口：GDI+ 绘制的局域网账号登录界面。
 //
 // 双击 DNF_Start.exe 打开的本窗口是 GUI 子系统进程里的普通顶层窗口：
 // 无边框客户区整幅绘制背景与控件，标题栏拖动、最小化与关闭都是自绘命中。
-// 界面提供「开始游戏 / 关闭游戏」、「重启服务端」与「更新服务器数据」，其余状态
-// （服务端/客户端、阶段进度、错误与退出选择）都画在同一幅表面里。
+// 首页只提供账号登录与注册；局域网主机、客机由本机地址自动识别。重启服务端、更新
+// 数据与模组管理收在设置菜单中。
 // 绘制全部走 gdiplus 平面 API，不引入第三方依赖；离线预览渲染与 WM_PAINT
 // 共用 drawSurface 一份代码（见 gui_render_test.go）。
 package main
@@ -19,8 +19,14 @@ import (
 	"unsafe"
 )
 
-//go:embed bg.jpg
-var bgJPG []byte
+//go:embed assets/purple_background.jpg
+var purpleBackground []byte
+
+//go:embed assets/purple_announcement.jpg
+var purpleAnnouncement []byte
+
+//go:embed assets/purple_witch.png
+var purpleWitch []byte
 
 // ---------------------------------------------------------------- 界面状态
 
@@ -55,6 +61,7 @@ const (
 	opStopGame
 	opStopEnv
 	opRefreshData
+	opLANJoin
 )
 
 type hoverKind int
@@ -64,6 +71,12 @@ const (
 	hvMin
 	hvClose
 	hvMain
+	hvLAN
+	hvSettings
+	hvSettingsCloseGame
+	hvSettingsRestart
+	hvSettingsRefreshData
+	hvSettingsMods
 	hvRestart
 	hvRefreshData
 	hvOvBtn0
@@ -78,6 +91,13 @@ const (
 	hvModsReset
 	hvModsScrollThumb
 	hvModsScrollTrack
+	hvLANLoginTab
+	hvLANRegisterTab
+	hvLANRememberAccount
+	hvLANRememberPassword
+	hvLANPasswordVisibility
+	hvLANModeSwitch
+	hvLANSubmit
 )
 
 const (
@@ -105,7 +125,7 @@ const (
 	smIconCX  = 49 // SM_CXSMICON
 
 	trayCmdOpen        = 1
-	trayCmdStart       = 2
+	trayCmdCloseGame   = 2
 	trayCmdRestart     = 3
 	trayCmdExit        = 4
 	trayCmdRefreshData = 5
@@ -139,23 +159,27 @@ type overlay struct {
 }
 
 type uiState struct {
-	S        float32
-	srv      srvState
-	cli      cliState
-	busy     opKind
-	stage    string
-	detail   string
-	progress int
-	note     string
-	noteErr  bool
-	noteTill time.Time
-	now      time.Time
-	overlay  *overlay
-	mods     *modManagerView
-	hover    hoverKind
-	pressed  hoverKind
-	spin     float32
-	ver      string
+	S             float32
+	srv           srvState
+	cli           cliState
+	busy          opKind
+	stage         string
+	detail        string
+	progress      int
+	note          string
+	noteErr       bool
+	noteTill      time.Time
+	now           time.Time
+	overlay       *overlay
+	mods          *modManagerView
+	hover         hoverKind
+	pressed       hoverKind
+	spin          float32
+	ver           string
+	lanHostMode   bool
+	lanHostActive bool
+	lanLogin      *lanLoginForm
+	settingsOpen  bool
 }
 
 type rect struct{ x, y, w, h float32 }
@@ -165,23 +189,49 @@ func (r rect) hit(x, y float32) bool {
 }
 
 type layoutRegions struct {
-	min             rect
-	close           rect
-	main            rect
-	restart         rect
-	refreshData     rect
-	mods            rect
-	hasMods         bool
-	modsBack        rect
-	modsViewport    rect
-	modsRows        []modRowRegion
-	modsScrollTrack rect
-	modsScrollThumb rect
-	modsSave        rect
-	modsReset       rect
-	hasOverlay      bool
-	ovButtons       [3]rect
-	ovCheckbox      rect
+	min                   rect
+	close                 rect
+	settings              rect
+	settingsMenu          rect
+	settingsCloseGame     rect
+	settingsRestart       rect
+	settingsRefreshData   rect
+	settingsMods          rect
+	hasSettingsMenu       bool
+	settingsOpen          bool
+	main                  rect
+	lan                   rect
+	restart               rect
+	refreshData           rect
+	mods                  rect
+	hasMods               bool
+	modsBack              rect
+	modsViewport          rect
+	modsRows              []modRowRegion
+	modsScrollTrack       rect
+	modsScrollThumb       rect
+	modsSave              rect
+	modsReset             rect
+	hasOverlay            bool
+	ovButtons             [3]rect
+	ovCheckbox            rect
+	hasLANLogin           bool
+	lanLoginPanel         rect
+	lanLoginTab           rect
+	lanRegisterTab        rect
+	lanAccount            rect
+	lanPassword           rect
+	lanConfirm            rect
+	lanRememberAccount    rect
+	lanRememberPassword   rect
+	lanPasswordVisibility rect
+	lanModeSwitch         rect
+	lanSubmit             rect
+	loginControlsEnabled  bool
+	lanSubmitEnabled      bool
+	lanAccountEdit        rect
+	lanPasswordEdit       rect
+	lanConfirmEdit        rect
 }
 
 func (lr *layoutRegions) overlayButtonRect(i int) (rect, bool) {
@@ -289,42 +339,70 @@ var (
 	procReleaseDCProc     = user32.NewProc("ReleaseDC")
 	procSetWindowLongPtrW = user32.NewProc("SetWindowLongPtrW")
 	procGetWindowLongPtrW = user32.NewProc("GetWindowLongPtrW")
+	procSetWindowPos      = user32.NewProc("SetWindowPos")
+	procSetWindowTextW    = user32.NewProc("SetWindowTextW")
+	procGetWindowTextW    = user32.NewProc("GetWindowTextW")
+	procGetWindowTextLenW = user32.NewProc("GetWindowTextLengthW")
+	procSendMessageW      = user32.NewProc("SendMessageW")
+	procSetFocus          = user32.NewProc("SetFocus")
+	procEnableWindow      = user32.NewProc("EnableWindow")
+	procGetFocus          = user32.NewProc("GetFocus")
 	procEnumWindows       = user32.NewProc("EnumWindows")
 	procGetWindowPID      = user32.NewProc("GetWindowThreadProcessId")
 	procIsHungAppWindow   = user32.NewProc("IsHungAppWindow")
 
-	procShellNotifyIcon = shell32.NewProc("Shell_NotifyIconW")
-	procCreatePopupMenu = user32.NewProc("CreatePopupMenu")
-	procAppendMenuW     = user32.NewProc("AppendMenuW")
-	procTrackPopupMenu  = user32.NewProc("TrackPopupMenu")
-	procDestroyMenu     = user32.NewProc("DestroyMenu")
-	procGetCursorPos    = user32.NewProc("GetCursorPos")
-	procLoadImageW      = user32.NewProc("LoadImageW")
-	procLoadIconW       = user32.NewProc("LoadIconW")
+	procShellNotifyIcon  = shell32.NewProc("Shell_NotifyIconW")
+	procCreatePopupMenu  = user32.NewProc("CreatePopupMenu")
+	procAppendMenuW      = user32.NewProc("AppendMenuW")
+	procTrackPopupMenu   = user32.NewProc("TrackPopupMenu")
+	procDestroyMenu      = user32.NewProc("DestroyMenu")
+	procGetCursorPos     = user32.NewProc("GetCursorPos")
+	procLoadImageW       = user32.NewProc("LoadImageW")
+	procLoadIconW        = user32.NewProc("LoadIconW")
+	procCreateSolidBrush = gdi32.NewProc("CreateSolidBrush")
+	procSetTextColor     = gdi32.NewProc("SetTextColor")
+	procSetBkColor       = gdi32.NewProc("SetBkColor")
+	procGetStockObject   = gdi32.NewProc("GetStockObject")
 )
 
 const (
-	wsPopup       = 0x80000000
-	wsVisible     = 0x10000000
-	wsMinimizeBox = 0x00020000
-	wsSysmenu     = 0x00080000
-	wsExAppWindow = 0x00040000
+	wsPopup        = 0x80000000
+	wsVisible      = 0x10000000
+	wsChild        = 0x40000000
+	wsClipChildren = 0x02000000
+	wsTabStop      = 0x00010000
+	wsMinimizeBox  = 0x00020000
+	wsSysmenu      = 0x00080000
+	wsExAppWindow  = 0x00040000
+	esAutoHScroll  = 0x0080
+	esPassword     = 0x0020
 
-	wmDestroy        = 2
-	wmPaint          = 15
-	wmEraseBkgnd     = 20
-	wmClose          = 16
-	wmKeyDown        = 256
-	wmSysCommand     = 274
-	wmTimer          = 275
-	wmMouseMove      = 512
-	wmMouseWheel     = 522
-	wmCaptureChanged = 533
-	wmLButtonDown    = 513
-	wmLButtonUp      = 514
-	wmMouseLeave     = 675
-	wmNCHitTest      = 132
-	wmRButtonUp      = 517
+	wmDestroy         = 2
+	wmPaint           = 15
+	wmEraseBkgnd      = 20
+	wmClose           = 16
+	wmKeyDown         = 256
+	wmSysCommand      = 274
+	wmTimer           = 275
+	wmMouseMove       = 512
+	wmMouseWheel      = 522
+	wmCaptureChanged  = 533
+	wmLButtonDown     = 513
+	wmLButtonUp       = 514
+	wmMouseLeave      = 675
+	wmNCHitTest       = 132
+	wmRButtonUp       = 517
+	wmCommand         = 273
+	wmCtlColorEdit    = 307
+	wmSetFont         = 48
+	emSetLimitText    = 197
+	emSetCueBanner    = 0x1501
+	emSetPasswordChar = 204
+	enChange          = 0x0300
+
+	stockDefaultGUIFont = 17
+	swpNoZOrder         = 0x0004
+	swpNoActivate       = 0x0010
 
 	htClient   = 1
 	htCaption  = 2
@@ -487,12 +565,14 @@ type fontEntry struct {
 }
 
 type uiAssets struct {
-	mu        sync.Mutex
-	token     uintptr
-	started   bool
-	bg        uintptr
-	scratchDC uintptr
-	fonts     map[fontKey]fontEntry
+	mu           sync.Mutex
+	token        uintptr
+	started      bool
+	bg           uintptr
+	announcement uintptr
+	witch        uintptr
+	scratchDC    uintptr
+	fonts        map[fontKey]fontEntry
 }
 
 func newUIAssets() *uiAssets { return &uiAssets{fonts: map[fontKey]fontEntry{}} }
@@ -516,16 +596,15 @@ func (as *uiAssets) start() error {
 	}
 	as.started = true
 
-	if len(bgJPG) == 0 {
-		return fmt.Errorf("内嵌背景缺失")
+	var err error
+	if as.bg, err = loadEmbeddedImage(purpleBackground); err != nil {
+		return fmt.Errorf("背景解码失败：%w", err)
 	}
-	stream, _, _ := procSHCreateMemStream.Call(uintptr(unsafe.Pointer(&bgJPG[0])), uintptr(uint32(len(bgJPG))))
-	if stream == 0 {
-		return fmt.Errorf("SHCreateMemStream 失败")
+	if as.announcement, err = loadEmbeddedImage(purpleAnnouncement); err != nil {
+		return fmt.Errorf("公告图片解码失败：%w", err)
 	}
-	status, _, _ = procGdipLoadImageFromStream.Call(stream, uintptr(unsafe.Pointer(&as.bg)))
-	if status != 0 || as.bg == 0 {
-		return fmt.Errorf("背景解码失败，状态 0x%X", status)
+	if as.witch, err = loadEmbeddedImage(purpleWitch); err != nil {
+		return fmt.Errorf("品牌图片解码失败：%w", err)
 	}
 
 	as.scratchDC, _, _ = procCreateCompatibleDC.Call(0)
@@ -533,6 +612,22 @@ func (as *uiAssets) start() error {
 		return fmt.Errorf("字体工作 DC 创建失败")
 	}
 	return nil
+}
+
+func loadEmbeddedImage(data []byte) (uintptr, error) {
+	if len(data) == 0 {
+		return 0, fmt.Errorf("内嵌图片缺失")
+	}
+	stream, _, _ := procSHCreateMemStream.Call(uintptr(unsafe.Pointer(&data[0])), uintptr(uint32(len(data))))
+	if stream == 0 {
+		return 0, fmt.Errorf("SHCreateMemStream 失败")
+	}
+	var image uintptr
+	status, _, _ := procGdipLoadImageFromStream.Call(stream, uintptr(unsafe.Pointer(&image)))
+	if status != 0 || image == 0 {
+		return 0, fmt.Errorf("GDI+ 状态 0x%X", status)
+	}
+	return image, nil
 }
 
 func (as *uiAssets) stop() {
@@ -553,6 +648,14 @@ func (as *uiAssets) stop() {
 	if as.bg != 0 {
 		procGdipDisposeImage.Call(as.bg)
 		as.bg = 0
+	}
+	if as.announcement != 0 {
+		procGdipDisposeImage.Call(as.announcement)
+		as.announcement = 0
+	}
+	if as.witch != 0 {
+		procGdipDisposeImage.Call(as.witch)
+		as.witch = 0
 	}
 	procGdiplusShutdown.Call(as.token)
 	as.started = false
@@ -914,31 +1017,93 @@ func drawBackdrop(g uintptr, cw, ch int, as *uiAssets) {
 		pt.fillRectGradV(0, 0, W, H, argb(0xFF, 0x14, 0x1B, 0x2A), argb(0xFF, 0x3A, 0x22, 0x28))
 	}
 
-	// 上下渐晕，保证标题与底部控件可读。
-	pt.fillRectGradV(0, 0, W, pt.s(64), black(0x55), black(0x00))
-	pt.fillRectGradV(0, H-pt.s(150), W, pt.s(150), black(0x00), black(0x8C))
-
-	// 标题。
-	titleRect := pt.rectL(24, 9, 420, 26)
-	pt.textEx(appName, titleRect, 19, fontStyleBold, white(0xF2), stringAlignNear, stringAlignCenter, true)
-	subRect := pt.rectL(25, 33, 420, 16)
-	pt.textEx("115US 本地环境", subRect, 11.5, fontStyleRegular, white(0xB4), stringAlignNear, stringAlignCenter, true)
+	// 柔化背景，保证登录卡和公告区域的对比度。
+	pt.fillRectGradV(0, 0, W, H, black(0x22), black(0x78))
 }
 
 func drawControls(g uintptr, cw, ch int, st *uiState, as *uiAssets) *layoutRegions {
 	pt := painter{g: g, S: float32(cw) / 960.0, as: as}
 	procGdipSetSmoothingMode.Call(g, smoothingAntiAlias)
 	procGdipSetTextRenderingHint.Call(g, textAntiAliasGridFit)
-	W, H := float32(cw), float32(ch)
 	lr := &layoutRegions{}
-	lr.close = pt.rectL(960-54, 8, 44, 30)
-	lr.min = pt.rectL(960-54-4-40, 8, 40, 30)
-	lr.refreshData = pt.rectL(700, 398, 232, 46)
-	lr.mods = pt.rectL(508, 398, 176, 46)
-	lr.main = pt.rectL(960-28-232, 540-24-58, 232, 58)
-	lr.restart = pt.rectL(960-28-232-16-176, 540-24-58+(58-46)/2, 176, 46)
+	lr.close = pt.rectL(922, 13, 28, 28)
+	lr.min = pt.rectL(884, 13, 28, 28)
+	lr.settings = pt.rectL(846, 13, 28, 28)
+	if st.mods != nil {
+		lr.settings = rect{}
+	}
+	lr.settingsOpen = st.settingsOpen
+	pt.windowButtons(lr, st)
 
-	// 窗口按钮。
+	if st.mods != nil {
+		lr.hasMods = true
+		pt.modManagerPanel(st, lr)
+		if st.overlay != nil {
+			lr.hasOverlay = true
+			pt.overlayPanel(st, lr)
+		}
+		return lr
+	}
+
+	if st.lanLogin != nil {
+		lr.hasLANLogin = true
+		pt.loginLanding(st.lanLogin, st.ver, lr)
+	}
+	if st.settingsOpen && st.overlay == nil {
+		pt.settingsMenu(st, lr)
+	}
+
+	if st.overlay != nil {
+		lr.hasOverlay = true
+		pt.overlayPanel(st, lr)
+	} else {
+		lr.hasOverlay = false
+	}
+	return lr
+}
+
+func (pt painter) settingsMenu(st *uiState, lr *layoutRegions) {
+	type menuItem struct {
+		label string
+		kind  hoverKind
+		hit   *rect
+	}
+	items := []menuItem{{label: "模组管理", kind: hvSettingsMods, hit: &lr.settingsMods}}
+	if st.lanHostMode {
+		restartLabel := "启动服务"
+		if st.lanHostActive {
+			restartLabel = "重启服务"
+		}
+		items = []menuItem{{label: restartLabel, kind: hvSettingsRestart, hit: &lr.settingsRestart}}
+		if st.lanHostActive {
+			items = append(items, menuItem{label: "更新服务器数据", kind: hvSettingsRefreshData, hit: &lr.settingsRefreshData})
+		}
+		items = append(items, menuItem{label: "模组管理", kind: hvSettingsMods, hit: &lr.settingsMods})
+	}
+	if st.cli == cliRunning || st.cli == cliClosing {
+		items = append([]menuItem{{label: "关闭游戏", kind: hvSettingsCloseGame, hit: &lr.settingsCloseGame}}, items...)
+	}
+	menu := pt.rectL(706, 52, 226, float32(30+27*len(items)))
+	lr.settingsMenu = menu
+	lr.hasSettingsMenu = true
+	pt.fillRound(rect{x: menu.x, y: menu.y + pt.s(5), w: menu.w, h: menu.h}, pt.s(14), black(0x70))
+	pt.fillRoundGradV(menu, pt.s(14), argb(0xF5, 0x29, 0x26, 0x38), argb(0xF5, 0x1B, 0x1A, 0x28))
+	pt.strokeRoundOver(menu, pt.s(14), pt.s(1), argb(0x35, 0xEE, 0xE5, 0xFF), argb(0xF5, 0x22, 0x20, 0x30))
+	pt.textEx("设置", pt.rectL(721, 58, 192, 21), 11, fontStyleBold, argb(0xFF, 0xD6, 0xC7, 0xE9), stringAlignNear, stringAlignCenter, false)
+	startY := float32(82)
+	for i, row := range items {
+		r := pt.rectL(716, startY+float32(i)*27, 206, 25)
+		*row.hit = r
+		if st.hover == row.kind || st.pressed == row.kind {
+			pt.fillRound(r, pt.s(6), argb(0x38, 0xD6, 0xAD, 0x72))
+		}
+		pt.textEx(row.label, rect{x: r.x + pt.s(11), y: r.y, w: r.w - pt.s(18), h: r.h}, 10.5, fontStyleRegular, argb(0xFF, 0xE8, 0xE1, 0xF0), stringAlignNear, stringAlignCenter, false)
+	}
+}
+
+func (pt painter) windowButtons(lr *layoutRegions, st *uiState) {
+	pt.windowButton(lr.settings, st.hover == hvSettings || st.pressed == hvSettings, argb(0x26, 0xFF, 0xFF, 0xFF))
+	pt.textEx("⚙", lr.settings, 17, fontStyleRegular, argb(0xFF, 0xD0, 0xC8, 0xDF), stringAlignCenter, stringAlignCenter, false)
 	pt.windowButton(lr.min, st.hover == hvMin || st.pressed == hvMin, argb(0x26, 0xFF, 0xFF, 0xFF))
 	cy := lr.min.y + lr.min.h/2
 	pt.fillRectColor(white(0xE6), lr.min.x+lr.min.w/2-pt.s(5), cy-pt.s(1), pt.s(10), pt.s(2))
@@ -952,340 +1117,12 @@ func drawControls(g uintptr, cw, ch int, st *uiState, as *uiAssets) *layoutRegio
 	d := pt.s(5)
 	pt.thickLine(ccx-d, ccy-d, ccx+d, ccy+d, pt.s(2), arrowCol)
 	pt.thickLine(ccx-d, ccy+d, ccx+d, ccy-d, pt.s(2), arrowCol)
-
-	if st.mods != nil {
-		lr.hasMods = true
-		pt.modManagerPanel(st, lr)
-		if st.overlay != nil {
-			lr.hasOverlay = true
-			pt.overlayPanel(st, lr)
-		}
-		return lr
-	}
-
-	mainEnabled := st.overlay == nil && st.busy == opNone
-	restartEnabled := st.overlay == nil && st.busy == opNone
-
-	// 状态芯片。
-	srvCol, srvText := chipServer(st)
-	cliCol, cliText := chipClient(st)
-	chip1 := pt.rectL(24, 540-70, 168, 30)
-	chip2 := pt.rectL(24+168+10, 540-70, 168, 30)
-	pt.chip(chip1, srvCol, "服务端 "+srvText, st)
-	pt.chip(chip2, cliCol, "客户端 "+cliText, st)
-
-	// 提示/阶段行。
-	noteRect := pt.rectL(24, 540-104, 560, 22)
-	noteColor := white(0xE6)
-	if !st.busyActive() {
-		if st.noteErr {
-			noteColor = colNoteErr
-		} else if st.now.After(st.noteTill) {
-			noteColor = white(0x00) // 过期不画
-		} else {
-			noteColor = white(0xD9)
-		}
-	}
-	if st.busyActive() {
-		pt.textEx(st.stage, noteRect, 13, fontStyleRegular, white(0xF0), stringAlignNear, stringAlignCenter, true)
-		if st.detail != "" {
-			detRect := pt.rectL(24, 540-84, 560, 13)
-			pt.textEx(st.detail, detRect, 10.5, fontStyleRegular, white(0xA0), stringAlignNear, stringAlignCenter, true)
-		}
-	} else if st.note != "" && st.now.Before(st.noteTill) {
-		pt.textEx(st.note, noteRect, 13, fontStyleRegular, noteColor, stringAlignNear, stringAlignCenter, true)
-	}
-
-	// 底部进度条（仅操作期间）。
-	if st.busyActive() {
-		pt.fillRectColor(black(0x3C), 0, H-pt.s(4), W, pt.s(4))
-		if st.progress > 0 {
-			brush := pt.gradH(0, W, colCyan, colGreen)
-			procGdipFillRectangleI.Call(pt.g, brush, 0, uintptr(ir(H-pt.s(4))), uintptr(ir(W*float32(st.progress)/100)), uintptr(ir(pt.s(4))))
-			procGdipDeleteBrush.Call(brush)
-		}
-	}
-
-	pt.refreshDataPill(lr.refreshData, st, st.overlay == nil && st.busy == opNone && st.srv == srvRunning)
-	pt.overlayButton(lr.mods, overlayButton{label: "模组管理"}, st.hover == hvMods || st.pressed == hvMods, st.pressed == hvMods)
-	// 重启服务端胶囊。
-	pt.restartPill(lr.restart, st, restartEnabled)
-	// 开始游戏 / 关闭游戏 主胶囊。
-	pt.mainPill(lr.main, st, mainEnabled)
-
-	// 版本行。
-	verRect := pt.rectL(W/2-240, H-pt.s(26), 480, 16)
-	pt.textEx(st.ver, verRect, 10.5, fontStyleRegular, white(0x8C), stringAlignCenter, stringAlignCenter, true)
-
-	// 覆盖面板。
-	if st.overlay != nil {
-		lr.hasOverlay = true
-		pt.overlayPanel(st, lr)
-	} else {
-		lr.hasOverlay = false
-	}
-	return lr
-}
-
-func (st *uiState) busyActive() bool {
-	return st.busy == opStart || st.busy == opRestart || st.busy == opStopEnv || st.busy == opStopGame || st.busy == opRefreshData
-}
-
-func chipServer(st *uiState) (uint32, string) {
-	switch st.srv {
-	case srvRunning:
-		return colGreen, "运行中"
-	case srvStarting, srvRestarting, srvStopping:
-		return colAmber, "启动中"
-	case srvDetecting:
-		return colGrayDot, "检测中"
-	default:
-		return colGrayDot, "未运行"
-	}
-}
-
-func chipClient(st *uiState) (uint32, string) {
-	switch st.cli {
-	case cliRunning:
-		return colGreen, "运行中"
-	case cliLaunching:
-		return colAmber, "启动中"
-	case cliClosing:
-		return colAmber, "正在关闭"
-	case cliEnded:
-		return colGrayDot, "已退出"
-	case cliCrashed:
-		return colRed, "异常退出"
-	default:
-		return colGrayDot, "未启动"
-	}
 }
 
 func (pt painter) windowButton(r rect, hover bool, hoverColor uint32) {
 	if hover {
 		pt.fillRound(r, pt.s(6), hoverColor)
 	}
-}
-
-func (pt painter) chip(r rect, dotColor uint32, label string, st *uiState) {
-	pt.fillRound(r, r.h/2, black(0x6E))
-	pulse := float32(0)
-	if st.busyActive() && dotColor == colAmber {
-		pulse = float32(sin01(st.spin) * pt.s(1.2))
-	}
-	pt.dot(r.x+pt.s(18), r.y+r.h/2, pt.s(4)+pulse, dotColor)
-	textRect := rect{x: r.x + pt.s(30), y: r.y, w: r.w - pt.s(34), h: r.h}
-	pt.textEx(label, textRect, 12.5, fontStyleRegular, white(0xE8), stringAlignNear, stringAlignCenter, true)
-}
-
-func sin01(x float32) float32 {
-	// 0..1 正弦脉冲，驱动忙碌状态灯呼吸。
-	return 0.5 + 0.5*float32(math.Sin(float64(x)))
-}
-
-func (pt painter) mainPill(r rect, st *uiState, enabled bool) {
-	hover := st.hover == hvMain
-	pressed := st.pressed == hvMain
-	// 投影。
-	shadow := r
-	shadow.y += pt.s(3)
-	shadow.x -= pt.s(2)
-	shadow.w += pt.s(4)
-	shadow.h += pt.s(4)
-	pt.fillRound(shadow, shadow.h/2, black(0x52))
-
-	gameRunning := st.cli == cliRunning || st.cli == cliClosing
-	busyHere := st.busy == opStart
-
-	if gameRunning && !busyHere {
-		// 关闭游戏：深色玻璃胶囊；正在结束时换文案并压暗。
-		closing := st.cli == cliClosing
-		base := argb(0xC8, 0x14, 0x16, 0x1C)
-		label := "关闭游戏"
-		if closing {
-			base = argb(0xB4, 0x10, 0x12, 0x18)
-			label = "正在关闭…"
-		} else if pressed {
-			base = argb(0xD8, 0x1F, 0x22, 0x2A)
-		} else if hover && st.busy == opNone {
-			base = argb(0xD2, 0x24, 0x28, 0x32)
-		}
-		iconCol, textCol := colRed, white(0xF2)
-		if st.busy != opNone {
-			base = argb(0x96, 0x10, 0x12, 0x18)
-			iconCol = white(0x66)
-			textCol = white(0x66)
-		}
-		pt.fillRound(r, r.h/2, base)
-		pt.strokeRoundOver(r, r.h/2, pt.s(1.2), white(0x3A), base)
-		// 停止图标。
-		ix := r.x + pt.s(38)
-		iy := r.y + r.h/2
-		s := pt.s(9)
-		pt.fillRound(rect{x: ix - s, y: iy - s, w: 2 * s, h: 2 * s}, pt.s(3), iconCol)
-		textRect := rect{x: r.x + pt.s(56), y: r.y, w: r.w - pt.s(66), h: r.h}
-		pt.textEx(label, textRect, 19, fontStyleBold, textCol, stringAlignNear, stringAlignCenter, true)
-		return
-	}
-
-	// 白色胶囊（开始游戏 / 忙碌）。
-	base := white(0xFF)
-	if pressed {
-		base = argb(0xFF, 0xE9, 0xE9, 0xEB)
-	} else if hover && enabled {
-		base = argb(0xFF, 0xFF, 0xF6, 0xDF)
-	}
-	if !enabled {
-		base = argb(0xFF, 0xC9, 0xCB, 0xCE)
-	}
-	pt.fillRound(r, r.h/2, base)
-	pt.strokeRoundOver(r, r.h/2, pt.s(1), black(0x14), base)
-
-	textCol := colTextDark
-	if !enabled {
-		textCol = argb(0xFF, 0x70, 0x74, 0x79)
-	}
-	cy := r.y + r.h/2
-	switch {
-	case busyHere:
-		// 环形进度：弧长随真实进度增长，不再是一条恒定 260° 的旋转弧。
-		// 还没拿到任何进度时（progress<=0）才退回旋转，表示"在忙但不知道到哪"。
-		sweep := float32(260) * float32(st.progress) / float32(pctDone)
-		start := float32(-90)
-		if st.progress <= 0 {
-			sweep, start = 260, deg(st.spin)
-		} else if sweep < 26 {
-			sweep = 26 // 起步留一小段，避免看起来像没开始
-		}
-		pt.thickArc(r.x+pt.s(38), cy, pt.s(10), start, sweep, pt.s(3.4), colGoldDark)
-		pt.dot(r.x+pt.s(38), cy, pt.s(2.4), colGoldDark)
-		pct := ""
-		if st.progress > 0 {
-			pct = fmt.Sprintf(" %d%%", st.progress)
-		}
-		label := "正在启动"
-		if st.stage != "" {
-			label = stageShort(st.stage)
-		}
-		textRect := rect{x: r.x + pt.s(58), y: r.y, w: r.w - pt.s(66), h: r.h}
-		pt.textEx(label+pct, textRect, 16, fontStyleBold, textCol, stringAlignNear, stringAlignCenter, false)
-	default:
-		// 金币 + 播放三角。
-		coinR := pt.s(14)
-		ccx := r.x + pt.s(38)
-		ccy := cy
-		coinPath := pt.circlePath(ccx, ccy, coinR)
-		if coinPath != 0 {
-			brush := pt.gradV(ccy-coinR, ccy+coinR, argb(0xFF, 0xFF, 0xDF, 0x9C), colGoldDark)
-			procGdipFillPath.Call(pt.g, brush, coinPath)
-			pt.drop(brush, coinPath)
-		}
-		rimPath := pt.circlePath(ccx, ccy, coinR+pt.s(1.2))
-		if rimPath != 0 {
-			brush := pt.solid(argb(0xFF, 0xC8, 0x8E, 0x28))
-			procGdipFillPath.Call(pt.g, brush, rimPath)
-			pt.drop(brush, rimPath)
-		}
-		pt.tri(ccx-pt.s(4.5), ccy-pt.s(6.5), ccx-pt.s(4.5), ccy+pt.s(6.5), ccx+pt.s(7.5), ccy, colGoldDark)
-		textRect := rect{x: r.x + pt.s(58), y: r.y, w: r.w - pt.s(72), h: r.h}
-		pt.textEx("开始游戏", textRect, 19, fontStyleBold, textCol, stringAlignNear, stringAlignCenter, false)
-	}
-}
-
-func deg(x float32) float32 { return x * 57.29578 }
-
-// stageShort 把阶段句子里最关键的动词短语留给胶囊按钮显示。
-func stageShort(stage string) string {
-	switch {
-	case strings.Contains(stage, "检查"):
-		return "正在检查"
-	case strings.Contains(stage, "清理"):
-		return "正在清理"
-	case strings.Contains(stage, "服务端"):
-		return "正在启动服务端"
-	case strings.Contains(stage, "客户端"):
-		return "正在启动客户端"
-	case strings.Contains(stage, "停止"):
-		return "正在停止"
-	case strings.Contains(stage, "重启"):
-		return "正在重启"
-	}
-	if len([]rune(stage)) > 8 {
-		r := []rune(stage)
-		return string(r[:8])
-	}
-	return stage
-}
-
-func (pt painter) restartPill(r rect, st *uiState, enabled bool) {
-	hover := st.hover == hvRestart
-	pressed := st.pressed == hvRestart
-	busyHere := st.busy == opRestart
-
-	base := black(0x6E)
-	if pressed {
-		base = black(0x8C)
-	} else if hover && enabled {
-		base = black(0x9E)
-	}
-	if !enabled {
-		base = black(0x3C)
-	}
-	pt.fillRound(r, r.h/2, base)
-	border := white(0x3C)
-	if !enabled {
-		border = white(0x1E)
-	}
-	pt.strokeRoundOver(r, r.h/2, pt.s(1), border, base)
-
-	cy := r.y + r.h/2
-	ix := r.x + pt.s(26)
-	textCol := white(0xE6)
-	if !enabled {
-		textCol = white(0x78)
-	}
-	switch {
-	case busyHere:
-		pt.thickArc(ix, cy, pt.s(7.5), deg(st.spin), 270, pt.s(2.6), colAmber)
-		textRect := rect{x: r.x + pt.s(42), y: r.y, w: r.w - pt.s(48), h: r.h}
-		pct := ""
-		if st.progress > 0 {
-			pct = fmt.Sprintf(" %d%%", st.progress)
-		}
-		pt.textEx("重启中"+pct, textRect, 13.5, fontStyleRegular, textCol, stringAlignNear, stringAlignCenter, true)
-	default:
-		// 重启图标：圆弧 + 箭头。
-		pt.thickArc(ix, cy, pt.s(7.5), -60, 290, pt.s(2.4), textCol)
-		pt.tri(ix+pt.s(5.5), cy-pt.s(8.5), ix+pt.s(9.5), cy-pt.s(2.5), ix+pt.s(1.5), cy-pt.s(3.5), textCol)
-		textRect := rect{x: r.x + pt.s(42), y: r.y, w: r.w - pt.s(48), h: r.h}
-		pt.textEx("重启服务端", textRect, 13.5, fontStyleRegular, textCol, stringAlignNear, stringAlignCenter, true)
-	}
-}
-
-func (pt painter) refreshDataPill(r rect, st *uiState, enabled bool) {
-	base, textColor := black(0x6E), white(0xE6)
-	if enabled && st.hover == hvRefreshData {
-		base = black(0x9E)
-	}
-	if enabled && st.pressed == hvRefreshData {
-		base = black(0x8C)
-	}
-	if !enabled {
-		base, textColor = black(0x3C), white(0x78)
-	}
-	pt.fillRound(r, r.h/2, base)
-	pt.strokeRoundOver(r, r.h/2, pt.s(1), white(0x3C), base)
-	label := "更新服务器数据"
-	ix, cy := r.x+pt.s(27), r.y+r.h/2
-	if st.busy == opRefreshData {
-		label = "正在更新数据"
-		textColor = white(0xE6)
-		pt.thickArc(ix, cy, pt.s(7.5), deg(st.spin), 270, pt.s(2.6), colAmber)
-	} else {
-		pt.thickArc(ix, cy, pt.s(7.5), -60, 290, pt.s(2.4), textColor)
-		pt.tri(ix+pt.s(5.5), cy-pt.s(8.5), ix+pt.s(9.5), cy-pt.s(2.5), ix+pt.s(1.5), cy-pt.s(3.5), textColor)
-	}
-	pt.textEx(label, rect{x: r.x + pt.s(46), y: r.y, w: r.w - pt.s(54), h: r.h}, 13.5, fontStyleRegular, textColor, stringAlignNear, stringAlignCenter, true)
 }
 
 func (pt painter) overlayPanel(st *uiState, lr *layoutRegions) {

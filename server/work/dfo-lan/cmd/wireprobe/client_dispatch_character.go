@@ -335,7 +335,7 @@ func (client *gameConnection) dispatchCharacterSkills(requestData *clientRequest
 				persistErr = fmt.Errorf("notice id out of wire range")
 				break
 			}
-			persistErr = client.gameStore.MarkCharacterNotice(ctx, client.developmentAccount, client.selectedCharacterID, 1, uint16(nid), true)
+			persistErr = client.gameStore.MarkCharacterNotice(ctx, client.accountID(), client.selectedCharacterID, 1, uint16(nid), true)
 			if persistErr == nil {
 				client.event(map[string]any{"kind": "notice_seen_persisted", "character_id": client.selectedCharacterID, "tree": 1, "notice_id": nid})
 			}
@@ -345,7 +345,7 @@ func (client *gameConnection) dispatchCharacterSkills(requestData *clientRequest
 				// also covers the Manual Setup teaching mark; the
 				// season-5 Anton quest chain (pre-req 3223 -> NPC15
 				// 3226) is a separate flow and is not implemented here.
-				persistErr = client.gameStore.MarkCharacterNotice(ctx, client.developmentAccount, client.selectedCharacterID, 2, 62, true)
+				persistErr = client.gameStore.MarkCharacterNotice(ctx, client.accountID(), client.selectedCharacterID, 2, 62, true)
 				if persistErr == nil {
 					client.event(map[string]any{"kind": "notice_2nd_persisted", "character_id": client.selectedCharacterID, "notice_id": 62})
 				}
@@ -361,7 +361,7 @@ func (client *gameConnection) dispatchCharacterSkills(requestData *clientRequest
 				persistErr = fmt.Errorf("notice id out of wire range")
 				break
 			}
-			persistErr = client.gameStore.MarkCharacterNotice(ctx, client.developmentAccount, client.selectedCharacterID, 2, uint16(nid), value != 0)
+			persistErr = client.gameStore.MarkCharacterNotice(ctx, client.accountID(), client.selectedCharacterID, 2, uint16(nid), value != 0)
 			if persistErr == nil {
 				if value != 0 {
 					client.event(map[string]any{"kind": "notice_2nd_seen_persisted", "character_id": client.selectedCharacterID, "notice_id": nid})
@@ -397,7 +397,7 @@ func (client *gameConnection) dispatchCharacterNotice(requestData *clientRequest
 			return dispatchHandled
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		e = client.gameStore.SaveTutorialFlag(ctx, client.developmentAccount, client.selectedCharacterID, r.Index, r.Completed)
+		e = client.gameStore.SaveTutorialFlag(ctx, client.accountID(), client.selectedCharacterID, r.Index, r.Completed)
 		cancel()
 		if e != nil {
 			client.event(map[string]any{"kind": "tutorial_save_error", "error": e.Error()})
@@ -424,7 +424,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 		if client.selectedCharacterID != 0 {
 			err = errors.New("character slot change requires character selection screen")
 		} else {
-			err = client.characters.ChangeSlot(ctx, client.developmentAccount, requestData.plaintext)
+			err = client.characters.ChangeSlot(ctx, client.accountID(), requestData.plaintext)
 		}
 		cancel()
 		payload := protocol.CharacterSlotSuccess()
@@ -432,7 +432,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 			client.event(map[string]any{"kind": "character_slot_rejected", "error": err.Error()})
 			payload = protocol.Refusal(19)
 		} else {
-			client.event(map[string]any{"kind": "character_slot_saved", "account_id": client.developmentAccount, "plain_hex": hex.EncodeToString(requestData.plaintext)})
+			client.event(map[string]any{"kind": "character_slot_saved", "account_id": client.accountID(), "plain_hex": hex.EncodeToString(requestData.plaintext)})
 		}
 		if e := client.output.send(1, 295, payload); e != nil {
 			return dispatchClose
@@ -528,7 +528,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 		req, e := character.DecodeRosterBackgroundSelect(requestData.plaintext)
 		if e == nil {
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-			_, e = client.gameStore.SelectRosterBackground(ctx, client.developmentAccount, req.Page, req.Background)
+			_, e = client.gameStore.SelectRosterBackground(ctx, client.accountID(), req.Page, req.Background)
 			cancel()
 		}
 		if e != nil {
@@ -537,10 +537,13 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 			client.event(map[string]any{"kind": "roster_background_selected", "page": req.Page, "category": req.Background.Category, "background_id": req.Background.ID})
 		}
 		// 原生按钮会乐观应用选择；拒绝时也恢复账号的权威状态，不编造未知 ACK。
-		if e = restoreRosterBackgrounds(client.gameStore, client.developmentAccount, client.output.send, client.event); e != nil {
+		if e = restoreRosterBackgrounds(client.gameStore, client.accountID(), client.output.send, client.event); e != nil {
 			return dispatchClose
 		}
 		return dispatchHandled
+	}
+	if action := client.dispatchPlayerInspect(requestData); action != dispatchNext {
+		return action
 	}
 	if client.characters != nil && client.bootstrapped && (requestData.frame.ID == 5 || requestData.frame.ID == 6 || requestData.frame.ID == 684 || requestData.frame.ID == 8) {
 		if !requestData.verified {
@@ -575,7 +578,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 				err = fmt.Errorf("delete requires character selection screen")
 			}
 			if err == nil {
-				deletedID, err = client.gameStore.DeleteCharacter(ctx, client.developmentAccount, req.Slot, req.Name)
+				deletedID, err = client.gameStore.DeleteCharacter(ctx, client.accountID(), req.Slot, req.Name)
 			}
 			if err == nil {
 				created = true // refresh complete roster after the native removal callback
@@ -586,10 +589,10 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 			payload, err = client.characters.CheckName(ctx, requestData.plaintext)
 		case 5:
 			var role database.Character
-			role, err = client.characters.Create(ctx, client.developmentAccount, requestData.plaintext)
+			role, err = client.characters.Create(ctx, client.accountID(), requestData.plaintext)
 			if err == nil {
 				var slot uint16
-				slot, err = client.characters.RosterSlot(ctx, client.developmentAccount, role.ID)
+				slot, err = client.characters.RosterSlot(ctx, client.accountID(), role.ID)
 				if err == nil {
 					created = true
 					payload = protocol.CreateSuccess(slot, role.Name)
@@ -598,7 +601,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 					// backfilled as already finished.
 					owed := "not tracked"
 					if client.tutorialRoutes != nil {
-						if e := client.gameStore.StartBirth(ctx, client.developmentAccount, role.ID); e != nil {
+						if e := client.gameStore.StartBirth(ctx, client.accountID(), role.ID); e != nil {
 							owed = "record failed: " + e.Error()
 						} else {
 							owed = "pending"
@@ -612,7 +615,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 			if userInfoMode == 0 {
 				payload = client.selectedBasic
 				if client.worldState != nil && client.worldState.role.ID == client.selectedCharacterID {
-					payload, err = client.characters.EntryBasicProbe(client.worldState.role, [2]byte{})
+					payload, err = client.characters.EntryBasicProbe(client.worldState.networkRole(), [2]byte{})
 				}
 			} else if userInfoMode == 1 {
 				payload = client.selectedAddition
@@ -623,7 +626,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 				if client.boostCatalog != nil {
 					// 选角名单与 NOTI2639 进度标记必须出自**同一次**角色读取：标记按列表
 					// 位次编号，分两次读会在建号/删号后错位。标记先发，名单作为 CMD8 回应。
-					roster, rosterErr := selectionRosterPackets(ctx, client.characters, client.developmentAccount, client.fatigueService, client.boostCatalog)
+					roster, rosterErr := selectionRosterPackets(ctx, client.characters, client.accountID(), client.fatigueService, client.boostCatalog)
 					if rosterErr != nil {
 						err = rosterErr
 					} else if len(roster) != 2 {
@@ -633,10 +636,10 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 						if err = client.output.send(roster[0].Kind, roster[0].ID, roster[0].Payload); err != nil {
 							return dispatchClose
 						}
-						client.event(map[string]any{"kind": roster[0].Name, "id": roster[0].ID, "account_id": client.developmentAccount, "plain_hex": hex.EncodeToString(roster[0].Payload)})
+						client.event(map[string]any{"kind": roster[0].Name, "id": roster[0].ID, "account_id": client.accountID(), "plain_hex": hex.EncodeToString(roster[0].Payload)})
 					}
 				} else {
-					payload, err = client.characters.ListWithFatigue(ctx, client.developmentAccount, client.fatigueService, time.Now())
+					payload, err = client.characters.ListWithFatigue(ctx, client.accountID(), client.fatigueService, time.Now())
 				}
 			}
 		}
@@ -664,7 +667,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 		client.event(map[string]any{"kind": "character_response", "id": id, "bytes": len(response), "hex": hex.EncodeToString(response)})
 		// NOTI2 先建立选角管理器，再由 NOTI1759 初始化背景列表和五页选择。
 		if requestData.frame.ID == 8 && userInfoMode == 2 && kind == 0 && id == 2 {
-			if err = restoreRosterBackgrounds(client.gameStore, client.developmentAccount, client.output.send, client.event); err != nil {
+			if err = restoreRosterBackgrounds(client.gameStore, client.accountID(), client.output.send, client.event); err != nil {
 				return dispatchClose
 			}
 			// 登录洪流（选角前）：官服在 1759 之后、SELECT_CHARACTER 之前
@@ -685,10 +688,10 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 			var roster []outboundPacket
 			var e error
 			if client.boostCatalog != nil {
-				roster, e = selectionRosterPackets(ctx, client.characters, client.developmentAccount, client.fatigueService, client.boostCatalog)
+				roster, e = selectionRosterPackets(ctx, client.characters, client.accountID(), client.fatigueService, client.boostCatalog)
 			} else {
 				var list []byte
-				list, e = client.characters.ListWithFatigue(ctx, client.developmentAccount, client.fatigueService, time.Now())
+				list, e = client.characters.ListWithFatigue(ctx, client.accountID(), client.fatigueService, time.Now())
 				roster = []outboundPacket{{"character_roster_snapshot", 0, 2, list}}
 			}
 			cancel()
@@ -710,7 +713,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 				}
 				client.event(map[string]any{"kind": "character_list_after_mutation", "request": requestData.frame.ID, "id": row.ID, "bytes": len(notification)})
 			}
-			if e = restoreRosterBackgrounds(client.gameStore, client.developmentAccount, client.output.send, client.event); e != nil {
+			if e = restoreRosterBackgrounds(client.gameStore, client.accountID(), client.output.send, client.event); e != nil {
 				return dispatchClose
 			}
 		}

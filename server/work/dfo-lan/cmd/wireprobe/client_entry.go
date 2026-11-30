@@ -25,7 +25,16 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 			return dispatchHandled
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-		role, e := client.characters.Select(ctx, client.developmentAccount, requestData.plaintext)
+		role, e := client.characters.Select(ctx, client.accountID(), requestData.plaintext)
+		if e == nil {
+			if client.actorServerID == 0 || client.actorServerID == 65535 {
+				e = fmt.Errorf("online actor server id is unavailable")
+			} else {
+				// Character records keep a per-account placeholder WireID. A live
+				// multiplayer server must assign a unique actor id to each socket.
+				role.WireID = client.actorServerID
+			}
+		}
 		if e == nil {
 			e = prepareRolePVFDetails(ctx, client.characters, client.questService, client.lootService, role)
 		}
@@ -147,7 +156,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		}
 		profile := *client.selectProbe
 		ctx, cancel = context.WithTimeout(context.Background(), 5*time.Second)
-		profile.TutorialCompleted, e = client.gameStore.TutorialFlags(ctx, client.developmentAccount, role.ID)
+		profile.TutorialCompleted, e = client.gameStore.TutorialFlags(ctx, client.accountID(), role.ID)
 		cancel()
 		if e != nil {
 			client.event(map[string]any{"kind": "tutorial_restore_error", "error": e.Error()})
@@ -164,7 +173,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// response. Without this it stayed at the configured zero,
 		// so an operator top-up could never be seen in game.
 		ctx, cancel = context.WithTimeout(context.Background(), 5*time.Second)
-		cera, ce := client.gameStore.AccountCera(ctx, client.developmentAccount)
+		cera, ce := client.gameStore.AccountCera(ctx, client.accountID())
 		cancel()
 		if ce != nil {
 			client.event(map[string]any{"kind": "cera_restore_error", "error": ce.Error()})
@@ -174,14 +183,14 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 			cera = 0xffffffff
 		}
 		profile.Cash = uint32(cera)
-		client.event(map[string]any{"kind": "cera_restored", "account": client.developmentAccount, "cera": profile.Cash})
+		client.event(map[string]any{"kind": "cera_restored", "account": client.accountID(), "cera": profile.Cash})
 		// This loopback probe has one development account. A shared
 		// multiplayer world will allocate its own unique actor IDs.
 		profile.ActorServerID = role.WireID
 		var fatiguePayload []byte
 		if client.fatigueService != nil {
 			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-			fp, err := client.fatigueService.State(ctx, client.developmentAccount, role.ID, time.Now())
+			fp, err := client.fatigueService.State(ctx, client.accountID(), role.ID, time.Now())
 			cancel()
 			if err != nil {
 				client.event(map[string]any{"kind": "fatigue_restore_error", "error": err.Error()})
@@ -227,7 +236,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		var areaPayload []byte
 		if client.config.TownEntryProbe != "" || contractPurchaseCrashFixEnabled() {
 			premiumCtx, premiumCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			premiums, pe := client.gameStore.ActivePremiums(premiumCtx, client.developmentAccount, time.Now())
+			premiums, pe := client.gameStore.ActivePremiums(premiumCtx, client.accountID(), time.Now())
 			premiumCancel()
 			if pe != nil {
 				client.event(map[string]any{"kind": "premium_restore_error", "error": pe.Error()})
@@ -236,7 +245,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 			for _, premium := range premiums {
 				profile.Premiums = append(profile.Premiums, protocol.PremiumEntry{Type: premium.Type, RemainingSecond: premium.RemainingSecond})
 			}
-			client.event(map[string]any{"kind": "premiums_restored", "account": client.developmentAccount, "count": len(profile.Premiums)})
+			client.event(map[string]any{"kind": "premiums_restored", "account": client.accountID(), "count": len(profile.Premiums)})
 		}
 		if client.config.TownEntryProbe != "" {
 			var state character.State
@@ -277,16 +286,22 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 				spawn = database.WorldPosition{Town: t.TownID, Area: t.AreaID, X: x, Y: y}
 				client.event(map[string]any{"kind": "channel_town_spawn", "channel": client.channel, "channel_type": client.channelTypes[client.channel], "town": t.TownID, "area": t.AreaID, "x": x, "y": y, "spawn_rects": len(t.Walkable)})
 			}
+			client.worldState.actorServerID = client.actorServerID
+			role.WireID = client.actorServerID
 			e = client.worldState.enter(role, spawn)
 			if e != nil {
 				client.event(map[string]any{"kind": "world_entry_error", "error": e.Error()})
 				return dispatchHandled
 			}
 			role = client.worldState.role
+			if e = client.bindPartyLease(); e != nil {
+				client.event(map[string]any{"kind": "party_session_error", "error": e.Error()})
+				return dispatchClose
+			}
 			// Publish this actor before the area list is serialized, so the list already
 			// carries the other players standing in the same place.
 			if client.hub != nil && len(basic) > 0 {
-				client.worldState.peer = &lanPeer{roleID: role.ID, actorID: role.WireID, channel: client.channel, info: basic, addition: addition, send: client.output.send, mailChanged: client.mailChanges}
+				client.worldState.peer = &lanPeer{roleID: role.ID, actorID: role.WireID, channel: client.channel, info: basic, addition: addition, send: client.output.send, mailChanged: client.mailChanges, partyDungeonInbox: client.partyDungeonInbox}
 				client.hub.add(client.worldState.peer)
 				client.worldState.enterArea()
 			}
@@ -312,7 +327,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		accountOptions := append([]byte(nil), client.accountOptionsPayload...)
 		if client.characters != nil {
 			optCtx, optCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			overrides, optErr := client.gameStore.AccountUnifiedOptions(optCtx, client.developmentAccount)
+			overrides, optErr := client.gameStore.AccountUnifiedOptions(optCtx, client.accountID())
 			optCancel()
 			if optErr != nil {
 				client.event(map[string]any{"kind": "account_options_restore_error", "error": optErr.Error()})
@@ -323,8 +338,8 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 				}
 			}
 			hkCtx, hkCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			accHkA, errA := client.gameStore.AccountHotkeys(hkCtx, client.developmentAccount, protocol.UnifiedOptionHotkeys)
-			accHkB, errB := client.gameStore.AccountHotkeys(hkCtx, client.developmentAccount, protocol.UnifiedOptionHotkeysExt)
+			accHkA, errA := client.gameStore.AccountHotkeys(hkCtx, client.accountID(), protocol.UnifiedOptionHotkeys)
+			accHkB, errB := client.gameStore.AccountHotkeys(hkCtx, client.accountID(), protocol.UnifiedOptionHotkeysExt)
 			hkCancel()
 			if errA != nil || errB != nil {
 				client.event(map[string]any{"kind": "account_hotkeys_restore_error", "error_a": fmt.Sprint(errA), "error_b": fmt.Sprint(errB)})
@@ -347,10 +362,10 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		}
 		if client.characters != nil {
 			favCtx, favCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			favorites, favErr := client.gameStore.AccountWarpFavorites(favCtx, client.developmentAccount)
+			favorites, favErr := client.gameStore.AccountWarpFavorites(favCtx, client.accountID())
 			favCancel()
 			if favErr != nil {
-				client.event(map[string]any{"kind": "warp_favorites_restore_error", "account_id": client.developmentAccount, "error": favErr.Error()})
+				client.event(map[string]any{"kind": "warp_favorites_restore_error", "account_id": client.accountID(), "error": favErr.Error()})
 				return dispatchHandled
 			}
 			if len(favorites) > 0 {
@@ -361,10 +376,10 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 					favErr = protocol.FillAccountWarpFavorites(accountOptions, favorites)
 				}
 				if favErr != nil {
-					client.event(map[string]any{"kind": "warp_favorites_restore_error", "account_id": client.developmentAccount, "error": favErr.Error()})
+					client.event(map[string]any{"kind": "warp_favorites_restore_error", "account_id": client.accountID(), "error": favErr.Error()})
 					return dispatchHandled
 				}
-				client.event(map[string]any{"kind": "warp_favorites_restore_prepared", "account_id": client.developmentAccount, "stored_slots": len(favorites), "notification": 2826})
+				client.event(map[string]any{"kind": "warp_favorites_restore_prepared", "account_id": client.accountID(), "stored_slots": len(favorites), "notification": 2826})
 			}
 		}
 		plan := entryPayloads{Select: payload, Basic: basic, Addition: addition, Vault: vaultPayload, UserArea: userArea, Area: areaPayload, Fatigue: fatiguePayload, AccountOptions: accountOptions}
@@ -374,9 +389,9 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		plan.Chronology = client.chronologyTable
 		// 回归系统登录快照：有资格才推（1802→1800→1970）；失败只记 warning，
 		// 登录链不因此失败（旧角色/无资格照常进入）。
-		if client.returnSystemService != nil && role.ID != 0 {
+		if client.accountReturnSystem() != nil && role.ID != 0 {
 			rsCtx, rsCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			if st, e := client.returnSystemService.Ensure(rsCtx, role.ID); e != nil {
+			if st, e := client.accountReturnSystem().Ensure(rsCtx, role.ID); e != nil {
 				client.event(map[string]any{"kind": "cross_domain_warning", "character_id": role.ID, "warning": "return system restore: " + e.Error()})
 			} else if st.Eligible {
 				if snap, e := returnsys.SnapshotOf(st); e != nil {
@@ -599,7 +614,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		}
 		if client.characters != nil {
 			oathCtx, oathCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			selection, oathErr := client.gameStore.EquippedOathSelection(oathCtx, client.developmentAccount, role.ID)
+			selection, oathErr := client.gameStore.EquippedOathSelection(oathCtx, client.accountID(), role.ID)
 			oathCancel()
 			if oathErr != nil {
 				client.event(map[string]any{"kind": "oath_selection_restore_error", "character_id": role.ID, "reason": oathErr.Error()})
@@ -624,7 +639,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// 没设过的角色得到全零载荷（等于客户端默认）。
 		if client.characters != nil && equipmentSkillEnabled() {
 			eskCtx, eskCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			eskSkills, eskCommands, eskErr := client.gameStore.EquipmentSkillSnapshots(eskCtx, client.developmentAccount, role.ID)
+			eskSkills, eskCommands, eskErr := client.gameStore.EquipmentSkillSnapshots(eskCtx, client.accountID(), role.ID)
 			eskCancel()
 			if eskErr != nil {
 				client.event(map[string]any{"kind": "equipment_skill_restore_error", "character_id": role.ID, "reason": eskErr.Error()})
@@ -657,7 +672,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		plan.AccountVault = accountVaultPayload
 		if client.characters != nil {
 			gpCtx, gpCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			gpPayload, gpErr := client.gameStore.ResolveGamepadPayload(gpCtx, client.developmentAccount, role.ID)
+			gpPayload, gpErr := client.gameStore.ResolveGamepadPayload(gpCtx, client.accountID(), role.ID)
 			gpCancel()
 			if gpErr != nil {
 				client.event(map[string]any{"kind": "gamepad_options_restore_error", "character_id": role.ID, "error": gpErr.Error()})
@@ -671,7 +686,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// sending a fabricated success state.
 		if client.characters != nil {
 			skinCtx, skinCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			skinState, skinErr := client.gameStore.RestoreProfileSkins(skinCtx, client.developmentAccount, role.ID)
+			skinState, skinErr := client.gameStore.RestoreProfileSkins(skinCtx, client.accountID(), role.ID)
 			skinCancel()
 			if skinErr == nil {
 				plan.ProfileSkinCargo, plan.ProfileSkinSelection, skinErr = character.RestoreProfileSkin(skinState)
@@ -687,17 +702,17 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// decoration state does.
 		if client.characters != nil && client.skinCatalog != nil {
 			cargoCtx, cargoCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			cargo, cargoErr := damageFontCargo(cargoCtx, client.gameStore, client.developmentAccount, client.skinCatalog)
+			cargo, cargoErr := damageFontCargo(cargoCtx, client.gameStore, client.accountID(), client.skinCatalog)
 			if cargoErr == nil {
 				plan.SkinCargoDamageFont = cargo
 				// The chosen fonts are per character and per panel tab, and
 				// only these frames put them back on the damage numbers.
 				plan.SkinSelectionDamageFontNormal, cargoErr = restoreDamageFontSelection(cargoCtx,
-					client.gameStore, role.ID, client.developmentAccount, client.skinCatalog,
+					client.gameStore, role.ID, client.accountID(), client.skinCatalog,
 					protocol.SkinSelectionDamageFontNormal)
 				if cargoErr == nil {
 					plan.SkinSelectionDamageFontCumulative, cargoErr = restoreDamageFontSelection(cargoCtx,
-						client.gameStore, role.ID, client.developmentAccount, client.skinCatalog,
+						client.gameStore, role.ID, client.accountID(), client.skinCatalog,
 						protocol.SkinSelectionDamageFontCumulative)
 				}
 			}
@@ -713,7 +728,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// frame is only sent when this character actually stores one.
 		if client.characters != nil && client.skinCatalog != nil {
 			familyCtx, familyCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			plan.restoreSkinFamilies(familyCtx, client.gameStore, client.developmentAccount, role.ID,
+			plan.restoreSkinFamilies(familyCtx, client.gameStore, client.accountID(), role.ID,
 				client.skinCatalog, client.event)
 			familyCancel()
 		}
@@ -744,7 +759,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// 不发帧：仓库少一栏条不能把进城卡住。
 		if client.characters != nil && client.skinCatalog != nil {
 			recentCtx, recentCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			recent, re := skinRecentRestore(recentCtx, client.gameStore, client.developmentAccount,
+			recent, re := skinRecentRestore(recentCtx, client.gameStore, client.accountID(),
 				role.State, client.skinCatalog, weaponSkinUsable)
 			recentCancel()
 			if re != nil {
@@ -765,8 +780,8 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// matching the pre-fix behavior.
 		if client.characters != nil {
 			noticeCtx, noticeCancel := context.WithTimeout(context.Background(), 5*time.Second)
-			noticeTree1, t1Err := client.gameStore.CharacterNoticeSeen(noticeCtx, client.developmentAccount, role.ID, 1)
-			noticeTree2, t2Err := client.gameStore.CharacterNoticeSeen(noticeCtx, client.developmentAccount, role.ID, 2)
+			noticeTree1, t1Err := client.gameStore.CharacterNoticeSeen(noticeCtx, client.accountID(), role.ID, 1)
+			noticeTree2, t2Err := client.gameStore.CharacterNoticeSeen(noticeCtx, client.accountID(), role.ID, 2)
 			noticeCancel()
 			if t1Err == nil {
 				plan.InformNotice = protocol.InformNoticeSeen(noticeTree1)

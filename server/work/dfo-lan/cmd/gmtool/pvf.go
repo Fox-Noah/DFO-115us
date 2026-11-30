@@ -2,16 +2,22 @@ package main
 
 import (
 	"dfolan/internal/catalog"
+	"dfolan/internal/character"
 	"dfolan/internal/inventory"
 	"dfolan/internal/managementdata"
 	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 	"sort"
 )
 
 type preparedGMData struct {
 	awarder *inventory.Awarder
 	index   *ItemIndex
+	progression catalog.Progression
+	quests      catalog.QuestCatalog
+	skills      *character.Service
 }
 
 func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, error) {
@@ -41,6 +47,13 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 	// Current native PVF texts differ from the historical Chinese translation.
 	// These files remain optional external display overlays, never source IDs,
 	// stats, prices, equipment slots, grant validation or archive identity.
+	// 原生 PVF 索引带资源路径，纸娃娃/图鉴链靠它识别职业与部位。
+	nativePaths := make(map[uint32]string, len(bindings.Items))
+	for id, entry := range bindings.Items {
+		if entry.Path != "" {
+			nativePaths[id] = entry.Path
+		}
+	}
 	ix := &ItemIndex{byID: map[uint32]int{}, namesClient: loadNames(p.namesClient), namesZH: loadNames(p.namesZH), namesEN: NameTable{}, source: "pvf", path: f.ArchivePath, count: len(bindings.Items)}
 	err = s.VisitItemDisplay(bindings, func(d catalog.ItemDisplay) error {
 		kind := d.Kind
@@ -49,6 +62,7 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 		}
 		ix.push(IndexItem{ID: d.ID, Name: d.Name, NameKey: d.NameKey, NativeName: true, Kind: kind, Grade: d.Grade, Rarity: d.Rarity, StackType: d.StackableType, StackLimit: d.StackLimit})
 		entry := &ix.items[len(ix.items)-1]
+		entry.Path = nativePaths[d.ID]
 		if kind == "equipment" {
 			ix.applySlot(entry, d.EquipmentType, d.MinimumLevel)
 		}
@@ -60,8 +74,35 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 		return nil, err
 	}
 	ix.finish()
+	var progression catalog.Progression
+	var quests catalog.QuestCatalog
+	var skills *character.Service
+	if defaultEdition != "" {
+		progression, err = s.Progression("")
+		if err != nil {
+			return nil, err
+		}
+		quests, err = s.Quests("")
+		if err != nil {
+			return nil, err
+		}
+		jobs, e := s.Characters("")
+		if e != nil {
+			return nil, e
+		}
+		learning, e := s.Learning(jobs)
+		if e != nil {
+			return nil, e
+		}
+		skills = &character.Service{Catalog: jobs, Learning: learning}
+		if _, err = os.Stat(filepath.Join(p.configs, "refine.json")); err == nil {
+			if err = inventory.LoadRefineRules(filepath.Join(p.configs, "refine.json")); err != nil {
+				return nil, err
+			}
+		}
+	}
 	ok = true
-	return &preparedGMData{awarder: a, index: ix}, nil
+	return &preparedGMData{awarder: a, index: ix, progression: progression, quests: quests, skills: skills}, nil
 }
 
 // The proxy gets classification and stackability from the prepared backend.

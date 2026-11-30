@@ -60,6 +60,7 @@ var flagKeys = map[string]bool{
 	"DFO_PVF_VERIFY_BASELINES":      true,
 	"DFO_ATTUNEMENT_REBALANCE":      true,
 	"DFO_FATIGUE_FREE":              true,
+	"DFO_LOCAL_GM":                  true,
 	"DFO_EVENT_INFO_ACTIVITY":       true,
 	"DFO_EVENT_INFO_ATTENDANCE":     true,
 	"DFO_EVENT_INFO_HONEYTIME":      true,

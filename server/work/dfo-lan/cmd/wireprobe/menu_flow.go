@@ -14,6 +14,11 @@ func clearSelectedWorld(w *worldSession) {
 		w.odyssey = false
 		w.state = database.WorldState{}
 		w.activeDungeon = nil
+		w.partyCombatRun = nil
+		w.partyCombatCursor = 0
+		w.partyRoomRevision = 0
+		w.partyEntry = nil
+		w.partyRoomSeed = nil
 		w.soloPartyReady = false
 		w.ispinsRepeatPending = false
 		w.ispinsRetryPending = false
