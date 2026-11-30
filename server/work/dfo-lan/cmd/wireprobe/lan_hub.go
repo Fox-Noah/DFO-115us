@@ -105,6 +105,17 @@ func (h *lanHub) updatePeerInfo(p *lanPeer, basic []byte) []*lanPeer {
 	return h.sharedLocked(p)
 }
 
+// presenceOf 在锁内克隆这个 actor 的 mode0/mode1 档案。组队进图必须读当前值：
+// 用 CMD15 选图时冻结的快照会让整场副本里看到的队友装扮停留在进图前。
+func (h *lanHub) presenceOf(p *lanPeer) (info, addition []byte) {
+	if h == nil || p == nil {
+		return nil, nil
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return append([]byte(nil), p.info...), append([]byte(nil), p.addition...)
+}
+
 // 外观设置会替换基础资料；读写均持锁，返回的载荷不再原地修改。
 func (h *lanHub) basicInfo(p *lanPeer) []byte {
 	if p == nil {

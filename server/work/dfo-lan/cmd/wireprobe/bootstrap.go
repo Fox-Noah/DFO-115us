@@ -523,6 +523,14 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 		if e = s.InitializeGame(ctx); e != nil {
 			return nil, nil, e
 		}
+		// 旧库按账号分配 wire_id，两个账号的第一个角色都可能是 actor 1；
+		// 客户端按 actor 键处理 NOTI2，会把双方外观互写到对方模型上。
+		// 启动时一次性去重，幂等；新连接仍走连接级全局 actor id 分配。
+		if repaired, repairErr := s.RepairDuplicateActorIDs(ctx); repairErr != nil {
+			log.Printf("warning: repair duplicate character actor ids: %v", repairErr)
+		} else if repaired > 0 {
+			log.Printf("re-issued %d duplicate character actor id(s): wire ids must be unique across accounts", repaired)
+		}
 		data, e := pvfCatalogs.LoadCharacters(startup.CharacterCatalog)
 		if e != nil {
 			return nil, nil, e

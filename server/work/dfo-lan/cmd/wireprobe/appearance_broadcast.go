@@ -13,13 +13,36 @@ package main
 // 替换缓存 → 对每个同场景 peer.send(0, 2, basic)。
 //
 // ★ 只在城镇广播。副本内换装发 mode0 重建 actor 会卡住房间推进（见
-// 修复记录-20260923-副本换装切图.md 的第二次修复），调用方必须自行门禁。
+// 修复记录-20260923-副本换装切图.md 的第一次/第二次修复），调用方必须自行门禁。
+//
+// ★ 2026-12-01：N2 以 ActorServerID 为键；一旦广播包里的 id 不是**本连接
+// 在 hub 中登记的 actorID**，客户端就会把我的新外观写到队友的 actor 上
+// （实机症状：换装没落到自己身上，队员模型变成我的模型）。因此这里以
+// w.peer.actorID 为唯一权威，并在错配时整批放弃广播；同时 basic 与 addition
+// 成对下发——回城后 actor 被 N24 重建，只有 mode0 时装扮对象绑定不上。
 func (w *worldSession) publishAppearanceToScene(event func(map[string]any)) {
 	if w == nil || w.characters == nil || w.peer == nil || w.hub == nil || w.role.ID == 0 {
 		return
 	}
-	basic, err := w.characters.EntryBasicProbeWithScores(
-		w.networkRole(), w.characters.ChannelContext, w.equipScore, w.supportBonus)
+	// 会话归属守卫：绝不能用队友的 role/peer 拼自己的外观包。
+	if w.peer.roleID != w.role.ID || w.peer.actorID == 0 || w.peer.actorID == 65535 {
+		if event != nil {
+			event(map[string]any{"kind": "appearance_scene_publish_rejected",
+				"character_id": w.role.ID, "actor": w.peer.actorID, "peer_role": w.peer.roleID})
+		}
+		return
+	}
+	role := w.networkRole()
+	if role.WireID != w.peer.actorID {
+		if event != nil {
+			event(map[string]any{"kind": "appearance_actor_id_mismatch",
+				"character_id": w.role.ID, "actor": w.peer.actorID, "wire_id": role.WireID})
+		}
+		return
+	}
+	// 即便 networkRole 的回退分支拿到的是存档占位 id，也强制用 hub 登记的 actor id。
+	role.WireID = w.peer.actorID
+	basic, err := w.characters.EntryBasicProbeWithScores(role, w.characters.ChannelContext, w.equipScore, w.supportBonus)
 	if err != nil {
 		if event != nil {
 			event(map[string]any{"kind": "appearance_scene_publish_error",
@@ -28,9 +51,18 @@ func (w *worldSession) publishAppearanceToScene(event func(map[string]any)) {
 		return
 	}
 	others := w.hub.updatePeerInfo(w.peer, basic)
+	// addition 在锁内取快照：回城后刚重建的 actor 必须同时收到 mode0 与 mode1，
+	// 否则 mode0 只写模型字段、装扮对象没有绑定到新 actor。
+	_, addition := w.hub.presenceOf(w.peer)
 	for _, peer := range others {
-		if peer.send != nil {
-			peer.send(0, 2, basic)
+		if peer.send == nil {
+			continue
+		}
+		if err := peer.send(0, 2, basic); err != nil {
+			continue
+		}
+		if len(addition) > 0 {
+			peer.send(0, 2, addition)
 		}
 	}
 	if event != nil {

@@ -38,6 +38,10 @@ type worldSession struct {
 	// partyCardResult 是组队结算时暂存的批次：等全员牌位冻结后统一替换 N35 发出。
 	partyCardResult         *partyPendingCardResult
 	partyEntry              *partyDungeonRun
+	// entryUdpHost 是本次进图要写在 NOTI26 里的「主机座位 + 真实 UDP 端点」帧。
+	// 由 gameConnection 在组队进图前按当前队伍租户算好；单人进图为 nil，
+	// dungeonEntryPlanImpl 会写座位 0 的官服默认帧。只消费一次，避免泄漏到后续单人进图。
+	entryUdpHost            *outboundPacket
 	lastDungeonEntrySeed    uint32
 	classExperience         bool
 	advancementCommandReset advancementCommandReset
@@ -584,6 +588,15 @@ func (w *worldSession) introducePeers(send func(byte, uint16, []byte) error) err
 // places it there, so they see it without waiting for it to move.
 func (w *worldSession) announceSelf(event func(map[string]any)) error {
 	if w.hub == nil || w.peer == nil || w.role.ID == 0 {
+		return nil
+	}
+	// 回城/退出副本的 N24 会用这里给出的档案重建 actor。peer 必须属于本会话，
+	// 否则一条 N2 就能把我的外观写到队友 actor 上（实机「换装跑到队员身上」）。
+	if w.peer.roleID != w.role.ID {
+		if event != nil {
+			event(map[string]any{"kind": "area_presence_rejected", "character_id": w.role.ID,
+				"actor": w.peer.actorID, "peer_role": w.peer.roleID})
+		}
 		return nil
 	}
 	p := w.state.Position

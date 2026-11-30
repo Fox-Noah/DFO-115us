@@ -21,7 +21,11 @@ type partyDungeonSelection struct {
 }
 
 type partyDungeonPeer struct {
-	inbox           chan partyDungeonMessage
+	inbox chan partyDungeonMessage
+	// peer 保留活连接指针：进图时读 hub 里的最新 mode0/模式1 档案。
+	// 之前在这里冻结 basic/addition 字节，CMD15 之后换的装扮在整场副本里都看不到。
+	peer *lanPeer
+	// basic/addition 仅作旧数据兼容，正常路径不再使用。
 	basic, addition []byte
 }
 
@@ -112,7 +116,7 @@ func (client *gameConnection) gatherPartyDungeonSelection() (*partyDungeonSelect
 		for peer := range client.hub.peers {
 			if peer.actorID == lease.Actor && (peer == w.peer || visible(w.peer, peer)) && peer.partyDungeonInbox != nil {
 				selection.members[lease.Actor] = lease
-				selection.peers[lease.Actor] = partyDungeonPeer{peer.partyDungeonInbox, peer.info, peer.addition}
+				selection.peers[lease.Actor] = partyDungeonPeer{inbox: peer.partyDungeonInbox, peer: peer}
 				break
 			}
 		}
@@ -337,7 +341,12 @@ func (client *gameConnection) preparePartyDungeon(body []byte) (*dungeon.Session
 		return sess, plan, nil, nil
 	}
 	req.Party = 65535
+	// 副本场景重建后客户端不再持有城镇选图那一条 op26；这里按真实队长座位/端点
+	// 备好，dungeonEntryPlanImpl 会紧跟 N2 写进进图帧列。
+	host := client.partySelectionHost(selection)
+	w.entryUdpHost = &host
 	sess, plan, err := w.prepareDungeonEntry(req)
+	w.entryUdpHost = nil
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -349,20 +358,24 @@ func (client *gameConnection) preparePartyDungeon(body []byte) (*dungeon.Session
 	}
 	run := &partyDungeonRun{selection: selection, request: req, maze: sess.Maze, seed: w.lastDungeonEntrySeed, entities: dungeon.NewSharedEntities(sess), basisLevel: w.level}
 	sess.SharedEntities = run.entities
-	plan, err = partyDungeonEntryPackets(run, client.partyLease.Actor, plan, true)
+	plan, err = partyDungeonEntryPackets(client.hub, run, client.partyLease.Actor, plan, true)
 	return sess, plan, run, err
 }
 
-func partyDungeonEntryPackets(run *partyDungeonRun, self uint16, plan []outboundPacket, leader bool) ([]outboundPacket, error) {
+func partyDungeonEntryPackets(hub *lanHub, run *partyDungeonRun, self uint16, plan []outboundPacket, leader bool) ([]outboundPacket, error) {
 	presence := make([]outboundPacket, 0, 12)
 	for _, actor := range run.selection.group.Seats {
 		if actor == 0 || actor == self {
 			continue
 		}
 		peer := run.selection.peers[actor]
-		presence = append(presence, outboundPacket{"party_dungeon_peer_basic", 0, 2, peer.basic})
-		if len(peer.addition) != 0 {
-			presence = append(presence, outboundPacket{"party_dungeon_peer_addition", 0, 2, peer.addition})
+		info, addition := hub.presenceOf(peer.peer)
+		if len(info) == 0 {
+			info, addition = peer.basic, peer.addition
+		}
+		presence = append(presence, outboundPacket{"party_dungeon_peer_basic", 0, 2, info})
+		if len(addition) != 0 {
+			presence = append(presence, outboundPacket{"party_dungeon_peer_addition", 0, 2, addition})
 		}
 	}
 	for _, actor := range run.selection.group.Seats {
@@ -481,13 +494,16 @@ func (client *gameConnection) receivePartyDungeon(message partyDungeonMessage) e
 	if run.basisLevel > 0 {
 		w.level = run.basisLevel
 	}
+	host := client.partySelectionHost(run.selection)
+	w.entryUdpHost = &host
 	sess, plan, err := w.prepareDungeonEntry(run.request)
+	w.entryUdpHost = nil
 	w.level = ownLevel
 	w.partyEntry = nil
 	if err != nil {
 		return err
 	}
-	plan, err = partyDungeonEntryPackets(run, client.partyLease.Actor, plan, false)
+	plan, err = partyDungeonEntryPackets(client.hub, run, client.partyLease.Actor, plan, false)
 	if err != nil {
 		return err
 	}

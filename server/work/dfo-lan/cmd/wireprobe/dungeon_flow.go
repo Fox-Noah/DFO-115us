@@ -436,6 +436,17 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 			}
 		}
 	}
+	// op26 UDP_HOST：官服**每次进本**都在 N2 之后补一条（双人队四次进本实录全有）。
+	// 本仓此前只在城镇选图时发，副本场景重建后客户端手里没有「谁是 host」，guest
+	// 侧一直等 host 的 stage1，表现为进本后十几秒才恢复响应、动作/特效各走各的。
+	// 组队帧由 preparePartyDungeon / receivePartyDungeon 按真实队长座位与端点算好；
+	// 单人进本写座位 0 的官服默认帧。
+	if w.entryUdpHost != nil {
+		plan = append(plan, *w.entryUdpHost)
+		w.entryUdpHost = nil
+	} else {
+		plan = append(plan, outboundPacket{"dungeon_udp_host_sent", 0, protocol.NotiUdpHost, protocol.PartyUdpHost115(0)})
+	}
 	// 黑鸦已在大厅建立原生小队，入图不能用普通队伍通知覆盖模式和开场状态。
 	if w.partyEntry == nil && w.soloPartyBootstrap && !(w.channelType == 73 && w.blackPurgatory.created) && w.bakal == nil {
 		party, e := protocol.SoloPartyInfo(w.role.WireID)
@@ -885,6 +896,23 @@ func (w *worldSession) seamlessRoomReset() (*dungeon.Session, []outboundPacket, 
 	return s, plan, nil
 }
 
+// dungeonPartyReadyBody 是 NOTI1330（副本/进本屏的队伍 ready 表）：
+// u8 行数 + 每行 u16 actor + u8 ready。官服进本批次紧跟 N30 的第一帧就是它，
+// 客户端 sub_1452DB750 按 actor 写实体 +74985，另一侧 sub_145CED880 会检查
+// 是否有任一队友的 ready 非 0；一条都不发时两端在 N30 之后空等约 12 秒。
+func dungeonPartyReadyBody(actors []uint16) []byte {
+	if len(actors) == 0 {
+		actors = []uint16{0}
+	}
+	body := make([]byte, 1+3*len(actors)+12)
+	body[0] = byte(len(actors))
+	for i, actor := range actors {
+		binary.LittleEndian.PutUint16(body[1+3*i:], actor)
+		body[3+3*i] = 1
+	}
+	return body
+}
+
 func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e error) {
 	// ⚠️ 这条路径上任何 error 都等于「加载应答整段发不出去」，玩家看到的是**卡在加载界面**，
 	// 而调用方只把错误存进局部变量、从不打印（实机 2026-10-12 21:49 与 22:08 两次，
@@ -923,6 +951,21 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 	plan = append(plan, w.forestStageTimer(time.Now())...)
 	plan = append(plan, w.apocalypseStageTimer(time.Now())...)
 	plan = append(plan, outboundPacket{"dungeon_loading_complete", 0, 30, protocol.DungeonLoaded()})
+	// 队伍 ready 必须覆盖每个成员：只写本人一行，另一侧会停在加载屏等满 12 秒；
+	// 单人进图仍写本人一行，与官服单人样本同形。
+	readyActors := []uint16{w.role.WireID}
+	if run := w.currentPartyCombat(); run != nil && run.selection != nil {
+		readyActors = readyActors[:0]
+		for _, actor := range run.selection.group.Seats {
+			if actor != 0 {
+				readyActors = append(readyActors, actor)
+			}
+		}
+		if len(readyActors) == 0 {
+			readyActors = append(readyActors, w.role.WireID)
+		}
+	}
+	plan = append(plan, outboundPacket{"dungeon_party_ready", 0, 1330, dungeonPartyReadyBody(readyActors)})
 	// 常驻状态：把两个档位在客户端读 getter 之前下发（见 oath_info.go）。
 	grades, e := w.oathInfoPackets()
 	if e != nil {

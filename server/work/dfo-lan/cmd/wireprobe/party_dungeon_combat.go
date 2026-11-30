@@ -7,7 +7,6 @@ import (
 
 	"dfolan/internal/dungeon"
 	"dfolan/internal/game/protocol"
-	"dfolan/internal/party"
 )
 
 type partyDungeonDeath struct {
@@ -112,13 +111,11 @@ func (client *gameConnection) publishPartyDungeonDeaths(plan []outboundPacket) {
 		}
 		event := partyDungeonDeath{w.activeDungeon.Room.Map, entity, w.activeDungeon.Unowned[entity]}
 		if run.combat.appendDeath(event, w.partyRoomRevision) {
-			current := make([]party.Lease, 0, len(leases))
-			for _, lease := range leases {
-				if run.selection.members[lease.Actor] == lease {
-					current = append(current, lease)
-				}
-			}
-			client.partyHub.WakeMembers(current)
+			// 队伍归属已经由 NetworkGroup(group.ID == run.selection.group.ID) 核过；
+			// 不要再拿进本时冻结的 lease 逐条比对——成员重连后 Generation 变了，
+			// 老快照会把他排除在唤醒之外，死亡事件留在队列里直到下一次别的唤醒。
+			// 表现就是队员整场不掉东西，只有报告死亡的人有掉落。
+			client.partyHub.WakeMembers(leases)
 		}
 	}
 }
@@ -168,10 +165,26 @@ func (client *gameConnection) applyPartyDungeonCombat() error {
 				// boss check, peers never receive N38 and their client keeps the
 				// remaining room monsters alive and attacking (single-player is
 				// unaffected because the killer's own N38 is always emitted).
-				// Prepend a minimal N38 so this client runs its native
-				// "boss down -> clear the room" path. Idempotent via deathSent.
-				needAck := !w.deathSent[request.Target]
-				plan = w.prependPartyBossDeathAck(request.Target, plan)
+				//
+				// ★ 2026-12-01：这里原来补一条**空 N38**。它把实体标记为已死，
+				// 于是后面到达的真实 N38 死亡事件被 `Dead[entity]` 直接跳过，
+				// 队员整场掷不到 BOSS 地面掉落 —— 实机表现就是「只有队长掉落」，
+				// 队员去捡队长那份又会被 Owned 拒绝成通用「背包已满」。
+				// 改为让队员走完整的本地死亡路径：同样清场，但掉落按自己的
+				// loot.Session 掷、Owner 写自己。bossCheck 与死亡路径都各自幂等。
+				needAck := !w.deathSent[request.Target] && !w.activeDungeon.Dead[request.Target]
+				if needAck {
+					body := make([]byte, 64)
+					binary.LittleEndian.PutUint32(body, uint32(request.Target))
+					binary.LittleEndian.PutUint16(body[4:], w.role.WireID)
+					drops, dropErr := w.monsterDeathInScene(body, client.event, nil, true)
+					if dropErr != nil {
+						return dropErr
+					}
+					plan = append(drops, plan...)
+				} else {
+					plan = w.prependPartyBossDeathAck(request.Target, plan)
+				}
 				if err := send(plan); err != nil {
 					return err
 				}
