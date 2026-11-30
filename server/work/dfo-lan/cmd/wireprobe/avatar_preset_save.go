@@ -37,6 +37,7 @@ type avatarPresetRecord struct {
 	Payload string   `json:"payload"` // base64 原始 230B
 	Name    string   `json:"name,omitempty"`
 	Items   []uint32 `json:"items,omitempty"` // 0..11 槽位的装扮模板，0=空
+	Sources []uint32 `json:"sources,omitempty"` // 0..11 槽对应的装扮栏(space1)槽号，0xFFFFFFFF=空
 }
 
 // readAvatarPresetRecords 读整张预设表（顶层键），缺失返回空表。
@@ -191,7 +192,8 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_rename_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetRenameSuccess(page, ""), nil, dispatchNext
 		}
-		client.persistAvatarPresetName(page, name, raw)
+		// cmd1585 的页索引与 cmd2064/1586 同口径：0 起。存档 key 1 起。
+		client.persistAvatarPresetName(uint16(page)+1, name, raw)
 		return protocol.AvatarPresetRenameSuccess(page, name), nil, dispatchNext
 	case 1586:
 		index, remove, ok := protocol.DecodeAvatarPresetSelect(p)
@@ -200,11 +202,11 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			return protocol.AvatarPresetSelectSuccess(0), nil, dispatchNext
 		}
 		if remove {
-			client.persistAvatarPresetSelected(index, remove, raw)
+			client.persistAvatarPresetSelected(uint16(index)+1, remove, raw)
 			return protocol.AvatarPresetSelectSuccess(index), nil, dispatchNext
 		}
-		// 应用预设：把该页存的 12 槽装扮模板写回 Worn 并生成换装帧。
-		packets := client.applyAvatarPreset(index, raw)
+		// 应用预设：index 是客户端 0 起预设号，存档 key 1 起。
+		packets := client.applyAvatarPreset(uint16(index)+1, raw)
 		return protocol.AvatarPresetSelectSuccess(index), packets, dispatchNext
 	case 1587:
 		src, dst, err := protocol.DecodeAvatarPresetExchange(p)
@@ -212,7 +214,7 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 			client.event(map[string]any{"kind": "avatar_preset_exchange_decode_error", "error": err.Error()})
 			return protocol.AvatarPresetExchangeSuccess(0, 0), nil, dispatchNext
 		}
-		client.persistAvatarPresetExchange(src, dst, raw)
+		client.persistAvatarPresetExchange(uint16(src)+1, uint16(dst)+1, raw)
 		return protocol.AvatarPresetExchangeSuccess(src, dst), nil, dispatchNext
 	}
 	return []byte{1}, nil, dispatchNext
@@ -230,13 +232,13 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 // 存档口径：items 下标 0..11 是穿戴槽，值是模板号（0=空）。装扮实例优先从装扮栏
 // （space 1）取完整行（保留染色/徽章/耐久），没有则用当前 Worn 里同槽同模板的行；
 // 都没有就按模板造最小行。非装扮槽（武器/首饰/宠物等）原样保留。
-func (client *gameConnection) applyAvatarPreset(index byte, raw []byte) []outboundPacket {
+func (client *gameConnection) applyAvatarPreset(page uint16, raw []byte) []outboundPacket {
 	if client == nil || client.gameStore == nil || client.worldState == nil ||
 		client.characters == nil || client.worldState.role.ID == 0 {
 		return nil
 	}
 	role := client.worldState.role
-	pageKey := fmt.Sprintf("%d", index)
+	pageKey := fmt.Sprintf("%d", page)
 	key := client.presetEventKey("avatar-preset-apply", raw)
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
@@ -253,7 +255,7 @@ func (client *gameConnection) applyAvatarPreset(index byte, raw []byte) []outbou
 			if !ok || len(rec.Items) == 0 {
 				return nil, nil, fmt.Errorf("avatar preset %s has no saved items", pageKey)
 			}
-			state, changed, e := wearAvatarPresetItems(current.State, rec.Items)
+			state, changed, e := wearAvatarPresetItems(current.State, rec)
 			if e != nil {
 				return nil, nil, e
 			}
@@ -261,7 +263,7 @@ func (client *gameConnection) applyAvatarPreset(index byte, raw []byte) []outbou
 			if e != nil {
 				return nil, nil, e
 			}
-			selected[pageKey] = index
+			selected[pageKey] = byte(page)
 			state, e = writeAvatarPresetSelected(state, selected)
 			if e != nil {
 				return nil, nil, e
@@ -293,24 +295,27 @@ func (client *gameConnection) applyAvatarPreset(index byte, raw []byte) []outbou
 	return packets
 }
 
-// wearAvatarPresetItems 把 12 槽模板号写回 Worn。返回新 state 和实际替换的槽数。
-func wearAvatarPresetItems(state json.RawMessage, items []uint32) (json.RawMessage, int, error) {
+// wearAvatarPresetItems 把预设里选的 12 槽装扮写回 Worn。返回新 state 与实际替换槽数。
+//
+// ★ 预设里放的是玩家从装扮栏挑的那一件（保存时记录了 space1 槽号）。穿上时
+// 必须复用装扮栏里的**原件行**（含 avatar_options 染色/徽章、耐久、CloneSource），
+// 而不是拿模板号造一个全新行 —— 后者就是"又复制一套新的穿上"，外观/染色全丢。
+// 优先按 sources 的槽号精确取；老存档没有 sources 时再按模板号找；两者都找不到
+// 就跳过那一格（宁可少一件，也不凭空造假件）。
+func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.RawMessage, int, error) {
 	bag, err := inventory.ReadBag(state)
 	if err != nil {
 		return nil, 0, err
 	}
-	// 装扮栏按模板号索引，取完整行（含染色/徽章/耐久）。
+	bar := bag.Special[protocol.AvatarContainerID]
+	barBySlot := map[uint16]inventory.BagEquipment{}
 	barByTemplate := map[uint32]inventory.BagEquipment{}
-	for _, row := range bag.Special[protocol.AvatarContainerID] {
-		if row.Template != 0 {
-			barByTemplate[row.Template] = row
+	for _, row := range bar {
+		if row.Template == 0 {
+			continue
 		}
-	}
-	wornBySlot := map[uint16]inventory.BagEquipment{}
-	for _, row := range bag.Worn {
-		if row.Slot < uint16(protocol.AvatarClosetSlotsPerSet) {
-			wornBySlot[row.Slot] = row
-		}
+		barBySlot[row.Slot] = row
+		barByTemplate[row.Template] = row
 	}
 
 	next := make([]inventory.BagEquipment, 0, len(bag.Worn))
@@ -320,29 +325,28 @@ func wearAvatarPresetItems(state json.RawMessage, items []uint32) (json.RawMessa
 		}
 	}
 	changed := 0
-	for slot, template := range items {
-		if slot >= int(protocol.AvatarClosetSlotsPerSet) {
-			break
-		}
-		s := uint16(slot)
-		if template == 0 {
-			if _, wasWorn := wornBySlot[s]; wasWorn {
-				changed++
-			}
+	for slot, template := range rec.Items {
+		if slot >= int(protocol.AvatarClosetSlotsPerSet) || template == 0 {
 			continue
 		}
-		row, ok := wornBySlot[s]
-		if !ok || row.Template != template {
-			if bar, found := barByTemplate[template]; found {
-				row = bar
-			} else {
-				row = inventory.BagEquipment{Slot: s, Template: template, Group: 1}
-			}
-			changed++
+		s := uint16(slot)
+		var row inventory.BagEquipment
+		found := false
+		if slot < len(rec.Sources) && rec.Sources[slot] != 0xFFFFFFFF && rec.Sources[slot] <= 0xFFFF {
+			row, found = barBySlot[uint16(rec.Sources[slot])]
+		}
+		if !found {
+			row, found = barByTemplate[template]
+		}
+		if !found {
+			continue // 装扮栏里已经没有这件：不造假件
 		}
 		row.Slot = s
+		// 装扮栏原件是 Group 0（未穿戴）；穿到身上必须是 Group 1。
+		// CloneSource 保留，指向装扮栏里的那件实体，外观/染色都来自它。
 		row.Group = 1
 		next = append(next, row)
+		changed++
 	}
 	bag.Worn = next
 	state, err = inventory.SaveBag(state, bag)
@@ -435,28 +439,14 @@ func (client *gameConnection) commitPresetState(kind string, key string, apply f
 	client.event(map[string]any{"kind": "avatar_preset_" + kind + "_saved"})
 }
 
-// wornAvatarTemplates 取当前穿戴的 12 个装扮槽模板号。
+// persistAvatarPresetRecord 保存一个预设的 230B 原始载荷与窗口里选中的装扮。
 //
-// cmd2064 的 230B 载荷里那 24 个 9B 组是客户端槽位对象的附加字段（+0x40/+0x49），
-// 不是模板号；官方 noti1585 的 50B 记录要的模板号得从角色当前穿戴取。
-// 槽号 0..11 与客户端 presetBtn_0..9 + 两个特殊槽一致。
-func wornAvatarTemplates(state json.RawMessage) []uint32 {
-	out := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
-	bag, err := inventory.ReadBag(state)
-	if err != nil {
-		return out
-	}
-	for _, item := range bag.Worn {
-		if item.Slot < uint16(len(out)) && item.Template != 0 {
-			out[item.Slot] = item.Template
-		}
-	}
-	return out
-}
-
-// persistAvatarPresetRecord 保存一页的 230B 原始载荷与当前穿戴模板。
+// ★ save.Page 是客户端 0 起预设号，存档 key 与 noti1585 都是 1 起，必须 +1。
+// 装扮来源不是"当前穿在身上的装扮"，而是 2064 载荷里每个槽指向的装扮栏
+// （space1）槽号：玩家在预设窗口里把装扮栏的某件拖到槽里，客户端就把那个
+// 槽号写进载荷。按槽号查 Special[1] 得到模板，回显与穿戴都用它。
 func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPresetSave, raw []byte) {
-	pageKey := fmt.Sprintf("%d", save.Page)
+	pageKey := fmt.Sprintf("%d", uint16(save.Page)+1)
 	encoded := base64.StdEncoding.EncodeToString(save.Payload)
 	client.commitPresetState("save", client.presetEventKey("avatar-preset-save", raw),
 		func(current database.Character) (json.RawMessage, error) {
@@ -464,17 +454,47 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 			if err != nil {
 				return nil, err
 			}
-			items := wornAvatarTemplates(current.State)
+			items, sources := presetItemsFromSources(current.State, save.Sources)
 			rec := records[pageKey]
 			rec.Payload = encoded
 			rec.Items = items
+			rec.Sources = sources
 			records[pageKey] = rec
 			return writeAvatarPresetRecords(current.State, records)
 		})
 }
 
+// presetItemsFromSources 把 2064 载荷里的装扮栏槽号映射成模板号。
+// 取不到（槽被腾空/删掉）时该槽留 0，而不是退回"当前穿戴"——预设窗口里的
+// 选择才是权威，混进当前穿戴会让预设1/预设2互相串货。
+func presetItemsFromSources(state json.RawMessage, sources []uint32) ([]uint32, []uint32) {
+	items := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
+	kept := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
+	for j := range kept {
+		kept[j] = 0xFFFFFFFF
+	}
+	bag, err := inventory.ReadBag(state)
+	if err != nil {
+		return items, kept
+	}
+	bar := bag.Special[protocol.AvatarContainerID]
+	for j, src := range sources {
+		if j >= len(items) || src == 0xFFFFFFFF || src > 0xFFFF {
+			continue
+		}
+		for _, row := range bar {
+			if uint32(row.Slot) == src {
+				items[j] = row.Template
+				kept[j] = src
+				break
+			}
+		}
+	}
+	return items, kept
+}
+
 // persistAvatarPresetName 保存页名（改名）。
-func (client *gameConnection) persistAvatarPresetName(page byte, name string, raw []byte) {
+func (client *gameConnection) persistAvatarPresetName(page uint16, name string, raw []byte) {
 	pageKey := fmt.Sprintf("%d", page)
 	client.commitPresetState("rename", client.presetEventKey("avatar-preset-rename", raw),
 		func(current database.Character) (json.RawMessage, error) {
@@ -491,52 +511,42 @@ func (client *gameConnection) persistAvatarPresetName(page byte, name string, ra
 
 // persistAvatarPresetSelected 保存选中序号。删除标志当前只记事件：删除需要
 // 重建整张表，字段语义未定案，贸然删会把别的预设一起弄丢。
-func (client *gameConnection) persistAvatarPresetSelected(index byte, remove bool, raw []byte) {
-	page, _, _, _ := client.currentAvatarPresetPage()
-	pageKey := fmt.Sprintf("%d", page)
+func (client *gameConnection) persistAvatarPresetSelected(index uint16, remove bool, raw []byte) {
 	client.commitPresetState("select", client.presetEventKey("avatar-preset-select", raw),
 		func(current database.Character) (json.RawMessage, error) {
 			selected, err := readAvatarPresetSelected(current.State)
 			if err != nil {
 				return nil, err
 			}
-			selected[pageKey] = index
+			selected[fmt.Sprintf("%d", index)] = byte(index)
 			return writeAvatarPresetSelected(current.State, selected)
 		})
 	if remove {
-		client.event(map[string]any{"kind": "avatar_preset_delete_seen", "page": page, "index": index})
+		client.event(map[string]any{"kind": "avatar_preset_delete_seen", "page": index, "index": index})
 	}
 }
 
-// persistAvatarPresetExchange 保存换位意图（选中表记录源→目标，供回显参考）。
-func (client *gameConnection) persistAvatarPresetExchange(src, dst byte, raw []byte) {
-	page, _, _, _ := client.currentAvatarPresetPage()
-	pageKey := fmt.Sprintf("%d", page)
+// persistAvatarPresetExchange 交换两个预设的记录（src/dst 已是 1 起存档 key）。
+func (client *gameConnection) persistAvatarPresetExchange(src, dst uint16, raw []byte) {
 	client.commitPresetState("exchange", client.presetEventKey("avatar-preset-exchange", raw),
 		func(current database.Character) (json.RawMessage, error) {
-			selected, err := readAvatarPresetSelected(current.State)
+			records, err := readAvatarPresetRecords(current.State)
 			if err != nil {
 				return nil, err
 			}
-			if selected[pageKey] == src {
-				selected[pageKey] = dst
+			srcKey, dstKey := fmt.Sprintf("%d", src), fmt.Sprintf("%d", dst)
+			a, hasA := records[srcKey]
+			b, hasB := records[dstKey]
+			if hasA {
+				records[dstKey] = a
+			} else {
+				delete(records, dstKey)
 			}
-			return writeAvatarPresetSelected(current.State, selected)
+			if hasB {
+				records[srcKey] = b
+			} else {
+				delete(records, srcKey)
+			}
+			return writeAvatarPresetRecords(current.State, records)
 		})
-}
-
-// currentAvatarPresetPage 取会话内当前页（默认 1）。
-func (client *gameConnection) currentAvatarPresetPage() (byte, map[string]avatarPresetRecord, map[string]byte, error) {
-	if client.worldState == nil {
-		return 1, nil, nil, nil
-	}
-	records, err := readAvatarPresetRecords(client.worldState.role.State)
-	if err != nil {
-		return 1, nil, nil, err
-	}
-	selected, err := readAvatarPresetSelected(client.worldState.role.State)
-	if err != nil {
-		return 1, records, nil, err
-	}
-	return 1, records, selected, nil
 }

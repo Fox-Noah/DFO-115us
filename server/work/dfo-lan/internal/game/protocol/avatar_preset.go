@@ -139,12 +139,22 @@ func AvatarPresetListWithItems(pages byte, names map[string]string, items map[st
 // 自己读的字段（见 df33c_cmd_dispatch / 各 ACK handler 反汇编）。失败时成功字节
 // 写成 0，客户端按 r8w 错误码弹 dstr；本项目一律回成功，正文原样回填。
 
-// AvatarPresetSave 是 cmd2064 的持久化部分：230B 原始载荷按页保密存储，
-// 逐字段语义（哪 9 字节是装扮模板、哪组是染色/徽章）尚未定案，原样保存即可，
-// 待拿到"存过预设"的 noti1585 抓包再逐字段对照重建。
+// AvatarPresetSave 是 cmd2064 的持久化部分。
+//
+// 230B 载荷 = 14B 头 + 2 组 × 12 槽 × 9B。实机（DFO.exe 0x1410C4E30 sender）
+// 每个 9B 槽组已解出：
+//
+//	u8  有效标志（1=该槽在预设窗口里放了装扮，0/0xFF=空）
+//	u32 presetIndex —— 目标预设号（**0 起**，与 cmd1586 的 index 同口径）
+//	u32 sourceSlot  —— 装扮栏（space1）槽号，0xFFFFFFFF=空
+//
+// 前 12 组是 12 个穿戴槽，后 12 组是对应的第二组附加字段（实机同为 sourceSlot）。
+// 载荷里没有装扮模板号：预设窗口里放的是玩家从装扮栏挑的装扮，服务端必须按
+// sourceSlot 去 Special[1] 取模板与染色/徽章，不能用"当前穿在身上的装扮"。
 type AvatarPresetSave struct {
-	Page    byte
-	Payload []byte // 230B，原样
+	Page    byte     // 目标预设号（0 起），持久化时 +1 转存档 key
+	Payload []byte   // 230B，原样
+	Sources []uint32 // 下标 0..11 = 穿戴槽，值 = 装扮栏槽号；0xFFFFFFFF=空
 }
 
 func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
@@ -153,27 +163,29 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 	if len(p) < want {
 		return out, fmt.Errorf("short avatar preset save: %d < %d", len(p), want)
 	}
-	// 目标预设号藏在每组 9B 的第 2 字节（0 起），不是 p[13]。
-	// 实机 2064 载荷里 p[13] 恒为 1，而保存预设1时有效槽该字节全 0、
-	// 保存预设2时全 1 —— 用 p[13] 会让所有页都写进 records["1"]，
-	// 表现就是"只能存预设1，存预设2会覆盖预设1"。取第一个有效槽的
-	// 该字节（空槽为 0xFF），+1 转成 noti1585 的 1 起页号。
-	page := byte(0xFF)
+	out.Sources = make([]uint32, OfficialAvatarPresetRecordsPerPage)
+	for j := range out.Sources {
+		out.Sources[j] = 0xFFFFFFFF
+	}
+	page := uint32(0xFFFFFFFF)
 	for j := 0; j < 2*12; j++ {
 		group := p[14+9*j : 14+9*(j+1)]
 		if group[0] == 0 {
 			continue
 		}
-		if group[1] != 0xFF {
-			page = group[1]
-			break
+		presetIndex := binary.LittleEndian.Uint32(group[1:5])
+		sourceSlot := binary.LittleEndian.Uint32(group[5:9])
+		if presetIndex != 0xFFFFFFFF && page == 0xFFFFFFFF {
+			page = presetIndex
+		}
+		if j < len(out.Sources) && sourceSlot != 0xFFFFFFFF {
+			out.Sources[j] = sourceSlot
 		}
 	}
-	if page == 0xFF {
-		out.Page = 1 // 全是空槽时回退到第 1 页，不丢保存
-	} else {
-		out.Page = page + 1
+	if page == 0xFFFFFFFF || page > 0xFF {
+		page = 0 // 全空或异常时回退到第 1 个预设，不丢保存
 	}
+	out.Page = byte(page)
 	out.Payload = append([]byte(nil), p[:want]...)
 	return out, nil
 }
