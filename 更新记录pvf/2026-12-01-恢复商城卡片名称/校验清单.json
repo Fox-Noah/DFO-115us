@@ -1,0 +1,11 @@
+{
+  "before_archive_sha256": "88a9f0bcae7f5b81a4d63903bf409c4f1b10267b78dfcbf59d62b53cf5ff2c39",
+  "after_archive_sha256": "007ca052046c5afa84cd834ac855fff7e3bffeb9abb774445abe5f59fe442269",
+  "entries": [
+    {
+      "path": "etc/cerashopfilter.dat",
+      "before_sha256": "1d2c8eb81ca91b611cd55d34082865bb8f774c2f8330a3361d15b9a8a50421ef",
+      "after_sha256": "070ec047516636d33ee41da83bc4b850e91791dad34b34fd7fe81597b40efc85"
+    }
+  ]
+}
