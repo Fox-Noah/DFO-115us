@@ -93,8 +93,19 @@ const equipmentCraftConfirmGap = int64(1_000_000_000) // 1s in UnixNano
 
 // equipmentJournalEntryPayload 读角色账本并组 2610 正文。
 //
-// 空账本返回 nil —— 此时不发这一帧：客户端自己就是全零初值，发一份全零没有信息量，
-// 而"空正文的帧会被丢弃"这条约束本来也不允许我们发空包。
+// ★ 空账本也必须发 2610，且必须用 PVF 的武器/特殊分组模板预填 counts=0：
+//
+//	1. 客户端 handler sub_145304380 读满 16444B 后调用 sub_140b96dd0 建映射，
+//	   后者遍历全部 2048 行：模板 0 跳过、非 0 建节点，节点 +0x1c=模板、+0x20=份数。
+//	   装备库武器页的 11 个分组来自 PVF 静态表（mark=3 的 11 个成员），但**组内每把
+//	   武器的模板/名称只认这个映射**。映射为空 ⇒ 页面上只有 11 行分组图标、没有装备。
+//	2. 之前的"空账本不发帧"假设（客户端自己就是全零初值）是错的：客户端初值只是
+//	   内存清零，不等价于"已收到一份权威空快照"，窗口不会因此重绘。实机
+//	   2026-12-01 的截图就是这个表现：武器页 11 行骨架 + 右侧详情全空。
+//
+// counts=0 在客户端是"已登记但 0 份"的合法状态（与"从未登记"是两种状态，见
+// protocol.EquipmentJournalBody），所以预填 0 份既能让武器显示出来，也不会
+// 伪造"拥有该装备"。角色账本里已有的份数优先，不被预填覆盖。
 func equipmentJournalEntryPayload(role database.Character, rules *catalog.EquipmentJournalRules) ([]byte, error) {
 	if rules == nil {
 		return nil, nil
@@ -103,10 +114,30 @@ func equipmentJournalEntryPayload(role database.Character, rules *catalog.Equipm
 	if e != nil {
 		return nil, e
 	}
-	if len(ledger.Counts) == 0 && len(ledger.Favorites) == 0 {
-		return nil, nil
+	counts := ledger.Counts
+	if counts == nil {
+		counts = map[uint32]uint32{}
 	}
-	return protocol.EquipmentJournalBody(ledger.Counts, ledger.Favorites)
+	// PVF 武器/特殊分组模板以 0 份预填；已登记的份数保持权威值。
+	for _, group := range rules.WeaponGroups {
+		for _, template := range group.Members {
+			if template != 0 {
+				if _, exists := counts[template]; !exists {
+					counts[template] = 0
+				}
+			}
+		}
+	}
+	for _, group := range rules.PeculiarGroups {
+		for _, template := range group.Members {
+			if template != 0 {
+				if _, exists := counts[template]; !exists {
+					counts[template] = 0
+				}
+			}
+		}
+	}
+	return protocol.EquipmentJournalBody(counts, ledger.Favorites)
 }
 
 // equipmentJournalBoard 是「回成功 + 补发 2610」这一对。
