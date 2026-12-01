@@ -1,0 +1,126 @@
+#PVF_File
+[name]
+	召唤兽狂化
+[explain]
+	    在一定时间内， 提升召唤师的基本攻击力和技能攻击力； 并使召唤兽暴走， 提升召唤兽的攻击速度和移动速度。 \n    暴走效果也适用于技能持续期间新召唤的召唤兽。
+[basic explain]
+	    在一定时间内提升召唤师和召唤兽的能力。
+[caption]
+	在一定时间内， 提升召唤师的基本攻击力和技能攻击力； 并使召唤兽暴走， 提升召唤兽的攻击速度和移动速度。 
+[experience sub skill]
+	21	22	23	24
+[/experience sub skill]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[casting time]
+	600	600
+[skill command advantage]
+	150	250
+[cool time]
+	5000	5000
+[consume item]
+[/consume item]
+[consume MP]
+	0	0
+[durability decrease rate]
+	0
+[icon]
+	Character/Mage/Effect/SkillIcon.img
+	40
+[command]
+RAW	0501000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	0501000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[increase skill damage auto start off]
+[increase all skill damage]
+	5
+[buff icon sort priority]
+	1000
+[static data]
+	1000	0	0	0	0
+[/static data]
+[level info]
+	7	0	0	0	372	428	200	350	0	0	0	387	443	235	371	0	0	0	402	458	270	392	0	0	0	417	473	305	413	0	0	0	432	488	340	434	0	0	0	447	503	375	455	0	0	0	462	518	410	476	0	0	0	477	533	445	497	0	0	0	492	548	480	518	0	0	0	507	563	515	539
+[/level info]
+[dungeon]
+[cool time]
+	50000	50000
+[/dungeon]
+[pvp]
+[cool time]
+	60000	60000
+[start cool time]
+	40000	40000
+[level info]
+	7	30000	0	0	300	300	190	0	30000	0	0	320	320	200	0	30000	0	0	340	340	210	0	30000	0	0	360	360	220	0	30000	0	0	380	380	230	0	30000	0	0	400	400	240	0	30000	0	0	420	420	250	0	30000	0	0	440	440	260	0	30000	0	0	460	460	270	0	30000	0	0	480	480	280	0
+[/level info]
+[consume item]
+[/consume item]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n\n- [召唤兽] -\n光环范围 : <quorum>px\n召唤兽攻击速度增加量 : <decimal1>%%\n召唤兽移动速度增加量 : <decimal1>%%
+	level
+	0	0.001
+	level
+	5	0.1
+	static
+	0	1.0
+	level
+	3	0.1
+	level
+	4	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+	me
+	5
+	me
+	6
+[/buff tooltip]
+[preload]
+	Character/Mage/Effect/Animation/FollowMeFlag2.ani
+	Character/Mage/Effect/Animation/SummonMonsterAuraArea.ani
+	Character/Mage/Effect/Animation/SummonMonsterReckless/
+	Common/CommonEffect/Animation/FieldItemParticle1.ani
+	Common/CommonEffect/Animation/FieldItemParticle2.ani
+	Common/CommonEffect/Animation/status_effect/pattack.ani
+	Common/CommonEffect/Animation/status_effect/pdefense.ani
+	Common/Etc/Animation/Aura/SlowAuraMaster.ani
+	Common/Etc/Animation/EndofCasting.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

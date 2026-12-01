@@ -1,0 +1,114 @@
+{
+  "revision": "monster-base-hp-20261112-v18",
+  "baseline": "Actual current three-rank source HP cells captured on 2026-11-02; do not replay historical HP arrays",
+  "levels": 200,
+  "row_width": 25,
+  "column": 5,
+  "paths": {
+    "common": "monster/commonmonsterbaseparameter.tbl",
+    "named": "monster/namedmonsterbaseparameter.tbl",
+    "boss": "monster/bossmonsterbaseparameter.tbl"
+  },
+  "anchors": [
+    {
+      "level": 1,
+      "multiplier": "11/10"
+    },
+    {
+      "level": 10,
+      "multiplier": "13/10"
+    },
+    {
+      "level": 30,
+      "multiplier": "2"
+    },
+    {
+      "level": 50,
+      "multiplier": "5/2"
+    },
+    {
+      "level": 70,
+      "multiplier": "3"
+    },
+    {
+      "level": 100,
+      "multiplier": "15/4"
+    }
+  ],
+  "interpolation": "smoothstep: 3*t*t - 2*t*t*t between each adjacent anchor",
+  "after_last_anchor": "Hold multiplier at 15/4 after level 100; player level cap remains 100; no unbounded escalation",
+  "boss_policy": "design.json.boss_base via boss_base.py; apply the current level-dependent ratio to rounded adjusted Common HP",
+  "named_policy": "Scale each current Named HP cell by the same level multiplier; retain its existing level-dependent rank relationship subject to integer rounding",
+  "rounding": "Round the v17 output-matched per-rank HP first, then multiply each integer by 4/5 and round to the nearest positive integer.",
+  "unchanged": [
+    "all other 24 table columns",
+    "individual monster coefficients",
+    "fixed HP branches",
+    "Common-based gauge denominator semantics"
+  ],
+  "supersedes": "Keep the v17 level curve, awakening grace/catch-up and rank relationships; reduce each current rounded HP cell to 80% exactly once.",
+  "current_scale": {
+    "from_level": 1,
+    "through_level": 30,
+    "from_multiplier": "1/5",
+    "to_multiplier": "1/10",
+    "interpolation": "smoothstep",
+    "basis": "Multiply the 2026-11-08 current HP curve; L30+ holds 1/10"
+  },
+  "post_scale": "3/2",
+  "post_cell_scale": "13/10",
+  "level_growth_bonus": [
+    {
+      "level": 5,
+      "multiplier": "1"
+    },
+    {
+      "level": 6,
+      "multiplier": "21/20"
+    },
+    {
+      "level": 10,
+      "multiplier": "6/5"
+    },
+    {
+      "level": 20,
+      "multiplier": "3/2"
+    },
+    {
+      "level": 40,
+      "multiplier": "9/5"
+    },
+    {
+      "level": 70,
+      "multiplier": "11/5"
+    },
+    {
+      "level": 100,
+      "multiplier": "13/5"
+    }
+  ],
+  "current_hp_multiplier": [
+    {
+      "level": 1,
+      "multiplier": "11/10"
+    },
+    {
+      "level": 5,
+      "multiplier": "3"
+    },
+    {
+      "level": 20,
+      "multiplier": "9/4"
+    },
+    {
+      "level": 30,
+      "multiplier": "2"
+    },
+    {
+      "level": 50,
+      "multiplier": "3/2"
+    }
+  ],
+  "final_cell_scale": "8/25",
+  "output_match_policy": "output-match-policy.json"
+}

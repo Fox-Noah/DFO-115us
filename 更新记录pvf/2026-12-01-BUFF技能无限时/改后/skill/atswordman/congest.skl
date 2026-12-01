@@ -1,0 +1,103 @@
+#PVF_File
+[name]
+	暗影蓄能
+[basic explain]
+	    将幽冥之力凝聚并内化， 增加基本攻击力和技能攻击力。
+[explain]
+	    将幽冥之力凝聚并内化， 增加基本攻击力和技能攻击力。
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[buff skill]
+[type]
+	[active]
+[required level]
+	1
+[required level range]
+	10
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[casting time]
+	500	500
+[maintain MP]
+	100	200
+[icon]
+	Character/Swordman/Effect/ATSkillIcon.img
+	240
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[increase skill damage auto start off]
+[increase all skill damage]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	3.8	7.6
+[casting time]
+	500	500
+[cool time]
+	5000	5000
+[buff icon sort priority]
+	1000
+[dungeon]
+[cool time]
+	40000	40000
+[static data]
+[/static data]
+[level info]
+	2	150	0	185	0	220	0	255	0	290	0	325	0	360	0	395	0	430	0	465	0
+[/level info]
+[/dungeon]
+[pvp]
+[static data]
+	1
+[/static data]
+[level info]
+	2	50	0	60	0	70	0	80	0	90	0	100	0	110	0	120	0	130	0	140	0
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	攻击力增加率 : <decimal1>%%\n增益效果持续时间 : <decimal1>秒
+	level
+	0	0.1
+	level
+	1	0.001
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	0
+[/buff tooltip]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

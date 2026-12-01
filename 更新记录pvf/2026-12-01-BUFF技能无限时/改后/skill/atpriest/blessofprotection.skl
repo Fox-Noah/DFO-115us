@@ -1,0 +1,108 @@
+#PVF_File
+[name]
+	守护祝福
+[explain]
+	    祝福一定范围内的队友， 增加队友的生命值最大值、 魔法值最大值、 物防、 魔防、 体力、 精神， 效果持续一段时间。\n\n    该技能效果不与光明骑士 (男) 的[守护徽章]以及小魔女的[小魔女的偏爱]、 缪斯的[主角登场]、 协战师的[装甲强化]技能效果叠加。
+[basic explain]
+	    祝福一定范围内的队友， 增加队友的生命值最大值、 魔法值最大值、 物防、 魔防、 体力、 精神， 效果持续一段时间。
+[caption]
+	    祝福一定范围内的队友， 增加队友的生命值最大值、 魔法值最大值、 物防、 魔防、 体力、 精神， 效果持续一段时间。
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[buff skill]
+[type]
+	[active]
+[skill class]
+	0
+[maximum level]
+	10
+[growtype maximum level]
+	0	5	0	0	0	0
+[skill fitness growtype]
+	1
+[/skill fitness growtype]
+[required level]
+	1
+[required level range]
+	10
+[skill command advantage]
+	150	250
+[consume MP]
+	995	3904
+[cool time]
+	10000	10000
+[casting time]
+	500	500
+[durability decrease rate]
+	30
+[icon]
+	Character/Priest/Effect/ATSkillIcon.img
+	86
+[command]
+RAW	0501000000
+RAW	0725EA3703
+RAW	0501000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[buff icon sort priority]
+	2000
+[static data]
+	900	0	99999999	99999999	99999999	99999999	0
+[/static data]
+[level info]
+	8	0	5711	4931	4931	119	119	829	829	0	6007	5079	5125	123	120	854	874	0	6313	5227	5323	126	124	879	920	0	6630	5375	5525	130	127	904	967	0	6957	5523	5729	133	130	929	1016	0	7294	5671	5939	137	133	954	1066	0	7642	5819	6152	140	137	979	1117	0	8001	5967	6368	144	140	1004	1170	0	8371	6115	6589	147	143	1029	1223	0	8752	6263	6813	151	147	1054	1278
+[/level info]
+[dungeon]
+[cool time]
+	30000	30000
+[/dungeon]
+[pvp]
+[static data]
+	900	0	99999999	99999999	99999999	99999999	0
+[/static data]
+[level info]
+	8	60000	284	2164	2164	9	9	186	186	60000	308	2235	2235	10	10	195	195	60000	332	2321	2321	11	11	206	206	60000	357	2404	2404	11	11	218	218	60000	383	2489	2489	12	12	229	229	60000	410	2574	2574	13	13	240	240	60000	438	2660	2660	14	14	251	251	60000	467	2743	2743	15	15	263	263	60000	497	2828	2828	15	15	274	274	60000	527	2913	2913	16	16	287	287
+[/level info]
+[/pvp]
+[assist skill]
+	1
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n生命值/魔法值最大值增加 : <quorum>\n物理/魔法防御力增加 : <quorum>\n体力/精神增加 : <quorum>\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	6	1.0
+	level
+	2	1.0
+	level
+	4	1.0
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+[/buff tooltip]
+[preload]
+	Character/Priest/Effect/Animation/ATBlessOfProtection/Guard/Guard_End.ani
+	Character/Priest/Effect/Animation/ATBlessOfProtection/Guard/Guard_Loop.ani
+	Character/Priest/Effect/Animation/ATBlessOfProtection/Start_Back_1.ani
+	Character/Priest/Effect/Animation/ATBlessOfProtection/Start_Floor.ani
+	Character/Priest/Effect/Animation/ATBlessOfProtection/Start_Front_4.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]

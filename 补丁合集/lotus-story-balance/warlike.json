@@ -1,0 +1,8 @@
+{
+  "template": 107004987,
+  "path": "monster/newmonsters/cataclysm/behemoth/boss_lotus_q/lotus.mob",
+  "field": "[warlike]",
+  "before": 90,
+  "after": 50,
+  "operation": "set"
+}

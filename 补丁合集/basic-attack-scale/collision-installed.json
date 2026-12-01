@@ -1,0 +1,33 @@
+{
+  "schema": "dnf115-running-collision-half-installed-v1",
+  "client": ".\\DFO.exe",
+  "manifest": ".\\补丁合集\\basic-attack-scale\\collision-half-root-manifest.json",
+  "before_sha256": "D6D0DFF75CFEB1DF296E1171C283A8C9320C56A9511457F5E871CECB0DA5763C",
+  "after_sha256": "FED1BC9FFB41BCDBB34B8D18EC33ADBD4E428EEB07475A245D71CA683E547470",
+  "patch_bytes": 271,
+  "readback": {
+    "state": "after",
+    "ranges": [
+      {
+        "name": "text-virtual-size",
+        "va": "0x1400002c0",
+        "bytes": 4,
+        "state": "after"
+      },
+      {
+        "name": "true-copy-running-collision-leaf",
+        "va": "0x149185b80",
+        "bytes": 260,
+        "state": "after"
+      },
+      {
+        "name": "true-copy-running-collision-hook",
+        "va": "0x145d304ca",
+        "bytes": 7,
+        "state": "after"
+      }
+    ]
+  },
+  "review": "Independent bounded leaf and manifest review passed; client gameplay remains user-owned",
+  "applied_at": "2026-10-09T16:34:37.7677896+08:00"
+}

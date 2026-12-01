@@ -1,0 +1,52 @@
+{
+  "format": "115us-save-reference-v1",
+  "rule_checksum": "a6c755004e9534abaed4d777993b708850d8ed1800531cb6f025d48d96e3de07",
+  "roles": {
+    "1": {
+      "attributes": {
+        "[attack speed]": 850,
+        "[cast speed]": 700,
+        "[dark resistance]": 20,
+        "[hit recovery]": 619.5,
+        "[hp max]": 765,
+        "[inventory limit]": 51900,
+        "[jump power]": 430,
+        "[jump speed]": 95,
+        "[light resistance]": -20,
+        "[magical attack]": 59.1,
+        "[magical defense]": 59.1,
+        "[move speed]": 850,
+        "[mp max]": 465,
+        "[mp regen speed]": 330,
+        "[physical attack]": 69.9,
+        "[physical defense]": 69.9,
+        "[weight]": 50000
+      },
+      "initial_skill_cells": [
+        179,
+        7,
+        1,
+        174,
+        1,
+        1,
+        169,
+        1,
+        1,
+        46,
+        1,
+        1,
+        190,
+        1,
+        1,
+        5,
+        1,
+        1,
+        452,
+        1,
+        1
+      ],
+      "source_path": "character/swordman/swordman.chr",
+      "source_sha256": "abb8b60c6c51d8683dd02a12c879463f7d3a90db3a99da073384276293ea473b"
+    }
+  }
+}

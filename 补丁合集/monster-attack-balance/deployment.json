@@ -1,0 +1,19 @@
+{
+  "status": "deployed_pending_user_gameplay",
+  "modified": 4,
+  "added": 0,
+  "touched": 0,
+  "missing": 0,
+  "pack_seconds": 25.898,
+  "readback": {
+    "files": 4,
+    "typed_cells": 15130,
+    "mismatches": 0,
+    "seconds": 10.123,
+    "game_started": false
+  },
+  "temporary_outputs_remaining": [],
+  "upstream": "3840db8a87240d9b3e43a6f5c04cecf83f82812d",
+  "upstream_new_changes": false,
+  "owned_processes_running_before_pack": 0
+}

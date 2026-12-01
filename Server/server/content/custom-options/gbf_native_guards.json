@@ -1,0 +1,37 @@
+[
+  {
+    "name": "skill_bonus_context",
+    "rva": "0x39f20b0",
+    "hex": "48895424104155415641574883ec704d8bf84c8bf1e8c6bd75fc498bcee88e55"
+  },
+  {
+    "name": "final_skill_mp",
+    "rva": "0x5edc920",
+    "hex": "488bc4554154415541564157488d68a14881ec9000000048c745f7feffffff48"
+  },
+  {
+    "name": "native_condition",
+    "rva": "0x39a66c0",
+    "hex": "488bc4554154415541564157488bec4883ec5048c745d8feffffff4889580848"
+  },
+  {
+    "name": "appendage_owner",
+    "rva": "0x5f37660",
+    "hex": "488b416033d24885c074153950087410488b49684885c9488d41d0480f44c2c3"
+  },
+  {
+    "name": "appendage_lookup",
+    "rva": "0x5f41490",
+    "hex": "4885c9488d41f04c8bd2ba08000000480f44c24c8b08488d41f0480f44c24533"
+  },
+  {
+    "name": "appendage_key_offset",
+    "rva": "0x5f34e5a",
+    "hex": "488d83bc0900004885c9741680b97402000000740d48b90000000001ffffff48"
+  },
+  {
+    "name": "appendage_source_key_offset",
+    "rva": "0x5f34eb9",
+    "hex": "488d93bc0900004885c0743480b87402000000742bc1e710c1e6084863ce8d87"
+  }
+]

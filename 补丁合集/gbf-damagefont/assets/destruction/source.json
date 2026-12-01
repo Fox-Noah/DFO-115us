@@ -1,0 +1,22 @@
+{
+  "source": "D:/Granbluefantasy/assets/img/sp/raid/assets/ui_exception/damage",
+  "attribute": "ATTR_VALUE_GOD=98",
+  "digits": "damage98_l_0..9.png",
+  "critical": "text_critical98.png",
+  "attention": "damage98_l_attention.png",
+  "destination_frames": [
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+  ],
+  "geometry": "digits/attention 26x48, critical86x20; source52x96 canvas with digit1 offset13, resize1/2"
+}

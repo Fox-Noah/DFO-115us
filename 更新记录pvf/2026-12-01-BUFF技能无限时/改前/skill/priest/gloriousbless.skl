@@ -1,0 +1,131 @@
+#PVF_File
+[name]
+	荣誉祝福
+[basic explain]
+	    祝福一定范围内的队友。
+[explain]
+	    使一定范围内除自身以外的队友增加物理攻击力、 魔法攻击力、 独立攻击力、 力量、 智力和命中率； 增加自身基本攻击力和技能攻击力。\n\n    物理/魔法/独立攻击力和力量/智力的增加量， 随施放者的体力或精神值提高而增加， 以体力与精神二者中较高值为标准。\n    达到20级以上后， 增加基本攻击力和技能攻击力效果保持不变。\n\n    效果不与光明骑士 (女) 的[勇气祝福]、 小魔女的[禁术吟咏]、 缪斯的[可爱节拍]、 协战师的[军械强化]效果叠加。
+[caption]
+	    祝福一定范围内的队友。
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[pre required skill]
+	20	1
+[/pre required skill]
+[type]
+	[active]
+[buff skill]
+[assist skill]
+	1
+[skill class]
+	0
+[maximum level]
+	10
+[growtype maximum level]
+	0	5	0	0	0	0
+[skill fitness growtype]
+	1
+[/skill fitness growtype]
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[durability decrease rate]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[casting time]
+	500	500
+[cool time]
+	40000	40000
+[increase skill damage auto start off]
+[increase all skill damage]
+	7
+[icon]
+	Character/Priest/Effect/SkillIcon.img
+	112
+[buff icon sort priority]
+	3000
+[command]
+RAW	0519000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[dungeon]
+[static data]
+	900	350	2993	2993	2993	2993	2993	0	8	0	0	0	2993	4800	20	10188
+[/static data]
+[add static data]
+	7
+	+
+	491	1	0
+[/add static data]
+[level info]
+	8	12000	260	260	540	540	540	232	400	12000	268	268	555	555	555	242	440	12000	276	276	569	569	569	252	480	12000	284	284	584	584	584	262	520	12000	291	291	599	599	599	272	560	12000	299	299	614	614	614	282	600	12000	307	307	628	628	628	292	640	12000	315	315	643	643	643	302	680	12000	323	323	658	658	658	312	720	12000	331	331	673	673	673	322	760
+[/level info]
+[/dungeon]
+[buff feature]
+	1	0	5	2	2	0	5	3	3	0	5	4	4	0	5	5	5	0	5	6	1	1	5	12	13	-1	-1	2	1	5	12	13	-1	-1	3	1	5	12	13	-1	-1	4	1	5	12	13	-1	-1	5	1	5	12	13	-1	-1	1	2	7	8	2	2	7	8	3	2	7	8	4	2	7	8	5	2	7	8
+[/buff feature]
+[pvp]
+[consume MP]
+	344	1228
+[start cool time]
+	10000	10000
+[cool time]
+	40000	40000
+[static data]
+	900	350	1500	1500	1500	1500	1500	0	0	0	0	0	0	0	20	10000
+[/static data]
+[level info]
+	8	60000	207	226	100	200	510	30	150	60000	216	236	100	200	530	30	160	60000	225	245	100	210	550	31	170	60000	235	256	110	210	580	31	180	60000	243	266	110	220	600	32	190	60000	253	276	110	220	630	32	200	60000	263	288	110	220	650	33	210	60000	273	298	120	230	680	33	220	60000	283	310	130	240	700	34	230	60000	293	322	130	240	730	34	240
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	增益效果持续时间 : <decimal1>秒\n物理攻击力增加 : <quorum>\n魔法攻击力增加 : <quorum>\n独立攻击力增加 : <quorum>\n力量增加 : <quorum>\n智力增加 : <quorum>\n命中率增加 : <decimal1>%%\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	4	0.10188
+	level
+	5	0.10188
+	level
+	3	0.10188
+	level
+	1	1.0188
+	level
+	2	1.0188
+	level
+	6	0.1
+	level
+	7	0.1
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[preload]
+	Character/Priest/Effect/Animation/GloriousBless/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]

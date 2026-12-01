@@ -1,0 +1,35 @@
+{
+  "schema": "dnf115-unpacked-repatch-v1",
+  "client": ".\\DNFLua.dll",
+  "host_client": ".\\DFO.exe",
+  "file_size": 269824,
+  "image_base": "0x180000000",
+  "entry_rva": "0x304d0",
+  "size_of_image": "0x46000",
+  "before_sha256": "bd11861d296d5882a11ddace66321414d915dbb5b5c19aa5cae43b27e4647065",
+  "after_sha256": "6ae47d0b91951f8057d85d5a268be8b6a8fcb6ed567d698155c4c01cb4800aab",
+  "scope": "installed v10 only; no v11 rebuild/deployment; preserve all exports, ABI, Lua/script/hooks except accepted image size",
+  "patches": [
+    {
+      "name": "v10 host SizeOfImage immediate",
+      "group": "lua-v10-host-compat",
+      "kind": "hook",
+      "foa": "0x73a4",
+      "rva": "0x7fa4",
+      "before_hex": "00604810",
+      "after_hex": "00f0890f"
+    }
+  ],
+  "guards": [
+    {
+      "name": "v10-timestamp-and-size-cmp-prefix",
+      "foa": "0x7394",
+      "expected_hex": "8178081891966a0f8501040000817850"
+    },
+    {
+      "name": "v10-size-branch-and-native-index-binding",
+      "foa": "0x73a8",
+      "expected_hex": "0f85f4030000488d8bd0e56707"
+    }
+  ]
+}

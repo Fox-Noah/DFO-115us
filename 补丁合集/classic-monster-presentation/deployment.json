@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-20",
+  "status": "deployed_awaiting_user_game_acceptance",
+  "packing": {
+    "modified_entry_operations": 80411,
+    "selected_unique_paths": 79863,
+    "added": 0,
+    "touched": 0,
+    "missing": 0,
+    "elapsed_seconds": 128.638,
+    "archive_bytes": 755456963,
+    "skdat_changed": false
+  },
+  "archive_readback": {
+    "files": 79863,
+    "typed_cells": 12627556,
+    "mismatches": 0
+  },
+  "casting": {
+    "act_ex_blocks": 1264,
+    "mob_ex_blocks": 105,
+    "target_casting_blocks": 6314,
+    "target_ex_blocks": 6258,
+    "other_classic_screen_blocks": 270,
+    "large_style_residuals": {
+      "casting_ex": 0,
+      "target_ex_mode": 0,
+      "circle_gauge_mode": 0,
+      "screen_target_casting": 0,
+      "classic_screen_flags": 0,
+      "mob_ex_mode": 0
+    }
+  },
+  "warnings": {
+    "ani_files": 61233,
+    "classic_circle_frames": 125052,
+    "range_frames_hidden": 200943,
+    "red_simple_warnings_removed": 16776,
+    "artwork": "Common/CommonEffect/TerribleMagicCursor.img",
+    "generated_images": false,
+    "npk_modified": false
+  },
+  "hp": {
+    "rank_tables": 3,
+    "hp_cells": 147,
+    "explicit_dungeons": 124,
+    "gauge_cells": 365,
+    "default_gauge_exe_ranges": 3,
+    "default_gauge_blob_bytes": 438
+  },
+  "verification": {
+    "machine_code_scenarios": 812,
+    "derived_hp_cases": 147,
+    "lua_native_scenarios": 8,
+    "client_compatibility_guards": 116,
+    "ani_transform_idempotent": true,
+    "game_client_started": false
+  },
+  "temporary_outputs_remaining": []
+}

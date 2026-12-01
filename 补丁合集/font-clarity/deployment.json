@@ -1,0 +1,17 @@
+{
+  "state": "apply",
+  "exe": ".\\DFO.exe",
+  "rva": 117490461,
+  "offset": 117490461,
+  "before_hex": "41b102c64424200e41b00b33d2488bc84c8b1041ff5240",
+  "after_hex": "41b101c64424200e41b00033d2488bc84c8b1041ff5240",
+  "changed_relative_offsets": [
+    2,
+    10
+  ],
+  "owned_byte_count": 2,
+  "exe_before_sha256": "166deb31461fee17966b7ec85f7fd2113d4d75e63639a7db658fdbd39bdd76ba",
+  "exe_after_sha256": "96998e24757387906886c3d9a7f4d81be92101ac0cd42cbb2267eaee561fad21",
+  "outside_owned_bytes_unchanged": true,
+  "client_started_or_stopped_by_ai": false
+}

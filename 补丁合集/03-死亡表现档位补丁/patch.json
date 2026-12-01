@@ -1,0 +1,20 @@
+{
+  "id": "03",
+  "name": "死亡表现档位",
+  "va_base": "0x140000000",
+  "required": false,
+  "applicable": "是（当前在役 EXE 已打）",
+  "applied_in_service": true,
+  "summary": "死亡表现单例默认档位 ENUM_AGE_TYPE 由 VeryYoung(2) 改为 1，碎块走怪物本体精灵 m%04d.img（90 版表现）。注意档位0对应 MonsterDieYoung.img 通用中块，不是本体碎块。",
+  "segments": [
+    {
+      "foa": "0x04ECF756",
+      "va": "0x144ECF756",
+      "len": 1,
+      "old": "02",
+      "new": "01",
+      "desc": "mov edx,2 → mov edx,1"
+    }
+  ],
+  "applicable_now": true
+}

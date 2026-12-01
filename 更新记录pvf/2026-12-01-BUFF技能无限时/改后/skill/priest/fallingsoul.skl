@@ -1,0 +1,103 @@
+#PVF_File
+[name]
+	堕落之魂
+[explain]
+	    消耗自身的恶魔能量， 在一段时间内增加惩戒者的基本攻击力和技能攻击力， 恶魔能量不足时无法施放。\n    [堕落之魂]的技能等级会随着[恶魔之力]的技能等级增加而增加。
+[basic explain]
+	    消耗自身的恶魔能量， 在一段时间内增加惩戒者的基本攻击力和技能攻击力。\n    [堕落之魂]的技能等级会随着[恶魔之力]的技能等级增加而增加。
+[caption]
+	    消耗自身的恶魔能量， 增加惩戒者的基本攻击力和技能攻击力。 
+[special feature]
+	feature
+	施放时消耗恶魔能量， 恶魔能量不足时无法施放。
+[/special feature]
+[purchase cost]
+	1
+[/purchase cost]
+[buff skill]
+[type]
+	[active]
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	0	5	0
+[skill fitness growtype]
+	4
+[/skill fitness growtype]
+[required level]
+	1
+[required level range]
+	10
+[consume item]
+[/consume item]
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[cool time]
+	40000	40000
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[durability decrease rate]
+	0
+[icon]
+	Character/Priest/Effect/SkillIcon.img
+	328
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	050B000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[buff icon sort priority]
+	1000
+[static data]
+	20
+[/static data]
+[level info]
+	5	250	600	0	1	0	290	600	0	2	0	330	600	0	3	0	370	600	0	4	0	410	600	0	5	0	450	600	0	6	0	490	600	0	7	0	530	600	0	8	0	570	600	0	9	0	610	600	0	10	0
+[/level info]
+[pvp]
+[static data]
+	50
+[/static data]
+[cool time]
+	40000	40000
+[level info]
+	5	165	500	30000	1	0	170	500	30000	2	0	175	500	30000	3	0	180	500	30000	4	0	185	500	30000	5	0	190	500	30000	6	0	195	500	30000	7	0	200	500	30000	8	0	205	500	30000	9	0	210	500	30000	10	0
+[/level info]
+[/pvp]
+[increase skill damage auto start off]
+[increase all skill damage]
+	0
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	惩戒者基本攻击力和转职技能攻击力增加率 : <decimal1>%%\n恶魔能量消耗 : <quorum>\n持续时间 : <quorum>秒
+	level
+	0	0.1
+	level
+	1	0.1
+	level
+	2	0.001
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	0
+[/buff tooltip]
+[skill damage tool data]
+[is hide in tool]
+	4	0
+[/is hide in tool]
+[/skill damage tool data]

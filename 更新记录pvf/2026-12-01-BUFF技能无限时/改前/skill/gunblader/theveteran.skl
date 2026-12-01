@@ -1,0 +1,102 @@
+#PVF_File
+[name]
+	充能特饮
+[basic explain]
+	    来一罐能量饮料振作精神， 增加基本攻击力和技能攻击力。
+[explain]
+	    战斗开始之前， 来一罐能量饮料振作精神。\n    效果持续期间， 增加基本攻击力和技能攻击力。\n\n    [马上要开始忙碌了， 我需要激活能量……]
+[caption]
+	    来一罐能量饮料振作精神， 增加基本攻击力和技能攻击力。
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	5	0	0
+[skill fitness growtype]
+	3
+[/skill fitness growtype]
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[icon]
+	Character/GunBlader/Effect/SkillIcon.img
+	40
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[durability decrease rate]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	2.3	43.0
+[cool time]
+	40000	40000
+[increase skill damage auto start off]
+[increase all skill damage]
+	1
+[buff icon sort priority]
+	1000
+[dungeon]
+[static data]
+[/static data]
+[level info]
+	2	16000	400	16000	440	16000	480	16000	520	16000	560	16000	600	16000	640	16000	680	16000	720	16000	760
+[/level info]
+[/dungeon]
+[pvp]
+[consume MP]
+	313	1226
+[maintain MP]
+	0	0
+[cool time]
+	40000	40000
+[level info]
+	2	20000	200	20000	210	20000	220	20000	230	20000	240	20000	250	20000	260	20000	270	20000	280	20000	290
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	增益效果持续时间 : <decimal1>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%
+	level
+	0	0.001
+	level
+	1	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+[/buff tooltip]
+[preload]
+	Character/GunBlader/Effect/Animation/TheVeteran/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	3	1
+[/is hide in tool]
+[/skill damage tool data]

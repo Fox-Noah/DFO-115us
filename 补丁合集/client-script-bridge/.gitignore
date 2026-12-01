@@ -1,0 +1,7 @@
+/dist/
+/deploy-state/
+__pycache__/
+
+/deployment.json
+
+/vendor/*.tar.gz

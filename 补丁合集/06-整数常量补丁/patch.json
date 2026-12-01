@@ -1,0 +1,20 @@
+{
+  "id": "06",
+  "name": "整数常量（未登记）",
+  "va_base": "0x140000000",
+  "required": false,
+  "applicable": "是（当前在役 EXE 未打）",
+  "applied_in_service": false,
+  "summary": "数据区 2 字节整数常量 0x0060(96) → 0x0180(384)；引用点未定位，语义未定。",
+  "segments": [
+    {
+      "foa": "0x0DC6C270",
+      "va": "0x14DC6C270",
+      "len": 2,
+      "old": "6000",
+      "new": "8001",
+      "desc": "整数常量 96 → 384"
+    }
+  ],
+  "applicable_now": true
+}

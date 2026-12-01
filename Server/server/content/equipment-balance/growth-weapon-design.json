@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "intent": "Immediately usable attack layer for current level 1..100 loot; preserve each original percent axis and dedicated support layers. No generic skill attack added.",
+  "attack_target": 50,
+  "profiles": {
+    "attack": {
+      "source_final": 2,
+      "primary_percent": 17,
+      "attack_percent": 18,
+      "final_percent": 1,
+      "primary_cap": 18
+    },
+    "final": {
+      "source_final": 21,
+      "primary_percent": 12,
+      "attack_percent": 13,
+      "final_percent": 11,
+      "primary_cap": 18
+    }
+  },
+  "equipment": [
+    {
+      "id": 101031056,
+      "name": "密封卡西姆的赞巴托",
+      "path": "equipment/character/swordman/weapon/hsword/101031056.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101031057,
+      "name": "密封的上帝意象",
+      "path": "equipment/character/swordman/weapon/hsword/101031057.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101001014,
+      "name": "封印的信仰令牌：卡利本",
+      "path": "equipment/character/swordman/weapon/ssword/101001014.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101001015,
+      "name": "战场的封印激情：安吉瓦迪尔",
+      "path": "equipment/character/swordman/weapon/ssword/101001015.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101011186,
+      "name": "封印太极帝王剑",
+      "path": "equipment/character/swordman/weapon/katana/101011186.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101011187,
+      "name": "封印先锋",
+      "path": "equipment/character/swordman/weapon/katana/101011187.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101020948,
+      "name": "封印的哈蒂月亮觊觎者",
+      "path": "equipment/character/swordman/weapon/club/101020948.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101020949,
+      "name": "封印的混乱火焰",
+      "path": "equipment/character/swordman/weapon/club/101020949.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101040725,
+      "name": "封印星海：巴德那胡",
+      "path": "equipment/character/swordman/weapon/beamsword/101040725.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 101040726,
+      "name": "封印毁灭性的红色光剑",
+      "path": "equipment/character/swordman/weapon/beamsword/101040726.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106000753,
+      "name": "封印毁灭者",
+      "path": "equipment/character/mage/weapon/spear/106000753.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106000754,
+      "name": "封印空灵之枪：不朽之灵",
+      "path": "equipment/character/mage/weapon/spear/106000754.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106010770,
+      "name": "密封伍迪布吉",
+      "path": "equipment/character/mage/weapon/pole/106010770.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106010771,
+      "name": "封印的混乱种子",
+      "path": "equipment/character/mage/weapon/pole/106010771.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106020817,
+      "name": "封印的火焰地狱",
+      "path": "equipment/character/mage/weapon/rod/106020817.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106020818,
+      "name": "封印的马纳之泉：卡斯塔利亚",
+      "path": "equipment/character/mage/weapon/rod/106020818.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106030850,
+      "name": "封印世界树根",
+      "path": "equipment/character/mage/weapon/staff/106030850.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106030851,
+      "name": "密封的月亮祝福",
+      "path": "equipment/character/mage/weapon/staff/106030851.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 106040725,
+      "name": "封印的世界树灵",
+      "path": "equipment/character/mage/weapon/broom/106040725.equ",
+      "profile": "final"
+    },
+    {
+      "id": 106040726,
+      "name": "密封的纯白祈祷",
+      "path": "equipment/character/mage/weapon/broom/106040726.equ",
+      "profile": "final"
+    },
+    {
+      "id": 104000801,
+      "name": "密封的午夜俄罗斯轮盘赌",
+      "path": "equipment/character/gunner/weapon/revolver/104000801.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104000802,
+      "name": "封印血注射助推器",
+      "path": "equipment/character/gunner/weapon/revolver/104000802.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104010780,
+      "name": "密封遵守国家",
+      "path": "equipment/character/gunner/weapon/automatic/104010780.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104010781,
+      "name": "密封巨型冲击发射器",
+      "path": "equipment/character/gunner/weapon/automatic/104010781.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104020759,
+      "name": "密封的动荡",
+      "path": "equipment/character/gunner/weapon/musket/104020759.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104020760,
+      "name": "密封前锋-X",
+      "path": "equipment/character/gunner/weapon/musket/104020760.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104030789,
+      "name": "密封革命冲锋",
+      "path": "equipment/character/gunner/weapon/hcannon/104030789.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104030790,
+      "name": "密封的超额资格上升",
+      "path": "equipment/character/gunner/weapon/hcannon/104030790.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104040788,
+      "name": "密封定制立管弓",
+      "path": "equipment/character/gunner/weapon/bowgun/104040788.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 104040789,
+      "name": "封印吟游诗人的曼德勒",
+      "path": "equipment/character/gunner/weapon/bowgun/104040789.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102040765,
+      "name": "封印蓝玉通法",
+      "path": "equipment/character/fighter/weapon/tonfa/102040765.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102010827,
+      "name": "封印阴女神：圣灵",
+      "path": "equipment/character/fighter/weapon/gauntlet/102010827.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102000779,
+      "name": "封印咆哮白虎",
+      "path": "equipment/character/fighter/weapon/knuckle/102000779.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102030704,
+      "name": "封印火焰猎人",
+      "path": "equipment/character/fighter/weapon/boxglove/102030704.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102040766,
+      "name": "密封攻击性风筝",
+      "path": "equipment/character/fighter/weapon/tonfa/102040766.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102010828,
+      "name": "密封破坏性压力",
+      "path": "equipment/character/fighter/weapon/gauntlet/102010828.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102000780,
+      "name": "密封的明确意志",
+      "path": "equipment/character/fighter/weapon/knuckle/102000780.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102030705,
+      "name": "密封电子助推器",
+      "path": "equipment/character/fighter/weapon/boxglove/102030705.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102020726,
+      "name": "密封的疯狂旋风",
+      "path": "equipment/character/fighter/weapon/claw/102020726.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 102020727,
+      "name": "痛苦的封印之路",
+      "path": "equipment/character/fighter/weapon/claw/102020727.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 108000742,
+      "name": "为神圣而密封",
+      "path": "equipment/character/priest/weapon/cross/108000742.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108000743,
+      "name": "第一千一百零八章封印的璀璨荣耀",
+      "path": "equipment/character/priest/weapon/cross/108000743.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108010725,
+      "name": "封印龙：幻影龙",
+      "path": "equipment/character/priest/weapon/rosary/108010725.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108010726,
+      "name": "封印古代圣人的记忆",
+      "path": "equipment/character/priest/weapon/rosary/108010726.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108020629,
+      "name": "封印最后的混战",
+      "path": "equipment/character/priest/weapon/totem/108020629.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108020630,
+      "name": "密封的探路者之路",
+      "path": "equipment/character/priest/weapon/totem/108020630.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108030753,
+      "name": "密封松散的推理",
+      "path": "equipment/character/priest/weapon/scythe/108030753.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108030754,
+      "name": "封印邪教领袖的审判",
+      "path": "equipment/character/priest/weapon/scythe/108030754.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108040704,
+      "name": "密封的火山口第二痕迹",
+      "path": "equipment/character/priest/weapon/axe/108040704.equ",
+      "profile": "final"
+    },
+    {
+      "id": 108040705,
+      "name": "密封的信仰重量",
+      "path": "equipment/character/priest/weapon/axe/108040705.equ",
+      "profile": "final"
+    },
+    {
+      "id": 109000705,
+      "name": "封印的利刃暗影者",
+      "path": "equipment/character/thief/weapon/dagger/109000705.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109000706,
+      "name": "封印刺客大师的玉刀",
+      "path": "equipment/character/thief/weapon/dagger/109000706.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109010649,
+      "name": "密封的浮华伎俩",
+      "path": "equipment/character/thief/weapon/twinsword/109010649.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109010650,
+      "name": "封印猩红化装舞会",
+      "path": "equipment/character/thief/weapon/twinsword/109010650.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109030626,
+      "name": "封印了蓝色生活的另一面",
+      "path": "equipment/character/thief/weapon/wand/109030626.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109030627,
+      "name": "封印的高贵仙女遗物",
+      "path": "equipment/character/thief/weapon/wand/109030627.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109040480,
+      "name": "封印的血腥红宝石之眼",
+      "path": "equipment/character/thief/weapon/chakraweapon/109040480.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 109040481,
+      "name": "封印桃花扇",
+      "path": "equipment/character/thief/weapon/chakraweapon/109040481.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114000402,
+      "name": "封印的无尽幻想",
+      "path": "equipment/character/demoniclancer/weapon/pike/114000402.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114000403,
+      "name": "封印战场先锋",
+      "path": "equipment/character/demoniclancer/weapon/pike/114000403.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114010382,
+      "name": "封印哭泣守门人",
+      "path": "equipment/character/demoniclancer/weapon/halberd/114010382.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114010383,
+      "name": "封印沙漠圣石",
+      "path": "equipment/character/demoniclancer/weapon/halberd/114010383.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114020273,
+      "name": "密封电解",
+      "path": "equipment/character/demoniclancer/weapon/beamspear/114020273.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114020274,
+      "name": "封天将军：传承之光",
+      "path": "equipment/character/demoniclancer/weapon/beamspear/114020274.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114030273,
+      "name": "封印无声毒液",
+      "path": "equipment/character/demoniclancer/weapon/javelin/114030273.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 114030274,
+      "name": "密封Giga钻机",
+      "path": "equipment/character/demoniclancer/weapon/javelin/114030274.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116000292,
+      "name": "封印的金刚石小达",
+      "path": "equipment/character/gunblader/weapon/lblade/116000292.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116000293,
+      "name": "密封的诺克斯卡莱奥",
+      "path": "equipment/character/gunblader/weapon/lblade/116000293.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116010267,
+      "name": "密封的冷酷坚硬的红色火焰",
+      "path": "equipment/character/gunblader/weapon/sblade/116010267.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116010268,
+      "name": "封印黑炎死神",
+      "path": "equipment/character/gunblader/weapon/sblade/116010268.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116020269,
+      "name": "密封的原子文件",
+      "path": "equipment/character/gunblader/weapon/mswd/116020269.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116020270,
+      "name": "密封的红色火焰雷管",
+      "path": "equipment/character/gunblader/weapon/mswd/116020270.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116030304,
+      "name": "密封的Vetus Corr",
+      "path": "equipment/character/gunblader/weapon/coreswd/116030304.equ",
+      "profile": "attack"
+    },
+    {
+      "id": 116030305,
+      "name": "密封的超核心项目",
+      "path": "equipment/character/gunblader/weapon/coreswd/116030305.equ",
+      "profile": "attack"
+    }
+  ]
+}

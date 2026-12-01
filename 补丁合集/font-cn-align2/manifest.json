@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "client": ".\\DFO.exe",
+  "image_base": 5368709120,
+  "purpose": "把 115US 的\"默认字体\"对齐国服（首槽：Noto Sans SC -> Noto SerifSC SemiBold）",
+  "evidence": {
+    "cn_sample": "D:\\迅雷下载\\DNF.exe",
+    "cn_slot0": "FACE=\"Noto SerifSC SemiBold\" PATH=\"Fonts\\gulim.ttc\"(国服缺该文件，按面名落到 NotoSerifSC-SemiBold.otf) —— slotre.py 与 slotpair.py 两种独立方法一致",
+    "us_slot0": "gulim.ttc 存在性分支(0x146ec0de0)为假时走 Noto Sans SC Bold + Fonts/NotoSansSC-Bold.otf"
+  },
+  "patches": [
+    {
+      "group": "P1-default-serif",
+      "name": "lea-14599957a",
+      "va": "0x14599957a",
+      "rva": 93951354,
+      "before": "488d0d0f5ef604",
+      "after": "488d0ddf768205",
+      "note": "默认字体槽(首槽)面名：gulim.ttc 缺失分支下 115US 用 Noto Sans SC Bold(黑体)，国服同位置是 Noto SerifSC SemiBold(宋体体) -> 对齐国服"
+    },
+    {
+      "group": "P1-default-serif",
+      "name": "lea-1459995aa",
+      "va": "0x1459995aa",
+      "rva": 93951402,
+      "before": "488d0d6f5af604",
+      "after": "488d0d9f5bf604",
+      "note": "默认字体槽(首槽)路径：115US Fonts/NotoSansSC-Bold.otf -> 国服同槽落到 NotoSerifSC-SemiBold.otf（该 face 在国服 Fonts\\ 里存在）"
+    },
+    {
+      "group": "P2-fontmetrics-revert",
+      "name": "metrics-14522a123",
+      "va": "0x14522a123",
+      "rva": 86155555,
+      "before": "9004",
+      "after": "9800",
+      "note": "字号度量：115US 把\"字号=[rdi+0x138]（整数）\"改成 min([0x490]/[0x8d8]*[0x138], [0x138]) 的比例缩放（cvttss2si 截断 → 非整数字号 → 发虚）。国服同函数 0x1431727bd 处为 \"mov eax,[rdi+0x138]; mov [rdi+0x1e0],eax\"（= 原版形态）-> 回退"
+    },
+    {
+      "group": "P2-fontmetrics-revert",
+      "name": "metrics-14522a127",
+      "va": "0x14522a127",
+      "rva": 86155559,
+      "before": "f3480f2ac04801c0488987400300008b87d80800008987d8040000f30f2ac8f30f5ec1f30f2a8f3801",
+      "after": "4885c0740f837808007409488b87a0000000eb03498bc4488d48d04885c0490f44cc488b01ff90c80b",
+      "note": "字号度量：115US 把\"字号=[rdi+0x138]（整数）\"改成 min([0x490]/[0x8d8]*[0x138], [0x138]) 的比例缩放（cvttss2si 截断 → 非整数字号 → 发虚）。国服同函数 0x1431727bd 处为 \"mov eax,[rdi+0x138]; mov [rdi+0x1e0],eax\"（= 原版形态）-> 回退"
+    },
+    {
+      "group": "P2-fontmetrics-revert",
+      "name": "metrics-14522a152",
+      "va": "0x14522a152",
+      "rva": 86155602,
+      "before": "f30f59c1f30f5dc1f30f2cc08987e001000090909090909090909090909090909090",
+      "after": "4803c0488987400300008b87380100008987e00100008b87d80800008987d8040000",
+      "note": "字号度量：115US 把\"字号=[rdi+0x138]（整数）\"改成 min([0x490]/[0x8d8]*[0x138], [0x138]) 的比例缩放（cvttss2si 截断 → 非整数字号 → 发虚）。国服同函数 0x1431727bd 处为 \"mov eax,[rdi+0x138]; mov [rdi+0x1e0],eax\"（= 原版形态）-> 回退"
+    },
+    {
+      "group": "P4-fontcap-cn",
+      "name": "cap-max",
+      "va": "0x14dc6c270",
+      "rva": 231129712,
+      "before": "80010000",
+      "after": "60000000",
+      "note": "字号上限：115US 是 384，国服同语义常量是 96（国服 VA 0x14EC2D4A4）-> 回退"
+    }
+  ],
+  "superseded": [
+    {
+      "group": "P3-raster-cn",
+      "name": "raster-r9b",
+      "va": "0x14700c31f",
+      "rva": 117490463,
+      "removed_before": "01",
+      "removed_after": "02",
+      "reason": "该字节属于 font-clarity 组件独占所有权（RVA 0x700C31D..0x700C330 恰好 2 个自有字节）。tooltip90/v8-v9 的启动字节守卫要求 font-clarity 态（r9b=1、r8b=0），其 README 规定部署顺序为「font-clarity apply → tooltip90 update」，两个 90CN 模块均无 TOLERANT 分支。2026-10-14 本模块 P3 把这两个字节回退到国服值(2/0x0b)，导致 tooltip90 在 16:50/16:54 以 guard_failed native-bytes-rva-0700c31d 拒绝安装。按「字节归属者优先」收敛：恢复 font-clarity 态，本模块不再声明这两个字节。国服值仅在需要对照时读取，不写回。"
+    },
+    {
+      "group": "P3-raster-cn",
+      "name": "raster-r8b",
+      "va": "0x14700c327",
+      "rva": 117490471,
+      "removed_before": "00",
+      "removed_after": "0b",
+      "reason": "同上；与 raster-r9b 为同一启动调用 fixed(font0,size,multiplier,threshold) 的两个立即数。"
+    }
+  ]
+}

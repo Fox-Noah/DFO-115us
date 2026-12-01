@@ -1,0 +1,16 @@
+{
+  "state": "apply",
+  "exe": ".\\DFO.exe",
+  "exe_before_sha256": "4a107753cfcbc2fb887e18217ffb9845625aa321a961f255b5ffb9b63bee4a81",
+  "exe_after_sha256": "166deb31461fee17966b7ec85f7fd2113d4d75e63639a7db658fdbd39bdd76ba",
+  "changed_vas": [
+    "0x14522a123",
+    "0x14522a127",
+    "0x14522a152",
+    "0x14700c31f",
+    "0x14700c327",
+    "0x14dc6c270"
+  ],
+  "patch_count": 8,
+  "client_started_or_stopped_by_ai": false
+}

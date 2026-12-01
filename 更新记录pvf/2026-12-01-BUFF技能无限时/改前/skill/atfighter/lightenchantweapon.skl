@@ -1,0 +1,86 @@
+#PVF_File
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[executable states]
+	[attack]
+[/executable states]
+[durability decrease rate]
+	40
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	20
+[growtype maximum level]
+	0	10	0	0	0	0
+[skill fitness growtype]
+	1
+[/skill fitness growtype]
+[icon]
+	Character/Fighter/Effect/SkillIcon.img
+	62
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	63	5880
+[casting time]
+	500	500
+[cool time]
+	40000	40000
+[static data]
+	300
+[/static data]
+[level info]
+	2	100	12000	108	12000	115	12000	125	12000	133	12000	140	12000	148	12000	158	12000	165	12000	173	12000	180	12000	188	12000	198	12000	205	12000	213	12000	220	12000	223	12000	223	12000	223	12000	223	12000
+[/level info]
+[/dungeon]
+[pvp]
+[consume MP]
+	53	1176
+[casting time]
+	500	500
+[cool time]
+	30000	30000
+[static data]
+	300	900
+[/static data]
+[level info]
+	2	95	20000	101	20000	107	20000	115	20000	121	20000	127	20000	133	20000	141	20000	147	20000	153	20000	159	20000	165	20000	173	20000	179	20000	185	20000	191	20000	193	20000	193	20000	193	20000	193	20000
+[/level info]
+[/pvp]
+[name]
+	光之兵刃
+[explain]
+	    使一定范围内所有队员的武器属性变成光属性， 并增加自身的基本攻击力、 技能攻击力和属性攻击力， 效果持续一定时间。
+[basic explain]
+	    使自身和一定范围内所有队员的武器属性变成光属性， 并增加自身的基本攻击力、 技能攻击力和属性攻击力， 效果持续一定时间。
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	有效范围 : <decimal1>px\n持续时间 : <decimal1>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n属性攻击力增加率 : <decimal1>%%\n使自身和队友的武器属性变成光属性
+	static
+	1	1.0
+	level
+	1	0.001
+	level
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]

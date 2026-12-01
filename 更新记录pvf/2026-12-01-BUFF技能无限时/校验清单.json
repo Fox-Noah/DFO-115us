@@ -1,0 +1,391 @@
+{
+  "before_archive_sha256": "7c412669c6cf60950d89dbbf008e84e440208740c03ebc9e0d8b9a3dcce6de47",
+  "after_archive_sha256": "fdfdafb8c4e4fbca0680c4968516cee2f50f47269c27745a00eeaf1370696cac",
+  "entries": [
+    {
+      "path": "skill/archer/cubeofmaterialism.skl",
+      "before_sha256": "5825b3182316b7d9018803fcc4390a6965dd07dc036bdf4b45de4e52f3bfc30c",
+      "after_sha256": "4724daf935768e055fa4f817a2a20fda95d9dbf3840ba5674f1e2f690f67a38f"
+    },
+    {
+      "path": "skill/archer/exciting.skl",
+      "before_sha256": "7bce3fda57c4148f05d6168e145cc676a2df371de7e2e9a6d8afce5afb9bc4f1",
+      "after_sha256": "d9d7b52230767f8d3735fe29cec6d3999adc57088203646f19945831ae567297"
+    },
+    {
+      "path": "skill/archer/hiss.skl",
+      "before_sha256": "6d7107314fe4a2448af9ae05c1131d2ce8c0a84c8a772881027412122ac77a31",
+      "after_sha256": "447493fe8d939fe20650a3a2809b32bf5a6fecf32a9ae1911376b7bb6856a0cf"
+    },
+    {
+      "path": "skill/archer/intuition.skl",
+      "before_sha256": "72643bbacc8c776aeafd9db575363d5cfaefaeab354c0605bfeb1bd18f5378b6",
+      "after_sha256": "0db07d7f45b65d54cc69c8953cd6b4e654059a68775877cada84b2d31918d4a0"
+    },
+    {
+      "path": "skill/archer/lovelytempo.skl",
+      "before_sha256": "f6b54038043e8b5d8222ba85343c4ef571ba4965b1d4ecb06b5fe2c87c192d3f",
+      "after_sha256": "31c68dc2b30eb4cb17eaa51f2459958a0ec5b61b5790930cd7d3a7bd2914f713"
+    },
+    {
+      "path": "skill/archer/mainstar.skl",
+      "before_sha256": "a4799227e2a6451638c9bac34a10839e5bb8d8a08173a7d877929ddaaacc78ca",
+      "after_sha256": "260dae39b8ed0176641e808b06a6007feac33085dabca85425a898132d3929fb"
+    },
+    {
+      "path": "skill/archer/starthunt.skl",
+      "before_sha256": "08f2379ac31b53d3ff3137ff186076f75d6f5e5267c62e40b93fdb93ae602f13",
+      "after_sha256": "686e8a6b3210776244543ddebf6d7c0c9bec793dbf0de6b89cfe1f291bef58c4"
+    },
+    {
+      "path": "skill/atfighter/definitegrab.skl",
+      "before_sha256": "ebf8f08f0a1069bca32fd320784bcef386281f13cd3268852673c2a15c860972",
+      "after_sha256": "984aba6948c63e9dd483789db6315eb960a00e6c886c70681d1282982412cb12"
+    },
+    {
+      "path": "skill/atfighter/lightenchantweapon.skl",
+      "before_sha256": "8f21da7cacb873cad54e7a7ec065267b8fcc56c504a647dfdc509a139995033b",
+      "after_sha256": "0936ad3fb1ef5782ee3cb6c0a99ff6119cfd6b7c7fbc92d8cc6dda3805b9b19b"
+    },
+    {
+      "path": "skill/atfighter/lighttoleranceup.skl",
+      "before_sha256": "1a967f9d6a800bb4a2a74673490cd2ba782db953385a2080d49aae41f951183d",
+      "after_sha256": "c8d6c6a248e6fade0b86530099694f0ef141f14e41e8f4c580e7bdf7c7f9986a"
+    },
+    {
+      "path": "skill/atfighter/slowdownpowerup.skl",
+      "before_sha256": "ac98fa350c210094f0388008867f3ebf5a3cfc2db69ecce25b9ec79d53b83637",
+      "after_sha256": "2112804cdf9b847701f9968a374949eb06769ab08817d59b6ad6360ae75be415"
+    },
+    {
+      "path": "skill/atgunner/enchantarmor.skl",
+      "before_sha256": "efb647397027df1462f689aa512f1127c81fcbd27226c9796ef13bf5e82fa5b2",
+      "after_sha256": "0e3d479d5844d40dd7ac750e6fc2906db1ae7c362fca356596d1c73b3782f381"
+    },
+    {
+      "path": "skill/atgunner/enchantweapon.skl",
+      "before_sha256": "c1797c6ae4a0905f5650c5d4c64ef6f92bee3b83d0b3bd214debec4e4f3d6710",
+      "after_sha256": "b4889cd5356c90ab1161822ed407d9fc7076d7fe3c08518f0d772023f249e8cd"
+    },
+    {
+      "path": "skill/atgunner/enchantweaponoverride.skl",
+      "before_sha256": "0521ef482d5a0aa4fa3a18076f498a0534e542811625aabce71119904b71ded1",
+      "after_sha256": "ff59a796606e5d5cd41ff52b20fbdd1d5926aa94605d85d73c80ac4637b87768"
+    },
+    {
+      "path": "skill/atgunner/overclock.skl",
+      "before_sha256": "297202eb0a9ce776648cde113c658e7bd6bc5ddf012748bdb103b1993a60fcbc",
+      "after_sha256": "29f5e619119cb2cc7da13e7005deb3a49d939248671cd1f777cbc37f272cfd0d"
+    },
+    {
+      "path": "skill/atgunner/revolvercriticaldamageup.skl",
+      "before_sha256": "b8c401178ccb05cac675f91beef237b2aca43f64d08f8de07c7fd908b6fdab00",
+      "after_sha256": "caea90ae1151f863f23d4322ef93eae25d701a99861960cd8ba6d38c4c946d0a"
+    },
+    {
+      "path": "skill/atgunner/robotics.skl",
+      "before_sha256": "af55115dc6da012a5278f170d55e5eb811be6312d5117a150a46bf0bca4c599b",
+      "after_sha256": "d44a4e60a46b50772a9bded32f683701537ac5c5e2dbdf5bc397464901138c8d"
+    },
+    {
+      "path": "skill/atgunner/subweaponstuckdown.skl",
+      "before_sha256": "ccf8d2df0a56faf47c6b631f465902cb6e46b377bb12b6b9539919610d5f23c4",
+      "after_sha256": "5b3f911c7f74c8ba666256e65ee711f50e5cb68105eb611b4702887cbfcb9f87"
+    },
+    {
+      "path": "skill/atmage/bloodburn.skl",
+      "before_sha256": "365f972416a5f250f44c4e683e4b3ec327c67143ef2cf5a9d16a2b5da06810f5",
+      "after_sha256": "547a4dee82bba4ed0c12edde20e696c3042c84d97ba08c3e3c4840093bb1e188"
+    },
+    {
+      "path": "skill/atmage/delusion.skl",
+      "before_sha256": "449ca3a27a42579f5adcddf98b2e4244a21d1d8e4a9dc85c214133cc18e37da8",
+      "after_sha256": "334cc94ca0341fc22e52306ae2462d593a35b288b16fced9d3a97292aae90c75"
+    },
+    {
+      "path": "skill/atmage/manaburst.skl",
+      "before_sha256": "9da79708ae34a4b1ac2ed68a6e03fc862977869997d255955e0836cbbe541a3d",
+      "after_sha256": "3fa7db70d818da36ad1dba9321fdf7306c8de1a7a523d0b2ce060fde3bdd7706"
+    },
+    {
+      "path": "skill/atmage/resonance.skl",
+      "before_sha256": "8a48b9f35fa85cf3c8a294d56eefd8635b213a77c582ba6f0be56026920ffe31",
+      "after_sha256": "c972eab57d60e810b6c049044a16b6ea21c5413872442682d60eb45531f50b39"
+    },
+    {
+      "path": "skill/atmage/windiness.skl",
+      "before_sha256": "bcdf52751fc9459d47d01334c02073e99e241a3e5e9ab5bbebc16cd8e4015432",
+      "after_sha256": "424c993dfd9f3e495833666ac54026d84c7dfd6bd151fec2f11122d588386bee"
+    },
+    {
+      "path": "skill/atpriest/blessofcourage.skl",
+      "before_sha256": "dffd1ec040a51fb1e84d68359a91cd5bb591c2b43e479adff290185df9d5b3a8",
+      "after_sha256": "d6da7b65ac10fd737decbf4dc90aff19267e9f5f3c0fdf32b9cab0f1307b77f6"
+    },
+    {
+      "path": "skill/atpriest/blessofprotection.skl",
+      "before_sha256": "e40bf1bda3bf6523a9d41a501fd15a3cb648377e147bd794ed7fb7f3d04d6f74",
+      "after_sha256": "2b906250e0c716bcf4bfda5ec4f277bfeb8ca705280de4ecd2e0f6a49566764a"
+    },
+    {
+      "path": "skill/atpriest/fanaticism.skl",
+      "before_sha256": "d7bc3515feca24fa37b695a71d42f31d36fd82f37edd696055b07db9a49c0c7e",
+      "after_sha256": "0f858a90c0f5f363b1b5a36a9d218b0c9c53d051bdb8deb81dff5a80117b537f"
+    },
+    {
+      "path": "skill/atpriest/prayfororacle.skl",
+      "before_sha256": "6fac8285f1ef7813a246ccfecea1acfc7c429e6f9e9a53f29b2f67b7cbcdfe93",
+      "after_sha256": "5e94f9361b383bcb57021fdd46cb67429c0e3a9e5d4312cf52492b3b7e2f01f0"
+    },
+    {
+      "path": "skill/atswordman/congest.skl",
+      "before_sha256": "e7e4306b644fe4b4731e295254b7c4b4d4ad43e69ee1818ca68493b43785ac02",
+      "after_sha256": "42d3301f5e2410371579a5fdb5dfd76868c97ee471a01a8ebd5ede03e951236a"
+    },
+    {
+      "path": "skill/atswordman/fivecircle.skl",
+      "before_sha256": "6cab251b14a0dd56c3479ae449f4403d9a2bcf9af1bd81bf0e7f0b949361064a",
+      "after_sha256": "b28d1da19184a36173f3bb991a27496a51006b22259d605e84e2d98b02604658"
+    },
+    {
+      "path": "skill/atswordman/frenzy.skl",
+      "before_sha256": "3dcc0673cb1cc181adea88a21084ae2ed4b7b2ff1cda7ce4cb0901c7eff58eaa",
+      "after_sha256": "1b7960502412bc7704e2d12927db92817aa2d3ba7a12f57f88ca6b7d8899bb38"
+    },
+    {
+      "path": "skill/atswordman/overdrive.skl",
+      "before_sha256": "62a9177a53fd7d2f269ec532e696ea8605d568e78ae4c05a1e00ba2c646cec45",
+      "after_sha256": "2bbe29c5595134327d2b2d0fc9e6fb081d6f4acaae4c221c0e7b4149fd950fa2"
+    },
+    {
+      "path": "skill/atswordman/trace.skl",
+      "before_sha256": "ba5643a58cc5d5d5bf25b5deebb989f61fdc919023f051e47b749cd9d92814da",
+      "after_sha256": "b1a0d563058ffdee1dedf004bb8d1c74347fd1472f181b3757004fb5e44a4819"
+    },
+    {
+      "path": "skill/creatormage/amplification.skl",
+      "before_sha256": "5b0adb2a4f1e4f3182da8d13b807b41db4e4c3e2851de7de1492a5d987173839",
+      "after_sha256": "622c7c06e94861cc6d91d4878f2548c4ec6eef26845b49f766ed84975e0b1bd4"
+    },
+    {
+      "path": "skill/demoniclancer/auralance.skl",
+      "before_sha256": "aeb05da03e371795c6ed13ae6218a67f160a2caf85af98a7b74afeccd68a7185",
+      "after_sha256": "82f90a855961e39aab92ba3a15a2729ee242c2cbe29714942fae8a04254296a0"
+    },
+    {
+      "path": "skill/demoniclancer/darkness.skl",
+      "before_sha256": "ae66e6375f30d819dff48a52db9ef07096555df3d5399a0241cacd83ce549d2d",
+      "after_sha256": "cd951b4d0866a6c345a1a458d6304b8c96da0952342440aa1ee45b9341d410c5"
+    },
+    {
+      "path": "skill/demoniclancer/demoniclancerelease.skl",
+      "before_sha256": "ab78cb8ec0e64ace2a2603a0990a4ce48fff298cf329f7961f91241e8ef0f548",
+      "after_sha256": "2de2806b278a1f0d8dbbf9430952930da5141b56a6b77d59d6b9e74269a4a89a"
+    },
+    {
+      "path": "skill/demoniclancer/manaextract.skl",
+      "before_sha256": "988a5be2a80631ae2337453551493cfda50c5b3c66baf44014430cdc195fc3f1",
+      "after_sha256": "5674495e2cdc7855ac53b26c693d13b9b18eb8adba6d65ffcec7450f738e7304"
+    },
+    {
+      "path": "skill/demonicswordman/overflow.skl",
+      "before_sha256": "7bb74b1e62e1b00435bd98b00cef658e38c8b32b3c26fb45cbfc0fb2377b0881",
+      "after_sha256": "72300ca8ffdcab609cd98200f273ef066f0051a89895653e244bffdbe4b58e2f"
+    },
+    {
+      "path": "skill/fighter/definitegrab.skl",
+      "before_sha256": "4b4c285219bb19d9213cffeb0324ada77fb95a9c4f44025a39f0fb9295a60ac3",
+      "after_sha256": "43110cbd7364a3e1cfc2fef5a25c29bfd9897954b6d8b81cb5b8370aceb55e8f"
+    },
+    {
+      "path": "skill/fighter/lightenchantweapon.skl",
+      "before_sha256": "80cbfd015bbe29a1471a8e7053dbe78ef42a8d0d12987a1faaa066604eb793df",
+      "after_sha256": "59e450cad05c33b5a4b302998714e61483528ab0d9adce8d1c08fd942e3c4168"
+    },
+    {
+      "path": "skill/fighter/lighttoleranceup.skl",
+      "before_sha256": "19fc16da769cd424899e694222c1d69ef10c43eaa35136892d6cae6858147768",
+      "after_sha256": "7fb7809c1ae5e2383e4fd3e297ed3fde0e8eb52e9a0fdcd9d3fa743d1e0576c9"
+    },
+    {
+      "path": "skill/fighter/sajahuex.skl",
+      "before_sha256": "923dcc11c478abf87e8fcf3a4b8305f453a7adad6ebf20574589c61d7def09ba",
+      "after_sha256": "31b4eede291e7d99f6a3d5f26985d05bd54b0f07d8db2e2f5d728d1fdcd708df"
+    },
+    {
+      "path": "skill/fighter/slowdownpowerup.skl",
+      "before_sha256": "2dc9d63214e034c45308eab0f599ef4b20fecac39fefbc6ee3922e0ce8473d12",
+      "after_sha256": "e1c73b723dbf0abfeae05231b478d8458b1088dcca935496b847e156c4ce1967"
+    },
+    {
+      "path": "skill/gunblader/corepraxis.skl",
+      "before_sha256": "cbf4a434db2ce43b4b15297854da38582eaf9710860f272967ac806c6c37e85c",
+      "after_sha256": "13003a2fc9a76139887feb370e1a14b4c1244210dfd6b3ec02c63e5986d0e77f"
+    },
+    {
+      "path": "skill/gunblader/missionstart.skl",
+      "before_sha256": "1aa25ca4d4a6b43870d701ed7ec4beeb15bfbdc1e26117d0c4879cf70e1599f2",
+      "after_sha256": "3e7bb32dc9f597f548de9db28e2fb601105b84ee38f9a5c241f02f951770660e"
+    },
+    {
+      "path": "skill/gunblader/tacticscommand.skl",
+      "before_sha256": "ad735b55abad5296cccf324c3c821b4e2228f165f4ee426d547bfebe161ec60f",
+      "after_sha256": "d08d30ad1f43ed16db3a5c9d8342e6fe0b19a92d372cd52eca93eb1adf56ab90"
+    },
+    {
+      "path": "skill/gunblader/theveteran.skl",
+      "before_sha256": "95192d404b4d15bdf1e156a2dc91bf8d42dc44a6c6385d9cf25f2c5360d27f7e",
+      "after_sha256": "6ef765c8281bb00a232f72328c74581eee7b5166600c66f0914c230135752598"
+    },
+    {
+      "path": "skill/gunner/activation.skl",
+      "before_sha256": "e961bf166f9be625de0738b23a95eefb7145d3a4274704e40e2a887227137570",
+      "after_sha256": "5595b4624fec79af58bc249038ec56bca3eafccb40523adbe7bf66c785f32dca"
+    },
+    {
+      "path": "skill/gunner/revolvercriticaldamageup.skl",
+      "before_sha256": "e16cf1cde09377b79dd00607b1e3b7b60acabf91e0c2d281ba316e7f07ba76ae",
+      "after_sha256": "c34944420441bdc41bfd560b194344f7228b5fb0ce4d3c0619ce970410528b81"
+    },
+    {
+      "path": "skill/gunner/robotics.skl",
+      "before_sha256": "a8256fa15fba2aaec1b3a07a89ae4bb301c6589898dc785c3fd54b369c46cb8e",
+      "after_sha256": "7854fb0d54bd21008b2237b25de13e9c3ec24781d839f3be0a47d60c8747d9f3"
+    },
+    {
+      "path": "skill/gunner/subweaponstuckdown.skl",
+      "before_sha256": "b07cca8b6d9dee77ba31181f41135e6b87a248de64b20ae20febace75fcaba9d",
+      "after_sha256": "e586c1953c3b00544c02fdcd0990ee2f98bf4feed051648047fdcbe67637c7bb"
+    },
+    {
+      "path": "skill/knight/brainstorm.skl",
+      "before_sha256": "7de07de855ec9c7fd8d4aa4446c9c187917243a60f3079e69ff4e75405091353",
+      "after_sha256": "9ab80840b765b6515543959b5c821e05f5c1e5d58879c302030b076eb34d97d7"
+    },
+    {
+      "path": "skill/knight/faithful.skl",
+      "before_sha256": "4aa27aff71c1cd7441d455d3554ea095f735b2e14990411a2a5b87c141e252dd",
+      "after_sha256": "1403b13dcb4dfa9c5f931bf26ac072c54484714b90027d38eb68e96e189c3a10"
+    },
+    {
+      "path": "skill/knight/foodfighting.skl",
+      "before_sha256": "4864f0a3992524ad27f8e6761057d734360f2e03945451407171d5387405ee55",
+      "after_sha256": "f7ec955e2da01f5a2bf88998ee89cf640f99aeaf0d6cf4689879f556d88dddf6"
+    },
+    {
+      "path": "skill/knight/natureguardian.skl",
+      "before_sha256": "68c3eb4c3f440ea9dd1ef4cb0cfb9e3a939d6d03daaaa4daa0dabb62cbb8627b",
+      "after_sha256": "4f416caf712a317f5cf8a100cbbea617fe6887be191c7747482b86ff89385255"
+    },
+    {
+      "path": "skill/knight/warcry.skl",
+      "before_sha256": "1ac59c67f5e4ecd9f82dac14fd4c7620f3cc58507f61ac22663dc09c94771735",
+      "after_sha256": "34febfca1134caceb4a6d2e9db29302df51ae0d3081d51054ca6b97853c61289"
+    },
+    {
+      "path": "skill/mage/elementalchain.skl",
+      "before_sha256": "2ca68dca634e20429036a9f7c1657ff4b797712f22b7d2b9cd069ab77d9cbbf0",
+      "after_sha256": "fd8e590c88ec825200539fee82673b597436a8faf5ce25e7c6213eca34363af2"
+    },
+    {
+      "path": "skill/mage/forbiddencurse.skl",
+      "before_sha256": "db1472de4d8508e1f52a7b0bad09450f335279d88ba8f585aca70823793be0c8",
+      "after_sha256": "902422b2d1440940555d0f399b35586c42eaa8e4a30ac75d5d1488f39cdbf4d8"
+    },
+    {
+      "path": "skill/mage/goddessofwar.skl",
+      "before_sha256": "a64cb13539cf6973ba9c011cf9d2b22330d303054fa697528d112120db5a278d",
+      "after_sha256": "cb1fa6d0be9813d09af3790bf8410a77a97ce601bcc0ea27372309364bb07411"
+    },
+    {
+      "path": "skill/mage/hotlove.skl",
+      "before_sha256": "05198819ee688dca313d2a17fae5695f4354fdec16c3eff83fe67230b1360058",
+      "after_sha256": "ce04be9e3496240db30805f4d85ceacd214a1b32f2b8d72bcc6038a914d1896f"
+    },
+    {
+      "path": "skill/mage/magicaltempoup.skl",
+      "before_sha256": "7de804cdd0d40f05a2e49791b38949346b1f8e8abf4905b2a975c574f2a1ad93",
+      "after_sha256": "bf268e066ec6270353af899f621ea310e33c54d93cecca521958428d8a5a4454"
+    },
+    {
+      "path": "skill/mage/mpregenrateup.skl",
+      "before_sha256": "83cd8086e8ac7f90fcf9c4d9f4672ad319af2ded0f536a5f0a2fb71ada6af8a7",
+      "after_sha256": "20b568a3af606dd5b513c42e65e6ea127a7d65d595c9a696659f438f927938a3"
+    },
+    {
+      "path": "skill/mage/summonmonsterreckless.skl",
+      "before_sha256": "d3b4ceab84857ae0045d2a00bdf964fbc8012f54826c00dd6f6f089cc5a6ddcd",
+      "after_sha256": "0de8dcd5b92fecbd474b8631af57f64362ada0d6207894c7ce1227eaeebb3010"
+    },
+    {
+      "path": "skill/priest/chakraofpassion.skl",
+      "before_sha256": "1be59d1379947b9fae8bc3b16fcf5b57fb543a15f85edb08d1c8107168622325",
+      "after_sha256": "9312cc307f6fd9cd018c440ee38edd4fc4f6c75f31e7bea07042aba3f1fe10c2"
+    },
+    {
+      "path": "skill/priest/emblemofsafeguard.skl",
+      "before_sha256": "5822a7f7a08ea8d911b6295b85041d6c35cb8355ec6083320d728ca2ac1a0b8d",
+      "after_sha256": "88c6f480935971883dcd6806c190ef48d291a9f37f654b39441911100868d491"
+    },
+    {
+      "path": "skill/priest/fallingsoul.skl",
+      "before_sha256": "f6e52ccd71216b9e01933a4e818bf6e64af1420b6dfb4efaf1af4d3b9d0dcf59",
+      "after_sha256": "f2a3a48342fcc3b32851196f98b51a5f3a5f3b87cd46d6fd288f5ca63aa6e610"
+    },
+    {
+      "path": "skill/priest/gloriousbless.skl",
+      "before_sha256": "ba46e721a871666b523c76198b498f3dfd24f42783804be38aaa2e0899d5bc0b",
+      "after_sha256": "53ea2435692156bff0040b2b7fdf7ec67366ebbbd635ff298ecad16ac005b5ec"
+    },
+    {
+      "path": "skill/priest/hpmaxuppersonal.skl",
+      "before_sha256": "3e39388f529f87764c257487582ce956829176db179434b5968534f2b2d3c64a",
+      "after_sha256": "f3e257a5bb658440d681c3f73a78a85bb5e363c2f3e6f58270cc1a64d68cee60"
+    },
+    {
+      "path": "skill/swordman/flowmindpowerup.skl",
+      "before_sha256": "4f5d8e7e6539c808e8b80715419ccdd64a77968896bbbb5986eede0b9d489eb2",
+      "after_sha256": "c01b0c5a85ed6be8453109abeba4eafa70d4d1077490124288c13fd2c086ed8b"
+    },
+    {
+      "path": "skill/swordman/overdrive.skl",
+      "before_sha256": "785d26742c0aaad96e2a592cb6709a49096c05b92712f3ced7050b4875b68e96",
+      "after_sha256": "d567891aeb59276bdee41efa252aea506a0b282042ba0bcde494b297d895801d"
+    },
+    {
+      "path": "skill/swordman/reckless.skl",
+      "before_sha256": "47dc045badf4d64ab8d1f9a5f69a28978536321f2244bcd47545c66e4f8bea1f",
+      "after_sha256": "85962149a0035b261ea5cf1321a17c6ac54069fad0cf8b871ff2df6b366e58c2"
+    },
+    {
+      "path": "skill/swordman/sacrifice.skl",
+      "before_sha256": "6d59fde21089d9afec87cfa050f341ef18bf30f92dd68e8847ba0707e0f544c9",
+      "after_sha256": "93df42232d92f40210873e5a75c9332f21a853f5ab9380eb534baa112eaec1ab"
+    },
+    {
+      "path": "skill/swordman/spiritconversion.skl",
+      "before_sha256": "2c45998f1ccecc99ac1fb4c5b1d6adac24c7fc28e901ebcd4ddfc94289bba244",
+      "after_sha256": "0af17617609b9dd55a86b4836e64496cc88a36dc9a84ef513d81b642d6dff5ac"
+    },
+    {
+      "path": "skill/thief/assasinsattitude.skl",
+      "before_sha256": "2cdd0ff2604b672b51dbbd38e29115b8d2b661315123ad96c1ddec3203151ffc",
+      "after_sha256": "79f98f0d1536cd1a9b00bca29386c7c0850f249a7afbaed924a929278b7f69d8"
+    },
+    {
+      "path": "skill/thief/darkritual.skl",
+      "before_sha256": "5fba20462f1c28674d91ef3a1060a9df3a1ce02b2a123807599e39d04f3d7696",
+      "after_sha256": "db618b2a3b7029a229d1d2893aa2cc65bb478184fad026fb3a99978870d42239"
+    },
+    {
+      "path": "skill/thief/firehide.skl",
+      "before_sha256": "a945d5b1d20399c05b29175f1f491600622d59a4365e09caac9688d2cb88a258",
+      "after_sha256": "72aec6078e731ab1f8222da54d708e6c819a8655f0fd8dfe29664c6ad02f2a4e"
+    },
+    {
+      "path": "skill/thief/shakedown.skl",
+      "before_sha256": "98185179bf86a708342515eb25d67888e9cb614621a0a8dbb9e36409e7c6ec58",
+      "after_sha256": "1c3787505bb0df87f1ffaf6bfc7af4872ea002c53c21579ff9e9d135a77d026a"
+    }
+  ]
+}

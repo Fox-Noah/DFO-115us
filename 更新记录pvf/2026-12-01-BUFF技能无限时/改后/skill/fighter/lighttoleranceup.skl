@@ -1,0 +1,116 @@
+#PVF_File
+[name]
+	烈日气息
+[explain]
+	    增加周围队友的光属性抗性、 魔法防御力、 攻击速度和施放速度， 效果持续一定时间。
+[basic explain]
+	    增加周围队友的光属性抗性、 魔法防御力、 攻击速度和施放速度， 效果持续一定时间。
+[caption]
+	    增加周围队友的光属性抗性、 魔法防御力、 攻击速度和施放速度， 效果持续一定时间。
+[special feature]
+	feature
+	增加周围队友的光属性抗性、 魔法防御力、 攻击速度和施放速度， 效果持续一定时间。
+[/special feature]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	5	0	0	0	0
+[skill fitness growtype]
+	1
+[/skill fitness growtype]
+[durability decrease rate]
+	250
+[icon]
+	Character/Fighter/Effect/SkillIcon.img
+	366
+[command]
+RAW	0501000000
+RAW	0725EA3703
+RAW	0501000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	3842	14964
+[maintain MP]
+	1.6	25.0
+[casting time]
+	400	400
+[cool time]
+	30000	30000
+[static data]
+	300	900	150	150
+[/static data]
+[level info]
+	5	0	30	4512	300	300	0	31	4648	320	320	0	32	4783	340	340	0	33	4919	360	360	0	34	5054	380	380	0	35	5190	400	400	0	36	5325	420	420	0	37	5461	440	440	0	38	5596	460	460	0	39	5732	480	480
+[/level info]
+[/dungeon]
+[pvp]
+[consume MP]
+	1693	6690
+[maintain MP]
+	0	0
+[cool time]
+	30000	30000
+[level info]
+	5	20000	45	2632	150	150	20000	50	2955	157	157	20000	54	3298	164	164	20000	59	3659	171	171	20000	63	4038	178	178	20000	68	4437	185	185	20000	72	4853	192	192	20000	77	5289	199	199	20000	81	5743	206	206	20000	86	6216	213	213
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	施放范围 : <quorum>px\n持续时间 : <decimal1>秒\n光属性抗性增加 : <quorum>\n魔法防御力增加 : <quorum>\n攻击速度增加 : <decimal1>%%\n施放速度增加 : <decimal1>%%\n队员攻击速度增加 : <decimal1>%%\n队员施放速度增加 : <decimal1>%%\n队员光属性抗性增加 : <quorum>\n队员魔法防御力增加 : <quorum>
+	static
+	1	0.5
+	level
+	0	0.001
+	level
+	1	1.0
+	level
+	2	1.0
+	level
+	3	0.1
+	level
+	4	0.1
+	static
+	2	0.1
+	static
+	3	0.1
+	level
+	1	1.0
+	level
+	2	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	party|me
+	2
+[/buff tooltip]
+[preload]
+	etc/preload/manual/PriortyAni.etc
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]

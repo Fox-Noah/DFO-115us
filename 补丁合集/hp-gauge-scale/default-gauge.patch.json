@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source": ".\\DFO.exe",
+  "before_sha256": "fed1bc9ffb41bcdbb34b8d18ec33adbd4e428eeb07475a245d71ca683e547470",
+  "after_sha256": "7a308ca2854692a8a6713dab7b293f817da328951196db6961874368f76b1f5d",
+  "patches": [
+    {
+      "name": "text-virtual-size",
+      "foa": 704,
+      "before": "844c1809",
+      "after": "654d1809"
+    },
+    {
+      "name": "default-gauge-consumer-call",
+      "va": 5454863840,
+      "foa": 86154720,
+      "before": "41bd01000000",
+      "after": "e81bbff50390"
+    },
+    {
+      "name": "default-gauge-leaf",
+      "va": 5521300736,
+      "foa": 152591616,
+      "before": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "83bfd808000000755583bfa800000003774c488b8fa00000004885c974408b912c01000081e21102000081fa11020000752c4989c34863442468486bc0144885c078064883c004eb044883e804b909000000489948f7f9894424684c89d841bd01000000c3"
+    }
+  ],
+  "inverse_patches": [
+    {
+      "name": "default-gauge-leaf",
+      "va": 5521300736,
+      "foa": 152591616,
+      "before": "83bfd808000000755583bfa800000003774c488b8fa00000004885c974408b912c01000081e21102000081fa11020000752c4989c34863442468486bc0144885c078064883c004eb044883e804b909000000489948f7f9894424684c89d841bd01000000c3",
+      "after": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "default-gauge-consumer-call",
+      "va": 5454863840,
+      "foa": 86154720,
+      "before": "e81bbff50390",
+      "after": "41bd01000000"
+    },
+    {
+      "name": "text-virtual-size",
+      "foa": 704,
+      "before": "654d1809",
+      "after": "844c1809"
+    }
+  ],
+  "coefficient": "round_signed(pixel_scale * 20 / 9), nearest; original HP unit remains unchanged",
+  "conditions": "UI8D8 == 0 && unsigned UIA8 <= 3 && actorflags masked 0x211 == 0x211",
+  "native_fields": {
+    "actorptr": "UIA0 - 0x30",
+    "flags": "actor+0x15C == UIA0+0x12C",
+    "pixel_output": "caller RSP+0x60, leaf RSP+0x68"
+  },
+  "stack_unwind": "CALL/RET leaf; no local stack allocation, no nested call, no nonvolatile change except replayed original R13D=1; existing caller pdata/epilog unchanged",
+  "cave_end": "0x149185d65",
+  "cave_length": 101
+}

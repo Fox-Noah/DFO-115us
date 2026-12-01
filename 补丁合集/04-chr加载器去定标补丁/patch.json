@@ -1,0 +1,20 @@
+{
+  "id": "04",
+  "name": ".chr 加载器去 ×10 定标",
+  "va_base": "0x140000000",
+  "required": false,
+  "applicable": "是（当前在役 EXE 未打）",
+  "applied_in_service": false,
+  "summary": "角色脚本加载器导入基准由 10.0f 重定向为 1.0f，20 个基础属性标签的入块值 ÷10。",
+  "segments": [
+    {
+      "foa": "0x075580BE",
+      "va": "0x1475580BE",
+      "len": 3,
+      "old": "626ec7",
+      "new": "3645c5",
+      "desc": "movss xmm7,[rip+disp32] 的 disp32：0x1491CEF24(10.0f) → 0x1491AC5F8(1.0f)"
+    }
+  ],
+  "applicable_now": true
+}

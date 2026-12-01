@@ -1,0 +1,72 @@
+{
+  "schema": "dnf115-revive-window-native-contract-v1",
+  "client": "115US/DFO.exe",
+  "status": "independent review pass; not applied",
+  "task_evidence": "知识区/04_成长任务与地区.md（原任务区 revive-window 记录已于2026-10-11归档清理）",
+  "producer": {
+    "noti": 32,
+    "reader_va": "0x1452aa080",
+    "death_call_va": "0x1452aa4f1",
+    "mode_function_va": "0x145596620",
+    "window_type": 315,
+    "open_call_va": "0x145596d35"
+  },
+  "source_fields": [
+    {
+      "tag": "[coin limit]",
+      "tag_id": "0xa6f",
+      "dispatch_byte_table": "0x14746a66c",
+      "dispatch_rva_table": "0x14746a614",
+      "dispatch_slot": 6,
+      "case_entry_va": "0x147446b7b",
+      "store_va": "0x147467d22",
+      "definition_offset": "0x650",
+      "actor_offset": "0x6e0",
+      "snapshot_offset": "0x460",
+      "getter_va": "0x1455959b0",
+      "candidate_instruction_va": "0x1455969ea"
+    },
+    {
+      "tag": "[character coin limit]",
+      "tag_id": "0xa73",
+      "dispatch_slot": 7,
+      "case_entry_va": "0x147446bc2",
+      "store_va": "0x147467d0a",
+      "definition_offset": "0x654",
+      "actor_offset": "0x6e4",
+      "snapshot_offset": "0x464",
+      "getter_va": "0x1455953b0",
+      "candidate_instruction_va": "0x1455968bc"
+    }
+  ],
+  "selector": {
+    "va": "0x141ad5e70",
+    "jump_table_va": "0x141ad6718",
+    "vtable_va": "0x1497a22c0",
+    "vtable_slot": "0x28",
+    "mode_4_xui": "UI/UseCoin/UseCoinWindow_Normal.xui",
+    "mode_1_xui": "UI/UseCoin/UseCoinWindow_NormalCoinCount.xui",
+    "count_refresh_va": "0x141ad6760"
+  },
+  "count": {
+    "getter_va": "0x145595660",
+    "coin_usage_mode_snapshot_offset": "0x7f8",
+    "coin_usage_mode_is_not_window_mode": true,
+    "usage_mode_1": {"protected_module_offset": "0x138", "increment_va": "0x145e93e50", "success_call_va": "0x145247c3d", "packet": "ACK41"},
+    "other_usage_modes": {"protected_module_offset": "0x130", "increment_va": "0x145e949b0", "success_call_va": "0x1452ab436", "packet": "NOTI32 state1; state2 skips"},
+    "sync_noti": 646,
+    "sync_reader_va": "0x144647cb0",
+    "sync_payload": "u16 local actor, u32 usage-mode1 used, u32 ordinary used",
+    "initializer_va": "0x145e82190",
+    "per_run_client_initializer_trigger": "unknown",
+    "room_change_client_lifetime": "unknown"
+  },
+  "candidate_writes": [
+    {"va": "0x1455968bd", "before_hex": "04", "after_hex": "01"},
+    {"va": "0x1455969eb", "before_hex": "04", "after_hex": "01"}
+  ],
+  "preserved": ["-1 unlimited cmove mode0", "quota getters and environment overrides", "native protected integer readers/writers", "native later mode8/9/11/12/15/16 overrides", "separate later mode4 assignment", "wallet spending and server success gate"],
+  "independent_review": "原任务区独立审核记录已于2026-10-11归档清理",
+  "recovery": "recover accepts only guarded before/after bytes, including mixed state; unknown value refuses all writes",
+  "unverified": ["current live special-context override values", "full special finite scene gameplay", "coin usage mode live value for current map", "new-run native counter reset trigger", "user count UI and excess/departure/re-entry acceptance"]
+}

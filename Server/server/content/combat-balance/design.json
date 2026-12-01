@@ -1,0 +1,5961 @@
+{
+  "revision": 3,
+  "baseline": "2026-10-22 current source",
+  "current_hp_author": {
+    "policy": "hp-growth-policy.json",
+    "exact_cell_plan": "hp-growth-cells.json",
+    "entry": "apply_hp_growth.py",
+    "revision": "monster-base-hp-20261109-v7",
+    "instruction": "Use the current dedicated HP author. The hp_policy/hp arrays below are historical and must not be replayed over current HP. Boss ratio remains owned by boss_base."
+  },
+  "current_early_attack_author": {
+    "entry": "apply_early_attack.py",
+    "exact_cell_plan": "early-attack-cells.json",
+    "revision": "monster-early-base-attack-20261109"
+  },
+  "hp_policy": {
+    "status": "Historical 2026-10-22 policy; superseded by current_hp_author. The old 4x Boss note below is also historical; boss_base is current.",
+    "unmodified_through": 7,
+    "full_multiplier_at_level": 15,
+    "multiplier": "17/10",
+    "ramp": "1 + 0.7 * smoothstep((level-7)/8)",
+    "after_level15": "retain native level growth at 1.7 times current HP",
+    "ranks": [
+      "common",
+      "named",
+      "boss"
+    ],
+    "column": 5,
+    "individual_multipliers": "preserved",
+    "gauge_units": "preserved; additional HP adds bars",
+    "rare_equipment_start": {
+      "quest": 3154,
+      "level": 8,
+      "path": "contents/2022/new_scenario_renewal/season_1/grandflores/quest/grandflores_11.qst",
+      "name": "守护森林的战斗"
+    },
+    "boss_base_ratio_to_current_common": "4; 2026-10-26 user ruling; Common/Named unchanged; Boss columns 8/10 = current Common * 2"
+  },
+  "hp": [
+    {
+      "path": "monster/commonmonsterbaseparameter.tbl",
+      "edits": [
+        {
+          "level": 6,
+          "index": 130,
+          "before": 69,
+          "after": 69
+        },
+        {
+          "level": 7,
+          "index": 155,
+          "before": 81,
+          "after": 81
+        },
+        {
+          "level": 8,
+          "index": 180,
+          "before": 94,
+          "after": 97
+        },
+        {
+          "level": 9,
+          "index": 205,
+          "before": 106,
+          "after": 118
+        },
+        {
+          "level": 10,
+          "index": 230,
+          "before": 119,
+          "after": 145
+        },
+        {
+          "level": 11,
+          "index": 255,
+          "before": 132,
+          "after": 178
+        },
+        {
+          "level": 12,
+          "index": 280,
+          "before": 146,
+          "after": 216
+        },
+        {
+          "level": 13,
+          "index": 305,
+          "before": 160,
+          "after": 255
+        },
+        {
+          "level": 14,
+          "index": 330,
+          "before": 177,
+          "after": 296
+        },
+        {
+          "level": 15,
+          "index": 355,
+          "before": 194,
+          "after": 330
+        },
+        {
+          "level": 16,
+          "index": 380,
+          "before": 214,
+          "after": 364
+        },
+        {
+          "level": 17,
+          "index": 405,
+          "before": 233,
+          "after": 396
+        },
+        {
+          "level": 18,
+          "index": 430,
+          "before": 254,
+          "after": 432
+        },
+        {
+          "level": 19,
+          "index": 455,
+          "before": 275,
+          "after": 468
+        },
+        {
+          "level": 20,
+          "index": 480,
+          "before": 299,
+          "after": 508
+        },
+        {
+          "level": 21,
+          "index": 505,
+          "before": 323,
+          "after": 549
+        },
+        {
+          "level": 22,
+          "index": 530,
+          "before": 350,
+          "after": 595
+        },
+        {
+          "level": 23,
+          "index": 555,
+          "before": 377,
+          "after": 641
+        },
+        {
+          "level": 24,
+          "index": 580,
+          "before": 405,
+          "after": 689
+        },
+        {
+          "level": 25,
+          "index": 605,
+          "before": 436,
+          "after": 741
+        },
+        {
+          "level": 26,
+          "index": 630,
+          "before": 467,
+          "after": 794
+        },
+        {
+          "level": 27,
+          "index": 655,
+          "before": 502,
+          "after": 853
+        },
+        {
+          "level": 28,
+          "index": 680,
+          "before": 538,
+          "after": 915
+        },
+        {
+          "level": 29,
+          "index": 705,
+          "before": 575,
+          "after": 978
+        },
+        {
+          "level": 30,
+          "index": 730,
+          "before": 614,
+          "after": 1044
+        },
+        {
+          "level": 31,
+          "index": 755,
+          "before": 665,
+          "after": 1131
+        },
+        {
+          "level": 32,
+          "index": 780,
+          "before": 718,
+          "after": 1221
+        },
+        {
+          "level": 33,
+          "index": 805,
+          "before": 777,
+          "after": 1321
+        },
+        {
+          "level": 34,
+          "index": 830,
+          "before": 838,
+          "after": 1425
+        },
+        {
+          "level": 35,
+          "index": 855,
+          "before": 904,
+          "after": 1537
+        },
+        {
+          "level": 36,
+          "index": 880,
+          "before": 975,
+          "after": 1658
+        },
+        {
+          "level": 37,
+          "index": 905,
+          "before": 1051,
+          "after": 1787
+        },
+        {
+          "level": 38,
+          "index": 930,
+          "before": 1132,
+          "after": 1924
+        },
+        {
+          "level": 39,
+          "index": 955,
+          "before": 1219,
+          "after": 2072
+        },
+        {
+          "level": 40,
+          "index": 980,
+          "before": 1311,
+          "after": 2229
+        },
+        {
+          "level": 41,
+          "index": 1005,
+          "before": 1416,
+          "after": 2407
+        },
+        {
+          "level": 42,
+          "index": 1030,
+          "before": 1525,
+          "after": 2593
+        },
+        {
+          "level": 43,
+          "index": 1055,
+          "before": 1642,
+          "after": 2791
+        },
+        {
+          "level": 44,
+          "index": 1080,
+          "before": 1765,
+          "after": 3001
+        },
+        {
+          "level": 45,
+          "index": 1105,
+          "before": 1894,
+          "after": 3220
+        },
+        {
+          "level": 46,
+          "index": 1130,
+          "before": 2030,
+          "after": 3451
+        },
+        {
+          "level": 47,
+          "index": 1155,
+          "before": 2174,
+          "after": 3696
+        },
+        {
+          "level": 48,
+          "index": 1180,
+          "before": 2326,
+          "after": 3954
+        },
+        {
+          "level": 49,
+          "index": 1205,
+          "before": 2485,
+          "after": 4225
+        },
+        {
+          "level": 50,
+          "index": 1230,
+          "before": 2652,
+          "after": 4508
+        },
+        {
+          "level": 51,
+          "index": 1255,
+          "before": 2801,
+          "after": 4762
+        },
+        {
+          "level": 52,
+          "index": 1280,
+          "before": 2955,
+          "after": 5024
+        },
+        {
+          "level": 53,
+          "index": 1305,
+          "before": 3116,
+          "after": 5297
+        },
+        {
+          "level": 54,
+          "index": 1330,
+          "before": 3284,
+          "after": 5583
+        },
+        {
+          "level": 55,
+          "index": 1355,
+          "before": 3458,
+          "after": 5879
+        },
+        {
+          "level": 56,
+          "index": 1380,
+          "before": 3644,
+          "after": 6195
+        },
+        {
+          "level": 57,
+          "index": 1405,
+          "before": 3840,
+          "after": 6528
+        },
+        {
+          "level": 58,
+          "index": 1430,
+          "before": 4049,
+          "after": 6883
+        },
+        {
+          "level": 59,
+          "index": 1455,
+          "before": 4269,
+          "after": 7257
+        },
+        {
+          "level": 60,
+          "index": 1480,
+          "before": 4505,
+          "after": 7659
+        },
+        {
+          "level": 61,
+          "index": 1505,
+          "before": 5151,
+          "after": 8757
+        },
+        {
+          "level": 62,
+          "index": 1530,
+          "before": 5438,
+          "after": 9245
+        },
+        {
+          "level": 63,
+          "index": 1555,
+          "before": 5744,
+          "after": 9765
+        },
+        {
+          "level": 64,
+          "index": 1580,
+          "before": 6071,
+          "after": 10321
+        },
+        {
+          "level": 65,
+          "index": 1605,
+          "before": 6417,
+          "after": 10909
+        },
+        {
+          "level": 66,
+          "index": 1630,
+          "before": 6786,
+          "after": 11536
+        },
+        {
+          "level": 67,
+          "index": 1655,
+          "before": 7181,
+          "after": 12208
+        },
+        {
+          "level": 68,
+          "index": 1680,
+          "before": 7601,
+          "after": 12922
+        },
+        {
+          "level": 69,
+          "index": 1705,
+          "before": 8051,
+          "after": 13687
+        },
+        {
+          "level": 70,
+          "index": 1730,
+          "before": 8531,
+          "after": 14503
+        },
+        {
+          "level": 71,
+          "index": 1755,
+          "before": 9078,
+          "after": 15433
+        },
+        {
+          "level": 72,
+          "index": 1780,
+          "before": 9638,
+          "after": 16385
+        },
+        {
+          "level": 73,
+          "index": 1805,
+          "before": 10223,
+          "after": 17379
+        },
+        {
+          "level": 74,
+          "index": 1830,
+          "before": 10833,
+          "after": 18416
+        },
+        {
+          "level": 75,
+          "index": 1855,
+          "before": 11471,
+          "after": 19501
+        },
+        {
+          "level": 76,
+          "index": 1880,
+          "before": 13070,
+          "after": 22219
+        },
+        {
+          "level": 77,
+          "index": 1905,
+          "before": 13817,
+          "after": 23489
+        },
+        {
+          "level": 78,
+          "index": 1930,
+          "before": 14597,
+          "after": 24815
+        },
+        {
+          "level": 79,
+          "index": 1955,
+          "before": 15410,
+          "after": 26197
+        },
+        {
+          "level": 80,
+          "index": 1980,
+          "before": 16259,
+          "after": 27640
+        },
+        {
+          "level": 81,
+          "index": 2005,
+          "before": 17142,
+          "after": 29141
+        },
+        {
+          "level": 82,
+          "index": 2030,
+          "before": 18062,
+          "after": 30705
+        },
+        {
+          "level": 83,
+          "index": 2055,
+          "before": 19020,
+          "after": 32334
+        },
+        {
+          "level": 84,
+          "index": 2080,
+          "before": 20019,
+          "after": 34032
+        },
+        {
+          "level": 85,
+          "index": 2105,
+          "before": 21059,
+          "after": 35800
+        },
+        {
+          "level": 86,
+          "index": 2130,
+          "before": 22140,
+          "after": 37638
+        },
+        {
+          "level": 87,
+          "index": 2155,
+          "before": 23267,
+          "after": 39554
+        },
+        {
+          "level": 88,
+          "index": 2180,
+          "before": 24435,
+          "after": 41540
+        },
+        {
+          "level": 89,
+          "index": 2205,
+          "before": 25653,
+          "after": 43610
+        },
+        {
+          "level": 90,
+          "index": 2230,
+          "before": 26919,
+          "after": 45762
+        },
+        {
+          "level": 91,
+          "index": 2255,
+          "before": 28131,
+          "after": 47823
+        },
+        {
+          "level": 92,
+          "index": 2280,
+          "before": 29387,
+          "after": 49958
+        },
+        {
+          "level": 93,
+          "index": 2305,
+          "before": 30684,
+          "after": 52163
+        },
+        {
+          "level": 94,
+          "index": 2330,
+          "before": 32028,
+          "after": 54448
+        },
+        {
+          "level": 95,
+          "index": 2355,
+          "before": 33417,
+          "after": 56809
+        },
+        {
+          "level": 96,
+          "index": 2380,
+          "before": 34854,
+          "after": 59252
+        },
+        {
+          "level": 97,
+          "index": 2405,
+          "before": 36339,
+          "after": 61776
+        },
+        {
+          "level": 98,
+          "index": 2430,
+          "before": 37875,
+          "after": 64388
+        },
+        {
+          "level": 99,
+          "index": 2455,
+          "before": 39462,
+          "after": 67085
+        },
+        {
+          "level": 100,
+          "index": 2480,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 101,
+          "index": 2505,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 102,
+          "index": 2530,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 103,
+          "index": 2555,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 104,
+          "index": 2580,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 105,
+          "index": 2605,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 106,
+          "index": 2630,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 107,
+          "index": 2655,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 108,
+          "index": 2680,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 109,
+          "index": 2705,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 110,
+          "index": 2730,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 111,
+          "index": 2755,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 112,
+          "index": 2780,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 113,
+          "index": 2805,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 114,
+          "index": 2830,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 115,
+          "index": 2855,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 116,
+          "index": 2880,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 117,
+          "index": 2905,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 118,
+          "index": 2930,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 119,
+          "index": 2955,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 120,
+          "index": 2980,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 121,
+          "index": 3005,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 122,
+          "index": 3030,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 123,
+          "index": 3055,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 124,
+          "index": 3080,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 125,
+          "index": 3105,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 126,
+          "index": 3130,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 127,
+          "index": 3155,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 128,
+          "index": 3180,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 129,
+          "index": 3205,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 130,
+          "index": 3230,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 131,
+          "index": 3255,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 132,
+          "index": 3280,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 133,
+          "index": 3305,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 134,
+          "index": 3330,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 135,
+          "index": 3355,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 136,
+          "index": 3380,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 137,
+          "index": 3405,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 138,
+          "index": 3430,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 139,
+          "index": 3455,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 140,
+          "index": 3480,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 141,
+          "index": 3505,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 142,
+          "index": 3530,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 143,
+          "index": 3555,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 144,
+          "index": 3580,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 145,
+          "index": 3605,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 146,
+          "index": 3630,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 147,
+          "index": 3655,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 148,
+          "index": 3680,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 149,
+          "index": 3705,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 150,
+          "index": 3730,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 151,
+          "index": 3755,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 152,
+          "index": 3780,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 153,
+          "index": 3805,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 154,
+          "index": 3830,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 155,
+          "index": 3855,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 156,
+          "index": 3880,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 157,
+          "index": 3905,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 158,
+          "index": 3930,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 159,
+          "index": 3955,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 160,
+          "index": 3980,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 161,
+          "index": 4005,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 162,
+          "index": 4030,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 163,
+          "index": 4055,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 164,
+          "index": 4080,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 165,
+          "index": 4105,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 166,
+          "index": 4130,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 167,
+          "index": 4155,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 168,
+          "index": 4180,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 169,
+          "index": 4205,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 170,
+          "index": 4230,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 171,
+          "index": 4255,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 172,
+          "index": 4280,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 173,
+          "index": 4305,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 174,
+          "index": 4330,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 175,
+          "index": 4355,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 176,
+          "index": 4380,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 177,
+          "index": 4405,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 178,
+          "index": 4430,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 179,
+          "index": 4455,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 180,
+          "index": 4480,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 181,
+          "index": 4505,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 182,
+          "index": 4530,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 183,
+          "index": 4555,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 184,
+          "index": 4580,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 185,
+          "index": 4605,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 186,
+          "index": 4630,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 187,
+          "index": 4655,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 188,
+          "index": 4680,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 189,
+          "index": 4705,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 190,
+          "index": 4730,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 191,
+          "index": 4755,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 192,
+          "index": 4780,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 193,
+          "index": 4805,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 194,
+          "index": 4830,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 195,
+          "index": 4855,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 196,
+          "index": 4880,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 197,
+          "index": 4905,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 198,
+          "index": 4930,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 199,
+          "index": 4955,
+          "before": 41100,
+          "after": 69870
+        },
+        {
+          "level": 200,
+          "index": 4980,
+          "before": 41100,
+          "after": 69870
+        }
+      ]
+    },
+    {
+      "path": "monster/namedmonsterbaseparameter.tbl",
+      "edits": [
+        {
+          "level": 6,
+          "index": 130,
+          "before": 173,
+          "after": 173
+        },
+        {
+          "level": 7,
+          "index": 155,
+          "before": 202,
+          "after": 202
+        },
+        {
+          "level": 8,
+          "index": 180,
+          "before": 234,
+          "after": 241
+        },
+        {
+          "level": 9,
+          "index": 205,
+          "before": 265,
+          "after": 294
+        },
+        {
+          "level": 10,
+          "index": 230,
+          "before": 295,
+          "after": 360
+        },
+        {
+          "level": 11,
+          "index": 255,
+          "before": 329,
+          "after": 444
+        },
+        {
+          "level": 12,
+          "index": 280,
+          "before": 364,
+          "after": 538
+        },
+        {
+          "level": 13,
+          "index": 305,
+          "before": 398,
+          "after": 633
+        },
+        {
+          "level": 14,
+          "index": 330,
+          "before": 442,
+          "after": 738
+        },
+        {
+          "level": 15,
+          "index": 355,
+          "before": 485,
+          "after": 825
+        },
+        {
+          "level": 16,
+          "index": 380,
+          "before": 533,
+          "after": 906
+        },
+        {
+          "level": 17,
+          "index": 405,
+          "before": 582,
+          "after": 989
+        },
+        {
+          "level": 18,
+          "index": 430,
+          "before": 634,
+          "after": 1078
+        },
+        {
+          "level": 19,
+          "index": 455,
+          "before": 688,
+          "after": 1170
+        },
+        {
+          "level": 20,
+          "index": 480,
+          "before": 746,
+          "after": 1268
+        },
+        {
+          "level": 21,
+          "index": 505,
+          "before": 808,
+          "after": 1374
+        },
+        {
+          "level": 22,
+          "index": 530,
+          "before": 871,
+          "after": 1481
+        },
+        {
+          "level": 23,
+          "index": 555,
+          "before": 941,
+          "after": 1600
+        },
+        {
+          "level": 24,
+          "index": 580,
+          "before": 1012,
+          "after": 1720
+        },
+        {
+          "level": 25,
+          "index": 605,
+          "before": 1087,
+          "after": 1848
+        },
+        {
+          "level": 26,
+          "index": 630,
+          "before": 1168,
+          "after": 1986
+        },
+        {
+          "level": 27,
+          "index": 655,
+          "before": 1253,
+          "after": 2130
+        },
+        {
+          "level": 28,
+          "index": 680,
+          "before": 1343,
+          "after": 2283
+        },
+        {
+          "level": 29,
+          "index": 705,
+          "before": 1437,
+          "after": 2443
+        },
+        {
+          "level": 30,
+          "index": 730,
+          "before": 1536,
+          "after": 2611
+        },
+        {
+          "level": 31,
+          "index": 755,
+          "before": 1662,
+          "after": 2825
+        },
+        {
+          "level": 32,
+          "index": 780,
+          "before": 1797,
+          "after": 3055
+        },
+        {
+          "level": 33,
+          "index": 805,
+          "before": 1941,
+          "after": 3300
+        },
+        {
+          "level": 34,
+          "index": 830,
+          "before": 2096,
+          "after": 3563
+        },
+        {
+          "level": 35,
+          "index": 855,
+          "before": 2259,
+          "after": 3840
+        },
+        {
+          "level": 36,
+          "index": 880,
+          "before": 2437,
+          "after": 4143
+        },
+        {
+          "level": 37,
+          "index": 905,
+          "before": 2626,
+          "after": 4464
+        },
+        {
+          "level": 38,
+          "index": 930,
+          "before": 2827,
+          "after": 4806
+        },
+        {
+          "level": 39,
+          "index": 955,
+          "before": 3046,
+          "after": 5178
+        },
+        {
+          "level": 40,
+          "index": 980,
+          "before": 3277,
+          "after": 5571
+        },
+        {
+          "level": 41,
+          "index": 1005,
+          "before": 3538,
+          "after": 6015
+        },
+        {
+          "level": 42,
+          "index": 1030,
+          "before": 3813,
+          "after": 6482
+        },
+        {
+          "level": 43,
+          "index": 1055,
+          "before": 4106,
+          "after": 6980
+        },
+        {
+          "level": 44,
+          "index": 1080,
+          "before": 4412,
+          "after": 7500
+        },
+        {
+          "level": 45,
+          "index": 1105,
+          "before": 4736,
+          "after": 8051
+        },
+        {
+          "level": 46,
+          "index": 1130,
+          "before": 5076,
+          "after": 8629
+        },
+        {
+          "level": 47,
+          "index": 1155,
+          "before": 5435,
+          "after": 9240
+        },
+        {
+          "level": 48,
+          "index": 1180,
+          "before": 5812,
+          "after": 9880
+        },
+        {
+          "level": 49,
+          "index": 1205,
+          "before": 6210,
+          "after": 10557
+        },
+        {
+          "level": 50,
+          "index": 1230,
+          "before": 6629,
+          "after": 11269
+        },
+        {
+          "level": 51,
+          "index": 1255,
+          "before": 7002,
+          "after": 11903
+        },
+        {
+          "level": 52,
+          "index": 1280,
+          "before": 7388,
+          "after": 12560
+        },
+        {
+          "level": 53,
+          "index": 1305,
+          "before": 7790,
+          "after": 13243
+        },
+        {
+          "level": 54,
+          "index": 1330,
+          "before": 8208,
+          "after": 13954
+        },
+        {
+          "level": 55,
+          "index": 1355,
+          "before": 8645,
+          "after": 14697
+        },
+        {
+          "level": 56,
+          "index": 1380,
+          "before": 9108,
+          "after": 15484
+        },
+        {
+          "level": 57,
+          "index": 1405,
+          "before": 9600,
+          "after": 16320
+        },
+        {
+          "level": 58,
+          "index": 1430,
+          "before": 10121,
+          "after": 17206
+        },
+        {
+          "level": 59,
+          "index": 1455,
+          "before": 10674,
+          "after": 18146
+        },
+        {
+          "level": 60,
+          "index": 1480,
+          "before": 11261,
+          "after": 19144
+        },
+        {
+          "level": 61,
+          "index": 1505,
+          "before": 12876,
+          "after": 21889
+        },
+        {
+          "level": 62,
+          "index": 1530,
+          "before": 13595,
+          "after": 23112
+        },
+        {
+          "level": 63,
+          "index": 1555,
+          "before": 14360,
+          "after": 24412
+        },
+        {
+          "level": 64,
+          "index": 1580,
+          "before": 15174,
+          "after": 25796
+        },
+        {
+          "level": 65,
+          "index": 1605,
+          "before": 16043,
+          "after": 27273
+        },
+        {
+          "level": 66,
+          "index": 1630,
+          "before": 16965,
+          "after": 28841
+        },
+        {
+          "level": 67,
+          "index": 1655,
+          "before": 17951,
+          "after": 30517
+        },
+        {
+          "level": 68,
+          "index": 1680,
+          "before": 19001,
+          "after": 32302
+        },
+        {
+          "level": 69,
+          "index": 1705,
+          "before": 20124,
+          "after": 34211
+        },
+        {
+          "level": 70,
+          "index": 1730,
+          "before": 21326,
+          "after": 36254
+        },
+        {
+          "level": 71,
+          "index": 1755,
+          "before": 22695,
+          "after": 38582
+        },
+        {
+          "level": 72,
+          "index": 1780,
+          "before": 24093,
+          "after": 40958
+        },
+        {
+          "level": 73,
+          "index": 1805,
+          "before": 25556,
+          "after": 43445
+        },
+        {
+          "level": 74,
+          "index": 1830,
+          "before": 27081,
+          "after": 46038
+        },
+        {
+          "level": 75,
+          "index": 1855,
+          "before": 28674,
+          "after": 48746
+        },
+        {
+          "level": 76,
+          "index": 1880,
+          "before": 32673,
+          "after": 55544
+        },
+        {
+          "level": 77,
+          "index": 1905,
+          "before": 34542,
+          "after": 58721
+        },
+        {
+          "level": 78,
+          "index": 1930,
+          "before": 36492,
+          "after": 62036
+        },
+        {
+          "level": 79,
+          "index": 1955,
+          "before": 38525,
+          "after": 65493
+        },
+        {
+          "level": 80,
+          "index": 1980,
+          "before": 40644,
+          "after": 69095
+        },
+        {
+          "level": 81,
+          "index": 2005,
+          "before": 42854,
+          "after": 72852
+        },
+        {
+          "level": 82,
+          "index": 2030,
+          "before": 45155,
+          "after": 76764
+        },
+        {
+          "level": 83,
+          "index": 2055,
+          "before": 47552,
+          "after": 80838
+        },
+        {
+          "level": 84,
+          "index": 2080,
+          "before": 50048,
+          "after": 85082
+        },
+        {
+          "level": 85,
+          "index": 2105,
+          "before": 52646,
+          "after": 89498
+        },
+        {
+          "level": 86,
+          "index": 2130,
+          "before": 55350,
+          "after": 94095
+        },
+        {
+          "level": 87,
+          "index": 2155,
+          "before": 58164,
+          "after": 98879
+        },
+        {
+          "level": 88,
+          "index": 2180,
+          "before": 61088,
+          "after": 103850
+        },
+        {
+          "level": 89,
+          "index": 2205,
+          "before": 64133,
+          "after": 109026
+        },
+        {
+          "level": 90,
+          "index": 2230,
+          "before": 67296,
+          "after": 114403
+        },
+        {
+          "level": 91,
+          "index": 2255,
+          "before": 70328,
+          "after": 119558
+        },
+        {
+          "level": 92,
+          "index": 2280,
+          "before": 73464,
+          "after": 124889
+        },
+        {
+          "level": 93,
+          "index": 2305,
+          "before": 76712,
+          "after": 130410
+        },
+        {
+          "level": 94,
+          "index": 2330,
+          "before": 80069,
+          "after": 136117
+        },
+        {
+          "level": 95,
+          "index": 2355,
+          "before": 83543,
+          "after": 142023
+        },
+        {
+          "level": 96,
+          "index": 2380,
+          "before": 87135,
+          "after": 148130
+        },
+        {
+          "level": 97,
+          "index": 2405,
+          "before": 90848,
+          "after": 154442
+        },
+        {
+          "level": 98,
+          "index": 2430,
+          "before": 94686,
+          "after": 160966
+        },
+        {
+          "level": 99,
+          "index": 2455,
+          "before": 98654,
+          "after": 167712
+        },
+        {
+          "level": 100,
+          "index": 2480,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 101,
+          "index": 2505,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 102,
+          "index": 2530,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 103,
+          "index": 2555,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 104,
+          "index": 2580,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 105,
+          "index": 2605,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 106,
+          "index": 2630,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 107,
+          "index": 2655,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 108,
+          "index": 2680,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 109,
+          "index": 2705,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 110,
+          "index": 2730,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 111,
+          "index": 2755,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 112,
+          "index": 2780,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 113,
+          "index": 2805,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 114,
+          "index": 2830,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 115,
+          "index": 2855,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 116,
+          "index": 2880,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 117,
+          "index": 2905,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 118,
+          "index": 2930,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 119,
+          "index": 2955,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 120,
+          "index": 2980,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 121,
+          "index": 3005,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 122,
+          "index": 3030,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 123,
+          "index": 3055,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 124,
+          "index": 3080,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 125,
+          "index": 3105,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 126,
+          "index": 3130,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 127,
+          "index": 3155,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 128,
+          "index": 3180,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 129,
+          "index": 3205,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 130,
+          "index": 3230,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 131,
+          "index": 3255,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 132,
+          "index": 3280,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 133,
+          "index": 3305,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 134,
+          "index": 3330,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 135,
+          "index": 3355,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 136,
+          "index": 3380,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 137,
+          "index": 3405,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 138,
+          "index": 3430,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 139,
+          "index": 3455,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 140,
+          "index": 3480,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 141,
+          "index": 3505,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 142,
+          "index": 3530,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 143,
+          "index": 3555,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 144,
+          "index": 3580,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 145,
+          "index": 3605,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 146,
+          "index": 3630,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 147,
+          "index": 3655,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 148,
+          "index": 3680,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 149,
+          "index": 3705,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 150,
+          "index": 3730,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 151,
+          "index": 3755,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 152,
+          "index": 3780,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 153,
+          "index": 3805,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 154,
+          "index": 3830,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 155,
+          "index": 3855,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 156,
+          "index": 3880,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 157,
+          "index": 3905,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 158,
+          "index": 3930,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 159,
+          "index": 3955,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 160,
+          "index": 3980,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 161,
+          "index": 4005,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 162,
+          "index": 4030,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 163,
+          "index": 4055,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 164,
+          "index": 4080,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 165,
+          "index": 4105,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 166,
+          "index": 4130,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 167,
+          "index": 4155,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 168,
+          "index": 4180,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 169,
+          "index": 4205,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 170,
+          "index": 4230,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 171,
+          "index": 4255,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 172,
+          "index": 4280,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 173,
+          "index": 4305,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 174,
+          "index": 4330,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 175,
+          "index": 4355,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 176,
+          "index": 4380,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 177,
+          "index": 4405,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 178,
+          "index": 4430,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 179,
+          "index": 4455,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 180,
+          "index": 4480,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 181,
+          "index": 4505,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 182,
+          "index": 4530,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 183,
+          "index": 4555,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 184,
+          "index": 4580,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 185,
+          "index": 4605,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 186,
+          "index": 4630,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 187,
+          "index": 4655,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 188,
+          "index": 4680,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 189,
+          "index": 4705,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 190,
+          "index": 4730,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 191,
+          "index": 4755,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 192,
+          "index": 4780,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 193,
+          "index": 4805,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 194,
+          "index": 4830,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 195,
+          "index": 4855,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 196,
+          "index": 4880,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 197,
+          "index": 4905,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 198,
+          "index": 4930,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 199,
+          "index": 4955,
+          "before": 102752,
+          "after": 174678
+        },
+        {
+          "level": 200,
+          "index": 4980,
+          "before": 102752,
+          "after": 174678
+        }
+      ]
+    },
+    {
+      "path": "monster/bossmonsterbaseparameter.tbl",
+      "edits": [
+        {
+          "index": 5,
+          "level": 1,
+          "before": 64,
+          "after": 40
+        },
+        {
+          "index": 30,
+          "level": 2,
+          "before": 102,
+          "after": 65
+        },
+        {
+          "index": 55,
+          "level": 3,
+          "before": 143,
+          "after": 90
+        },
+        {
+          "index": 80,
+          "level": 4,
+          "before": 186,
+          "after": 118
+        },
+        {
+          "index": 105,
+          "level": 5,
+          "before": 229,
+          "after": 145
+        },
+        {
+          "level": 6,
+          "index": 130,
+          "before": 277,
+          "after": 173
+        },
+        {
+          "level": 7,
+          "index": 155,
+          "before": 323,
+          "after": 203
+        },
+        {
+          "level": 8,
+          "index": 180,
+          "before": 374,
+          "after": 243
+        },
+        {
+          "level": 9,
+          "index": 205,
+          "before": 423,
+          "after": 295
+        },
+        {
+          "level": 10,
+          "index": 230,
+          "before": 472,
+          "after": 363
+        },
+        {
+          "level": 11,
+          "index": 255,
+          "before": 526,
+          "after": 445
+        },
+        {
+          "level": 12,
+          "index": 280,
+          "before": 581,
+          "after": 540
+        },
+        {
+          "level": 13,
+          "index": 305,
+          "before": 638,
+          "after": 638
+        },
+        {
+          "level": 14,
+          "index": 330,
+          "before": 706,
+          "after": 740
+        },
+        {
+          "level": 15,
+          "index": 355,
+          "before": 775,
+          "after": 825
+        },
+        {
+          "level": 16,
+          "index": 380,
+          "before": 854,
+          "after": 910
+        },
+        {
+          "level": 17,
+          "index": 405,
+          "before": 930,
+          "after": 990
+        },
+        {
+          "level": 18,
+          "index": 430,
+          "before": 1014,
+          "after": 1080
+        },
+        {
+          "level": 19,
+          "index": 455,
+          "before": 1101,
+          "after": 1170
+        },
+        {
+          "level": 20,
+          "index": 480,
+          "before": 1194,
+          "after": 1270
+        },
+        {
+          "level": 21,
+          "index": 505,
+          "before": 1293,
+          "after": 1373
+        },
+        {
+          "level": 22,
+          "index": 530,
+          "before": 1394,
+          "after": 1488
+        },
+        {
+          "level": 23,
+          "index": 555,
+          "before": 1505,
+          "after": 1603
+        },
+        {
+          "level": 24,
+          "index": 580,
+          "before": 1619,
+          "after": 1723
+        },
+        {
+          "level": 25,
+          "index": 605,
+          "before": 1740,
+          "after": 1853
+        },
+        {
+          "level": 26,
+          "index": 630,
+          "before": 1869,
+          "after": 1985
+        },
+        {
+          "level": 27,
+          "index": 655,
+          "before": 2003,
+          "after": 2133
+        },
+        {
+          "level": 28,
+          "index": 680,
+          "before": 2147,
+          "after": 2288
+        },
+        {
+          "level": 29,
+          "index": 705,
+          "before": 2297,
+          "after": 2445
+        },
+        {
+          "level": 30,
+          "index": 730,
+          "before": 2457,
+          "after": 2610
+        },
+        {
+          "level": 31,
+          "index": 755,
+          "before": 2658,
+          "after": 2828
+        },
+        {
+          "level": 32,
+          "index": 780,
+          "before": 2875,
+          "after": 3053
+        },
+        {
+          "level": 33,
+          "index": 805,
+          "before": 3105,
+          "after": 3303
+        },
+        {
+          "level": 34,
+          "index": 830,
+          "before": 3353,
+          "after": 3563
+        },
+        {
+          "level": 35,
+          "index": 855,
+          "before": 3615,
+          "after": 3843
+        },
+        {
+          "level": 36,
+          "index": 880,
+          "before": 3898,
+          "after": 4145
+        },
+        {
+          "level": 37,
+          "index": 905,
+          "before": 4201,
+          "after": 4468
+        },
+        {
+          "level": 38,
+          "index": 930,
+          "before": 4524,
+          "after": 4810
+        },
+        {
+          "level": 39,
+          "index": 955,
+          "before": 4872,
+          "after": 5180
+        },
+        {
+          "level": 40,
+          "index": 980,
+          "before": 5241,
+          "after": 5573
+        },
+        {
+          "level": 41,
+          "index": 1005,
+          "before": 5659,
+          "after": 6018
+        },
+        {
+          "level": 42,
+          "index": 1030,
+          "before": 6101,
+          "after": 6483
+        },
+        {
+          "level": 43,
+          "index": 1055,
+          "before": 6568,
+          "after": 6978
+        },
+        {
+          "level": 44,
+          "index": 1080,
+          "before": 7058,
+          "after": 7503
+        },
+        {
+          "level": 45,
+          "index": 1105,
+          "before": 7575,
+          "after": 8050
+        },
+        {
+          "level": 46,
+          "index": 1130,
+          "before": 8121,
+          "after": 8628
+        },
+        {
+          "level": 47,
+          "index": 1155,
+          "before": 8694,
+          "after": 9240
+        },
+        {
+          "level": 48,
+          "index": 1180,
+          "before": 9301,
+          "after": 9885
+        },
+        {
+          "level": 49,
+          "index": 1205,
+          "before": 9935,
+          "after": 10563
+        },
+        {
+          "level": 50,
+          "index": 1230,
+          "before": 10607,
+          "after": 11270
+        },
+        {
+          "level": 51,
+          "index": 1255,
+          "before": 11204,
+          "after": 11905
+        },
+        {
+          "level": 52,
+          "index": 1280,
+          "before": 11819,
+          "after": 12560
+        },
+        {
+          "level": 53,
+          "index": 1305,
+          "before": 12464,
+          "after": 13243
+        },
+        {
+          "level": 54,
+          "index": 1330,
+          "before": 13133,
+          "after": 13958
+        },
+        {
+          "level": 55,
+          "index": 1355,
+          "before": 13832,
+          "after": 14698
+        },
+        {
+          "level": 56,
+          "index": 1380,
+          "before": 14573,
+          "after": 15488
+        },
+        {
+          "level": 57,
+          "index": 1405,
+          "before": 15360,
+          "after": 16320
+        },
+        {
+          "level": 58,
+          "index": 1430,
+          "before": 16193,
+          "after": 17208
+        },
+        {
+          "level": 59,
+          "index": 1455,
+          "before": 17078,
+          "after": 18143
+        },
+        {
+          "level": 60,
+          "index": 1480,
+          "before": 18017,
+          "after": 19148
+        },
+        {
+          "level": 61,
+          "index": 1505,
+          "before": 20601,
+          "after": 21893
+        },
+        {
+          "level": 62,
+          "index": 1530,
+          "before": 21752,
+          "after": 23113
+        },
+        {
+          "level": 63,
+          "index": 1555,
+          "before": 22976,
+          "after": 24413
+        },
+        {
+          "level": 64,
+          "index": 1580,
+          "before": 24279,
+          "after": 25803
+        },
+        {
+          "level": 65,
+          "index": 1605,
+          "before": 25667,
+          "after": 27273
+        },
+        {
+          "level": 66,
+          "index": 1630,
+          "before": 27143,
+          "after": 28840
+        },
+        {
+          "level": 67,
+          "index": 1655,
+          "before": 28721,
+          "after": 30520
+        },
+        {
+          "level": 68,
+          "index": 1680,
+          "before": 30401,
+          "after": 32305
+        },
+        {
+          "level": 69,
+          "index": 1705,
+          "before": 32199,
+          "after": 34218
+        },
+        {
+          "level": 70,
+          "index": 1730,
+          "before": 34119,
+          "after": 36258
+        },
+        {
+          "level": 71,
+          "index": 1755,
+          "before": 36312,
+          "after": 38583
+        },
+        {
+          "level": 72,
+          "index": 1780,
+          "before": 38549,
+          "after": 40963
+        },
+        {
+          "level": 73,
+          "index": 1805,
+          "before": 40887,
+          "after": 43448
+        },
+        {
+          "level": 74,
+          "index": 1830,
+          "before": 43328,
+          "after": 46040
+        },
+        {
+          "level": 75,
+          "index": 1855,
+          "before": 45879,
+          "after": 48753
+        },
+        {
+          "level": 76,
+          "index": 1880,
+          "before": 52277,
+          "after": 55548
+        },
+        {
+          "level": 77,
+          "index": 1905,
+          "before": 55266,
+          "after": 58723
+        },
+        {
+          "level": 78,
+          "index": 1930,
+          "before": 58388,
+          "after": 62038
+        },
+        {
+          "level": 79,
+          "index": 1955,
+          "before": 61640,
+          "after": 65493
+        },
+        {
+          "level": 80,
+          "index": 1980,
+          "before": 65031,
+          "after": 69100
+        },
+        {
+          "level": 81,
+          "index": 2005,
+          "before": 68567,
+          "after": 72853
+        },
+        {
+          "level": 82,
+          "index": 2030,
+          "before": 72248,
+          "after": 76763
+        },
+        {
+          "level": 83,
+          "index": 2055,
+          "before": 76082,
+          "after": 80835
+        },
+        {
+          "level": 84,
+          "index": 2080,
+          "before": 80075,
+          "after": 85080
+        },
+        {
+          "level": 85,
+          "index": 2105,
+          "before": 84233,
+          "after": 89500
+        },
+        {
+          "level": 86,
+          "index": 2130,
+          "before": 88560,
+          "after": 94095
+        },
+        {
+          "level": 87,
+          "index": 2155,
+          "before": 93062,
+          "after": 98885
+        },
+        {
+          "level": 88,
+          "index": 2180,
+          "before": 97740,
+          "after": 103850
+        },
+        {
+          "level": 89,
+          "index": 2205,
+          "before": 102611,
+          "after": 109025
+        },
+        {
+          "level": 90,
+          "index": 2230,
+          "before": 107673,
+          "after": 114405
+        },
+        {
+          "level": 91,
+          "index": 2255,
+          "before": 112524,
+          "after": 119558
+        },
+        {
+          "level": 92,
+          "index": 2280,
+          "before": 117542,
+          "after": 124895
+        },
+        {
+          "level": 93,
+          "index": 2305,
+          "before": 122738,
+          "after": 130408
+        },
+        {
+          "level": 94,
+          "index": 2330,
+          "before": 128111,
+          "after": 136120
+        },
+        {
+          "level": 95,
+          "index": 2355,
+          "before": 133668,
+          "after": 142023
+        },
+        {
+          "level": 96,
+          "index": 2380,
+          "before": 139416,
+          "after": 148130
+        },
+        {
+          "level": 97,
+          "index": 2405,
+          "before": 145356,
+          "after": 154440
+        },
+        {
+          "level": 98,
+          "index": 2430,
+          "before": 151497,
+          "after": 160970
+        },
+        {
+          "level": 99,
+          "index": 2455,
+          "before": 157844,
+          "after": 167713
+        },
+        {
+          "level": 100,
+          "index": 2480,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 101,
+          "index": 2505,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 102,
+          "index": 2530,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 103,
+          "index": 2555,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 104,
+          "index": 2580,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 105,
+          "index": 2605,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 106,
+          "index": 2630,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 107,
+          "index": 2655,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 108,
+          "index": 2680,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 109,
+          "index": 2705,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 110,
+          "index": 2730,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 111,
+          "index": 2755,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 112,
+          "index": 2780,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 113,
+          "index": 2805,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 114,
+          "index": 2830,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 115,
+          "index": 2855,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 116,
+          "index": 2880,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 117,
+          "index": 2905,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 118,
+          "index": 2930,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 119,
+          "index": 2955,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 120,
+          "index": 2980,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 121,
+          "index": 3005,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 122,
+          "index": 3030,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 123,
+          "index": 3055,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 124,
+          "index": 3080,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 125,
+          "index": 3105,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 126,
+          "index": 3130,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 127,
+          "index": 3155,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 128,
+          "index": 3180,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 129,
+          "index": 3205,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 130,
+          "index": 3230,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 131,
+          "index": 3255,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 132,
+          "index": 3280,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 133,
+          "index": 3305,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 134,
+          "index": 3330,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 135,
+          "index": 3355,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 136,
+          "index": 3380,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 137,
+          "index": 3405,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 138,
+          "index": 3430,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 139,
+          "index": 3455,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 140,
+          "index": 3480,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 141,
+          "index": 3505,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 142,
+          "index": 3530,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 143,
+          "index": 3555,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 144,
+          "index": 3580,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 145,
+          "index": 3605,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 146,
+          "index": 3630,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 147,
+          "index": 3655,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 148,
+          "index": 3680,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 149,
+          "index": 3705,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 150,
+          "index": 3730,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 151,
+          "index": 3755,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 152,
+          "index": 3780,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 153,
+          "index": 3805,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 154,
+          "index": 3830,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 155,
+          "index": 3855,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 156,
+          "index": 3880,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 157,
+          "index": 3905,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 158,
+          "index": 3930,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 159,
+          "index": 3955,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 160,
+          "index": 3980,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 161,
+          "index": 4005,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 162,
+          "index": 4030,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 163,
+          "index": 4055,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 164,
+          "index": 4080,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 165,
+          "index": 4105,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 166,
+          "index": 4130,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 167,
+          "index": 4155,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 168,
+          "index": 4180,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 169,
+          "index": 4205,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 170,
+          "index": 4230,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 171,
+          "index": 4255,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 172,
+          "index": 4280,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 173,
+          "index": 4305,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 174,
+          "index": 4330,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 175,
+          "index": 4355,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 176,
+          "index": 4380,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 177,
+          "index": 4405,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 178,
+          "index": 4430,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 179,
+          "index": 4455,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 180,
+          "index": 4480,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 181,
+          "index": 4505,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 182,
+          "index": 4530,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 183,
+          "index": 4555,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 184,
+          "index": 4580,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 185,
+          "index": 4605,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 186,
+          "index": 4630,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 187,
+          "index": 4655,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 188,
+          "index": 4680,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 189,
+          "index": 4705,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 190,
+          "index": 4730,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 191,
+          "index": 4755,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 192,
+          "index": 4780,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 193,
+          "index": 4805,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 194,
+          "index": 4830,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 195,
+          "index": 4855,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 196,
+          "index": 4880,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 197,
+          "index": 4905,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 198,
+          "index": 4930,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 199,
+          "index": 4955,
+          "before": 164402,
+          "after": 174675
+        },
+        {
+          "level": 200,
+          "index": 4980,
+          "before": 164402,
+          "after": 174675
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "job": "swordman",
+      "id": 21,
+      "name": "冰刃 · 波动剑",
+      "path": "skill/swordman/icewave.skl",
+      "evidence": "    向敌人发射冰冰柱， 小冰柱沿地面移动并给予敌人一定伤害。     发射沿着地面移动的冰柱。\\n    使命中的敌人进入冰冻状态。\\n    施放时， 生成1个波动刻印。\\n\\n    在决斗场中， 武器的攻击属性不影响技能的攻击属性。     向敌人发射冰柱， 小冰柱沿地面移动并给予敌人一定伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "swordman",
+      "id": 31,
+      "name": "嗜魂之手",
+      "path": "skill/swordman/bloodlust.skl",
+      "evidence": "    抓取前方一名敌人并吸进其血气后， 再把吸进的血气喷发， 对敌人造成伤害。     抓取前方一名敌人并吸进其血气后， 再把吸进的血气喷发， 对敌人造成伤害。\\n    对出血状态的敌人施放时， 可以造成更多伤害。\\n    对无法抓取的敌人不适用控制效果。\\n\\n[转职为狂战士后]\\n    在[饥渴]状态下， 可增加吸血次数。\\n    学习[血气旺盛]后， 可以使被击中的敌人进入出血状态。\\n    学习[血气界限]后， 血气喷发范围变更为全方位； 即使未抓住敌人， 也可以生成血块后使其爆炸。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "swordman",
+      "id": 58,
+      "name": "裂波斩",
+      "path": "skill/swordman/vaneslash.skl",
+      "evidence": "    用强力上斩抓取前方敌人后， 下劈发动裂波进行攻击并击飞敌人。     用强力上斩抓取前方敌人后， 下劈发动裂波进行攻击并击飞敌人。\\n    上斩和下劈只对被抓取的敌人造成伤害， 裂波会对被抓取敌人周围的敌人都造成伤害。\\n    对无法抓取的敌人不适用控制效果。\\n    转职为狂战士或阿修罗后， 技能适用为独立攻击力。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 3,
+      "name": "擒月炎",
+      "path": "skill/fighter/grabexplosion.skl",
+      "evidence": "    用摆拳攻击并抓取敌人， 引爆手中火药给予敌人伤害。     用摆拳攻击并抓取1名敌人， 引爆手中猛毒火药。\\n    抓取敌人时吸附周围的敌人， 再次按技能键可以提前引爆。\\n    对无法抓取的敌人不适用控制效果， 命中时立即爆炸。\\n    爆炸时， 使被击中的敌人进入灼伤状态。\\n    攻击处于异常状态的敌人时， 造成更大的伤害。 (最多叠加3次)\\n\\n    在决斗场中， 攻击无法抓取的敌人时不会爆炸。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            5500.0,
+            5500.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 9,
+      "name": "背摔",
+      "path": "skill/fighter/suplex.skl",
+      "evidence": "    抓住前方敌人并猛力把其倒摔向背后地面。\\n    施放[背摔]时有无敌判定， 把敌人摔到地面的瞬间生成冲击波， 可以对周围的敌人造成伤害。\\n    可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果。\\n\\n    转职为柔道家后， 技能类型变为独立攻击力， 并根据抓取的敌人大小， 增加冲击波大小， 冲击波攻击力与抓取的敌人攻击力相同。\\n    此外， 因受抓轰炮效果， 可以攻击无法抓取的敌人， 这时可以大幅击退敌人进行攻击。     抓住前方敌人并猛力把其倒摔向背后地面。     抓住前方敌人并猛力把其倒摔向背后地面， 施放[背摔]时有无敌判定， 把敌人摔到地面的瞬间可以对周围的敌人造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 49,
+      "name": "抛投",
+      "path": "skill/fighter/throwenemy.skl",
+      "evidence": "    抓取敌人并向前方抛摔。\\n    抓取敌人后， 再次按技能键或抓取时间结束就可以抛摔敌人。 抛摔敌人时会进入无敌状态， 此时可以通过方向键指定抛摔方向。\\n    被抛摔的敌人撞到墙壁或地面时会产生冲击波， 对周围敌人也造成伤害。 根据抓取的敌人大小增加冲击波大小， 撞到墙壁落地时不会再出现冲击波。\\n    抓轰炮发动后， 与敌人力量制衡一定时间后强力推开造成伤害。\\n\\n    在决斗场中， 技能等级越高， 抓取持续时间越长。     抓取敌人并向前方抛摔。\\n    被抛摔的敌人撞到墙壁或地面时会产生冲击波， 对周围敌人也造成伤害。     抓取敌人后， 再次按技能键或抓取时间结束就可以抛摔敌人， 此时可以通过方向键指定抛摔方向。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8470.0,
+            8470.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 52,
+      "name": "天罗地网",
+      "path": "skill/fighter/throwweb.skl",
+      "evidence": "    向前方投掷罗网， 将敌人拉到面前。     向前方投掷罗网， 将敌人拉到面前。\\n    罗网命中时， 使敌人进入束缚状态并强控敌人。\\n    施放时按向下方向键， 投掷罗网后不会把敌人拉到面前。\\n    罗网攻击力和罗网命中时中毒攻击力受[基础精通]影响。\\n\\n    在决斗场中， 不适用霸体和强制控制效果。 附加出血效果\\n取消僵直\\n攻击力和冷却时间减少 [天罗地网]\\n投掷附有金属片的罗网， 投掷后不会回收\\n- 删除下方向键输入功能\\n- 使敌人进入出血状态\\n\\n可以强制中断施放后僵直并施放部分技能\\n- 可用技能 : [抛沙]、 [毒影针]、 [砖袭]\\n可以强制中断部分技能的施放后僵直并施放该技能\\n- 可用技能 : [毒影针]、 [砖袭]\\n\\n基本冷却时间变更为5.5秒\\n- 总攻击力 -50%% 范围增加 [天罗地网]\\n投掷巨大的罗网\\n- 删除下方向键输入功能\\n\\n控制持续时间 +2秒",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            11000.0,
+            11000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 60,
+      "name": "砖袭",
+      "path": "skill/fighter/blockbuster.skl",
+      "evidence": "    用砖块攻击敌人。     用砖块攻击敌人。\\n    命中后砖块会碎裂并给予周围敌人伤害。\\n    攻击时， 有一定几率使敌人进入眩晕状态。\\n    砖块背击敌人时， 使敌人眩晕的几率是原来的2倍。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 62,
+      "name": "空绞锤",
+      "path": "skill/fighter/legsuplex.skl",
+      "evidence": "    在空中用双腿夹住敌人并砸向地面。\\n    冲击波的范围随敌人的体型增加。 抓取失败时， 剩余冷却时间变更为1秒。\\n    发动[抓轰炮]时， 踢中敌人后向上跳起造成伤害。\\n\\n    决斗场中无法在[后跳]中施放。     在空中用双腿夹住敌人并砸向地面。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 81,
+      "name": "折颈",
+      "path": "skill/fighter/punchafterreturn.skl",
+      "evidence": "    可以强制被自身击中的敌人转身， 并短暂的强制控制转身后的敌人。     可以强制被自身击中的敌人转身， 并短暂地强制控制转身后的敌人。\\n    无法使固定型敌人转身。\\n\\n    在决斗场中， 命中时使敌人浮空并强控敌人， 且技能等级越高， 强控时间越长",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7700.0,
+            7700.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 6,
+      "name": "踏射",
+      "path": "skill/gunner/punisher.skl",
+      "evidence": "    踩住前方1名敌人并射击， 踩住敌人的同时可以对周围敌人造成伤害。\\n    可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果。\\n    学习[花式枪术]时， 抓取失败时会进入无敌状态， 聚集力量震击敌人并使其浮空。\\n\\n    在决斗场中， [花式枪术]附加效果不生效。     踩住前方1名敌人并射击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 7,
+      "name": "瞬踢",
+      "path": "skill/gunner/fastknee.skl",
+      "evidence": "    向前方敌人发出肉眼无法看清的快踢攻击， 可以击退敌人并有一定几率使其进入眩晕状态。     向前方敌人发出极其迅速的刺踢攻击。     用非常迅速的踢腿踢开敌人， 并有一定几率让敌人进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 14,
+      "name": "炙烤",
+      "path": "skill/gunner/aerialgatling.skl",
+      "evidence": "    先向前方1名敌人发出强威力的膝撞使其浮空， 然后再用格林机枪进行猛烈追射， 膝撞攻击的攻击力与当前已学的[膝撞]攻击力相同。\\n    攻击型抓取判断 : 对霸体状态、 防御状态、 无法抓取的敌人不适用控制效果， 只能造成膝撞攻击伤害。     向前方1名敌人发出强威力膝撞使其浮空， 再用格林机枪进行猛烈追射， 膝撞攻击的攻击力与当前已学的[膝撞]攻击力相同。     向前方1名敌人发出强威力膝撞使其浮空， 再用格林机枪进行猛烈追射。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 26,
+      "name": "心灵反击",
+      "path": "skill/gunner/countershoot.skl",
+      "evidence": "    被击时， 在一定时间内按技能键就会进行反击， 使敌人进入眩晕状态。 按住技能键时， 准备动作可以维持一定时间。\\n    [心灵反击]的攻击力相当于已学习的[溃灭射击]攻击力。\\n    倒地、 被抓取、 无法行动等状态下， 将无法进行反击。\\n\\n    若学习了[花式枪术]， 则反击成功时可施放强威力的[乱射]和[溃灭射击]。\\n\\n    在决斗场中无法眩晕敌人， 但是可以破除敌人的霸体， 且远距离击退敌人。\\n\\n    无法维持准备动作， 且[花式枪术]附加效果不生效。      被击时， 在一定时间内按该技能键就会进行反击， 使敌人进入眩晕状态。     被击时， 按该技能键就会进行反击， 并有一定几率使敌人进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 58,
+      "name": "G-18C冰冻手雷",
+      "path": "skill/gunner/grenadewater.skl",
+      "evidence": "    向前方投掷G-18C冰冻手雷， 使一定范围内的所有敌人受到伤害， 并使敌人进入冰冻状态。\\n    G-18C冰冻手雷有最大填装数和填装冷却时间， 按上、 下方向键后施放技能时， 可以调整投掷位置。     向前方投掷G-18C冰冻手雷， 使一定范围内的所有敌人受到伤害， 并使敌人进入冰冻状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 267,
+      "name": "M18阔剑地雷",
+      "path": "skill/gunner/m18claymore.skl",
+      "evidence": "    设置M18阔剑地雷。\\n    阔剑地雷能感知范围内的敌人， 然后爆炸使敌人受到伤害。\\n\\n学习[赤诚之心]后\\n    在前方一定距离内最强的敌人脚下设置特殊地雷， 然后引爆地雷。     设置M18阔剑地雷。\\n    阔剑地雷能感知范围内的敌人， 然后爆炸使敌人受到伤害。\\n    爆炸能使敌人进入眩晕状态， 并将其击退。\\n    在决斗场中无法手动引爆阔刀地雷。 经过一定时间后， 阔刀地雷自动爆炸， 爆炸前追加僵直时间。\\n\\n学习[赤诚之心]后\\n    在前方一定距离内最强的敌人脚下设置特殊地雷， 然后引爆地雷。 删除手动引爆功能， 减少击退距离。 攻击次数为1次， 攻击力与[M18阔剑地雷]的攻击力总和一致。     设置M18阔剑地雷。\\n    阔剑地雷能感知范围内的敌人， 然后爆炸使敌人受到伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunner",
+      "id": 363,
+      "name": "枪托强击",
+      "path": "skill/gunner/bashstock.skl",
+      "evidence": "    挥动改造型自动手枪的枪托攻击敌人， 命中时将敌人击退并强制控制一定时间。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "mage",
+      "id": 16,
+      "name": "冰霜雪人",
+      "path": "skill/mage/launchfrosthead.skl",
+      "evidence": "    向前方发射一个冰属性的冰霜雪人， 对触碰到的敌人造成伤害。\\n    发射的冰霜雪人会在地上扑腾扑腾地弹跳移动， 每次弹跳时都会向着最近的敌人改变前进方向。\\n    发射时可按上或下方向键调整发射高度。\\n    长按技能键蓄气后发动时， 增加冰霜雪人大小和持续时间。\\n    蓄气达最大值时， 追加冰霜爆炸， 对被击中的敌人造成减速状态。 有一定概率使敌人进入冰冻状态。\\n\\n    在决斗场中， 蓄气时间越长， 攻击力越高。     向前方发射一个冰属性的冰霜雪人， 对触碰到的敌人造成伤害。\\n   长按技能键蓄气后发动时， 增加冰霜雪人的体积和持续时间。\\n    蓄气达最大值时， 发动附加效果。     向前方发射一个冰属性的冰霜雪人， 对触碰到的敌人造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            1000.0,
+            1000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "mage",
+      "id": 65,
+      "name": "圆舞棍",
+      "path": "skill/mage/pokethrow.skl",
+      "evidence": "    用武器向前直刺挑起前方敌人， 并把其猛力砸摔向后方。\\n    砸摔时会引发冲击波并给予周围敌人一定伤害。\\n\\n    抓取后砸摔前， 按向前方向键会大力挥舞敌人， 并把敌人插到角色前方。\\n\\n    抓取判定 : 可以抓取霸体和防御状态的敌人， 但对少数敌人无效。\\n\\n    对无法抓取的敌人不适用控制效果， 只适用直刺攻击。     用武器向前直刺挑起前方敌人， 并把其猛力砸摔向后方， 砸摔时会引发冲击波并给予周围敌人一定伤害。     用武器向前直刺挑起前面的敌人， 并把其猛力砸摔向后方造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "mage",
+      "id": 92,
+      "name": "暗影斗篷",
+      "path": "skill/mage/blackmantle.skl",
+      "evidence": "    [暗影夜猫系列技能]\\n    把前方敌人用暗影斗篷缠绕并缩紧， 这时会给予该敌人暗属性伤害的同时使其进入失明状态。     [暗影夜猫系列技能]\\n    把前方敌人用暗影斗篷缠绕并缩紧， 这时会给予该敌人暗属性伤害的同时使其进入失明状态。\\n\\n    可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果。     把前方敌人用暗影斗篷缠绕并缩紧， 这时会给予该敌人暗属性伤害的同时使其进入失明状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "mage",
+      "id": 365,
+      "name": "别过来！",
+      "path": "skill/mage/keepout.skl",
+      "evidence": "    将箴言人偶附着在敌人身上， 使敌人无法移动， 然后引爆箴言人偶。\\n    施放技能后施放者进入无敌状态， 直到箴言人偶爆炸。\\n    对无法抓取的敌人不适用控制效果， 箴言人偶不附着在敌人身上， 直接爆炸； 即使附着成功也不会进入无敌状态。     将箴言人偶附着在敌人身上， 使敌人无法移动， 然后引爆箴言人偶。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "priest",
+      "id": 8,
+      "name": "虎袭",
+      "path": "skill/priest/smasher.skl",
+      "evidence": "    抓取前方1名敌人并向前跑动一段距离后扔开， 可以对跑动中撞到的敌人造成多段攻击伤害。\\n    若在前冲中按攻击键， 则直接扔开抓住的敌人。 抓住的敌人只有在最后扔开时才有伤害判定， 掷出的敌人会对撞到的敌人造成附加伤害。\\n    抓取并掷出敌人时， 若按攻击键， 则可以给予敌人更多伤害。\\n    抓取判定 : 可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果。\\n    转职为光明骑士时， 技能类型变为独立攻击力。     抓取前方1名敌人并向前跑动一段距离后扔开， 可以对跑动中撞到的敌人造成多段攻击伤害。     抓取前方1名敌人并向前跑动一段距离后扔开。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "priest",
+      "id": 28,
+      "name": "圣光球",
+      "path": "skill/priest/flashglobe.skl",
+      "evidence": "    向前方发射一个移动的光球。     向前方发射一个移动的光球。\\n    光球消失时造成眩晕效果。\\n\\n    按前方向键时， 可以在远处生成光球。\\n\\n    在决斗场中， 面向光球的敌人进入眩晕状态。 可以在其他动作中施放\\n攻击时间减少 [圣光球]\\n施放除觉醒技能外的转职技能时， 可以施放[圣光球]\\n- 删除施放动作\\n\\n球体多段攻击次数 -8次\\n- 总攻击力相同\\n\\n眩晕持续时间 +20%%\\n眩晕范围 +20%%\\n\\n[圣光琉璃碎]\\n施放除觉醒技能外的转职技能时， 可以施放[圣光琉璃碎]\\n- 删除施放动作\\n\\n眩晕持续时间 +20%%\\n眩晕范围 +20%%\\n\\n[圣光守护]\\n变更为范围效果\\n- 屏障持续时间变更为2.5秒\\n- 屏障生命值比率 +30%%\\n- 增益效果适用范围 -25%% 追踪\\n范围增加 [圣光球]\\n施放时， 生成追踪范围内最强敌人的球体\\n- 范围内不存在敌人时， 无法使用技能\\n\\n球体大小 +30%%\\n\\n[圣光琉璃碎]\\n施放时， 生成追踪范围内最强敌人的球体并引发爆炸\\n- 范围内不存在敌人时， 无法使用技能\\n\\n球体大小 +30%%\\n\\n[圣光守护]\\n变更为范围效果\\n- 屏障持续时间变更为2.5秒\\n- 屏障生命值比率 +30%%\\n- 增益效果适用范围 -25%%",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            14400.0,
+            14400.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "priest",
+      "id": 49,
+      "name": "狂乱锤击",
+      "path": "skill/priest/repeatedsmash.skl",
+      "evidence": "    用巨兵向前方敌人进行多次锤击。\\n    蓄积力量给予的最后一击可以使敌人进入眩晕状态。\\n\\n    连续按技能键或蓄气施放时， 可以向敌人发出更快的锤击。\\n\\n    若按左右方向键， 则可以改变攻击方向。 若在最后一击发动前按跳跃键， 则会中断锤击。\\n\\n    [封魔莲华]状态下， 锤击可以聚集敌人。\\n\\n    决斗场中， 输入跳跃键无法中断攻击； [封魔莲华]状态下也无法聚集敌人。     用巨兵向前方敌人进行多次锤击。\\n    蓄积力量给予的最后一击可以使敌人进入眩晕状态。 [狂乱锤击]\\n每次锤击生成冲击波\\n- 锤击攻击次数变为6次\\n- 吸附敌人的力量 +50%%\\n- 删除最后一击\\n- 总攻击力相同 强化聚集敌人效果\\n范围增加 [狂乱锤击]\\n锤击和最后一击动作变更为向周围大范围挥动\\n- 锤击次数变更为2次\\n- 删除最后一击附加眩晕状态的效果\\n- 总攻击力相同\\n\\n连按或蓄气时， 不会增加速度\\n\\n锤击过程中按技能键(Z)时， 立即发动最后一击 施放时间减少\\n范围增加",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            14000.0,
+            14000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "priest",
+      "id": 57,
+      "name": "俯冲腹拳",
+      "path": "skill/priest/duckingbodyblow.skl",
+      "evidence": "    [俯冲]中向敌人腹部发出猛力拳击， 可以使敌人进入较长时间的僵直状态， 并有一定几率使其出现眩晕。\\n    学习一定等级的[技巧精通]后， [摆动]中也可以发出攻击。     [俯冲]中向敌人腹部发出猛力拳击， 可以使敌人进入较长时间的僵直状态， 并有一定几率使其出现眩晕。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            3500.0,
+            3500.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "priest",
+      "id": 77,
+      "name": "瞬拳",
+      "path": "skill/priest/sidewind.skl",
+      "evidence": "    用风一样的速度将拳头伸向远处攻击敌人。\\n    施放技能后再按技能键或攻击键， 可以发动抓取敌人的追加攻击。\\n\\n    只能在已施放[意念驱动]的状态下使用。     用风一样的速度把拳头伸向远处攻击敌人。     用风一样的速度将拳头伸向远处攻击敌人。\\n    施放技能后再按技能键或攻击键， 可以发动抓取敌人的追加攻击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "priest",
+      "id": 85,
+      "name": "疾风打",
+      "path": "skill/priest/galesmash.skl",
+      "evidence": "    像野兽一般向前方突进， 利用肩膀将敌人撞开。\\n    被命中的敌人有一定几率进入眩晕状态。\\n\\n    该技能攻击力受[基础精通]影响。        像野兽一般向前方突进， 利用肩膀将敌人撞开。     像野兽一般向前方突进， 利用肩膀将敌人撞开。 被命中的敌人有一定几率进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            4500.0,
+            4500.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atgunner",
+      "id": 6,
+      "name": "钉刺射",
+      "path": "skill/atgunner/punisher.skl",
+      "evidence": "    用滑铲攻击前方敌人， 使其浮空， 并对该敌人进行追射。     用滑铲攻击前方敌人， 使其浮空， 并对该敌人进行追射。\\n    前方敌人倒下时， 会对周围的敌人造成伤害。\\n    可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果。\\n\\n    转职为协战师时， 技能类型变为独立攻击力； 仅射击2次。 \\t用滑铲攻击前方敌人， 使其浮空， 并对该敌人进行追射。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atgunner",
+      "id": 7,
+      "name": "刺踢",
+      "path": "skill/atgunner/fastknee.skl",
+      "evidence": "    向前方敌人发出极其迅速的刺踢攻击。     向前方敌人发出肉眼无法看清的快踢攻击。\\n    可以击退敌人并有一定几率使其进入眩晕状态。\\n\\n    转职为协战师后， 技能类型变为独立攻击力。 \\t向前方敌人发出极其迅速的刺踢攻击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            4400.0,
+            4400.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atgunner",
+      "id": 14,
+      "name": "炙烤",
+      "path": "skill/atgunner/aerialgatling.skl",
+      "evidence": "    先向1名敌人发出强威力的后撩踢使其浮空， 然后再用格林机枪对其进行猛烈追射， 使敌人受到一定伤害。\\n    后撩踢的攻击力与当前已学的[后撩踢]攻击力相同。\\n    对无法抓取的敌人不适用控制效果， 只能造成后撩踢的攻击伤害。     先向1名敌人发出后撩踢使其浮空， 然后再用格林机枪对其进行猛烈追射。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atgunner",
+      "id": 26,
+      "name": "心灵反击",
+      "path": "skill/atgunner/countershoot.skl",
+      "evidence": "    被击时， 在一定时间内按技能键就会进行反击， 使敌人进入眩晕状态。 按住技能键时， 准备动作可以维持一定时间。\\n    [心灵反击]的攻击力相当于已掌握的[溃灭射击]攻击力。\\n    倒地、 被抓取、 无法行动等状态下， 将无法进行反击。\\n    可以中断[心灵反击]的施放并连接[溃灭射击]、 [枪舞]技能。\\n\\n    在决斗场中无法眩晕敌人， 但是可以解除敌人的霸体状态， 且远距离击退敌人。 决斗场中也无法维持准备动作， 且无法中断[心灵反击]的施放。     被击时， 在一定时间内按该技能键就会进行反击， 使敌人进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atgunner",
+      "id": 58,
+      "name": "G-18C冰冻手雷",
+      "path": "skill/atgunner/grenadewater.skl",
+      "evidence": "    向前方投掷G-18C冰冻手雷， 使范围内的敌人受到伤害， 并使敌人进入冰冻状态。\\n    G-18C冰冻手雷有最大填装数和填装冷却时间， 可通过上/下方向键调整施放技能时的投掷位置。     向前方投掷G-18C冰冻手雷， 使范围内的敌人受到伤害， 并使敌人进入冰冻状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atgunner",
+      "id": 267,
+      "name": "M18阔剑地雷",
+      "path": "skill/atgunner/m18claymore.skl",
+      "evidence": "    设置M18阔剑地雷。\\n    阔剑地雷能感知范围内的敌人， 然后爆炸使敌人受到伤害。     设置M18阔剑地雷。\\n    阔剑地雷能感知范围内的敌人， 然后爆炸使敌人受到伤害。\\n    爆炸能使敌人进入眩晕状态， 并将其击退。\\n    在决斗场中无法手动引爆阔剑地雷。 经过一定时间后， 阔剑地雷自动爆炸， 爆炸前追加僵直时间。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 8,
+      "name": "天诛",
+      "path": "skill/thief/eraser.skl",
+      "evidence": "    抓取一名敌人后向其头部进行刺击， 被刺击命中的敌人将受到无属性伤害。     抓取一名敌人后向其头部进行刺击， 被刺击命中的敌人将受到无属性伤害。\\n    若[天诛]背击敌人时， 则会追加一次刺击， 且最后还会追加一次高伤害的切割攻击。     抓取一名敌人后向其头部进行刺击， 被刺击命中的敌人将受到无属性伤害。    若[天诛]背击敌人时， 则会追加一次刺击。\\n    转职为影舞者后， 因[潜行教义]效果， 可以使敌人浮空， 也可以对不可抓取型敌人进行连续踢攻击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 16,
+      "name": "绝心击",
+      "path": "skill/thief/vanditcut.skl",
+      "evidence": "    快速迈进并向前方敌人进行斩击， 并眩晕敌人。     快速迈进并向前方敌人进行斩击， 被斩击命中的敌人将受到伤害， 并有一定几率进入眩晕状态。\\n    斩击后， 可消耗连击点数发动[终结之击]。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 27,
+      "name": "双刃穿刺",
+      "path": "skill/thief/doublepierce.skl",
+      "evidence": "    用双手把武器插入敌人身体后， 再用脚踢进行攻击。     用双手把武器插入敌人身体后， 再用脚踢进行攻击。\\n\\n    对可抓取的敌人命中刺击时， 进入无敌状态并强控敌人。\\n    对无法抓取的敌人不适用控制效果。\\n    可消耗连击点数发动[终结之击]。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 52,
+      "name": "驱使枯灵",
+      "path": "skill/thief/nicolassummonzombie.skl",
+      "evidence": "    命令尼古拉斯召唤枯灵群。\\n    枯灵会对敌人进行撕咬攻击， 且经过一定时间后还会进行暗属性爆炸攻击。\\n    被枯灵攻击的敌人有一定几率进入诅咒状态。\\n    对无法抓取的敌人不适用控制效果。\\n    在决斗场中， 枯灵的撕咬攻击失败时， 一定时间后才能再次发动撕咬攻击。\\n    尼古拉斯的生命值和防御力以角色数值的一定比例换算。\\n\\n    在地下城中， 不会被敌人击中。\\n    在决斗场中， 适用单独的生命值和防御力。     命令尼古拉斯召唤枯灵群。     枯灵会抓住敌人， 让敌人进入僵直状态。 追加操作时， 枯灵可以立即爆炸。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 107,
+      "name": "穿心",
+      "path": "skill/thief/cardioclasis.skl",
+      "evidence": "    以锐利的角度刺向敌人的要害。 技能命中敌人背部时， 会发动剜出敌人心脏的要害攻击， 同时让敌人进入僵直状态。     以锐利的角度刺向敌人的要害。 技能命中敌人背部时， 会发动剜出敌人心脏的要害攻击， 同时让敌人进入僵直状态。\\n    被要害攻击命中的敌人将会减少硬直最大值， 并使敌人背面朝向影舞者。\\n    对无法抓取的敌人不适用控制效果。     以锐利的角度刺向敌人的要害。 技能命中敌人背部时， 会发动剜出敌人心脏的要害攻击， 同时让敌人进入僵直状态。\\n    被要害攻击命中的敌人将会减少硬直最大值。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 109,
+      "name": "追袭",
+      "path": "skill/thief/gotohell.skl",
+      "evidence": "    利用离心力将抓取到的敌人用力按在地面上， 同时引发冲击波。 可以在空中使用该技能。 如果技能命中敌人背部， 冲击波的攻击力和范围会增加。     利用离心力将抓取到的敌人用力按在地面上， 同时引发冲击波。 可以在空中使用该技能。 如果技能命中敌人背部， 冲击波的攻击力和范围会增加。\\n    在地面使用技能时， 跳跃较长距离进行攻击。 通过方向键可以调整中/远距离以及Y轴的移动方向。\\n    在空中使用技能时， 会把敌人按在正前方的地面上。 [后跳]过程中也可以使用空中[追袭]。     利用离心力将抓取到的敌人用力按在地面上， 同时引发冲击波。 如果技能命中敌人背部， 冲击波的攻击力和范围会增加。 通过方向键可以调整扔出的距离。 在空中使用技能时， 会把敌人按在正前方的地面上。 [后跳]过程中也可以使用空中[追袭]。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "thief",
+      "id": 262,
+      "name": "暗击拳",
+      "path": "skill/thief/grabcollar.skl",
+      "evidence": "    巴拉克用拳头进行抓取攻击， 对敌人造成伤害。\\n    只能在前冲时施放。      前冲时按技能键， 巴拉克用拳头进行抓取攻击， 对敌人造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            3000.0,
+            3000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 3,
+      "name": "擒月炎",
+      "path": "skill/atfighter/grabexplosion.skl",
+      "evidence": "    先用扫腿攻击前方敌人并用后踢将1名敌人踢飞， 然后再用强威力的侧踢， 引爆火药使敌人受到伤害。\\n    攻击处于异常状态的敌人时， 造成更大的伤害。 (最多叠加3次)\\n    火药爆炸会引发持续时间较长的灼伤异常状态。\\n    对无法抓取的不适用控制效果， 立即引爆火药。\\n\\n    在决斗场中， 攻击无法抓取的敌人时， 不会发生爆炸。     先用扫腿攻击前方敌人并用后踢将1名敌人踢飞并附上火药后， 再用强威力的侧踢， 引爆火药使敌人受到伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            5500.0,
+            5500.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 9,
+      "name": "膝击",
+      "path": "skill/atfighter/suplex.skl",
+      "evidence": "    抓住前方敌人并用膝盖对其进行猛力的撞击。\\n    对无法抓取的敌人不适用控制效果。\\n    转职为柔道家后， 可以对无法抓取的敌人施放， 增加攻击次数， 且使用方向键时， 使最后一击发生变化。\\n\\n[转职为柔道家后]\\n上方向键 : 使敌人浮空， 且柔道家也一并跳跃\\n下方向键 : 把敌人扔向地面， 并产生冲击波攻击周围敌人     抓住前方敌人并用膝盖对其进行猛力的撞击。\\n    转职为柔道家后， 增加攻击次数， 且使用方向键时， 使最后一击发生变化     抓住前方敌人并用膝盖对其进行猛力的撞击。 转职为柔道家后， 增加攻击次数， 且使用方向键时， 使最后一击发生变化",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 49,
+      "name": "抛投",
+      "path": "skill/atfighter/throwenemy.skl",
+      "evidence": "    抓取敌人后将其踢飞， 使其对撞到的敌人造成一定伤害； 被踢飞的敌人只有在撞到墙壁或地面后才会受到伤害。\\n    抓取敌人后， 可以通过方向键指定攻击方向。\\n    敌人撞到墙壁和撞到地面受到的伤害不同， 撞到墙壁落地时不会出现第2次伤害。\\n\\n    抓取敌人时， 可按上下方向键控制踢飞的方向。\\n上方向键 : 把敌人往上踢。\\n下方向键 : 把敌人往下踢。     抓取敌人后将其踢飞， 使其对撞到的敌人造成一定伤害； 被踢飞的敌人只有在撞到墙壁或地面后才会受到伤害。     抓取敌人后将其踢飞。 可按方向键控制踢飞的方向。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 60,
+      "name": "砖块投掷",
+      "path": "skill/atfighter/blockbuster.skl",
+      "evidence": "[投掷]\\n    施放后， 在消耗完所有装填次数之前， 具有固有的重新投掷冷却时间。\\n\\n    用砖块攻击敌人。\\n    砖块命中敌人后会碎裂并给予周围敌人伤害。\\n\\n[投掷强化]\\n- 举起圆形巨石砸向前方。\\n- 巨石被举在空中时， 可以按方向键控制投掷方向。\\n\\n    学习[逆道·皆允]后， 使用[投掷强化]时， 圆形巨石可以在地面砸向前方。\\n\\n    在决斗场中， 减少处于[罗网投掷]束缚状态敌人的眩晕时间。     投掷砖块对敌人造成伤害， 并使其进入眩晕状态。\\n    使用[投掷强化]时， 举起圆形巨石砸向前方。     投掷砖块对敌人造成伤害， 并使其进入眩晕状态。 砖块命中敌人后会碎裂并给予周围敌人伤害。\\n    使用[投掷强化]时， 举起巨石从空中向前方投掷。 (学习[逆道·皆允]后， 可以在地面投掷)",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 62,
+      "name": "空绞锤",
+      "path": "skill/atfighter/legsuplex.skl",
+      "evidence": "    在空中用双腿夹住敌人并砸向地面。 攻击无法抓取的敌人时， 踢中敌人后向上跳起。\\n\\n    在决斗场中， 无法在[后跳]过程中施放。     在空中用双腿夹住敌人并砸向地面。\\n    攻击无法抓取的敌人时， 踢中敌人后向上跳起。     在空中用双腿夹住敌人并砸向地面。 攻击无法抓取的敌人时， 踢中敌人后向上跳起。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 81,
+      "name": "折颈",
+      "path": "skill/atfighter/punchafterreturn.skl",
+      "evidence": "    可以强制被自身击中的敌人转身， 并使转身后的敌人进入短暂的强制控制状态。     可以强制被自身击中的敌人转身， 并使转身后的敌人进入短暂的强制控制状态。\\n    无法使固定型敌人转身。\\n\\n    在决斗场中， 命中时使敌人浮空并进入僵直状态； 减少对领主、 稀有、 人形护甲怪物的强制控制效果。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            9000.0,
+            9000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 227,
+      "name": "无情摔击",
+      "path": "skill/atfighter/breakdown.skl",
+      "evidence": "    向前方突进时， 如果与可抓取的敌人相撞， 则引起冲击波对背上抓取和附近的敌人造成伤害。\\n如果是无法抓取的敌人， 则造成伤害并强制使其僵直后继续突进。\\n\\n    此技能也可以在空中使用， 不过无法对无法抓取的敌人造成伤害， 并且在空中抓取敌人失败时， 不会进入冷却时间。\\n\\n    在决斗场中， 空中抓取失败时进入冷却时间， 而且不能强制使无法抓取的敌人进入僵直状态。     向前方突进时， 如果与敌人相撞， 则引起冲击波对背上抓取和附近的敌人造成伤害。 \\n    此技能也可以在空中使用。     向前方突进时， 如果与敌人相撞， 则引起冲击波对背上抓取和附近的敌人造成伤害。 此技能也可以在空中使用。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atmage",
+      "id": 14,
+      "name": "冰晶之浴",
+      "path": "skill/atmage/icearea.skl",
+      "evidence": "    在前方生成魔法阵， 并召唤出大量冰柱， 使其下落攻击敌人。\\n    在决斗场中， 武器的攻击属性不影响技能的攻击属性。     在前方生成魔法阵， 并召唤出大量冰柱， 使其下落攻击敌人。     在前方生成魔法阵， 并召唤出大量冰柱， 使其下落攻击敌人。 敌人会受到冰属性伤害， 并且有一定几率进入冰冻状态。 [冰晶之浴]\\n在前方空中生成巨大的冰块并使其坠落\\n - 删除魔法阵\\n - 坠落期间， 周围敌人会被吸附至落点\\n\\n冰块碰撞地面后破碎， 并对周围造成1次伤害\\n - 删除对敌人附加冰冻的功能\\n - 总攻击力相同 变更为单段攻击\\n可聚集敌人 [冰晶之浴]\\n变更为可填充2次的技能\\n - 每次填充冷却时间 : 4.5秒\\n - 魔法阵持续时间 -50%\\n - 冰柱多段攻击次数 -50%%\\n\\n魔法阵大小 +20%% 可多次发动\\n范围增加\\n攻击时间减少",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            9000.0,
+            9000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atmage",
+      "id": 17,
+      "name": "擒拿掌",
+      "path": "skill/atmage/pushout.skl",
+      "evidence": "    抓取前方1名敌人后用力扔开， 被掷出的敌人落地时会生成冲击波并对周围的敌人造成伤害。\\n    对无法抓取的敌人不适用控制效果。\\n    转职为次元行者时， 技能类型变为独立攻击力。     抓取前方1名敌人后用力扔开， 被掷出的敌人落地时会生成冲击波。     抓取前方1名敌人后用力扔开。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atmage",
+      "id": 86,
+      "name": "次元 : 坠落",
+      "path": "skill/atmage/accident.skl",
+      "evidence": "    在空中开启次元之门， 掉落杂物箱。 被杂物箱命中的敌人将会进入眩晕状态， 还有一定几率掉落装有爆炸物的箱子。 施放时若按方向键， 可以在更远处掉落箱子。\\n\\n    转职为次元行者后， 可以适用[次元边界]的效果。\\n\\n[次元边界效果]\\n    可将箱子掉落点周围的敌人汇聚到一起。\\n\\n[初学次元学的怪才们， 通常第一次犯的失误是将次元之门开在自己的头部上方， 第二次犯的失误是重复第一个失误……]     在空中开启次元之门， 掉落杂物箱。\\n    发动[次元边界]效果时， 可将箱子掉落点周围的敌人汇聚到一起。     在半空中开启次元之门， 掉落杂物箱。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            4000.0,
+            4000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atmage",
+      "id": 97,
+      "name": "次元 : 跃迁",
+      "path": "skill/atmage/dimensionleap.skl",
+      "evidence": "    开启异次元裂缝， 引发次元场攻击敌人后， 向后方瞬移。\\n    被击状态下也可以施放该技能。     开启异次元裂缝， 引发次元场攻击敌人并使敌人进入强制控制状态后， 向后方瞬移。\\n    被击状态下也可以施放该技能， 但是消耗1个次元石。\\n    在决斗场中， 不会强控敌人， 被击时可以施放的次数固定为1次。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            15000.0,
+            10500.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atmage",
+      "id": 99,
+      "name": "次元 : 万花镜",
+      "path": "skill/atmage/kaledoscope.skl",
+      "evidence": "    将次元的能量聚集到自身后， 冲刺到前方， 并给命中的敌人施展瞬间移动攻击， 被攻击的敌人会进入僵直状态， 可以利用方向键改变冲刺方向。\\n    发动[次元边界]效果时， 攻击方式变更为， 让分身代替本人攻击敌人。     将次元的能量聚集到自身后， 冲刺到前方， 并给命中的敌人施展瞬间移动攻击。\\n    攻击过程中进入无敌状态， 被攻击的敌人会进入强制控制状态。\\n\\n    可以利用上/下方向键改变冲刺方向。\\n    若有敌人被[乖离 : 迷雾]所附身， 则施放技能时， 无视距离直接瞬移到敌人身旁并展开攻击。\\n\\n[次元边界效果]\\n    攻击方式变更为， 投射自身的分身， 让分身代替本人攻击敌人。\\n    分身的攻击力比角色本身低。\\n\\n[将次元之力直接投射到人体……只有疯子才会这么做， 这样做实在是太疲惫了。]     将次元的能量聚集到自身后， 冲刺到前方， 并给命中的敌人施展瞬间移动攻击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atmage",
+      "id": 121,
+      "name": "鲜血长枪",
+      "path": "skill/atmage/offering.skl",
+      "evidence": "    用猩红气息之枪刺穿敌人后举起。\\n    举起状态可以持续一定时间， 若再按下技能键， 则把敌人砸向地面。\\n    对无法抓取的敌人不适用抓取和控制效果。     用猩红气息之枪刺穿敌人后举起， 然后砸向地面。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "dsswordman",
+      "id": 31,
+      "name": "暗魂之手",
+      "path": "skill/demonicswordman/darkrust.skl",
+      "evidence": "    抓取前方一名敌人并吸进其暗黑血气后， 再将吸进的血气喷发， 可以对敌人造成物理伤害。     抓取前方一名敌人并吸进其暗黑血气后， 再将吸进的血气喷发， 可以对敌人造成无属性物理伤害。\\n    有吸附判定， 一定距离内即使是手触碰不到的敌人也可以抓取。\\n    抓取判定 : 可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "dsswordman",
+      "id": 58,
+      "name": "旋涡斩",
+      "path": "skill/demonicswordman/vaneslash.skl",
+      "evidence": "    用强威力的上斩攻击前方敌人， 并抓取目标对其施放暗黑波动， 波动将给周围敌人造成多段攻击伤害并击飞敌人。\\n    上斩和下斩可以对被抓取的敌人造成无属性伤害， 而暗黑波动则可以对被抓取的敌人以及周围的敌人造成无属性伤害。\\n    抓取判定 : 可以抓取霸体和防御状态的敌人， 但对无法抓取的敌人不适用抓取和控制效果。     用强威力的上斩攻击前方敌人， 并抓取目标对其施放暗黑波动， 波动将给周围敌人造成多段攻击伤害并击飞敌人； 上斩时有抓取判定。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 20,
+      "name": "蛇腹剑 : 缠",
+      "path": "skill/atswordman/clawblade.skl",
+      "evidence": "    缠绕前方的敌人后撕扯并拉向契魔者。     缠绕前方的敌人后撕扯并拉向契魔者。\\n    对无法抓取的敌人不适用控制效果。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 26,
+      "name": "穿云破空剑",
+      "path": "skill/atswordman/thunderslash.skl",
+      "evidence": "    使用强力的上斩击退敌人后， 对其进行多段斩击， 最后使用下砸并引发冲击波。     使用强力的上斩击退敌人后， 对其进行多段斩击， 最后使用下砸并引发冲击波。\\n    对无法抓取的敌人不适用控制效果。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            12000.0,
+            12000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 46,
+      "name": "索敌刺",
+      "path": "skill/atswordman/execution.skl",
+      "evidence": "    召唤魔人抓住前方敌人； 成功后， 会对目标进行强力刺击。     召唤魔人抓住前方敌人。\\n    若抓住敌人， 则会向目标施放强力刺击。     召唤魔人抓住前方敌人， 施放强力刺击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 61,
+      "name": "暗影劫戮",
+      "path": "skill/atswordman/shadowsnatcher.skl",
+      "evidence": "    教团内传承的剑术之一， 可以延展自己的影子束缚触碰到的目标， 然后从敌人的背后出场， 造成伤害。     延展自己的影子束缚触碰到的目标， 然后从敌人的背后出场， 造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 67,
+      "name": "暗影禁锢",
+      "path": "skill/atswordman/scaffold.skl",
+      "evidence": "    利用教团的束缚阵强控前方最近的敌人， 并通过反转束缚阵造成爆炸伤害。\\n\\n    若目标被赋予烙印， 则魔法阵必定优先追踪， 无视角色面对方向。     利用教团的束缚阵强控前方最近的敌人。 束缚阵在吸附周围的敌人后反转， 造成爆炸伤害。\\n\\n    若目标被赋予烙印， 则魔法阵必定优先追踪， 无视角色面对方向。     追踪前方敌人并强控范围内的所有敌人。 爆炸时再次造成暗属性伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            12000.0,
+            12000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 82,
+      "name": "四象引",
+      "path": "skill/atswordman/inhalation.skl",
+      "evidence": "    利用内劲抓取前方的敌人， 并将其拉到角色面前。\\n    对于无法抓取的敌人， 可使其进入短暂强制控制状态并受到伤害。     利用内劲抓取前方的敌人， 并将其拉到角色面前。 被抓取的敌人受到倒地伤害， 未被抓的敌人受到周围冲击波伤害。\\n    对于无法抓取的敌人， 可使其进入短暂强制控制状态并受到伤害。     利用内劲抓取前方的敌人， 并将其拉到角色面前。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 86,
+      "name": "樱落斩",
+      "path": "skill/atswordman/soarcut.skl",
+      "evidence": "    抓取敌人使其浮空， 然后向上跃起在空中对敌人进行连续斩击， 并将敌人劈落地面",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 87,
+      "name": "圆舞斩",
+      "path": "skill/atswordman/nearblow.skl",
+      "evidence": "    刺击前方敌人抓住后向后抛出， 并用力下劈造成伤害。\\n    对无法抓取的敌人施放时， 直接下劈造成伤害。     刺中前方敌人， 将其向后抛出并造成伤害。\\n    可以同时抓取多名敌人， 刺中敌人后按向前方向键， 则不将敌人向后抛出， 而是用剑砸向前方， 对其造成伤害。\\n    对无法抓取的敌人施放时， 用巨大的剑砸向前方\\n    用巨大的剑砸向前方产生冲击波， 并对周围的敌人造成伤害。      刺击前方敌人抓住后向后摔， 用力下劈造成伤害。 对无法抓取的敌人施放时， 直接下劈造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            11000.0,
+            11000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 275,
+      "name": "鬼缚钉",
+      "path": "skill/atswordman/rustynail.skl",
+      "evidence": "    利用鬼缚珠的魔力生成鬼缚丝， 发射后快速接近并连续攻击敌人。     前方一定范围内存在敌人时， 可以施放该技能。\\n\\n    利用鬼缚珠的魔力生成鬼缚丝， 向范围内的敌人中最强的敌人发射并控制敌人， 然后快速接近并连续攻击敌人。\\n\\n    技能受[基础精通]的影响， 且可以在空中施放。\\n\\n    决斗场中无法使用。     利用鬼缚珠的魔力生成鬼缚丝， 向范围内的敌人中最强的敌人发射并控制敌人， 然后快速接近并连续攻击敌人。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atswordman",
+      "id": 279,
+      "name": "封喉丝",
+      "path": "skill/atswordman/blackout.skl",
+      "evidence": "    该技能可以在空中施放。\\n\\n    向前方跳跃。 用鬼缚丝缠绕跳跃时撞到的敌人， 封锁其动作， 然后向前方投掷。\\n    被扔出的敌人砸到地面时产生冲击波， 对其自身和周围敌人造成伤害， 且路径上撞到敌人时也会造成伤害。\\n\\n    可利用方向键调整突进方向和投掷距离。\\n\\n    攻击无法抓取的敌人时， 抓住并切断鬼缚丝， 对敌人造成伤害。\\n\\n    决斗场中不可在空中施放。     向前方跳跃。 用鬼缚丝缠绕跳跃时撞到的敌人， 封锁其动作， 然后向前方投掷。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "knight",
+      "id": 4,
+      "name": "盾击",
+      "path": "skill/knight/shieldstark.skl",
+      "evidence": "    挥舞盾牌对敌人进行强力攻击， 并使其进入眩晕状态。\\n    追加操作时可以提起盾牌向前突进。     挥舞盾牌对敌人进行强力攻击， 并使其进入眩晕状态。\\n    追加操作时可以提起盾牌向前突进。\\n\\n    [厚重的盾牌本身就是一件强大的武器。 但如果你没有足够的力量的话还是放弃这个想法吧。]",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            3000.0,
+            3000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "knight",
+      "id": 6,
+      "name": "命运之轮",
+      "path": "skill/knight/wheeloffortune.skl",
+      "evidence": "    使用盾牌将敌人拉过来后， 将其挑至空中禁锢在命运之轮中。     使用盾牌将敌人拉过来后， 将其挑至空中禁锢在命运之轮中。\\n    对无法抓取的敌人不适用控制效果。\\n    转职为混沌魔灵或龙骑士后， 技能类型变为独立攻击力。\\n\\n    [命运之轮开始旋转了。]",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "knight",
+      "id": 37,
+      "name": "愤怒冲撞",
+      "path": "skill/knight/ancientboar.skl",
+      "evidence": "    以野蛮之力冲撞敌人， 并使敌人进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            9000.0,
+            9000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "knight",
+      "id": 88,
+      "name": "连锁共振",
+      "path": "skill/knight/resonance.skl",
+      "evidence": "    挥剑砍向敌人的同时， 使周围的魔灵战士生连锁共振。 振动中的魔灵战士也会使敌人共振， 让敌人无法移动并受到多段伤害。\\n    被共振击中的敌人会进入混乱状态， 结束共振状态的魔灵战士的攻击力会大幅上升， 效果持续一定时间。\\n\\n   [看见魔灵们集体共振的模样就感到震惊， 混沌魔灵究竟是如何忍受这非人的痛苦的……]      挥剑砍向敌人的同时， 使周围的魔灵战士产生连锁共振。 振动中的魔灵战士也会使敌人共振， 受到多段攻击伤害。 被共振的敌人会发生混乱， 魔灵战士们在一段时间内攻击力会大幅度上升。     挥剑砍向敌人的同时， 使周围的魔灵战士生连锁共振。 振动中的魔灵战士也会使敌人共振， 让敌人受到多段伤害。 被共振击中的敌人会进入混乱状态， 魔灵战士的攻击力会大幅上升， 效果持续一定时间。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6500.0,
+            7785.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "knight",
+      "id": 133,
+      "name": "爆破龙角",
+      "path": "skill/knight/bursthorn.skl",
+      "evidence": "    将斗气集中到武器上， 通过刺击或发射造成伤害。     该技能可以在地面和空中施放。\\n\\n    地面施放时， 将斗气集中到武器上， 使剑展现出龙角的形态并向前刺出， 使敌人暂时进入束缚状态。\\n\\n    随后把剑拉回并引发爆炸， 同时将远处的敌人拉至身边。\\n\\n    空中施放时， 将斗气集中到龙角上发射， 贯穿路径上所有敌人并造成伤害。 决斗场中无法在跳跃时使用。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "demoniclancer",
+      "id": 5,
+      "name": "回旋钩",
+      "path": "skill/demoniclancer/hookandthrow.skl",
+      "evidence": "    用枪把敌人钩过来后， 再次扔出。\\n    被扔出的敌人会受到冲撞伤害， 并且碰到墙壁时， 会反弹回来。\\n    对无法抓取的敌人不适用控制效果。     用枪把敌人钩过来后， 再次扔出。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "demoniclancer",
+      "id": 49,
+      "name": "破军突击",
+      "path": "skill/demoniclancer/headoncharge.skl",
+      "evidence": "    进行强力的突进攻击。 按下向前方向键可以突进更远的距离。     进行强力的突进攻击。 按下向前方向键可以突进更远的距离， 按上/下方向键会以对角线的轨迹突进。\\n    被最后一击命中的敌人会进入眩晕状态。     进行强力的突进攻击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "demoniclancer",
+      "id": 74,
+      "name": "猎杀枪 : 掠食",
+      "path": "skill/demoniclancer/serverntlanceassult.skl",
+      "evidence": "    在基本攻击或技能施放过程中使用， 可以将敌人强制控制一定时间。\\n    可以在地面或空中施放。\\n\\n[地面版本]\\n    融合猎杀枪生成一个掠食魔法枪后， 向前方射出。\\n    魔法枪命中时能强制控制枪范围内的所有敌人。\\n[空中版本]\\n    在空中施放时， 猎杀枪从空中坠落， 以落地位置为中心强制控制一定范围内的敌人。\\n    在决斗场中， 施放[落凤枪]时无法使用[猎杀枪 : 掠食]， 且无法在空中施放该技能。     以掠食模式使用猎杀枪。\\n    可以在施放除觉醒技之外的狩猎者技能的过程中施放。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            9000.0,
+            9000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "demoniclancer",
+      "id": 95,
+      "name": "暗矛贯穿",
+      "path": "skill/demoniclancer/piercingdrive.skl",
+      "evidence": "    向前方投掷注入黑雷的魔枪。 [黑雷系列]\\n    向前方投掷注入黑雷的魔枪。\\n    魔枪会贯穿并吸附路径上的敌人， 对敌人造成伤害。\\n    最后魔枪插入地面时产生冲击波， 并在一定时间内释放黑雷， 强控敌人。\\n    施放技能时按前方向键， 可以将魔枪投掷得更远； 投掷瞬间按向后方向键， 可以后退更远距离。\\n    若在[后跳]时施放技能， 则向后跳跃并投掷魔枪。\\n\\n[暗蚀附加效果]\\n    若前进的魔枪周围有暗蚀状态的敌人， 则魔枪会用黑雷连接敌人， 对敌人造成伤害。\\n\\n    在决斗场中， 无法强制控制被魔枪击中的敌人， 且后跳投掷时按方向键不会增加移动距离。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atpriest",
+      "id": 8,
+      "name": "罪业加身",
+      "path": "skill/atpriest/heavysin.skl",
+      "evidence": "    向前方发出蕴含原罪之力的冲击波攻击。     向前方发出蕴含原罪之力的冲击波攻击。\\n\\n    在[七宗罪]增益效果状态下攻击成功时， 恢复生命值和魔法值， 并使敌人进入强制控制状态。\\n\\n\\n    [我甘愿承担这些罪业。]",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atpriest",
+      "id": 9,
+      "name": "钩颈斩",
+      "path": "skill/atpriest/neckupscythe.skl",
+      "evidence": "    大幅度挥动巨兵， 勾起敌人后砸向地面。     大幅度挥动巨兵， 勾起敌人后砸向地面。\\n\\n    对可抓取的敌人成功勾起后， 进入无敌状态。 随后按下向后键， 可将敌人扔向后方。\\n    对无法抓取的敌人不适用控制效果。\\n\\n    在[原罪释放·净化]状态下施放时， 将被勾起的敌人拉到角色位置后砸向地面。\\n    转职为光明骑士后， 技能类型变为独立攻击力。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atpriest",
+      "id": 20,
+      "name": "胜利之矛",
+      "path": "skill/atpriest/spearofvictory.skl",
+      "evidence": "    向敌人投掷由神圣之力凝聚成的矛。\\n    矛可以穿刺敌人， 给敌人造成伤害， 并束缚敌人。 一定时间后， 矛会爆炸， 并追加伤害。\\n    若蓄气后投掷， 则增加束缚敌人的时间。\\n\\n    当矛嵌入地面人时， 再次按技能键， 会立即引爆矛。\\n\\n    学习[圣天使之光]后， 默认以最大蓄气状态施放。     向敌人投掷由神圣之力凝聚成的矛。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atpriest",
+      "id": 42,
+      "name": "火焰精华",
+      "path": "skill/atpriest/essenceofphlege.skl",
+      "evidence": "    投掷装有地狱火河之精华的瓶子。 附着精华的敌人受到神焰攻击效果时， 发生爆炸并使敌人进入焚烧状态。     投掷装有地狱火河之精华的瓶子。 附着精华的敌人受到神焰攻击效果时， 发生爆炸并使敌人进入焚烧状态。\\n\\n当敌人因[神焰]受到持续伤害时， 用[火焰精华]命中敌人， 会引起强烈的爆炸， 被爆炸波及到的敌人会进入焚烧状态。\\n\\n[焚烧状态]\\n    敌人会被强烈的神焰所围绕， 同时会被束缚住， 效果持续一定时间。\\n    当敌人进入焚烧状态时， 会一次性受到剩余的神焰持续伤害量。\\n\\n    若瓶子没有击中敌人， 而是掉落地面时， 将形成存在一定时间的精华之坑。\\n    敌人如果碰到精华之坑， 会给敌人沾上精华后消失， 如果对精华之坑发动神焰持续伤害攻击， 可以引爆精华之坑。     投掷装有地狱火河之精华的瓶子。 如果附着精华的敌人受到神焰状态下的攻击时， 会发生爆炸并使敌人进入焚烧状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atpriest",
+      "id": 56,
+      "name": "束灵符",
+      "path": "skill/atpriest/talismanofoppression.skl",
+      "evidence": "    抛出符咒， 束缚敌人。\\n\\n    符咒前行一定距离后， 生成束缚领域， 触碰到的敌人受到魔法伤害， 并使敌人进入短暂的强制控制状态； 可以在空中使用。\\n\\n    [驱魔的方法有殴打法、 辟火法、 光明法、 阴阳法、 符咒法等。]     抛出符咒， 束缚敌人。     抛出符咒， 束缚敌人。\\n    符咒会给触碰到的敌人造成魔法伤害， 并使敌人进入束缚状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atpriest",
+      "id": 69,
+      "name": "镰勾旋击",
+      "path": "skill/atpriest/guillotine.skl",
+      "evidence": "    向前方发出斩击， 镰刀勾住敌人后， 跳到被勾住的敌人身上， 再施放旋转斩击。     向前方发出斩击， 镰刀勾住敌人后， 跳到被勾住的敌人身上， 再施放旋转斩击。\\n\\n    向前斩击命中时进入无敌状态， 被镰刀勾住的敌人会被强制控制。 向前方发出斩击， 镰刀勾住敌人后， 跳到被勾住的敌人身上， 再施放旋转斩击。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunblader",
+      "id": 26,
+      "name": "剑刃爆弹",
+      "path": "skill/gunblader/swordbomb.skl",
+      "evidence": "    把炸弹绑在剑尖， 击退前方敌人并引爆炸弹。\\n    被击中的敌人会被强制控制， 并且被吸附到角色前方。\\n    然后炸弹爆炸， 对敌人造成多段攻击伤害并使其进入特殊灼伤。\\n\\n    在决斗场中， 解除特殊灼伤时敌人稍微浮空后倒地。     把炸弹绑在剑尖， 击退前方敌人并引爆炸弹。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunblader",
+      "id": 28,
+      "name": "G型火焰爆弹",
+      "path": "skill/gunblader/grenadeflame.skl",
+      "evidence": "    使用威力强大的引火物质制作而成的特制火焰炸弹。\\n    施放时， 向前方投掷G型火焰爆弹， 然后用霰弹枪将其打爆， 引发强烈的火焰爆炸。\\n    爆炸范围内的敌人身上会着火并进入特殊灼伤状态， 在一定时间持续受到伤害， 并且被强制控制。\\n\\n    霰弹枪射击失败时， G型火焰爆弹经过一定时间之后自动爆炸。\\n\\n    在决斗场中， 解除特殊灼伤时敌人稍微浮空后倒地； 若在爆炸射击前强制中断技能， 则炸弹立即爆炸。\\n\\n    [经历岁月的磨炼， 已经能忍耐高温了……不过这也太热了吧。]     投掷威力强大的火焰炸弹G型火焰爆弹， 对敌人造成巨大伤害并使其进入特殊灼伤状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunblader",
+      "id": 43,
+      "name": "瞬击",
+      "path": "skill/gunblader/neckbreaking.skl",
+      "evidence": "    挥舞枪身击打敌人后颈， 把击中的敌人拖到自己身前， 最后挥剑斩击拉过来的敌人。\\n    对无法抓取的敌人不适用控制效果。     挥舞枪身击打敌人后颈， 把击中的敌人拖到自己身前， 最后挥剑斩击拉过来的敌人。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            6000.0,
+            6000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunblader",
+      "id": 61,
+      "name": "轮盘连射",
+      "path": "skill/gunblader/dead6.skl",
+      "evidence": "[混合]\\n    上挑攻击地面的敌人， 使敌人浮空， 然后进行射击造成伤害。\\n    对于无法抓取的敌人， 上挑后直接下劈攻击敌人。 [混合]\\n    上挑攻击地面的敌人， 使敌人浮空， 然后进行射击造成伤害。     上挑攻击地面的敌人， 使敌人浮空， 然后进行射击造成伤害。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "gunblader",
+      "id": 83,
+      "name": "镭射源能枪",
+      "path": "skill/gunblader/taser.skl",
+      "evidence": "    用源能枪发射能量攻击敌人。 命中时， 能量会扩散到命中目标周围并同时攻击附近的敌人。 一定时间后， 镭射源能枪断开连接， 以首次击中的敌人为中心发生爆炸。\\n    若范围内没有敌人， 则镭射源能枪连接失败。\\n\\n- [源能提炼] -\\n[源能提炼]使用方法 : 再次按技能键或Z键\\n(可在[镭射源能枪]连接的状态下发动)\\n\\n[源能提炼]发动效果 : 增加爆炸攻击的强制控制时间。     用源能枪发射能量攻击敌人。 命中时， 能量会扩散到命中目标周围并同时攻击附近的敌人。 一定时间后， 镭射源能枪断开连接， 以首次击中的敌人为中心发生爆炸。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 7,
+      "name": "翻月翔击",
+      "path": "skill/archer/risingmoon.skl",
+      "evidence": "    前冲并踢飞命中的敌人。     前冲并踢飞命中的敌人。\\n\\n    踢击仅对一名敌人造成伤害， 冲击波可以对除该敌人外附近的敌人造成伤害。\\n    对无法抓取的敌人不适用控制效果。\\n\\n    可以按方向键调整冲刺方向。\\n\\n    转职为缪斯或奇美拉后， 技能类型变为独立攻击力。\\n\\n    转职为旅人时， 可以强制中断踢击后的僵直并施放空中技能。\\n\\n    转职为妖护使时， 可以在空中施放。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 45,
+      "name": "街头演出",
+      "path": "skill/archer/busking.skl",
+      "evidence": "    [音符技能 - 8分音符(♪)]\\n    周围一定范围内存在敌人时， 可以施放该技能。\\n    演奏开始时， 生成音符追击以缪斯为中心一定范围内的敌人， 音符碰撞敌人时， 化作五线谱形状的飘带， 强控敌人一段时间。\\n    持续时间结束后， 飘带引发爆炸， 对目标造成伤害； 持续时间内再次按技能键， 可以立即引爆。\\n\\n    施放[乐力全开]系列技能时， 技能图标变为8分音符(♪)。     [音符技能 - 8分音符(♪)]\\n    周围一定范围内存在敌人时， 可以施放该技能。 追击范围内的敌人，强制控制一段时间后， 引发爆炸， 对目标造成伤害。\\n    再次按技能键， 可以立即引爆。     生成音符追击范围内的敌人， 强控敌人一段时间后引发爆炸。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            10000.0,
+            10000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 69,
+      "name": "音波冲击",
+      "path": "skill/archer/cultureshock.skl",
+      "evidence": "    [音符技能 - 4分音符(♩)]\\n    演奏前检查扩音器的输出功率。 扩音器飞到前方， 配合缪斯的扫弦释放音波， 对周围的敌人造成伤害。 被最后的音波命中的敌人， 有一定几率进入眩晕状态。\\n\\n    施放[乐力全开]技能时， 技能图标变为4分音符(♩)， 可用于演奏乐谱。     [音符技能 - 4分音符(♩)]\\n    扩音器飞到前方释放音波， 对周围的敌人造成伤害。 被最后的音波命中的敌人， 有一定几率进入眩晕状态。     扩音器飞到前方释放音波， 对周围的敌人造成伤害。 被最后的音波命中的敌人， 有一定几率进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 75,
+      "name": "帕伊卡 : 奇袭",
+      "path": "skill/archer/falkequickpecking.skl",
+      "evidence": "    帕伊卡前冲一小段距离， 用身体撞击敌人后快速返回。     帕伊卡前冲一小段距离， 用身体撞击敌人后快速返回。\\n    被击中的敌人有一定几率进入眩晕状态。\\n\\n    无论猎人当前处于什么状态都可施放该技能， 但无法和其他“帕伊卡”和“联合作战”系列技能同时使用。     帕伊卡前冲一小段距离， 用身体撞击敌人后快速返回。 被击中的敌人有一定几率进入眩晕状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            5000.0,
+            5000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 83,
+      "name": "高压喷射",
+      "path": "skill/archer/highpressure.skl",
+      "evidence": "    使用强攻弩的炮口将近距离敌人挑起后， 喷射高压迷雾击飞敌人。\\n    对无法抓取的敌人不适用控制效果。\\n\\n[不管再怎么喜欢我……也别靠这么近嘛。]     使用强攻弩的炮口将近距离敌人挑起后， 喷射高压迷雾击飞敌人。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 113,
+      "name": "捕猎箭",
+      "path": "skill/archer/relativekiller.skl",
+      "evidence": "[人形技能]\\n    对于妖护使来说， 理论上妖兽也许和同族无异。 但如果你问她， 她可能会回答这只是她最厌恶的猎物。\\n    将妖影弓变形为长弓形态， 发射强力的妖气结晶贯穿敌人， 并将敌人聚集在一起赋予强制控制状态。\\n    可在地面或空中施放。     将妖影弓变形为长弓形态， 发射强力的妖气结晶贯穿敌人， 并将敌人聚集在一起赋予强制控制状态。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            7000.0,
+            7000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "fighter",
+      "id": 87,
+      "name": "霹雳肘击",
+      "path": "skill/fighter/holdup.skl",
+      "evidence": "    抓起倒地的敌人， 并用强劲的肘击攻击该敌人使其受到巨大伤害， 同时还会生成冲击波使周围的敌人受到一定的伤害。     抓起倒地的敌人， 并用强劲的肘击攻击该敌人使其受到巨大伤害， 同时还会生成冲击波使周围的敌人受到一定的伤害。\\n    抓轰炮发动后， 用肘击对敌人造成大伤害。\\n    施放后僵直时间较长。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            12000.0,
+            12000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "atfighter",
+      "id": 87,
+      "name": "霹雳旋踢",
+      "path": "skill/atfighter/holdup.skl",
+      "evidence": "    抓起倒地的敌人， 并用强劲的踢腿攻击该敌人使其受到巨大伤害， 同时还会生成冲击波使周围的敌人受到一定的伤害。\\n    技能结束后， 自身会进入较长时间的僵直状态。     抓起倒地的敌人， 并用强劲的踢腿攻击该敌人使其受到巨大伤害， 同时还会生成冲击波使周围的敌人受到一定的伤害。\\n    在决斗场中增加施放后僵直时间。     抓起倒地的敌人， 并用强劲的踢腿攻击该敌人使其受到巨大伤害。 ",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "before": [
+            12000.0,
+            12000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    },
+    {
+      "job": "archer",
+      "id": 17,
+      "name": "急流",
+      "path": "skill/archer/jetstream.skl",
+      "evidence": "    以旋风的形态发射迷雾能量， 将被击中的敌人聚拢在一直线上， 随后连续发射震动箭。\\n\\n    被震动箭命中的敌人会被回旋的迷雾之风控制一段时间。     以旋风的形态发射迷雾能量， 将被击中的敌人聚拢在一直线上， 随后连续发射震动箭强控敌人。     以旋风的形态发射迷雾能量， 将被击中的敌人聚拢在一直线上， 随后连续发射震动箭将其控制。",
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "before": [
+            8000.0,
+            8000.0
+          ],
+          "after": [
+            15000,
+            15000
+          ]
+        }
+      ]
+    }
+  ],
+  "excluded_controls": [
+    {
+      "job": "swordman",
+      "id": 40,
+      "name": "暴走",
+      "reason": "自身暴走与控制抗性BUFF"
+    },
+    {
+      "job": "swordman",
+      "id": 47,
+      "name": "波动刻印",
+      "reason": "刻印与其他技能说明"
+    },
+    {
+      "job": "fighter",
+      "id": 50,
+      "name": "暴力抓取",
+      "reason": "抓取BUFF"
+    },
+    {
+      "job": "fighter",
+      "id": 54,
+      "name": "野蛮冲撞",
+      "reason": "只描述后续可连接的抓取技能"
+    },
+    {
+      "job": "gunner",
+      "id": 2,
+      "name": "特性弹",
+      "reason": "弹药持续附加状态BUFF"
+    },
+    {
+      "job": "mage",
+      "id": 3,
+      "name": "替身草人",
+      "reason": "自身解控与逃生"
+    },
+    {
+      "job": "mage",
+      "id": 46,
+      "name": "契约召唤 : 路易丝",
+      "reason": "召唤技能，非直接控制攻击"
+    },
+    {
+      "job": "mage",
+      "id": 78,
+      "name": "精灵召唤 : 冰影阿奎利斯",
+      "reason": "召唤技能，非直接控制攻击"
+    },
+    {
+      "job": "mage",
+      "id": 89,
+      "name": "魔幻粉末",
+      "reason": "持续附加状态BUFF"
+    },
+    {
+      "job": "priest",
+      "id": 50,
+      "name": "式神 : 地之玄武",
+      "reason": "召唤技能，非直接控制攻击"
+    },
+    {
+      "job": "priest",
+      "id": 64,
+      "name": "恶魔之手",
+      "reason": "仅移动束缚"
+    },
+    {
+      "job": "atgunner",
+      "id": 2,
+      "name": "特性弹",
+      "reason": "弹药持续附加状态BUFF"
+    },
+    {
+      "job": "atfighter",
+      "id": 50,
+      "name": "暴力抓取",
+      "reason": "抓取BUFF"
+    },
+    {
+      "job": "atmage",
+      "id": 7,
+      "name": "冰霜之径",
+      "reason": "减速与冰冻抗性削减BUFF"
+    },
+    {
+      "job": "atmage",
+      "id": 35,
+      "name": "冰之印",
+      "reason": "冰冻功能开关"
+    },
+    {
+      "job": "atmage",
+      "id": 109,
+      "name": "次元 : 时空磁场",
+      "reason": "仅移动束缚"
+    },
+    {
+      "job": "knight",
+      "id": 64,
+      "name": "魔灵召唤 : 假面杰森",
+      "reason": "召唤技能，非直接控制攻击"
+    },
+    {
+      "job": "knight",
+      "id": 66,
+      "name": "魔灵召唤 : 迪克老爹",
+      "reason": "召唤技能，非直接控制攻击"
+    },
+    {
+      "job": "knight",
+      "id": 70,
+      "name": "魔灵召唤 : 小吸血鬼夏伊",
+      "reason": "召唤技能，非直接控制攻击"
+    },
+    {
+      "job": "knight",
+      "id": 79,
+      "name": "魔灵炸弹",
+      "reason": "眩晕的是己方魔灵"
+    },
+    {
+      "job": "knight",
+      "id": 111,
+      "name": "圣盾",
+      "reason": "自身免疫控制的防御技能"
+    }
+  ],
+  "cooldown_policy": {
+    "milliseconds": 15000,
+    "modes": "base and dungeon; PVP unchanged",
+    "higher_values": "preserved",
+    "equipment_reduction": "continues to apply after base cooldown"
+  },
+  "control_exclusions": [
+    {
+      "path": "skill/swordman/flowmindone.skl",
+      "name": "流心 : 刺",
+      "reason": "基础是突刺连招；眩晕仅来自特定钝器／派生分支，不能因此把所有武器形态统一锁15秒。",
+      "restored_cooldowns": [
+        [
+          8000.0,
+          8000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            8000.0,
+            8000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/fighter/chainconnection.skl",
+      "name": "无情抓取",
+      "reason": "原普通CD为0，此技能由3次储存／7秒回充和特有重复等待限制；添加15秒普通CD破坏抓轰炮连携，撤销错误门而保留其原生次数机制。",
+      "restored_cooldowns": [
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "values": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/gunner/tripletap.skl",
+      "name": "三连发",
+      "reason": "基础抽打／射击仅拉距或击倒，强控只在学习后续卓尔不群后附加，不把普通射击连段统一提高到15秒。",
+      "restored_cooldowns": [
+        [
+          8000.0,
+          8000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            8000.0,
+            8000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/mage/broomspin.skl",
+      "name": "旋转扫把",
+      "reason": "眩晕跌倒与混乱指施放者自身；基础攻击仅感电／聚拢，不能因自身副作用或VP选项附加冰冻而延长基础CD。",
+      "restored_cooldowns": [
+        [
+          12000.0,
+          12000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            12000.0,
+            12000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/thief/shadowcut.skl",
+      "name": "影袭",
+      "reason": "通用影袭基础为僵直和绕背，强控仅影舞者转职分支拥有，不把其他转职的普通攻击统一延长。",
+      "restored_cooldowns": [
+        [
+          6000.0,
+          6000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "values": [
+            6000.0,
+            6000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/atmage/fallenblossoms.skl",
+      "name": "寒冰连枪",
+      "reason": "基础是前冲连续刺击和连招取消，冰冻仅在学习冰武精通后附加，不把基础连枪按钮当通用强控技能整段锁15秒。",
+      "restored_cooldowns": [
+        [
+          3000.0,
+          3000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            3000.0,
+            3000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/atmage/turnwindmill.skl",
+      "name": "冰魄旋枪",
+      "reason": "基础是多段旋枪和连招取消，冰冻为冰武精通额外效果，恢复普通攻击连招原CD。",
+      "restored_cooldowns": [
+        [
+          7000.0,
+          7000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            7000.0,
+            7000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/atswordman/restraint.skl",
+      "name": "令行禁止",
+      "reason": "禁制术是技能题材用语；当前完整说明只陈述索敌攻击，功能项仅追踪，不明确施加敌方禁锢／强控。不以名称或“禁制”词命中维持15秒。",
+      "restored_cooldowns": [
+        [
+          10000.0,
+          10000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "dungeon",
+          "values": [
+            10000.0,
+            10000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/knight/shieldguard.skl",
+      "name": "盾牌格挡",
+      "reason": "用户明确指定盾牌格挡不应延长；主用途为格挡防御，抓取／眩晕仅在防御成功后的追加反击分支，不将防御按钮作为15秒强控按钮。",
+      "restored_cooldowns": [
+        [
+          2000.0,
+          2000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            2000.0,
+            2000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/knight/finish.skl",
+      "name": "跳斩",
+      "reason": "用户明确指定跳斩不应延长；主要为跳跃劈砍／倒地增伤，附加的倒地目标控制不改变此次对其的明确排除。",
+      "restored_cooldowns": [
+        [
+          4000.0,
+          4000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            4000.0,
+            4000.0
+          ]
+        }
+      ]
+    },
+    {
+      "path": "skill/knight/spinningraid.skl",
+      "name": "龙翼穿刺",
+      "reason": "主说明为突进聚拢后踢击，当前功能项仅位移／追踪，没有强控制用途；旧入选证据混入变更说明中的“删除强制控制”，不据该否定描述延长基础CD。",
+      "restored_cooldowns": [
+        [
+          12000.0,
+          12000.0
+        ]
+      ],
+      "edits": [
+        {
+          "ordinal": 0,
+          "mode": "base",
+          "values": [
+            12000.0,
+            12000.0
+          ]
+        }
+      ]
+    }
+  ],
+  "boss_base": {
+    "source": "monster/commonmonsterbaseparameter.tbl",
+    "target": "monster/bossmonsterbaseparameter.tbl",
+    "levels": 200,
+    "row_width": 25,
+    "column_multipliers": {
+      "5": 6,
+      "8": 3,
+      "10": 3
+    },
+    "basis": "Current source Common cells; level ramp through 30, then fixed column multipliers; positive half-up integer rounding; columns are zero-based",
+    "level_ramp": {
+      "start_level": 1,
+      "full_level": 30,
+      "interpolation": "smoothstep",
+      "start_column_multipliers": {
+        "5": 2,
+        "8": "3/2",
+        "10": "3/2"
+      }
+    }
+  }
+}

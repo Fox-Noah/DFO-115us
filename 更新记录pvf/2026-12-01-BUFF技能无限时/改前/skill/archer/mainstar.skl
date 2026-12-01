@@ -1,0 +1,106 @@
+#PVF_File
+[name]
+	主角登场
+[explain]
+	    缪斯已为演出准备就绪， 散发出清爽的活力， 感染力影响到周围的队友。\n    增加一定范围内队员的生命值最大值、 魔法值最大值、 物理防御力、 魔法防御力、 体力和精神。\n\n    该效果无法和光明骑士 (男) 的[守护徽章]， 光明骑士 (女) 的[守护祝福]， 小魔女的[小魔女的偏爱]、 协战师的[装甲强化]重复适用。
+[basic explain]
+	    增加一定范围内队员的生命值最大值、 魔法值最大值、 物理防御力、 魔法防御力、 体力和精神。
+[caption]
+	    增加一定范围内队员的生命值最大值、 魔法值最大值、 物理防御力、 魔法防御力、 体力和精神。
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	5	0	0	0	0
+[skill fitness growtype]
+	1
+[/skill fitness growtype]
+[icon]
+	Character/Archer/Effect/SkillIcon.img
+	10
+[command]
+RAW	0501000000
+RAW	0725EA3703
+RAW	0501000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[durability decrease rate]
+	30
+[casting time]
+	300	300
+[skill command advantage]
+	150	250
+[cool time]
+	40000	40000
+[consume MP]
+	151	550
+[buff icon sort priority]
+	2000
+[dungeon]
+[static data]
+	900	154	50	100
+[/static data]
+[level info]
+	7	20000	11530	11530	137	137	410	410	21000	11580	11580	141	141	423	423	22000	11630	11630	145	145	435	435	23000	11680	11680	149	149	448	448	24000	11730	11730	153	153	460	460	25000	11780	11780	157	157	473	473	25000	11830	11830	161	161	485	485	25000	11880	11880	165	165	498	498	25000	11930	11930	169	169	510	510	25000	11980	11980	173	173	523	523
+[/level info]
+[/dungeon]
+[pvp]
+[cool time]
+	40000	40000
+[static data]
+	900	153	50	100
+[/static data]
+[level info]
+	7	20000	11530	11530	137	137	410	410	20000	11580	11580	141	141	413	413	20000	11630	11630	147	147	416	416	20000	11680	11680	153	153	419	419	20000	11730	11730	158	158	422	422	20000	11780	11780	163	163	425	425	20000	11830	11830	169	169	428	428	20000	11880	11880	175	175	431	431	20000	11930	11930	181	181	434	434	20000	11980	11980	187	187	437	437
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n生命值最大值增加 : <quorum>\n魔法值最大值增加 : <quorum>\n物理防御力 : <quorum>\n魔法防御力 : <quorum>\n体力增加 : <quorum>\n精神增加 : <quorum>\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	5	1.0
+	level
+	6	1.0
+	level
+	1	1.0
+	level
+	2	1.0
+	level
+	3	1.0
+	level
+	4	1.0
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[preload]
+	Character/Archer/Effect/Animation/MainStar/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]

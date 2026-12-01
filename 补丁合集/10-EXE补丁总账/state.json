@@ -1,0 +1,3636 @@
+{
+  "schema": "dnf115-exe-patch-state-v1",
+  "client": ".\\DFO.exe",
+  "file_size": 246480896,
+  "pe": {
+    "machine": "0x8664",
+    "sections": 8,
+    "optional_magic": "PE32+",
+    "entry_rva": "0x8861010",
+    "image_base": "0x140000000",
+    "size_of_image": "0xF89F000",
+    "size_of_headers": "0x1000",
+    "e_lfanew": "0x1B0"
+  },
+  "manifests": [
+    {
+      "kind": "unpacked-repatch",
+      "file_size": 246480896,
+      "image_base": "0x140000000",
+      "entry_rva": "0x8861010",
+      "size_of_image": "0xf89f000",
+      "source_sha256": "f911d3a06f892a001ad6278db1258fd51d01557b18b8fb002a2c3b9b80e233b3",
+      "guards": [
+        {
+          "name": "basic-leaf-stub-context-0x9185786",
+          "foa": 152590214,
+          "expected_hex": "00000000000000000000"
+        },
+        {
+          "name": "basic-leaf-stub-context-0x91857ec",
+          "foa": 152590316,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "parallel-leaf-stub-context-0x9185ac5",
+          "foa": 152591045,
+          "expected_hex": "0000000000000000000000"
+        },
+        {
+          "name": "parallel-leaf-stub-context-0x9185b64",
+          "foa": 152591204,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "basic-skill-gate-hook-context-0x5ee8b8e",
+          "foa": 99519374,
+          "expected_hex": "8bcfe8cb0cfeff448b442464"
+        },
+        {
+          "name": "basic-skill-gate-hook-context-0x5ee8ba0",
+          "foa": 99519392,
+          "expected_hex": "e8cbac5c0190488d4c2468e8"
+        },
+        {
+          "name": "parallel-skill-gate-hook-context-0x5ee8bf1",
+          "foa": 99519473,
+          "expected_hex": "da0f28f2e8e614feff448bc0"
+        },
+        {
+          "name": "parallel-skill-gate-hook-context-0x5ee8c03",
+          "foa": 99519491,
+          "expected_hex": "e868ac5c010f287424204883"
+        },
+        {
+          "name": "true-copy-running-collision-leaf-context-0x9185b74",
+          "foa": 152591220,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "true-copy-running-collision-leaf-context-0x9185c84",
+          "foa": 152591492,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "true-copy-running-collision-hook-context-0x5d304be",
+          "foa": 97715390,
+          "expected_hex": "00488bd6488bcfe81698f0ff"
+        },
+        {
+          "name": "true-copy-running-collision-hook-context-0x5d304d1",
+          "foa": 97715409,
+          "expected_hex": "741e488d8f280a0000e8e121"
+        },
+        {
+          "name": "0x143c9958c-context-0x3c99580",
+          "foa": 63542656,
+          "expected_hex": "0041807f21000f848a000000"
+        },
+        {
+          "name": "0x143c9958c-context-0x3c99593",
+          "foa": 63542675,
+          "expected_hex": "85ff747fb93d9d0000e8cf2b"
+        },
+        {
+          "name": "0x1430a0f81-context-0x30a0f75",
+          "foa": 50990965,
+          "expected_hex": "c8e855486bff8944245485c0"
+        },
+        {
+          "name": "0x1430a0f81-context-0x30a0f87",
+          "foa": 50990983,
+          "expected_hex": "c645a901e8909317fd4c8d4d"
+        },
+        {
+          "name": "0x1468629ac-context-0x68629a0",
+          "foa": 109455776,
+          "expected_hex": "06000048c7c3ffffffff85ff"
+        },
+        {
+          "name": "0x1468629ac-context-0x68629b2",
+          "foa": 109455794,
+          "expected_hex": "b957ee0000e8b4979d00448b"
+        },
+        {
+          "name": "0x1468b4f48-context-0x68b4f3c",
+          "foa": 109793084,
+          "expected_hex": "448b742438418bfe2bfe85ff"
+        },
+        {
+          "name": "0x1468b4f48-context-0x68b4f4e",
+          "foa": 109793102,
+          "expected_hex": "8b1d48b89008488d45c84889"
+        },
+        {
+          "name": "0x1468b50ee-context-0x68b50e2",
+          "foa": 109793506,
+          "expected_hex": "448b742438418bfe2bfe85ff"
+        },
+        {
+          "name": "0x1468b50ee-context-0x68b50f4",
+          "foa": 109793524,
+          "expected_hex": "8b1da2b69008488d45f04889"
+        },
+        {
+          "name": "0x1468b5292-context-0x68b5286",
+          "foa": 109793926,
+          "expected_hex": "448b742438418bfe2bfe85ff"
+        },
+        {
+          "name": "0x1468b5292-context-0x68b5298",
+          "foa": 109793944,
+          "expected_hex": "8b1dfeb49008488d45f04889"
+        },
+        {
+          "name": "0x1468b539c-context-0x68b5390",
+          "foa": 109794192,
+          "expected_hex": "448b742438418bfe2bfe85ff"
+        },
+        {
+          "name": "0x1468b539c-context-0x68b53a2",
+          "foa": 109794210,
+          "expected_hex": "8b1df4b39008488d45a84889"
+        },
+        {
+          "name": "0x1468b558a-context-0x68b557e",
+          "foa": 109794686,
+          "expected_hex": "448b742438418bfe2bfe85ff"
+        },
+        {
+          "name": "0x1468b558a-context-0x68b558c",
+          "foa": 109794700,
+          "expected_hex": "8b1d0ab29008488d45584889"
+        },
+        {
+          "name": "0x1468b58ad-context-0x68b58a1",
+          "foa": 109795489,
+          "expected_hex": "ec0000eb74bb18ec0000eb6d"
+        },
+        {
+          "name": "0x1468b58ad-context-0x68b58b2",
+          "foa": 109795506,
+          "expected_hex": "c78424b000000006000000c7"
+        },
+        {
+          "name": "default-gauge-consumer-call-context-0x5229dd4",
+          "foa": 86154708,
+          "expected_hex": "8d542460488bcfe860e8ffff"
+        },
+        {
+          "name": "default-gauge-consumer-call-context-0x5229de6",
+          "foa": 86154726,
+          "expected_hex": "418bed493bc5480f4fe8488b"
+        },
+        {
+          "name": "default-gauge-leaf-context-0x9185cf4",
+          "foa": 152591604,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "default-gauge-leaf-context-0x9185d65",
+          "foa": 152591717,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "hook-context-0x6467b4f",
+          "foa": 105282383,
+          "expected_hex": "c8e83b1d150090e9f81b0100"
+        },
+        {
+          "name": "hook-context-0x6467b62",
+          "foa": 105282402,
+          "expected_hex": "0f8fe40300000f84af030000"
+        },
+        {
+          "name": "finite-quota-mode-1455968bc-context-0x55968b1",
+          "foa": 89745585,
+          "expected_hex": "0f85a9000000e8f4eaffffbb"
+        },
+        {
+          "name": "finite-quota-mode-1455968bc-context-0x55968be",
+          "foa": 89745598,
+          "expected_hex": "00000083f8ff410f44dfe8f3"
+        },
+        {
+          "name": "finite-quota-mode-1455969ea-context-0x55969df",
+          "foa": 89745887,
+          "expected_hex": "8bc8e87ada090084c0750abb"
+        },
+        {
+          "name": "finite-quota-mode-1455969ea-context-0x55969ec",
+          "foa": 89745900,
+          "expected_hex": "000000e905010000bb010000"
+        },
+        {
+          "name": "automatic-new-quest-show-call-context-0x4f59b64",
+          "foa": 83204964,
+          "expected_hex": "ba3a080000488b0d08a17209"
+        },
+        {
+          "name": "automatic-new-quest-show-call-context-0x4f59b75",
+          "foa": 83204981,
+          "expected_hex": "41c68510070000004885ff74"
+        },
+        {
+          "name": "D1b-hp-mp-divisor-context-0x5cce549",
+          "foa": 97314121,
+          "expected_hex": "0100ff155f694e05448b65a7"
+        },
+        {
+          "name": "D1b-hp-mp-divisor-context-0x5cce55d",
+          "foa": 97314141,
+          "expected_hex": "f30f1145a7488d55b7488d4d"
+        },
+        {
+          "name": "shared-hp-getter-tail-skip-context-0x7220f3c",
+          "foa": 119672636,
+          "expected_hex": "f20f59f0660f2f35d86f8d04"
+        },
+        {
+          "name": "shared-hp-getter-tail-skip-context-0x7220f4e",
+          "foa": 119672654,
+          "expected_hex": "488d542458488d4f30e84411"
+        },
+        {
+          "name": "chr-loader-float-multiplier-context-0x75580ae",
+          "foa": 123044014,
+          "expected_hex": "ce99b4ff84c00f84f75c0000"
+        },
+        {
+          "name": "chr-loader-float-multiplier-context-0x75580c2",
+          "foa": 123044034,
+          "expected_hex": "f3440f10052945c501f2440f"
+        },
+        {
+          "name": "font-family-codepage-getter-context-0x3531464",
+          "foa": 55776356,
+          "expected_hex": "cccccccccccccccccccccccc"
+        },
+        {
+          "name": "font-family-codepage-getter-context-0x3531475",
+          "foa": 55776373,
+          "expected_hex": "c3cccccccccccccccccccc"
+        },
+        {
+          "name": "global-codepage-setter-wrapper-context-0x3531485",
+          "foa": 55776389,
+          "expected_hex": "e916f29503cccccccccccc48"
+        },
+        {
+          "name": "font-size-limit-context-0xdc6c264",
+          "foa": 231129700,
+          "expected_hex": "000000001e0000000c000000"
+        },
+        {
+          "name": "font-size-limit-context-0xdc6c274",
+          "foa": 231129716,
+          "expected_hex": "08000000c800000038ffffff"
+        },
+        {
+          "name": "forbidden-name-cjk-hook-context-0x22331d",
+          "foa": 2241309,
+          "expected_hex": "604863e885c00f84b8000000"
+        },
+        {
+          "name": "forbidden-name-cjk-hook-context-0x223330",
+          "foa": 2241328,
+          "expected_hex": "488bcbe848d4c606488bf844"
+        },
+        {
+          "name": "forbidden-name-loop-back-context-0x2233cf",
+          "foa": 2241487,
+          "expected_hex": "75f448ffc64883c302483bf5"
+        },
+        {
+          "name": "forbidden-name-loop-back-context-0x2233e1",
+          "foa": 2241505,
+          "expected_hex": "32c0488b7c2460488b5c2478"
+        },
+        {
+          "name": "forbidden-name-cjk-stub-context-0x91857f4",
+          "foa": 152590324,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "forbidden-name-cjk-stub-context-0x9185820",
+          "foa": 152590368,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "name-classifier-stub-context-0x9185834",
+          "foa": 152590388,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "name-classifier-stub-context-0x91858db",
+          "foa": 152590555,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "name-validation-pre-gate-context-0x1733c69",
+          "foa": 24329321,
+          "expected_hex": "7518488bcfe87df4aefe84c0"
+        },
+        {
+          "name": "name-validation-pre-gate-context-0x1733c77",
+          "foa": 24329335,
+          "expected_hex": "488bcf"
+        },
+        {
+          "name": "name-validation-pre-gate-context-0x1733c7f",
+          "foa": 24329343,
+          "expected_hex": "84c07407"
+        },
+        {
+          "name": "commit-copy-hook-context-0x6f22f1f",
+          "foa": 116535071,
+          "expected_hex": "00080000498bcfe8bdbeb401"
+        },
+        {
+          "name": "commit-copy-hook-context-0x6f22f32",
+          "foa": 116535090,
+          "expected_hex": "408835de0a2a0833d241b800"
+        },
+        {
+          "name": "commit-copy-leaf-context-0x91856f4",
+          "foa": 152590068,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "wide-to-narrow-cave-context-0x91858f4",
+          "foa": 152590580,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "wide-to-narrow-cave-context-0x91859c7",
+          "foa": 152590791,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "narrow-to-wide-cave-context-0x91859f4",
+          "foa": 152590836,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "age-tier-context-0x4ecf74a",
+          "foa": 82638666,
+          "expected_hex": "9f0801000066c747080100ba"
+        },
+        {
+          "name": "age-tier-context-0x4ecf757",
+          "foa": 82638679,
+          "expected_hex": "000000488d4f0ae84d4fad00"
+        },
+        {
+          "name": "hide-2024-window-context-0x12fa96b",
+          "foa": 19900779,
+          "expected_hex": "02000033ed4038af9c120000"
+        },
+        {
+          "name": "hide-2024-window-context-0x12fa97d",
+          "foa": 19900797,
+          "expected_hex": "4038af9d1200000f85110100"
+        },
+        {
+          "name": "enable-classic-draw-context-0x521b2ff",
+          "foa": 86094591,
+          "expected_hex": "9c030000e838760dfc488bc8"
+        },
+        {
+          "name": "enable-classic-draw-context-0x521b310",
+          "foa": 86094608,
+          "expected_hex": "84c00f858703000038860004"
+        },
+        {
+          "name": "max-hp-short-frame-refresh-context-0x522a114",
+          "foa": 86155540,
+          "expected_hex": "04000083bfd8080000007454"
+        },
+        {
+          "name": "max-hp-short-frame-refresh-context-0x522a174",
+          "foa": 86155636,
+          "expected_hex": "488b87980000004885c0740f"
+        },
+        {
+          "name": "remove-gauge-factor-context-0x522aae0",
+          "foa": 86158048,
+          "expected_hex": "0f57c9f3480f2a8e08100000"
+        },
+        {
+          "name": "remove-gauge-factor-context-0x522aaf0",
+          "foa": 86158064,
+          "expected_hex": "f30f2cc9898fd808000083be"
+        },
+        {
+          "name": "remove-map63-factor-context-0x522ab0b",
+          "foa": 86158091,
+          "expected_hex": "1d660f6e87d80800000f5bc0"
+        },
+        {
+          "name": "remove-map63-factor-context-0x522ab1f",
+          "foa": 86158111,
+          "expected_hex": "f30f2cc08987d80800004d85"
+        },
+        {
+          "name": "remove-m3-normal-context-0x522ab47",
+          "foa": 86158151,
+          "expected_hex": "85c07e160f57c0f3480f2ac0"
+        },
+        {
+          "name": "remove-m3-normal-context-0x522ab57",
+          "foa": 86158167,
+          "expected_hex": "f30f2cc08987d8080000498b"
+        },
+        {
+          "name": "remove-m3-elite-context-0x522ab7a",
+          "foa": 86158202,
+          "expected_hex": "85c07e160f57c0f3480f2ac0"
+        },
+        {
+          "name": "remove-m3-elite-context-0x522ab8a",
+          "foa": 86158218,
+          "expected_hex": "f30f2cc08987d80800004d85"
+        },
+        {
+          "name": "remove-m3-boss-context-0x522abb1",
+          "foa": 86158257,
+          "expected_hex": "85c07e160f57c0f3480f2ac0"
+        },
+        {
+          "name": "remove-m3-boss-context-0x522abc1",
+          "foa": 86158273,
+          "expected_hex": "f30f2cc08987d8080000488b"
+        },
+        {
+          "name": "remove-m3-apc-context-0x522abfd",
+          "foa": 86158333,
+          "expected_hex": "19660f6e8fd80800000f5bc9"
+        },
+        {
+          "name": "remove-m3-apc-context-0x522ac0d",
+          "foa": 86158349,
+          "expected_hex": "f30f2cc18987d80800004d85"
+        },
+        {
+          "name": "remove-final-fullwidth-overwrite-context-0x522b00c",
+          "foa": 86159372,
+          "expected_hex": "02000083bfd8080000007434"
+        },
+        {
+          "name": "remove-final-fullwidth-overwrite-context-0x522b024",
+          "foa": 86159396,
+          "expected_hex": "4c896567488d4d77488d4567"
+        },
+        {
+          "name": "classifier-call-1f6c7a-context-0x1f6c6d",
+          "foa": 2059373,
+          "expected_hex": "4885c00f84d1040000488b08"
+        },
+        {
+          "name": "classifier-call-1f6c7a-context-0x1f6c7e",
+          "foa": 2059390,
+          "expected_hex": "84c0750a837b2c080f852701"
+        },
+        {
+          "name": "classifier-call-2107b4-context-0x2107a7",
+          "foa": 2164647,
+          "expected_hex": "5008eb034533ed32db498b0f"
+        },
+        {
+          "name": "classifier-call-2107b4-context-0x2107b8",
+          "foa": 2164664,
+          "expected_hex": "84c0740541b601eb12440fb6"
+        },
+        {
+          "name": "classifier-call-2133d4-context-0x2133c7",
+          "foa": 2175943,
+          "expected_hex": "08eb034533ff32db498b0c24"
+        },
+        {
+          "name": "classifier-call-2133d4-context-0x2133d8",
+          "foa": 2175960,
+          "expected_hex": "84c0740540b701eb110fb6fb"
+        },
+        {
+          "name": "classifier-call-1733c7b-context-0x1733c6e",
+          "foa": 24329326,
+          "expected_hex": "e87df4aefe84c0"
+        },
+        {
+          "name": "classifier-call-1733c7b-context-0x1733c7f",
+          "foa": 24329343,
+          "expected_hex": "84c07407b98f000000eb4de8"
+        },
+        {
+          "name": "classifier-call-69b2075-context-0x69b2068",
+          "foa": 110829672,
+          "expected_hex": "68060f024885c07552488bcb"
+        },
+        {
+          "name": "classifier-call-69b2075-context-0x69b2079",
+          "foa": 110829689,
+          "expected_hex": "84c07546488bcbe83b1a87f9"
+        },
+        {
+          "name": "classifier-call-69b20ac-context-0x69b209f",
+          "foa": 110829727,
+          "expected_hex": "e81cd486f984c07514488bcb"
+        },
+        {
+          "name": "classifier-call-69b20ac-context-0x69b20b0",
+          "foa": 110829744,
+          "expected_hex": "84c0750fb0014883c4205bc3"
+        },
+        {
+          "name": "conversion-call-6d76096-context-0x6d76089",
+          "foa": 114778249,
+          "expected_hex": "10574883ec20488bf1488bca"
+        },
+        {
+          "name": "conversion-call-6d76096-context-0x6d7609a",
+          "foa": 114778266,
+          "expected_hex": "4885c0488d3deef0d70448c7"
+        },
+        {
+          "name": "conversion-call-6d780ea-context-0x6d780dd",
+          "foa": 114786525,
+          "expected_hex": "308b5c244885db7438488bce"
+        },
+        {
+          "name": "conversion-call-6d780ea-context-0x6d780ee",
+          "foa": 114786542,
+          "expected_hex": "488bd74c8bc04803d2498bce"
+        },
+        {
+          "name": "emitter-count-6614fa3-context-0x6614f97",
+          "foa": 107040663,
+          "expected_hex": "87240800004181e830750000"
+        },
+        {
+          "name": "emitter-count-6614fa3-context-0x6614fab",
+          "foa": 107040683,
+          "expected_hex": "41b9e0220200e89ac7880089"
+        },
+        {
+          "name": "emitter-count-6615e2f-context-0x6615e23",
+          "foa": 107044387,
+          "expected_hex": "87240800004181e830750000"
+        },
+        {
+          "name": "emitter-count-6615e2f-context-0x6615e37",
+          "foa": 107044407,
+          "expected_hex": "41b9e0220200e80eb9880089"
+        },
+        {
+          "name": "emitter-count-6616212-context-0x6616206",
+          "foa": 107045382,
+          "expected_hex": "87240800004181e830750000"
+        },
+        {
+          "name": "emitter-count-6616212-context-0x661621a",
+          "foa": 107045402,
+          "expected_hex": "41b9e0220200e82bb5880089"
+        },
+        {
+          "name": "emitter-count-661695c-context-0x6616950",
+          "foa": 107047248,
+          "expected_hex": "87240800004181e830750000"
+        },
+        {
+          "name": "emitter-count-661695c-context-0x6616964",
+          "foa": 107047268,
+          "expected_hex": "41b9e0220200e8e1ad880049"
+        },
+        {
+          "name": "emitter-count-6616a4b-context-0x6616a3f",
+          "foa": 107047487,
+          "expected_hex": "87240800004181e830750000"
+        },
+        {
+          "name": "emitter-count-6616a4b-context-0x6616a53",
+          "foa": 107047507,
+          "expected_hex": "41b9e0220200e8f2ac880089"
+        },
+        {
+          "name": "getStr-27c2cb-context-0x27c2bf",
+          "foa": 2605759,
+          "expected_hex": "c033d2488bcb41ffd2488bd8"
+        },
+        {
+          "name": "getStr-27c2cb-context-0x27c2d0",
+          "foa": 2605776,
+          "expected_hex": "e89bfefb06448bce4c8bc348"
+        },
+        {
+          "name": "getStr-1fb21e8-context-0x1fb21dc",
+          "foa": 33235420,
+          "expected_hex": "01000008480f43bd98010000"
+        },
+        {
+          "name": "getStr-1fb21e8-context-0x1fb21ed",
+          "foa": 33235437,
+          "expected_hex": "e87e9f2805448bcb4c8bc748"
+        },
+        {
+          "name": "getStr-67e2f09-context-0x67e2efd",
+          "foa": 108932861,
+          "expected_hex": "90a8010000488bf8410faff6"
+        },
+        {
+          "name": "getStr-67e2f09-context-0x67e2f0e",
+          "foa": 108932878,
+          "expected_hex": "e85d92a5004c8bc089742420"
+        },
+        {
+          "name": "xorstr-a8ff020-context-0xa8ff014",
+          "foa": 177205268,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff020-context-0xa8ff064",
+          "foa": 177205348,
+          "expected_hex": "0000000000545c2ab74c109a"
+        },
+        {
+          "name": "xorstr-a8ff098-context-0xa8ff08c",
+          "foa": 177205388,
+          "expected_hex": "6528356f65c3000000000000"
+        },
+        {
+          "name": "xorstr-a8ff098-context-0xa8ff0be",
+          "foa": 177205438,
+          "expected_hex": "000000000000000000000054"
+        },
+        {
+          "name": "xorstr-a8ff150-context-0xa8ff144",
+          "foa": 177205572,
+          "expected_hex": "685aa20a0000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff150-context-0xa8ff192",
+          "foa": 177205650,
+          "expected_hex": "0000000000000054472ab24c"
+        },
+        {
+          "name": "xorstr-a8ff1d0-context-0xa8ff1c4",
+          "foa": 177205700,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff1d0-context-0xa8ff214",
+          "foa": 177205780,
+          "expected_hex": "000000000054452ab24c1e9a"
+        },
+        {
+          "name": "xorstr-a8ff250-context-0xa8ff244",
+          "foa": 177205828,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff250-context-0xa8ff290",
+          "foa": 177205904,
+          "expected_hex": "0000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff298-context-0xa8ff2c6",
+          "foa": 177205958,
+          "expected_hex": "00000000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff2d0-context-0xa8ff30e",
+          "foa": 177206030,
+          "expected_hex": "00000000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff318-context-0xa8ff346",
+          "foa": 177206086,
+          "expected_hex": "00000000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff350-context-0xa8ff38e",
+          "foa": 177206158,
+          "expected_hex": "0000"
+        },
+        {
+          "name": "xorstr-a8ff390-context-0xa8ff3b8",
+          "foa": 177206200,
+          "expected_hex": "0000000000000000"
+        },
+        {
+          "name": "xorstr-a8ff3c0-context-0xa8ff3f8",
+          "foa": 177206264,
+          "expected_hex": "00000000000000000054592a"
+        },
+        {
+          "name": "xorstr-a904f00-context-0xa904f1c",
+          "foa": 177229596,
+          "expected_hex": "0000000000000080c2f5f43f"
+        },
+        {
+          "name": "registered-ascii-font-path-context-0xa904ed4",
+          "foa": 177229524,
+          "expected_hex": "7c43963e64bc000000000000"
+        },
+        {
+          "name": "init-599950f-context-0x5999503",
+          "foa": 93951235,
+          "expected_hex": "8d8d50010000e8c2337bfa90"
+        },
+        {
+          "name": "init-599950f-context-0x5999516",
+          "foa": 93951254,
+          "expected_hex": "e8b5324f014c89bd30010000"
+        },
+        {
+          "name": "init-599957a-context-0x599956e",
+          "foa": 93951342,
+          "expected_hex": "000000e86a78520184c07563"
+        },
+        {
+          "name": "init-599957a-context-0x5999581",
+          "foa": 93951361,
+          "expected_hex": "e84a324f014c8bc70f1f8000"
+        },
+        {
+          "name": "init-5999b03-context-0x5999af7",
+          "foa": 93952759,
+          "expected_hex": "c561520185c00f88091c0000"
+        },
+        {
+          "name": "init-5999b03-context-0x5999b0a",
+          "foa": 93952778,
+          "expected_hex": "e8c12c4f014889442440"
+        },
+        {
+          "name": "init-5999b14-context-0x5999b1b",
+          "foa": 93952795,
+          "expected_hex": "e8b02c4f014c897d104c897d"
+        },
+        {
+          "name": "init-5999b91-context-0x5999b85",
+          "foa": 93952901,
+          "expected_hex": "c74528070000006644897d10"
+        },
+        {
+          "name": "init-5999b91-context-0x5999b98",
+          "foa": 93952920,
+          "expected_hex": "e8332c4f014c897d304c897d"
+        },
+        {
+          "name": "init-5999c11-context-0x5999c05",
+          "foa": 93953029,
+          "expected_hex": "c74548070000006644897d30"
+        },
+        {
+          "name": "init-5999c11-context-0x5999c18",
+          "foa": 93953048,
+          "expected_hex": "c745fc64000000"
+        },
+        {
+          "name": "init-5999c1f-context-0x5999c26",
+          "foa": 93953062,
+          "expected_hex": "e8a52b4f014c897d504c897d"
+        },
+        {
+          "name": "init-5999d3a-context-0x5999d2e",
+          "foa": 93953326,
+          "expected_hex": "000000070000006644897d70"
+        },
+        {
+          "name": "init-5999d3a-context-0x5999d41",
+          "foa": 93953345,
+          "expected_hex": "c745fc90010000488b0d7170"
+        },
+        {
+          "name": "init-5999d6c-context-0x5999d60",
+          "foa": 93953376,
+          "expected_hex": "891c02000033c9e834715201"
+        },
+        {
+          "name": "init-5999d6c-context-0x5999d73",
+          "foa": 93953395,
+          "expected_hex": "e8582a4f014c8bc70f1f4400"
+        },
+        {
+          "name": "init-5999e15-context-0x5999e09",
+          "foa": 93953545,
+          "expected_hex": "897301000033c9e8fb715201"
+        },
+        {
+          "name": "init-5999e15-context-0x5999e1c",
+          "foa": 93953564,
+          "expected_hex": "e8af294f01488bd0488d8db0"
+        },
+        {
+          "name": "init-5999e4e-context-0x5999e42",
+          "foa": 93953602,
+          "expected_hex": "488d8db0010000e8c2287bfa"
+        },
+        {
+          "name": "init-5999e4e-context-0x5999e55",
+          "foa": 93953621,
+          "expected_hex": "e876294f014c89bd90000000"
+        },
+        {
+          "name": "init-5999fcc-context-0x5999fc0",
+          "foa": 93953984,
+          "expected_hex": "170000488d4da0e8e4685201"
+        },
+        {
+          "name": "init-5999fcc-context-0x5999fd3",
+          "foa": 93954003,
+          "expected_hex": "e8f8274f014c89bdb0000000"
+        },
+        {
+          "name": "init-599a079-context-0x599a06d",
+          "foa": 93954157,
+          "expected_hex": "07000000664489bdb0000000"
+        },
+        {
+          "name": "init-599a079-context-0x599a080",
+          "foa": 93954176,
+          "expected_hex": "e84b274f014c89bdd0000000"
+        },
+        {
+          "name": "init-599a137-context-0x599a12b",
+          "foa": 93954347,
+          "expected_hex": "f000005041c745fc64000000"
+        },
+        {
+          "name": "init-599a137-context-0x599a13e",
+          "foa": 93954366,
+          "expected_hex": "e88d264f014c89bdf0000000"
+        },
+        {
+          "name": "init-599a1de-context-0x599a1d2",
+          "foa": 93954514,
+          "expected_hex": "07000000664489bdf0000000"
+        },
+        {
+          "name": "init-599a1de-context-0x599a1e5",
+          "foa": 93954533,
+          "expected_hex": "e8e6254f014c89bd10010000"
+        },
+        {
+          "name": "init-599aa7a-context-0x599aa6e",
+          "foa": 93956718,
+          "expected_hex": "0c0000488d4da0e8365e5201"
+        },
+        {
+          "name": "init-599aa7a-context-0x599aa81",
+          "foa": 93956737,
+          "expected_hex": "e84a1d4f014c89bd70010000"
+        },
+        {
+          "name": "init-599aadd-context-0x599aad1",
+          "foa": 93956817,
+          "expected_hex": "488d8d70010000e8331c7bfa"
+        },
+        {
+          "name": "init-599aadd-context-0x599aae4",
+          "foa": 93956836,
+          "expected_hex": "e8e71c4f01488bd0488d8db0"
+        },
+        {
+          "name": "init-599ab24-context-0x599ab18",
+          "foa": 93956888,
+          "expected_hex": "f000009041c745fc64000000"
+        },
+        {
+          "name": "init-599ab24-context-0x599ab2b",
+          "foa": 93956907,
+          "expected_hex": "e8a01c4f01488bd0488d8dd0"
+        },
+        {
+          "name": "init-599ab5d-context-0x599ab51",
+          "foa": 93956945,
+          "expected_hex": "488d8dd0020000e8b31b7bfa"
+        },
+        {
+          "name": "init-599ab5d-context-0x599ab64",
+          "foa": 93956964,
+          "expected_hex": "e8671c4f01488bd0488d8df0"
+        },
+        {
+          "name": "init-599ad3b-context-0x599ad2f",
+          "foa": 93957423,
+          "expected_hex": "528e03488d4da0e8755b5201"
+        },
+        {
+          "name": "init-599ad3b-context-0x599ad42",
+          "foa": 93957442,
+          "expected_hex": "e8891a4f01488bd0488d8d30"
+        },
+        {
+          "name": "init-599ad74-context-0x599ad68",
+          "foa": 93957480,
+          "expected_hex": "488d8d30030000e89c197bfa"
+        },
+        {
+          "name": "init-599ad74-context-0x599ad7b",
+          "foa": 93957499,
+          "expected_hex": "e8501a4f01488bd0488d8d50"
+        },
+        {
+          "name": "init-599adc7-context-0x599adbb",
+          "foa": 93957563,
+          "expected_hex": "f80000803fc745fc64000000"
+        },
+        {
+          "name": "init-599adc7-context-0x599adce",
+          "foa": 93957582,
+          "expected_hex": "e8fd194f01488bd0488d8d70"
+        },
+        {
+          "name": "init-599ae00-context-0x599adf4",
+          "foa": 93957620,
+          "expected_hex": "488d8d70030000e810197bfa"
+        },
+        {
+          "name": "init-599ae00-context-0x599ae07",
+          "foa": 93957639,
+          "expected_hex": "e8c4194f01488bd0488d8d90"
+        },
+        {
+          "name": "init-599b049-context-0x599b03d",
+          "foa": 93958205,
+          "expected_hex": "2458488d4c2448e8074a0000"
+        },
+        {
+          "name": "init-599b049-context-0x599b050",
+          "foa": 93958224,
+          "expected_hex": "e87b174f01488bd8488d0df1"
+        },
+        {
+          "name": "init-599b0a4-context-0x599b098",
+          "foa": 93958296,
+          "expected_hex": "488d8d10070000e8fcb57bfa"
+        },
+        {
+          "name": "init-599b0a4-context-0x599b0ab",
+          "foa": 93958315,
+          "expected_hex": "e820174f01488bd8488d0d16"
+        },
+        {
+          "name": "init-599b0ff-context-0x599b0f3",
+          "foa": 93958387,
+          "expected_hex": "488d8d50070000e8a1b57bfa"
+        },
+        {
+          "name": "init-599b0ff-context-0x599b106",
+          "foa": 93958406,
+          "expected_hex": "e8c5164f01488bd8488d0d3b"
+        },
+        {
+          "name": "init-599b26b-context-0x599b25f",
+          "foa": 93958751,
+          "expected_hex": "488d8d50080000e835b47bfa"
+        },
+        {
+          "name": "init-599b26b-context-0x599b272",
+          "foa": 93958770,
+          "expected_hex": "e859154f01488bd8"
+        },
+        {
+          "name": "init-599b27a-context-0x599b281",
+          "foa": 93958785,
+          "expected_hex": "e84a154f01488985d0080000"
+        },
+        {
+          "name": "init-599b4a1-context-0x599b495",
+          "foa": 93959317,
+          "expected_hex": "8d4da0e8335a520144896de8"
+        },
+        {
+          "name": "init-599b4a1-context-0x599b4a8",
+          "foa": 93959336,
+          "expected_hex": "e823134f01488bd0488d8d30"
+        },
+        {
+          "name": "init-599b4da-context-0x599b4ce",
+          "foa": 93959374,
+          "expected_hex": "488d8d30040000e836127bfa"
+        },
+        {
+          "name": "init-599b4da-context-0x599b4e1",
+          "foa": 93959393,
+          "expected_hex": "e8ea124f01488bd0488d8d50"
+        },
+        {
+          "name": "init-599b56d-context-0x599b561",
+          "foa": 93959521,
+          "expected_hex": "488d8d70040000e8a3117bfa"
+        },
+        {
+          "name": "init-599b56d-context-0x599b574",
+          "foa": 93959540,
+          "expected_hex": "e857124f01488bd0488d8d90"
+        },
+        {
+          "name": "init-599b5aa-context-0x599b59e",
+          "foa": 93959582,
+          "expected_hex": "040000e86a117bfa44897de8"
+        },
+        {
+          "name": "init-599b5aa-context-0x599b5b1",
+          "foa": 93959601,
+          "expected_hex": "e81a124f01488bd0488d8db0"
+        },
+        {
+          "name": "init-599b5e3-context-0x599b5d7",
+          "foa": 93959639,
+          "expected_hex": "488d8db0040000e82d117bfa"
+        },
+        {
+          "name": "init-599b5e3-context-0x599b5ea",
+          "foa": 93959658,
+          "expected_hex": "e8e1114f01488bd0488d8d90"
+        },
+        {
+          "name": "global-family-path-reference-context-0x700e071",
+          "foa": 117497969,
+          "expected_hex": "75ff837a441a0f85fc000000"
+        },
+        {
+          "name": "global-family-path-reference-context-0x700e084",
+          "foa": 117497988,
+          "expected_hex": "e847e7e7ff4c8be0498b4e10"
+        },
+        {
+          "name": "text-virtual-size-context-0x2b4",
+          "foa": 692,
+          "expected_hex": "000000002e74657874000000"
+        },
+        {
+          "name": "text-virtual-size-context-0x2c4",
+          "foa": 708,
+          "expected_hex": "001000000050180900100000"
+        },
+        {
+          "name": "DirectInput-frontend-import-context-0xeb09814",
+          "foa": 246454292,
+          "expected_hex": "000000000000000000000000"
+        },
+        {
+          "name": "DirectInput-frontend-import-context-0xeb0982c",
+          "foa": 246454316,
+          "expected_hex": "0000446972656374496e7075"
+        }
+      ]
+    },
+    {
+      "kind": "patch.json",
+      "file": "01-怪物HP缩放补丁\\patch.json",
+      "id": "01",
+      "name": "怪物HP缩放",
+      "required": false,
+      "applicable_now": true,
+      "applied_in_service": true,
+      "segments": 1
+    },
+    {
+      "kind": "patch.json",
+      "file": "02-会话密钥指针补丁\\patch.json",
+      "id": "02",
+      "name": "会话密钥指针",
+      "required": true,
+      "applicable_now": true,
+      "applied_in_service": false,
+      "segments": 1
+    },
+    {
+      "kind": "patch.json",
+      "file": "03-死亡表现档位补丁\\patch.json",
+      "id": "03",
+      "name": "死亡表现档位",
+      "required": false,
+      "applicable_now": true,
+      "applied_in_service": true,
+      "segments": 1
+    },
+    {
+      "kind": "patch.json",
+      "file": "04-chr加载器去定标补丁\\patch.json",
+      "id": "04",
+      "name": ".chr 加载器去 ×10 定标",
+      "required": false,
+      "applicable_now": true,
+      "applied_in_service": false,
+      "segments": 1
+    },
+    {
+      "kind": "patch.json",
+      "file": "05-数值缩放系数补丁\\patch.json",
+      "id": "05",
+      "name": "数值缩放系数（未登记）",
+      "required": false,
+      "applicable_now": false,
+      "applied_in_service": false,
+      "segments": 4
+    },
+    {
+      "kind": "patch.json",
+      "file": "06-整数常量补丁\\patch.json",
+      "id": "06",
+      "name": "整数常量（未登记）",
+      "required": false,
+      "applicable_now": true,
+      "applied_in_service": false,
+      "segments": 1
+    },
+    {
+      "kind": "patch.json",
+      "file": "07-玩家HPMP刷新去固定膨胀补丁\\patch.json",
+      "id": "07",
+      "name": "玩家HPMP刷新去固定膨胀",
+      "required": false,
+      "applicable_now": true,
+      "applied_in_service": true,
+      "segments": 1
+    },
+    {
+      "kind": "patch.json",
+      "file": "08-Lua剧情索引接口\\patch.json",
+      "id": "08",
+      "name": "客户端Lua原生逻辑桥v12",
+      "required": false,
+      "applicable_now": false,
+      "applied_in_service": true,
+      "segments": 0
+    }
+  ],
+  "summary": {
+    "manifest.json": {
+      "before": 1,
+      "after": 109,
+      "unknown": 3,
+      "invalid-length": 0,
+      "total": 113
+    },
+    "01-怪物HP缩放补丁\\patch.json": {
+      "before": 0,
+      "after": 1,
+      "unknown": 0,
+      "invalid-length": 0,
+      "total": 1
+    },
+    "02-会话密钥指针补丁\\patch.json": {
+      "before": 0,
+      "after": 0,
+      "unknown": 1,
+      "invalid-length": 0,
+      "total": 1
+    },
+    "03-死亡表现档位补丁\\patch.json": {
+      "before": 0,
+      "after": 1,
+      "unknown": 0,
+      "invalid-length": 0,
+      "total": 1
+    },
+    "04-chr加载器去定标补丁\\patch.json": {
+      "before": 0,
+      "after": 1,
+      "unknown": 0,
+      "invalid-length": 0,
+      "total": 1
+    },
+    "05-数值缩放系数补丁\\patch.json": {
+      "before": 1,
+      "after": 1,
+      "unknown": 2,
+      "invalid-length": 0,
+      "total": 4
+    },
+    "06-整数常量补丁\\patch.json": {
+      "before": 1,
+      "after": 0,
+      "unknown": 0,
+      "invalid-length": 0,
+      "total": 1
+    },
+    "07-玩家HPMP刷新去固定膨胀补丁\\patch.json": {
+      "before": 0,
+      "after": 1,
+      "unknown": 0,
+      "invalid-length": 0,
+      "total": 1
+    }
+  },
+  "spans": [
+    {
+      "source": "manifest.json",
+      "group": "basic-attack-scale",
+      "name": "basic-leaf-stub",
+      "kind": "cave",
+      "foa": "0x9185790",
+      "len": 92,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0f28c8488bcb448b97f00000004181f25c022a1f4183ea044181eae10100004183fa0577144183f800740f4183f8017508f30f590d1f000000c3f30f580d12000000f30f590d0e000000f30f5c0d02000000c3000000c8420000003f"
+    },
+    {
+      "source": "manifest.json",
+      "group": "basic-attack-scale",
+      "name": "parallel-leaf-stub",
+      "kind": "cave",
+      "foa": "0x9185AD0",
+      "len": 148,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0f28ce488bcb4c8b5c24404c8d15503142f74d39d374254c8d15013542f74d39d374194c8d153fdf08fd4d39d3740d4c8d155fe508fd4d39d37401c3458b97f00000004181f25c022a1f4183ea044181eae10100004183fa0577144183f800740f4183f8017508f30f590d21000000c3f30f580d14000000f30f590d10000000f30f5c0d04000000c30000000000c8420000003f"
+    },
+    {
+      "source": "manifest.json",
+      "group": "basic-attack-scale",
+      "name": "basic-skill-gate-hook",
+      "kind": "hook",
+      "foa": "0x5EE8B9A",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8f1cb290390"
+    },
+    {
+      "source": "manifest.json",
+      "group": "basic-attack-scale",
+      "name": "parallel-skill-gate-hook",
+      "kind": "hook",
+      "foa": "0x5EE8BFD",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8cece290390"
+    },
+    {
+      "source": "manifest.json",
+      "group": "basic-attack-scale",
+      "name": "true-copy-running-collision-leaf",
+      "kind": "cave",
+      "foa": "0x9185B80",
+      "len": 260,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "4c8b9c24600000004c8d152962bbfc4d39d30f847f0000004c8d1533ac90f94d39d30f84350000004c8d159f429afa4d39d30f84250000004c8d15af931cfd4d39d30f84320000004c8d15430227fd4d39d30f8405000000e9940000004c8b9c24900000004c8d15cc61bbfc4d39d30f8422000000e9770000004c8b9c24a00000004c8d15af61bbfc4d39d30f8405000000e95a000000448b97480a00004181f25c022a1f4183ea04f3410f2ac2f30f580546000000f30f590542000000f30f5c0536000000f3440f2cd04589d34183c2044181f25c022a1f448997480a00004181c3c40000004501d344899f4c0a000083be7002000004c30000000000c8420000003f"
+    },
+    {
+      "source": "manifest.json",
+      "group": "basic-attack-scale",
+      "name": "true-copy-running-collision-hook",
+      "kind": "hook",
+      "foa": "0x5D304CA",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8b15645039090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x143c9958c",
+      "kind": "hook",
+      "foa": "0x3C9958C",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "31ff9090909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1430a0f81",
+      "kind": "hook",
+      "foa": "0x30A0F81",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e95009000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468629ac",
+      "kind": "hook",
+      "foa": "0x68629AC",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e9e900000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468b4f48",
+      "kind": "hook",
+      "foa": "0x68B4F48",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e99f06000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468b50ee",
+      "kind": "hook",
+      "foa": "0x68B50EE",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e9f904000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468b5292",
+      "kind": "hook",
+      "foa": "0x68B5292",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e95503000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468b539c",
+      "kind": "hook",
+      "foa": "0x68B539C",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e94e02000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468b558a",
+      "kind": "hook",
+      "foa": "0x68B558A",
+      "len": 2,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "eb60"
+    },
+    {
+      "source": "manifest.json",
+      "group": "fame-tooltip-hide",
+      "name": "0x1468b58ad",
+      "kind": "hook",
+      "foa": "0x68B58AD",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e9e8000000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "hp-gauge-scale",
+      "name": "default-gauge-consumer-call",
+      "kind": "hook",
+      "foa": "0x5229DE0",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e81bbff50390"
+    },
+    {
+      "source": "manifest.json",
+      "group": "hp-gauge-scale",
+      "name": "default-gauge-leaf",
+      "kind": "cave",
+      "foa": "0x9185D00",
+      "len": 101,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "83bfd808000000755583bfa800000003774c488b8fa00000004885c974408b912c01000081e21102000081fa11020000752c4989c34863442468486bc0144885c078064883c004eb044883e804b909000000489948f7f9894424684c89d841bd01000000c3"
+    },
+    {
+      "source": "manifest.json",
+      "group": "monster-native-alias",
+      "name": "stub",
+      "kind": "cave",
+      "foa": "0x9185760",
+      "len": 38,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "4181fefc6fcd1d0f84772d2efd4181fe2b70cd1d0f84b5532efd4181fe43b86006e9dc232efd"
+    },
+    {
+      "source": "manifest.json",
+      "group": "monster-native-alias",
+      "name": "hook",
+      "kind": "hook",
+      "foa": "0x6467B5B",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e900dcd1029090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "revive-coin-count",
+      "name": "finite-quota-mode-1455968bc",
+      "kind": "hook",
+      "foa": "0x55968BD",
+      "len": 1,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "01"
+    },
+    {
+      "source": "manifest.json",
+      "group": "revive-coin-count",
+      "name": "finite-quota-mode-1455969ea",
+      "kind": "hook",
+      "foa": "0x55969EB",
+      "len": 1,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "01"
+    },
+    {
+      "source": "manifest.json",
+      "group": "quest-auto-popup",
+      "name": "automatic-new-quest-show-call",
+      "kind": "hook",
+      "foa": "0x4F59B70",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "9090909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "stat-calibration",
+      "name": "D1b-hp-mp-divisor",
+      "kind": "hook",
+      "foa": "0x5CCE555",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "f30f10056b044f03"
+    },
+    {
+      "source": "manifest.json",
+      "group": "stat-calibration",
+      "name": "shared-hp-getter-tail-skip",
+      "kind": "hook",
+      "foa": "0x7220F48",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e9b300000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "stat-calibration",
+      "name": "chr-loader-float-multiplier",
+      "kind": "hook",
+      "foa": "0x75580BA",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "f30f103d3645c501"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-codepage",
+      "name": "font-family-codepage-getter",
+      "kind": "hook",
+      "foa": "0x3531470",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "b8a8030000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-codepage",
+      "name": "global-codepage-setter-wrapper",
+      "kind": "hook",
+      "foa": "0x3531480",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "b9a8030000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-cap",
+      "name": "font-size-limit",
+      "kind": "data",
+      "foa": "0xDC6C270",
+      "len": 4,
+      "state": "before",
+      "reason": "原版未打",
+      "current_hex": "60000000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "forbidden-name-cjk-hook",
+      "kind": "hook",
+      "foa": "0x223329",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e9d224f6089090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "forbidden-name-loop-back",
+      "kind": "hook",
+      "foa": "0x2233DB",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0f8248ffffff"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "forbidden-name-cjk-stub",
+      "kind": "cave",
+      "foa": "0x9185800",
+      "len": 32,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0fb7032d004e00003da55100007605e91cdb09f7e9b8db09f790909090909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "name-classifier-stub",
+      "kind": "cave",
+      "foa": "0x9185840",
+      "len": 155,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "4885c90f848c00000033d24533c00fb70185c00f847100000083f8300f827300000083f8390f863e00000083f8410f826100000083f85a0f862c00000083f8610f824f00000083f87a0f861a0000003d004e00000f823b0000003dff9f00000f87300000004183c00241ffc0ffc283fa100f871e0000004183f81e0f87140000004883c102e984ffffff85d20f840300000033c0c3b801000000c3"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "name-validation-pre-gate",
+      "kind": "hook",
+      "foa": "0x1733C75",
+      "len": 2,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "9090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "ime",
+      "name": "commit-copy-hook",
+      "kind": "hook",
+      "foa": "0x6F22F2B",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8d02726029090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "ime",
+      "name": "commit-copy-leaf",
+      "kind": "cave",
+      "foa": "0x9185700",
+      "len": 96,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "c6050ee303060185c07e5039f8774cd1e874484189c0488d1513f3040631c981f9ff030000733466833c4a007404ffc1ebed4531c981f9ff0300007318420fb7044b6685c0740e6689044affc141ffc14539c172e066c7044a0000c390909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "utf8",
+      "name": "wide-to-narrow-cave",
+      "kind": "cave",
+      "foa": "0x9185900",
+      "len": 199,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "4c8bdc49895b084989731049897b184d89732041574883ec408b15399523064c8bc165488b042558000000b9e9fd00009041be681e000041bf701e0000488b3cd033c0498943f033d2498943e8c74424280020000049631c3e448d48ff488bf348c1e60d4903f74803f7498973d8ff1524100000458b043e489841ffc04903c748c1e30d4803d8b86766666641f7e8c6043b00488bc6488b742458488b5c2450c1fa028bcac1e91f03d18d0c9203c9442bc14589043e488b7c24604c8b7424684883c440415fc3"
+    },
+    {
+      "source": "manifest.json",
+      "group": "utf8",
+      "name": "narrow-to-wide-cave",
+      "kind": "cave",
+      "foa": "0x9185A00",
+      "len": 197,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "48895c2408488974241048897c24184c8974242041574883ec308b15389423064c8bc165488b04255800000041b9ffffffffb9e9fd00009041be641e000041bf70de0300488b3cd033d2c74424280020000049631c3e488bf348c1e60e4903f74803f74889742420ff15220f0000458b043e4863c841ffc048c1e30d4803cb488b5c2440498d044f33c966890c38b86766666641f7e8488bc6488b742448c1fa028bcac1e91f03d18d0c9203c9442bc14589043e488b7c24504c8b7424584883c430415fc3"
+    },
+    {
+      "source": "manifest.json",
+      "group": "death",
+      "name": "age-tier",
+      "kind": "hook",
+      "foa": "0x4ECF756",
+      "len": 1,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "01"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge",
+      "name": "hide-2024-window",
+      "kind": "hook",
+      "foa": "0x12FA977",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e91f01000090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge",
+      "name": "enable-classic-draw",
+      "kind": "hook",
+      "foa": "0x521B30B",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "31c0909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "max-hp-short-frame-refresh",
+      "kind": "hook",
+      "foa": "0x522A120",
+      "len": 84,
+      "state": "unknown",
+      "reason": "前提不符（当前字节与清单的 before/after 都不匹配）",
+      "current_hex": "488b87980000004885c0740f837808007409488b87a0000000eb03498bc4488d48d04885c0490f44cc488b01ff90c80b00004803c048898740030000e904bcf50390909090909090909090909090909090909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-gauge-factor",
+      "kind": "hook",
+      "foa": "0x522AAEC",
+      "len": 4,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "90909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-map63-factor",
+      "kind": "hook",
+      "foa": "0x522AB17",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "9090909090909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-m3-normal",
+      "kind": "hook",
+      "foa": "0x522AB53",
+      "len": 4,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "90909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-m3-elite",
+      "kind": "hook",
+      "foa": "0x522AB86",
+      "len": 4,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "90909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-m3-boss",
+      "kind": "hook",
+      "foa": "0x522ABBD",
+      "len": 4,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "90909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-m3-apc",
+      "kind": "hook",
+      "foa": "0x522AC09",
+      "len": 4,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "90909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "classic-gauge-explicit",
+      "name": "remove-final-fullwidth-overwrite",
+      "kind": "hook",
+      "foa": "0x522B018",
+      "len": 12,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "909090909090909090909090"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "classifier-call-1f6c7a",
+      "kind": "hook",
+      "foa": "0x1F6C79",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8c2ebf808"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "classifier-call-2107b4",
+      "kind": "hook",
+      "foa": "0x2107B3",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e88850f708"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "classifier-call-2133d4",
+      "kind": "hook",
+      "foa": "0x2133D3",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e86824f708"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "classifier-call-1733c7b",
+      "kind": "hook",
+      "foa": "0x1733C7A",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8c11ba507"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "classifier-call-69b2075",
+      "kind": "hook",
+      "foa": "0x69B2074",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e8c7377d02"
+    },
+    {
+      "source": "manifest.json",
+      "group": "name-cjk",
+      "name": "classifier-call-69b20ac",
+      "kind": "hook",
+      "foa": "0x69B20AB",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e890377d02"
+    },
+    {
+      "source": "manifest.json",
+      "group": "utf8",
+      "name": "conversion-call-6d76096",
+      "kind": "hook",
+      "foa": "0x6D76095",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e866f84002"
+    },
+    {
+      "source": "manifest.json",
+      "group": "utf8",
+      "name": "conversion-call-6d780ea",
+      "kind": "hook",
+      "foa": "0x6D780E9",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e812d94002"
+    },
+    {
+      "source": "manifest.json",
+      "group": "death",
+      "name": "emitter-count-6614fa3",
+      "kind": "hook",
+      "foa": "0x6614FA3",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "ba1e0000008d4aec"
+    },
+    {
+      "source": "manifest.json",
+      "group": "death",
+      "name": "emitter-count-6615e2f",
+      "kind": "hook",
+      "foa": "0x6615E2F",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "ba1e0000008d4aec"
+    },
+    {
+      "source": "manifest.json",
+      "group": "death",
+      "name": "emitter-count-6616212",
+      "kind": "hook",
+      "foa": "0x6616212",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "ba1e0000008d4aec"
+    },
+    {
+      "source": "manifest.json",
+      "group": "death",
+      "name": "emitter-count-661695c",
+      "kind": "hook",
+      "foa": "0x661695C",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "ba1e0000008d4aec"
+    },
+    {
+      "source": "manifest.json",
+      "group": "death",
+      "name": "emitter-count-6616a4b",
+      "kind": "hook",
+      "foa": "0x6616A4B",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "ba1e0000008d4aec"
+    },
+    {
+      "source": "manifest.json",
+      "group": "buy-format",
+      "name": "getStr-27c2cb",
+      "kind": "hook",
+      "foa": "0x27C2CB",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "b97f040000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "buy-format",
+      "name": "getStr-1fb21e8",
+      "kind": "hook",
+      "foa": "0x1FB21E8",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "b97f040000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "buy-format",
+      "name": "getStr-67e2f09",
+      "kind": "hook",
+      "foa": "0x67E2F09",
+      "len": 5,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "b97f040000"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff020",
+      "kind": "data",
+      "foa": "0xA8FF020",
+      "len": 68,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "00544e2ab24c1e9a3cf0304fef2492729902386143b3c0f7ae1a82a7f8a4326c0b817349d6d4c8849d690b739912ffd0c8acea76ee7d27de22ec1275f12506c6374229fc"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff098",
+      "kind": "data",
+      "foa": "0xA8FF098",
+      "len": 38,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054452ab24c1e9a3cf0304fef24e172a402ed6131b3cf02642451608ae07cd4fe48240f6ae6"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff150",
+      "kind": "data",
+      "foa": "0xA8FF150",
+      "len": 66,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "00544b2ab24c1e9a3cf0304fef24e1729902eb6143b3ad02ae1af561e4a4b11d3a811cfd49d612d8eaac890db781351a51f569ff834f5cb813ac41a645634e928395"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff1d0",
+      "kind": "data",
+      "foa": "0xA8FF1D0",
+      "len": 68,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "00544f2ab24c1e9a3cf0304fef24e1729902eb6143b3ad02ae1af561e4a4b11d3a811cfd49d612d8fbac830da581021acdf009017f48c149291f2d0f338dc34e8bc4e6ec"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff250",
+      "kind": "data",
+      "foa": "0xA8FF250",
+      "len": 64,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054482ab24c1e9a3cf0304fef24e1729902eb6143b3ad02ae1af561e4a4b11d3a811cfd49d612d8fbac800da881001ab3f08600fc45ed1afa1fbfd17b273fc6"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff298",
+      "kind": "data",
+      "foa": "0xA8FF298",
+      "len": 46,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054472aba4c1e9a2ef02b4fba26937267805864a881fd290bf53ecfdb60d6058cdd23c2ac9b4aada47ce662e43c"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff2d0",
+      "kind": "data",
+      "foa": "0xA8FF2D0",
+      "len": 62,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "00544f2ab24c1e9a3cf0304fef24e1729902eb6143b3ad02ae1af161f8a4a71d0b811efcd6d4d19c9b6979609f12a1111fabb576492116eb7741b61edd0b"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff318",
+      "kind": "data",
+      "foa": "0xA8FF318",
+      "len": 46,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054412aba4c1e9a2ef02b4fba26937267805864a881fd290bf53ecfdb60c80580dd2dc2b59bd4aed454e89bec74"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff350",
+      "kind": "data",
+      "foa": "0xA8FF350",
+      "len": 62,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054492ab24c1e9a3cf0304fef24e1729902eb6143b3ad02ae1af161f8a4a71d0b811efcd6d4cf9c976943608612231323aaa6d3b1e666cc3bc11b1de543"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff390",
+      "kind": "data",
+      "foa": "0xA8FF390",
+      "len": 40,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054462aba4c1e9a2ef02b4fba26937267805864a881fd290bf53ecfdb60d8058add56c2ae9bcdaa"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a8ff3c0",
+      "kind": "data",
+      "foa": "0xA8FF3C0",
+      "len": 56,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "00544e2ab24c1e9a3cf0304fef24e1729902eb6143b3ad02ae1af161f8a4a71d0b811efcd6d4df9c9d69786099124a0fc8acbfdcee7d3a03"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "xorstr-a904f00",
+      "kind": "data",
+      "foa": "0xA904F00",
+      "len": 28,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0054582aba4c1e9a2ef02b4fc926a5724b8021641f8e2a2e6e10b6fe"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "registered-ascii-font-path",
+      "kind": "data",
+      "foa": "0xA904EE0",
+      "len": 32,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "466f6e74735c4e6f746f536572696653432d426f6c642e6f7466002e74746600"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599950f",
+      "kind": "hook",
+      "foa": "0x599950F",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d3a5ef604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599957a",
+      "kind": "hook",
+      "foa": "0x599957A",
+      "len": 7,
+      "state": "unknown",
+      "reason": "前提不符（当前字节与清单的 before/after 都不匹配）",
+      "current_hex": "488d0ddf768205"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999b03",
+      "kind": "hook",
+      "foa": "0x5999B03",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d0e58f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999b14",
+      "kind": "hook",
+      "foa": "0x5999B14",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dfd57f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999b91",
+      "kind": "hook",
+      "foa": "0x5999B91",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0db857f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999c11",
+      "kind": "hook",
+      "foa": "0x5999C11",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "c745f000004041"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999c1f",
+      "kind": "hook",
+      "foa": "0x5999C1F",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d22708205"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999d3a",
+      "kind": "hook",
+      "foa": "0x5999D3A",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "c745f000004041"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999d6c",
+      "kind": "hook",
+      "foa": "0x5999D6C",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d1d56f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999e15",
+      "kind": "hook",
+      "foa": "0x5999E15",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d3455f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999e4e",
+      "kind": "hook",
+      "foa": "0x5999E4E",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dc354f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-5999fcc",
+      "kind": "hook",
+      "foa": "0x5999FCC",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d4553f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599a079",
+      "kind": "hook",
+      "foa": "0x599A079",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dd052f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599a137",
+      "kind": "hook",
+      "foa": "0x599A137",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dda51f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599a1de",
+      "kind": "hook",
+      "foa": "0x599A1DE",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d6b51f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599aa7a",
+      "kind": "hook",
+      "foa": "0x599AA7A",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d9748f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599aadd",
+      "kind": "hook",
+      "foa": "0x599AADD",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d6c48f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599ab24",
+      "kind": "hook",
+      "foa": "0x599AB24",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0ded47f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599ab5d",
+      "kind": "hook",
+      "foa": "0x599AB5D",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dec47f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599ad3b",
+      "kind": "hook",
+      "foa": "0x599AD3B",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dd645f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599ad74",
+      "kind": "hook",
+      "foa": "0x599AD74",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dd545f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599adc7",
+      "kind": "hook",
+      "foa": "0x599ADC7",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d4a45f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599ae00",
+      "kind": "hook",
+      "foa": "0x599AE00",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d4945f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b049",
+      "kind": "hook",
+      "foa": "0x599B049",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d105c8205"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b0a4",
+      "kind": "hook",
+      "foa": "0x599B0A4",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0ded5b8205"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b0ff",
+      "kind": "hook",
+      "foa": "0x599B0FF",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dc25b8205"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b26b",
+      "kind": "hook",
+      "foa": "0x599B26B",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d1e41f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b27a",
+      "kind": "hook",
+      "foa": "0x599B27A",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d3f41f604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b4a1",
+      "kind": "hook",
+      "foa": "0x599B4A1",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0da83ef604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b4da",
+      "kind": "hook",
+      "foa": "0x599B4DA",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d373ef604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b56d",
+      "kind": "hook",
+      "foa": "0x599B56D",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d1c3ef604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b5aa",
+      "kind": "hook",
+      "foa": "0x599B5AA",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d9f3df604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "init-599b5e3",
+      "kind": "hook",
+      "foa": "0x599B5E3",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0d2e3df604"
+    },
+    {
+      "source": "manifest.json",
+      "group": "font-binding",
+      "name": "global-family-path-reference",
+      "kind": "hook",
+      "foa": "0x700E07D",
+      "len": 7,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "488d0dcc128f03"
+    },
+    {
+      "source": "manifest.json",
+      "group": "pe-layout",
+      "name": "text-virtual-size",
+      "kind": "header",
+      "foa": "0x2C0",
+      "len": 4,
+      "state": "unknown",
+      "reason": "前提不符（当前字节与清单的 before/after 都不匹配）",
+      "current_hex": "00501809"
+    },
+    {
+      "source": "manifest.json",
+      "group": "component-chain",
+      "name": "DirectInput-frontend-import",
+      "kind": "import",
+      "foa": "0xEB09820",
+      "len": 12,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "444e4655492e646c6c000000"
+    },
+    {
+      "source": "01-怪物HP缩放补丁\\patch.json",
+      "group": "01-怪物HP缩放",
+      "name": "01#0",
+      "kind": "patchjson",
+      "foa": "0x7220F48",
+      "len": 6,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "e9b300000090"
+    },
+    {
+      "source": "02-会话密钥指针补丁\\patch.json",
+      "group": "02-会话密钥指针",
+      "name": "02#0",
+      "kind": "patchjson",
+      "foa": "0x52C803E",
+      "len": 29,
+      "state": "unknown",
+      "reason": "前提不符（当前字节与清单的 before/after 都不匹配）",
+      "current_hex": "4883e2fc4885d20f84840f00004c3942100f827a0f0000488b12488d4b"
+    },
+    {
+      "source": "03-死亡表现档位补丁\\patch.json",
+      "group": "03-死亡表现档位",
+      "name": "03#0",
+      "kind": "patchjson",
+      "foa": "0x4ECF756",
+      "len": 1,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "01"
+    },
+    {
+      "source": "04-chr加载器去定标补丁\\patch.json",
+      "group": "04-.chr 加载器去 ×10 定标",
+      "name": "04#0",
+      "kind": "patchjson",
+      "foa": "0x75580BE",
+      "len": 3,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "3645c5"
+    },
+    {
+      "source": "05-数值缩放系数补丁\\patch.json",
+      "group": "05-数值缩放系数（未登记）",
+      "name": "05#0",
+      "kind": "patchjson",
+      "foa": "0x9185647",
+      "len": 22,
+      "state": "unknown",
+      "reason": "前提不符（当前字节与清单的 before/after 都不匹配）",
+      "current_hex": "00000000000000000000000000000000000000000000"
+    },
+    {
+      "source": "05-数值缩放系数补丁\\patch.json",
+      "group": "05-数值缩放系数（未登记）",
+      "name": "05#1",
+      "kind": "patchjson",
+      "foa": "0x9185687",
+      "len": 22,
+      "state": "unknown",
+      "reason": "前提不符（当前字节与清单的 before/after 都不匹配）",
+      "current_hex": "00000000000000000000000000000000000000000000"
+    },
+    {
+      "source": "05-数值缩放系数补丁\\patch.json",
+      "group": "05-数值缩放系数（未登记）",
+      "name": "05#2",
+      "kind": "patchjson",
+      "foa": "0x918569F",
+      "len": 8,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "0000000000000000"
+    },
+    {
+      "source": "05-数值缩放系数补丁\\patch.json",
+      "group": "05-数值缩放系数（未登记）",
+      "name": "05#3",
+      "kind": "patchjson",
+      "foa": "0x91856BF",
+      "len": 8,
+      "state": "before",
+      "reason": "原版未打",
+      "current_hex": "0000000000000000"
+    },
+    {
+      "source": "06-整数常量补丁\\patch.json",
+      "group": "06-整数常量（未登记）",
+      "name": "06#0",
+      "kind": "patchjson",
+      "foa": "0xDC6C270",
+      "len": 2,
+      "state": "before",
+      "reason": "原版未打",
+      "current_hex": "6000"
+    },
+    {
+      "source": "07-玩家HPMP刷新去固定膨胀补丁\\patch.json",
+      "group": "07-玩家HPMP刷新去固定膨胀",
+      "name": "07#0",
+      "kind": "patchjson",
+      "foa": "0x5CCE559",
+      "len": 3,
+      "state": "after",
+      "reason": "已打",
+      "current_hex": "6b044f"
+    }
+  ],
+  "guards": {
+    "total": 211,
+    "failed": 1,
+    "items": [
+      {
+        "name": "basic-leaf-stub-context-0x9185786",
+        "foa": "0x9185786",
+        "ok": true
+      },
+      {
+        "name": "basic-leaf-stub-context-0x91857ec",
+        "foa": "0x91857EC",
+        "ok": true
+      },
+      {
+        "name": "parallel-leaf-stub-context-0x9185ac5",
+        "foa": "0x9185AC5",
+        "ok": true
+      },
+      {
+        "name": "parallel-leaf-stub-context-0x9185b64",
+        "foa": "0x9185B64",
+        "ok": true
+      },
+      {
+        "name": "basic-skill-gate-hook-context-0x5ee8b8e",
+        "foa": "0x5EE8B8E",
+        "ok": true
+      },
+      {
+        "name": "basic-skill-gate-hook-context-0x5ee8ba0",
+        "foa": "0x5EE8BA0",
+        "ok": true
+      },
+      {
+        "name": "parallel-skill-gate-hook-context-0x5ee8bf1",
+        "foa": "0x5EE8BF1",
+        "ok": true
+      },
+      {
+        "name": "parallel-skill-gate-hook-context-0x5ee8c03",
+        "foa": "0x5EE8C03",
+        "ok": true
+      },
+      {
+        "name": "true-copy-running-collision-leaf-context-0x9185b74",
+        "foa": "0x9185B74",
+        "ok": true
+      },
+      {
+        "name": "true-copy-running-collision-leaf-context-0x9185c84",
+        "foa": "0x9185C84",
+        "ok": true
+      },
+      {
+        "name": "true-copy-running-collision-hook-context-0x5d304be",
+        "foa": "0x5D304BE",
+        "ok": true
+      },
+      {
+        "name": "true-copy-running-collision-hook-context-0x5d304d1",
+        "foa": "0x5D304D1",
+        "ok": true
+      },
+      {
+        "name": "0x143c9958c-context-0x3c99580",
+        "foa": "0x3C99580",
+        "ok": true
+      },
+      {
+        "name": "0x143c9958c-context-0x3c99593",
+        "foa": "0x3C99593",
+        "ok": true
+      },
+      {
+        "name": "0x1430a0f81-context-0x30a0f75",
+        "foa": "0x30A0F75",
+        "ok": true
+      },
+      {
+        "name": "0x1430a0f81-context-0x30a0f87",
+        "foa": "0x30A0F87",
+        "ok": true
+      },
+      {
+        "name": "0x1468629ac-context-0x68629a0",
+        "foa": "0x68629A0",
+        "ok": true
+      },
+      {
+        "name": "0x1468629ac-context-0x68629b2",
+        "foa": "0x68629B2",
+        "ok": true
+      },
+      {
+        "name": "0x1468b4f48-context-0x68b4f3c",
+        "foa": "0x68B4F3C",
+        "ok": true
+      },
+      {
+        "name": "0x1468b4f48-context-0x68b4f4e",
+        "foa": "0x68B4F4E",
+        "ok": true
+      },
+      {
+        "name": "0x1468b50ee-context-0x68b50e2",
+        "foa": "0x68B50E2",
+        "ok": true
+      },
+      {
+        "name": "0x1468b50ee-context-0x68b50f4",
+        "foa": "0x68B50F4",
+        "ok": true
+      },
+      {
+        "name": "0x1468b5292-context-0x68b5286",
+        "foa": "0x68B5286",
+        "ok": true
+      },
+      {
+        "name": "0x1468b5292-context-0x68b5298",
+        "foa": "0x68B5298",
+        "ok": true
+      },
+      {
+        "name": "0x1468b539c-context-0x68b5390",
+        "foa": "0x68B5390",
+        "ok": true
+      },
+      {
+        "name": "0x1468b539c-context-0x68b53a2",
+        "foa": "0x68B53A2",
+        "ok": true
+      },
+      {
+        "name": "0x1468b558a-context-0x68b557e",
+        "foa": "0x68B557E",
+        "ok": true
+      },
+      {
+        "name": "0x1468b558a-context-0x68b558c",
+        "foa": "0x68B558C",
+        "ok": true
+      },
+      {
+        "name": "0x1468b58ad-context-0x68b58a1",
+        "foa": "0x68B58A1",
+        "ok": true
+      },
+      {
+        "name": "0x1468b58ad-context-0x68b58b2",
+        "foa": "0x68B58B2",
+        "ok": true
+      },
+      {
+        "name": "default-gauge-consumer-call-context-0x5229dd4",
+        "foa": "0x5229DD4",
+        "ok": true
+      },
+      {
+        "name": "default-gauge-consumer-call-context-0x5229de6",
+        "foa": "0x5229DE6",
+        "ok": true
+      },
+      {
+        "name": "default-gauge-leaf-context-0x9185cf4",
+        "foa": "0x9185CF4",
+        "ok": true
+      },
+      {
+        "name": "default-gauge-leaf-context-0x9185d65",
+        "foa": "0x9185D65",
+        "ok": false
+      },
+      {
+        "name": "hook-context-0x6467b4f",
+        "foa": "0x6467B4F",
+        "ok": true
+      },
+      {
+        "name": "hook-context-0x6467b62",
+        "foa": "0x6467B62",
+        "ok": true
+      },
+      {
+        "name": "finite-quota-mode-1455968bc-context-0x55968b1",
+        "foa": "0x55968B1",
+        "ok": true
+      },
+      {
+        "name": "finite-quota-mode-1455968bc-context-0x55968be",
+        "foa": "0x55968BE",
+        "ok": true
+      },
+      {
+        "name": "finite-quota-mode-1455969ea-context-0x55969df",
+        "foa": "0x55969DF",
+        "ok": true
+      },
+      {
+        "name": "finite-quota-mode-1455969ea-context-0x55969ec",
+        "foa": "0x55969EC",
+        "ok": true
+      },
+      {
+        "name": "automatic-new-quest-show-call-context-0x4f59b64",
+        "foa": "0x4F59B64",
+        "ok": true
+      },
+      {
+        "name": "automatic-new-quest-show-call-context-0x4f59b75",
+        "foa": "0x4F59B75",
+        "ok": true
+      },
+      {
+        "name": "D1b-hp-mp-divisor-context-0x5cce549",
+        "foa": "0x5CCE549",
+        "ok": true
+      },
+      {
+        "name": "D1b-hp-mp-divisor-context-0x5cce55d",
+        "foa": "0x5CCE55D",
+        "ok": true
+      },
+      {
+        "name": "shared-hp-getter-tail-skip-context-0x7220f3c",
+        "foa": "0x7220F3C",
+        "ok": true
+      },
+      {
+        "name": "shared-hp-getter-tail-skip-context-0x7220f4e",
+        "foa": "0x7220F4E",
+        "ok": true
+      },
+      {
+        "name": "chr-loader-float-multiplier-context-0x75580ae",
+        "foa": "0x75580AE",
+        "ok": true
+      },
+      {
+        "name": "chr-loader-float-multiplier-context-0x75580c2",
+        "foa": "0x75580C2",
+        "ok": true
+      },
+      {
+        "name": "font-family-codepage-getter-context-0x3531464",
+        "foa": "0x3531464",
+        "ok": true
+      },
+      {
+        "name": "font-family-codepage-getter-context-0x3531475",
+        "foa": "0x3531475",
+        "ok": true
+      },
+      {
+        "name": "global-codepage-setter-wrapper-context-0x3531485",
+        "foa": "0x3531485",
+        "ok": true
+      },
+      {
+        "name": "font-size-limit-context-0xdc6c264",
+        "foa": "0xDC6C264",
+        "ok": true
+      },
+      {
+        "name": "font-size-limit-context-0xdc6c274",
+        "foa": "0xDC6C274",
+        "ok": true
+      },
+      {
+        "name": "forbidden-name-cjk-hook-context-0x22331d",
+        "foa": "0x22331D",
+        "ok": true
+      },
+      {
+        "name": "forbidden-name-cjk-hook-context-0x223330",
+        "foa": "0x223330",
+        "ok": true
+      },
+      {
+        "name": "forbidden-name-loop-back-context-0x2233cf",
+        "foa": "0x2233CF",
+        "ok": true
+      },
+      {
+        "name": "forbidden-name-loop-back-context-0x2233e1",
+        "foa": "0x2233E1",
+        "ok": true
+      },
+      {
+        "name": "forbidden-name-cjk-stub-context-0x91857f4",
+        "foa": "0x91857F4",
+        "ok": true
+      },
+      {
+        "name": "forbidden-name-cjk-stub-context-0x9185820",
+        "foa": "0x9185820",
+        "ok": true
+      },
+      {
+        "name": "name-classifier-stub-context-0x9185834",
+        "foa": "0x9185834",
+        "ok": true
+      },
+      {
+        "name": "name-classifier-stub-context-0x91858db",
+        "foa": "0x91858DB",
+        "ok": true
+      },
+      {
+        "name": "name-validation-pre-gate-context-0x1733c69",
+        "foa": "0x1733C69",
+        "ok": true
+      },
+      {
+        "name": "name-validation-pre-gate-context-0x1733c77",
+        "foa": "0x1733C77",
+        "ok": true
+      },
+      {
+        "name": "name-validation-pre-gate-context-0x1733c7f",
+        "foa": "0x1733C7F",
+        "ok": true
+      },
+      {
+        "name": "commit-copy-hook-context-0x6f22f1f",
+        "foa": "0x6F22F1F",
+        "ok": true
+      },
+      {
+        "name": "commit-copy-hook-context-0x6f22f32",
+        "foa": "0x6F22F32",
+        "ok": true
+      },
+      {
+        "name": "commit-copy-leaf-context-0x91856f4",
+        "foa": "0x91856F4",
+        "ok": true
+      },
+      {
+        "name": "wide-to-narrow-cave-context-0x91858f4",
+        "foa": "0x91858F4",
+        "ok": true
+      },
+      {
+        "name": "wide-to-narrow-cave-context-0x91859c7",
+        "foa": "0x91859C7",
+        "ok": true
+      },
+      {
+        "name": "narrow-to-wide-cave-context-0x91859f4",
+        "foa": "0x91859F4",
+        "ok": true
+      },
+      {
+        "name": "age-tier-context-0x4ecf74a",
+        "foa": "0x4ECF74A",
+        "ok": true
+      },
+      {
+        "name": "age-tier-context-0x4ecf757",
+        "foa": "0x4ECF757",
+        "ok": true
+      },
+      {
+        "name": "hide-2024-window-context-0x12fa96b",
+        "foa": "0x12FA96B",
+        "ok": true
+      },
+      {
+        "name": "hide-2024-window-context-0x12fa97d",
+        "foa": "0x12FA97D",
+        "ok": true
+      },
+      {
+        "name": "enable-classic-draw-context-0x521b2ff",
+        "foa": "0x521B2FF",
+        "ok": true
+      },
+      {
+        "name": "enable-classic-draw-context-0x521b310",
+        "foa": "0x521B310",
+        "ok": true
+      },
+      {
+        "name": "max-hp-short-frame-refresh-context-0x522a114",
+        "foa": "0x522A114",
+        "ok": true
+      },
+      {
+        "name": "max-hp-short-frame-refresh-context-0x522a174",
+        "foa": "0x522A174",
+        "ok": true
+      },
+      {
+        "name": "remove-gauge-factor-context-0x522aae0",
+        "foa": "0x522AAE0",
+        "ok": true
+      },
+      {
+        "name": "remove-gauge-factor-context-0x522aaf0",
+        "foa": "0x522AAF0",
+        "ok": true
+      },
+      {
+        "name": "remove-map63-factor-context-0x522ab0b",
+        "foa": "0x522AB0B",
+        "ok": true
+      },
+      {
+        "name": "remove-map63-factor-context-0x522ab1f",
+        "foa": "0x522AB1F",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-normal-context-0x522ab47",
+        "foa": "0x522AB47",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-normal-context-0x522ab57",
+        "foa": "0x522AB57",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-elite-context-0x522ab7a",
+        "foa": "0x522AB7A",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-elite-context-0x522ab8a",
+        "foa": "0x522AB8A",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-boss-context-0x522abb1",
+        "foa": "0x522ABB1",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-boss-context-0x522abc1",
+        "foa": "0x522ABC1",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-apc-context-0x522abfd",
+        "foa": "0x522ABFD",
+        "ok": true
+      },
+      {
+        "name": "remove-m3-apc-context-0x522ac0d",
+        "foa": "0x522AC0D",
+        "ok": true
+      },
+      {
+        "name": "remove-final-fullwidth-overwrite-context-0x522b00c",
+        "foa": "0x522B00C",
+        "ok": true
+      },
+      {
+        "name": "remove-final-fullwidth-overwrite-context-0x522b024",
+        "foa": "0x522B024",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-1f6c7a-context-0x1f6c6d",
+        "foa": "0x1F6C6D",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-1f6c7a-context-0x1f6c7e",
+        "foa": "0x1F6C7E",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-2107b4-context-0x2107a7",
+        "foa": "0x2107A7",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-2107b4-context-0x2107b8",
+        "foa": "0x2107B8",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-2133d4-context-0x2133c7",
+        "foa": "0x2133C7",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-2133d4-context-0x2133d8",
+        "foa": "0x2133D8",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-1733c7b-context-0x1733c6e",
+        "foa": "0x1733C6E",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-1733c7b-context-0x1733c7f",
+        "foa": "0x1733C7F",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-69b2075-context-0x69b2068",
+        "foa": "0x69B2068",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-69b2075-context-0x69b2079",
+        "foa": "0x69B2079",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-69b20ac-context-0x69b209f",
+        "foa": "0x69B209F",
+        "ok": true
+      },
+      {
+        "name": "classifier-call-69b20ac-context-0x69b20b0",
+        "foa": "0x69B20B0",
+        "ok": true
+      },
+      {
+        "name": "conversion-call-6d76096-context-0x6d76089",
+        "foa": "0x6D76089",
+        "ok": true
+      },
+      {
+        "name": "conversion-call-6d76096-context-0x6d7609a",
+        "foa": "0x6D7609A",
+        "ok": true
+      },
+      {
+        "name": "conversion-call-6d780ea-context-0x6d780dd",
+        "foa": "0x6D780DD",
+        "ok": true
+      },
+      {
+        "name": "conversion-call-6d780ea-context-0x6d780ee",
+        "foa": "0x6D780EE",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6614fa3-context-0x6614f97",
+        "foa": "0x6614F97",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6614fa3-context-0x6614fab",
+        "foa": "0x6614FAB",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6615e2f-context-0x6615e23",
+        "foa": "0x6615E23",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6615e2f-context-0x6615e37",
+        "foa": "0x6615E37",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6616212-context-0x6616206",
+        "foa": "0x6616206",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6616212-context-0x661621a",
+        "foa": "0x661621A",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-661695c-context-0x6616950",
+        "foa": "0x6616950",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-661695c-context-0x6616964",
+        "foa": "0x6616964",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6616a4b-context-0x6616a3f",
+        "foa": "0x6616A3F",
+        "ok": true
+      },
+      {
+        "name": "emitter-count-6616a4b-context-0x6616a53",
+        "foa": "0x6616A53",
+        "ok": true
+      },
+      {
+        "name": "getStr-27c2cb-context-0x27c2bf",
+        "foa": "0x27C2BF",
+        "ok": true
+      },
+      {
+        "name": "getStr-27c2cb-context-0x27c2d0",
+        "foa": "0x27C2D0",
+        "ok": true
+      },
+      {
+        "name": "getStr-1fb21e8-context-0x1fb21dc",
+        "foa": "0x1FB21DC",
+        "ok": true
+      },
+      {
+        "name": "getStr-1fb21e8-context-0x1fb21ed",
+        "foa": "0x1FB21ED",
+        "ok": true
+      },
+      {
+        "name": "getStr-67e2f09-context-0x67e2efd",
+        "foa": "0x67E2EFD",
+        "ok": true
+      },
+      {
+        "name": "getStr-67e2f09-context-0x67e2f0e",
+        "foa": "0x67E2F0E",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff020-context-0xa8ff014",
+        "foa": "0xA8FF014",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff020-context-0xa8ff064",
+        "foa": "0xA8FF064",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff098-context-0xa8ff08c",
+        "foa": "0xA8FF08C",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff098-context-0xa8ff0be",
+        "foa": "0xA8FF0BE",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff150-context-0xa8ff144",
+        "foa": "0xA8FF144",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff150-context-0xa8ff192",
+        "foa": "0xA8FF192",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff1d0-context-0xa8ff1c4",
+        "foa": "0xA8FF1C4",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff1d0-context-0xa8ff214",
+        "foa": "0xA8FF214",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff250-context-0xa8ff244",
+        "foa": "0xA8FF244",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff250-context-0xa8ff290",
+        "foa": "0xA8FF290",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff298-context-0xa8ff2c6",
+        "foa": "0xA8FF2C6",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff2d0-context-0xa8ff30e",
+        "foa": "0xA8FF30E",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff318-context-0xa8ff346",
+        "foa": "0xA8FF346",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff350-context-0xa8ff38e",
+        "foa": "0xA8FF38E",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff390-context-0xa8ff3b8",
+        "foa": "0xA8FF3B8",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a8ff3c0-context-0xa8ff3f8",
+        "foa": "0xA8FF3F8",
+        "ok": true
+      },
+      {
+        "name": "xorstr-a904f00-context-0xa904f1c",
+        "foa": "0xA904F1C",
+        "ok": true
+      },
+      {
+        "name": "registered-ascii-font-path-context-0xa904ed4",
+        "foa": "0xA904ED4",
+        "ok": true
+      },
+      {
+        "name": "init-599950f-context-0x5999503",
+        "foa": "0x5999503",
+        "ok": true
+      },
+      {
+        "name": "init-599950f-context-0x5999516",
+        "foa": "0x5999516",
+        "ok": true
+      },
+      {
+        "name": "init-599957a-context-0x599956e",
+        "foa": "0x599956E",
+        "ok": true
+      },
+      {
+        "name": "init-599957a-context-0x5999581",
+        "foa": "0x5999581",
+        "ok": true
+      },
+      {
+        "name": "init-5999b03-context-0x5999af7",
+        "foa": "0x5999AF7",
+        "ok": true
+      },
+      {
+        "name": "init-5999b03-context-0x5999b0a",
+        "foa": "0x5999B0A",
+        "ok": true
+      },
+      {
+        "name": "init-5999b14-context-0x5999b1b",
+        "foa": "0x5999B1B",
+        "ok": true
+      },
+      {
+        "name": "init-5999b91-context-0x5999b85",
+        "foa": "0x5999B85",
+        "ok": true
+      },
+      {
+        "name": "init-5999b91-context-0x5999b98",
+        "foa": "0x5999B98",
+        "ok": true
+      },
+      {
+        "name": "init-5999c11-context-0x5999c05",
+        "foa": "0x5999C05",
+        "ok": true
+      },
+      {
+        "name": "init-5999c11-context-0x5999c18",
+        "foa": "0x5999C18",
+        "ok": true
+      },
+      {
+        "name": "init-5999c1f-context-0x5999c26",
+        "foa": "0x5999C26",
+        "ok": true
+      },
+      {
+        "name": "init-5999d3a-context-0x5999d2e",
+        "foa": "0x5999D2E",
+        "ok": true
+      },
+      {
+        "name": "init-5999d3a-context-0x5999d41",
+        "foa": "0x5999D41",
+        "ok": true
+      },
+      {
+        "name": "init-5999d6c-context-0x5999d60",
+        "foa": "0x5999D60",
+        "ok": true
+      },
+      {
+        "name": "init-5999d6c-context-0x5999d73",
+        "foa": "0x5999D73",
+        "ok": true
+      },
+      {
+        "name": "init-5999e15-context-0x5999e09",
+        "foa": "0x5999E09",
+        "ok": true
+      },
+      {
+        "name": "init-5999e15-context-0x5999e1c",
+        "foa": "0x5999E1C",
+        "ok": true
+      },
+      {
+        "name": "init-5999e4e-context-0x5999e42",
+        "foa": "0x5999E42",
+        "ok": true
+      },
+      {
+        "name": "init-5999e4e-context-0x5999e55",
+        "foa": "0x5999E55",
+        "ok": true
+      },
+      {
+        "name": "init-5999fcc-context-0x5999fc0",
+        "foa": "0x5999FC0",
+        "ok": true
+      },
+      {
+        "name": "init-5999fcc-context-0x5999fd3",
+        "foa": "0x5999FD3",
+        "ok": true
+      },
+      {
+        "name": "init-599a079-context-0x599a06d",
+        "foa": "0x599A06D",
+        "ok": true
+      },
+      {
+        "name": "init-599a079-context-0x599a080",
+        "foa": "0x599A080",
+        "ok": true
+      },
+      {
+        "name": "init-599a137-context-0x599a12b",
+        "foa": "0x599A12B",
+        "ok": true
+      },
+      {
+        "name": "init-599a137-context-0x599a13e",
+        "foa": "0x599A13E",
+        "ok": true
+      },
+      {
+        "name": "init-599a1de-context-0x599a1d2",
+        "foa": "0x599A1D2",
+        "ok": true
+      },
+      {
+        "name": "init-599a1de-context-0x599a1e5",
+        "foa": "0x599A1E5",
+        "ok": true
+      },
+      {
+        "name": "init-599aa7a-context-0x599aa6e",
+        "foa": "0x599AA6E",
+        "ok": true
+      },
+      {
+        "name": "init-599aa7a-context-0x599aa81",
+        "foa": "0x599AA81",
+        "ok": true
+      },
+      {
+        "name": "init-599aadd-context-0x599aad1",
+        "foa": "0x599AAD1",
+        "ok": true
+      },
+      {
+        "name": "init-599aadd-context-0x599aae4",
+        "foa": "0x599AAE4",
+        "ok": true
+      },
+      {
+        "name": "init-599ab24-context-0x599ab18",
+        "foa": "0x599AB18",
+        "ok": true
+      },
+      {
+        "name": "init-599ab24-context-0x599ab2b",
+        "foa": "0x599AB2B",
+        "ok": true
+      },
+      {
+        "name": "init-599ab5d-context-0x599ab51",
+        "foa": "0x599AB51",
+        "ok": true
+      },
+      {
+        "name": "init-599ab5d-context-0x599ab64",
+        "foa": "0x599AB64",
+        "ok": true
+      },
+      {
+        "name": "init-599ad3b-context-0x599ad2f",
+        "foa": "0x599AD2F",
+        "ok": true
+      },
+      {
+        "name": "init-599ad3b-context-0x599ad42",
+        "foa": "0x599AD42",
+        "ok": true
+      },
+      {
+        "name": "init-599ad74-context-0x599ad68",
+        "foa": "0x599AD68",
+        "ok": true
+      },
+      {
+        "name": "init-599ad74-context-0x599ad7b",
+        "foa": "0x599AD7B",
+        "ok": true
+      },
+      {
+        "name": "init-599adc7-context-0x599adbb",
+        "foa": "0x599ADBB",
+        "ok": true
+      },
+      {
+        "name": "init-599adc7-context-0x599adce",
+        "foa": "0x599ADCE",
+        "ok": true
+      },
+      {
+        "name": "init-599ae00-context-0x599adf4",
+        "foa": "0x599ADF4",
+        "ok": true
+      },
+      {
+        "name": "init-599ae00-context-0x599ae07",
+        "foa": "0x599AE07",
+        "ok": true
+      },
+      {
+        "name": "init-599b049-context-0x599b03d",
+        "foa": "0x599B03D",
+        "ok": true
+      },
+      {
+        "name": "init-599b049-context-0x599b050",
+        "foa": "0x599B050",
+        "ok": true
+      },
+      {
+        "name": "init-599b0a4-context-0x599b098",
+        "foa": "0x599B098",
+        "ok": true
+      },
+      {
+        "name": "init-599b0a4-context-0x599b0ab",
+        "foa": "0x599B0AB",
+        "ok": true
+      },
+      {
+        "name": "init-599b0ff-context-0x599b0f3",
+        "foa": "0x599B0F3",
+        "ok": true
+      },
+      {
+        "name": "init-599b0ff-context-0x599b106",
+        "foa": "0x599B106",
+        "ok": true
+      },
+      {
+        "name": "init-599b26b-context-0x599b25f",
+        "foa": "0x599B25F",
+        "ok": true
+      },
+      {
+        "name": "init-599b26b-context-0x599b272",
+        "foa": "0x599B272",
+        "ok": true
+      },
+      {
+        "name": "init-599b27a-context-0x599b281",
+        "foa": "0x599B281",
+        "ok": true
+      },
+      {
+        "name": "init-599b4a1-context-0x599b495",
+        "foa": "0x599B495",
+        "ok": true
+      },
+      {
+        "name": "init-599b4a1-context-0x599b4a8",
+        "foa": "0x599B4A8",
+        "ok": true
+      },
+      {
+        "name": "init-599b4da-context-0x599b4ce",
+        "foa": "0x599B4CE",
+        "ok": true
+      },
+      {
+        "name": "init-599b4da-context-0x599b4e1",
+        "foa": "0x599B4E1",
+        "ok": true
+      },
+      {
+        "name": "init-599b56d-context-0x599b561",
+        "foa": "0x599B561",
+        "ok": true
+      },
+      {
+        "name": "init-599b56d-context-0x599b574",
+        "foa": "0x599B574",
+        "ok": true
+      },
+      {
+        "name": "init-599b5aa-context-0x599b59e",
+        "foa": "0x599B59E",
+        "ok": true
+      },
+      {
+        "name": "init-599b5aa-context-0x599b5b1",
+        "foa": "0x599B5B1",
+        "ok": true
+      },
+      {
+        "name": "init-599b5e3-context-0x599b5d7",
+        "foa": "0x599B5D7",
+        "ok": true
+      },
+      {
+        "name": "init-599b5e3-context-0x599b5ea",
+        "foa": "0x599B5EA",
+        "ok": true
+      },
+      {
+        "name": "global-family-path-reference-context-0x700e071",
+        "foa": "0x700E071",
+        "ok": true
+      },
+      {
+        "name": "global-family-path-reference-context-0x700e084",
+        "foa": "0x700E084",
+        "ok": true
+      },
+      {
+        "name": "text-virtual-size-context-0x2b4",
+        "foa": "0x2B4",
+        "ok": true
+      },
+      {
+        "name": "text-virtual-size-context-0x2c4",
+        "foa": "0x2C4",
+        "ok": true
+      },
+      {
+        "name": "DirectInput-frontend-import-context-0xeb09814",
+        "foa": "0xEB09814",
+        "ok": true
+      },
+      {
+        "name": "DirectInput-frontend-import-context-0xeb0982c",
+        "foa": "0xEB0982C",
+        "ok": true
+      }
+    ]
+  }
+}

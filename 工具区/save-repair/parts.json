@@ -1,0 +1,177 @@
+{
+  "format": "115us-offline-save-repair-parts-v1",
+  "parts": [
+    {
+      "source": "parts/internal/character/talent_skills.go",
+      "virtual": "internal/character/zz_save_repair_talent_skills.go"
+    },
+    {
+      "source": "parts/internal/character/skill_variation.go",
+      "virtual": "internal/character/zz_save_repair_skill_variation.go"
+    },
+    {
+      "source": "parts/internal/inventory/pet_container.go",
+      "virtual": "internal/inventory/zz_save_repair_pet_container.go"
+    },
+    {
+      "source": "parts/internal/inventory/bag.go",
+      "virtual": "internal/inventory/zz_save_repair_bag.go"
+    },
+    {
+      "source": "parts/internal/inventory/clone_avatar.go",
+      "virtual": "internal/inventory/zz_save_repair_clone_avatar.go"
+    },
+    {
+      "source": "parts/internal/inventory/box.go",
+      "virtual": "internal/inventory/zz_save_repair_box.go"
+    },
+    {
+      "source": "parts/internal/workflow/item_consumables.go",
+      "virtual": "internal/workflow/zz_save_repair_item_consumables.go"
+    },
+    {
+      "source": "parts/internal/workflow/avatar_standard.go",
+      "virtual": "internal/workflow/zz_save_repair_avatar_standard.go"
+    },
+    {
+      "source": "parts/cmd/wireprobe/avatar_standard_migration.go",
+      "virtual": "cmd/wireprobe/zz_save_repair_avatar_standard_migration.go"
+    },
+    {
+      "source": "parts/internal/inventory/box_settle.go",
+      "virtual": "internal/inventory/zz_save_repair_box_settle.go"
+    },
+    {
+      "source": "parts/internal/inventory/repair_inventory.go",
+      "virtual": "internal/inventory/zz_save_repair_repair_inventory.go"
+    },
+    {
+      "source": "parts/internal/inventory/custom_legacy.go",
+      "virtual": "internal/inventory/zz_save_repair_custom_legacy.go"
+    },
+    {
+      "source": "parts/internal/database/avatar_standard_stores.go",
+      "virtual": "internal/database/zz_save_repair_avatar_standard_stores.go"
+    },
+    {
+      "source": "parts/internal/database/custom_worker.go",
+      "virtual": "internal/database/zz_save_repair_custom_worker.go"
+    },
+    {
+      "source": "parts/internal/inventory/custom_worker.go",
+      "virtual": "internal/inventory/zz_save_repair_custom_worker.go"
+    },
+    {
+      "source": "parts/internal/inventory/custom_growth_ids.go",
+      "virtual": "internal/inventory/zz_save_repair_custom_growth_ids.go"
+    },
+    {
+      "source": "parts/internal/workflow/custom_worker.go",
+      "virtual": "internal/workflow/zz_save_repair_custom_worker.go"
+    },
+    {
+      "source": "parts/internal/database/world.go",
+      "virtual": "internal/database/zz_save_repair_world.go"
+    },
+    {
+      "source": "parts/internal/character/talent_skills_test.go",
+      "virtual": "internal/character/zz_save_repair_talent_skills_test.go"
+    },
+    {
+      "source": "parts/internal/database/avatar_standard_stores_sqlite_test.go",
+      "virtual": "internal/database/zz_save_repair_avatar_standard_stores_sqlite_test.go"
+    },
+    {
+      "source": "parts/internal/loot/box_contract_boundary_test.go",
+      "virtual": "internal/loot/zz_save_repair_box_contract_boundary_test.go"
+    },
+    {
+      "source": "parts/internal/workflow/avatar_standard_test.go",
+      "virtual": "internal/workflow/zz_save_repair_avatar_standard_test.go"
+    },
+    {
+      "source": "parts/internal/character/awakening_vp_grant_storage_test.go",
+      "virtual": "internal/character/zz_save_repair_awakening_vp_grant_storage_test.go"
+    },
+    {
+      "source": "parts/internal/character/talent_native_grants_test.go",
+      "virtual": "internal/character/zz_save_repair_talent_native_grants_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/bag_test.go",
+      "virtual": "internal/inventory/zz_save_repair_bag_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/quickslot_duplicate_test.go",
+      "virtual": "internal/inventory/zz_save_repair_quickslot_duplicate_test.go"
+    },
+    {
+      "source": "parts/cmd/wireprobe/quest_pet_reward_test.go",
+      "virtual": "cmd/wireprobe/zz_save_repair_quest_pet_reward_test.go"
+    },
+    {
+      "source": "parts/internal/character/talent_revision_test.go",
+      "virtual": "internal/character/zz_save_repair_talent_revision_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/pet_gear_loyalty_test.go",
+      "virtual": "internal/inventory/zz_save_repair_pet_gear_loyalty_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/pet_award_test.go",
+      "virtual": "internal/inventory/zz_save_repair_pet_award_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/pet_container_test.go",
+      "virtual": "internal/inventory/zz_save_repair_pet_container_test.go"
+    },
+    {
+      "source": "parts/cmd/wireprobe/avatar_standard_migration_test.go",
+      "virtual": "cmd/wireprobe/zz_save_repair_avatar_standard_migration_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/avatar_clone_coexistence_test.go",
+      "virtual": "internal/inventory/zz_save_repair_avatar_clone_coexistence_test.go"
+    },
+    {
+      "source": "parts/internal/inventory/box_contract_boundary_test.go",
+      "virtual": "internal/inventory/zz_save_repair_box_contract_boundary_test.go"
+    },
+    {
+      "source": "parts/internal/gamedata/channel_worker.go",
+      "virtual": "internal/gamedata/zz_save_repair_channel_worker.go"
+    },
+    {
+      "source": "parts/internal/inventory/repair_inventory_test.go",
+      "virtual": "internal/inventory/zz_save_repair_inventory_test.go"
+    },
+    {
+      "source": "parts/cmd/wireprobe/shape_room_block_test.go",
+      "virtual": "cmd/wireprobe/zz_save_repair_shape_room_block_test.go"
+    },
+    {
+      "source": "parts/internal/database/open_stage.go",
+      "virtual": "internal/database/zz_save_repair_open_stage.go"
+    }
+  ],
+  "removed_sources": [
+    "Server/server/work/dfo-lan/cmd/wireprobe/avatar_standard_migration.go",
+    "Server/server/work/dfo-lan/cmd/wireprobe/earned_awakening_repair.go",
+    "Server/server/work/dfo-lan/cmd/wireprobe/earned_awakening_repair_test.go",
+    "Server/server/work/dfo-lan/internal/character/awakening_vp_grant_storage_test.go",
+    "Server/server/work/dfo-lan/internal/database/avatar_standard_stores.go",
+    "Server/server/work/dfo-lan/internal/database/source_rebaseline.go",
+    "Server/server/work/dfo-lan/internal/inventory/box_contract_boundary_test.go",
+    "Server/server/work/dfo-lan/internal/inventory/companion_progress_repair.go",
+    "Server/server/work/dfo-lan/internal/inventory/pet_container_test.go",
+    "Server/server/work/dfo-lan/internal/loot/box_contract_boundary_test.go",
+    "Server/server/work/dfo-lan/internal/workflow/avatar_standard.go",
+    "Server/server/work/dfo-lan/internal/workflow/clone_avatar.go",
+    "Server/server/work/dfo-lan/internal/workflow/clone_avatar_test.go",
+    "Server/server/work/dfo_probe_tools/apply_incremental_defaults.py",
+    "Server/server/work/dfo_probe_tools/maintenance_windows.ps1",
+    "一键应用增量修改.bat",
+    "工具区/save-repair/apply_incremental_defaults.py",
+    "工具区/save-repair/save-repair.exe"
+  ]
+}

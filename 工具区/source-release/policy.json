@@ -1,0 +1,28 @@
+{
+  "format": "source-distribution",
+  "description": "客户端运行文件、服务端源码及补丁合集一起发布；不携带作者个人状态。",
+  "exclude_top_level": ["任务区", "日志", "知识区", "script", "delete", "out", ".agents", ".git", "发布产物"],
+  "exclude_directories": [".git", ".svn", ".vs", ".vscode", ".idea", "__pycache__", "node_modules", ".cache", ".pytest_cache", ".mypy_cache", "GPUCache", "Code Cache"],
+  "exclude_prefixes": [
+    "Server/analysis", "Server/archive", "Server/work", "Server/pvf_cache", "Server/.agents",
+    "Server/server/reference", "Server/server/verification", "Server/server/work/client-build",
+    "Server/docs/archive", "Server/docs/todo", "Server/tools/gopath", "Server/tools/pg", "Server/tools/redis"
+  ],
+  "exclude_names": ["AGENTS.md", "CLAUDE.md", ".env", ".env.local", "Cookies", "Login Data", "GIT-MANAGEMENT.md", "DNF_Start.check.txt", "LagLog.txt", "md_list.txt", "add20_sites.json", "remaining_survey.json", "checkshops.py"],
+  "exclude_extensions": [".log", ".jsonl", ".ndjson", ".suo", ".user", ".userprefs", ".pyc", ".i64", ".idb", ".dmp", ".cra", ".trc", ".pcap", ".pcapng", ".tmp"],
+  "exclude_files": ["Server/DFO-115US单机一键启动器.exe", "Server/launcher-115us/dnf-start.exe", "Server/launcher-115us/rsrc.syso"],
+  "runtime_fixtures": ["login_ok.bin", "precheck_ok.bin", "characters_ok.bin", "name_ok.bin"],
+  "required_files": [
+    "DFO.exe", "DNF_Start.exe", "Script.pvf", "sk.dat", "DNFUI.dll", "DNFLog.dll", "DNFLua.dll",
+    "Server/tools/python/python.exe", "Server/stop_environment.py",
+    "Server/server/work/dfo-lan/bin/dfolauncher.exe", "Server/server/work/dfo-lan/bin/wireprobe-pvf.exe",
+    "Server/server/work/dfo-lan/go.mod", "Server/server/work/dfo-lan/cmd/wireprobe/main.go",
+    "Server/server/work/dfo-lan/scripts/launch_local.py", "Server/server/work/dfo-lan/scripts/bootstrap_local.py",
+    "Server/server/work/dfo_probe_tools/channel_probe.py", "Server/server/work/dfo_probe_tools/client_crash_log.py", "Server/server/work/dfo_probe_tools/probe.exe",
+    "Server/server/work/dfo_probe_tools/probe.cpp", "Server/server/work/dfo_probe_tools/Build-Probe.cmd",
+    "Server/server/work/dfo-lan/cmd/wireprobe/testdata/select-world-probe.json",
+    "补丁合集/README.md", "补丁合集/tooltip90/Tooltip90.cpp", "补丁合集/tooltip90/build.ps1",
+    "补丁合集/client-script-bridge/bridge.cpp", "补丁合集/client-script-bridge/vendor/lua-5.1.5/src/lua.h",
+    "补丁合集/client-script-bridge/vendor/minhook-1.3.4/include/MinHook.h", "发布说明.md"
+  ]
+}

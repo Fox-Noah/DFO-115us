@@ -1,0 +1,1090 @@
+{
+  "schema": 1,
+  "source": ".\\DFO.exe",
+  "cave_end": 5521301478,
+  "patches": [
+    {
+      "va": 5454858705,
+      "foa": 86149585,
+      "before": "b864000000",
+      "after": "e95ad4f503"
+    },
+    {
+      "va": 5454858476,
+      "foa": 86149356,
+      "before": "4963c0e9e2000000",
+      "after": "e94fd5f503909090"
+    },
+    {
+      "va": 5521301040,
+      "foa": 152591920,
+      "before": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "b864000000eb190000000000000000004963c0eb0b00000000000000000000004989c3488d05863f0afc48394424580f85e60000004885ff0f84dd00000080bed8080000000f85d0000000448b86a80000004183f8030f87bf0000004c8b96a00000004d85d20f84af0000004983ea30418b8a5c01000081e11102000081f9110200000f85920000004983ba38900000000f8584000000498b02488d0d6fe2a8fc483988c81200007571418b924848000081f25c022a1f83ea0489d1ffc983f9307758418b824848000001d005c4000000413b824c48000075414585c0740c83c1314183f803750383c131488d15310000000fb60c0a81c10001000048630785c07e18480fafc148058000000048c1e808483dffffff7f770289074c89d8e9832a0afc201e242123292c2c3034383c4040413f403f4040404040404040404040403c3834312d2a2623201d191613100e0b0805031920222325282b2d3035383c4040404040404040404040404040404040403c3834312d2a2623201c191613100d0b0805031c1e222426282b2d3035383c4040404040404040404040404040404040403c3834312d2a2623201c191613100d0b080503"
+    }
+  ],
+  "guards": [
+    {
+      "va": 5454857792,
+      "foa": 86148672,
+      "bytes": "4057415641574883ec4048c7442428feffffff48895c246048896c246848897424700f297424"
+    },
+    {
+      "va": 5465260352,
+      "foa": 96551232,
+      "bytes": "4863c24869d0380c0000488d81682300004803c2c3"
+    },
+    {
+      "va": 5465283008,
+      "foa": 96573888,
+      "bytes": "4883ec28488b01ba03000000ff90c8120000488bc833d24883c428e960746001"
+    },
+    {
+      "va": 5494537458,
+      "foa": 125828338,
+      "bytes": "4c8be9418bf9488bca418bf04c8bf2e81ad4a1ff498d5638897560488d4d60e8ca2569ff448b4d60498d9da00000004181c1c4000000488d556045034e38488bcb45894e"
+    },
+    {
+      "va": 5467033280,
+      "foa": 98324160,
+      "bytes": "498b8e389000004533ff4885c97440"
+    },
+    {
+      "va": 5521300736,
+      "foa": 152591616,
+      "bytes": "83bfd808000000755583bfa800000003774c488b8fa00000004885c974408b912c01000081e21102000081fa11020000752c4989c34863442468486bc0144885c078064883c004eb044883e804b909000000489948f7f9894424684c89d841bd01000000c3"
+    }
+  ],
+  "ratios": [
+    {
+      "rank": "common",
+      "level": 1,
+      "old_hp": 18,
+      "new_hp": 16,
+      "inverse_q8": 288
+    },
+    {
+      "rank": "common",
+      "level": 2,
+      "old_hp": 29,
+      "new_hp": 26,
+      "inverse_q8": 286
+    },
+    {
+      "rank": "common",
+      "level": 3,
+      "old_hp": 41,
+      "new_hp": 36,
+      "inverse_q8": 292
+    },
+    {
+      "rank": "common",
+      "level": 4,
+      "old_hp": 53,
+      "new_hp": 47,
+      "inverse_q8": 289
+    },
+    {
+      "rank": "common",
+      "level": 5,
+      "old_hp": 66,
+      "new_hp": 58,
+      "inverse_q8": 291
+    },
+    {
+      "rank": "common",
+      "level": 6,
+      "old_hp": 80,
+      "new_hp": 69,
+      "inverse_q8": 297
+    },
+    {
+      "rank": "common",
+      "level": 7,
+      "old_hp": 95,
+      "new_hp": 81,
+      "inverse_q8": 300
+    },
+    {
+      "rank": "common",
+      "level": 8,
+      "old_hp": 110,
+      "new_hp": 94,
+      "inverse_q8": 300
+    },
+    {
+      "rank": "common",
+      "level": 9,
+      "old_hp": 126,
+      "new_hp": 106,
+      "inverse_q8": 304
+    },
+    {
+      "rank": "common",
+      "level": 10,
+      "old_hp": 143,
+      "new_hp": 119,
+      "inverse_q8": 308
+    },
+    {
+      "rank": "common",
+      "level": 11,
+      "old_hp": 161,
+      "new_hp": 132,
+      "inverse_q8": 312
+    },
+    {
+      "rank": "common",
+      "level": 12,
+      "old_hp": 180,
+      "new_hp": 146,
+      "inverse_q8": 316
+    },
+    {
+      "rank": "common",
+      "level": 13,
+      "old_hp": 200,
+      "new_hp": 160,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 14,
+      "old_hp": 221,
+      "new_hp": 177,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 15,
+      "old_hp": 243,
+      "new_hp": 194,
+      "inverse_q8": 321
+    },
+    {
+      "rank": "common",
+      "level": 16,
+      "old_hp": 267,
+      "new_hp": 214,
+      "inverse_q8": 319
+    },
+    {
+      "rank": "common",
+      "level": 17,
+      "old_hp": 291,
+      "new_hp": 233,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 18,
+      "old_hp": 317,
+      "new_hp": 254,
+      "inverse_q8": 319
+    },
+    {
+      "rank": "common",
+      "level": 19,
+      "old_hp": 344,
+      "new_hp": 275,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 20,
+      "old_hp": 374,
+      "new_hp": 299,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 21,
+      "old_hp": 404,
+      "new_hp": 323,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 22,
+      "old_hp": 437,
+      "new_hp": 350,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 23,
+      "old_hp": 471,
+      "new_hp": 377,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 24,
+      "old_hp": 506,
+      "new_hp": 405,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 25,
+      "old_hp": 545,
+      "new_hp": 436,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 26,
+      "old_hp": 584,
+      "new_hp": 467,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 27,
+      "old_hp": 627,
+      "new_hp": 502,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 28,
+      "old_hp": 672,
+      "new_hp": 538,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 29,
+      "old_hp": 719,
+      "new_hp": 575,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 30,
+      "old_hp": 768,
+      "new_hp": 614,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "common",
+      "level": 31,
+      "old_hp": 821,
+      "new_hp": 665,
+      "inverse_q8": 316
+    },
+    {
+      "rank": "common",
+      "level": 32,
+      "old_hp": 876,
+      "new_hp": 718,
+      "inverse_q8": 312
+    },
+    {
+      "rank": "common",
+      "level": 33,
+      "old_hp": 936,
+      "new_hp": 777,
+      "inverse_q8": 308
+    },
+    {
+      "rank": "common",
+      "level": 34,
+      "old_hp": 998,
+      "new_hp": 838,
+      "inverse_q8": 305
+    },
+    {
+      "rank": "common",
+      "level": 35,
+      "old_hp": 1064,
+      "new_hp": 904,
+      "inverse_q8": 301
+    },
+    {
+      "rank": "common",
+      "level": 36,
+      "old_hp": 1134,
+      "new_hp": 975,
+      "inverse_q8": 298
+    },
+    {
+      "rank": "common",
+      "level": 37,
+      "old_hp": 1208,
+      "new_hp": 1051,
+      "inverse_q8": 294
+    },
+    {
+      "rank": "common",
+      "level": 38,
+      "old_hp": 1286,
+      "new_hp": 1132,
+      "inverse_q8": 291
+    },
+    {
+      "rank": "common",
+      "level": 39,
+      "old_hp": 1370,
+      "new_hp": 1219,
+      "inverse_q8": 288
+    },
+    {
+      "rank": "common",
+      "level": 40,
+      "old_hp": 1457,
+      "new_hp": 1311,
+      "inverse_q8": 285
+    },
+    {
+      "rank": "common",
+      "level": 41,
+      "old_hp": 1556,
+      "new_hp": 1416,
+      "inverse_q8": 281
+    },
+    {
+      "rank": "common",
+      "level": 42,
+      "old_hp": 1658,
+      "new_hp": 1525,
+      "inverse_q8": 278
+    },
+    {
+      "rank": "common",
+      "level": 43,
+      "old_hp": 1766,
+      "new_hp": 1642,
+      "inverse_q8": 275
+    },
+    {
+      "rank": "common",
+      "level": 44,
+      "old_hp": 1878,
+      "new_hp": 1765,
+      "inverse_q8": 272
+    },
+    {
+      "rank": "common",
+      "level": 45,
+      "old_hp": 1994,
+      "new_hp": 1894,
+      "inverse_q8": 270
+    },
+    {
+      "rank": "common",
+      "level": 46,
+      "old_hp": 2115,
+      "new_hp": 2030,
+      "inverse_q8": 267
+    },
+    {
+      "rank": "common",
+      "level": 47,
+      "old_hp": 2241,
+      "new_hp": 2174,
+      "inverse_q8": 264
+    },
+    {
+      "rank": "common",
+      "level": 48,
+      "old_hp": 2373,
+      "new_hp": 2326,
+      "inverse_q8": 261
+    },
+    {
+      "rank": "common",
+      "level": 49,
+      "old_hp": 2510,
+      "new_hp": 2485,
+      "inverse_q8": 259
+    },
+    {
+      "rank": "named",
+      "level": 1,
+      "old_hp": 45,
+      "new_hp": 41,
+      "inverse_q8": 281
+    },
+    {
+      "rank": "named",
+      "level": 2,
+      "old_hp": 72,
+      "new_hp": 64,
+      "inverse_q8": 288
+    },
+    {
+      "rank": "named",
+      "level": 3,
+      "old_hp": 102,
+      "new_hp": 90,
+      "inverse_q8": 290
+    },
+    {
+      "rank": "named",
+      "level": 4,
+      "old_hp": 132,
+      "new_hp": 116,
+      "inverse_q8": 291
+    },
+    {
+      "rank": "named",
+      "level": 5,
+      "old_hp": 165,
+      "new_hp": 144,
+      "inverse_q8": 293
+    },
+    {
+      "rank": "named",
+      "level": 6,
+      "old_hp": 200,
+      "new_hp": 173,
+      "inverse_q8": 296
+    },
+    {
+      "rank": "named",
+      "level": 7,
+      "old_hp": 236,
+      "new_hp": 202,
+      "inverse_q8": 299
+    },
+    {
+      "rank": "named",
+      "level": 8,
+      "old_hp": 275,
+      "new_hp": 234,
+      "inverse_q8": 301
+    },
+    {
+      "rank": "named",
+      "level": 9,
+      "old_hp": 315,
+      "new_hp": 265,
+      "inverse_q8": 304
+    },
+    {
+      "rank": "named",
+      "level": 10,
+      "old_hp": 356,
+      "new_hp": 295,
+      "inverse_q8": 309
+    },
+    {
+      "rank": "named",
+      "level": 11,
+      "old_hp": 401,
+      "new_hp": 329,
+      "inverse_q8": 312
+    },
+    {
+      "rank": "named",
+      "level": 12,
+      "old_hp": 449,
+      "new_hp": 364,
+      "inverse_q8": 316
+    },
+    {
+      "rank": "named",
+      "level": 13,
+      "old_hp": 498,
+      "new_hp": 398,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 14,
+      "old_hp": 552,
+      "new_hp": 442,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 15,
+      "old_hp": 606,
+      "new_hp": 485,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 16,
+      "old_hp": 666,
+      "new_hp": 533,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 17,
+      "old_hp": 728,
+      "new_hp": 582,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 18,
+      "old_hp": 792,
+      "new_hp": 634,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 19,
+      "old_hp": 860,
+      "new_hp": 688,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 20,
+      "old_hp": 933,
+      "new_hp": 746,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 21,
+      "old_hp": 1010,
+      "new_hp": 808,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 22,
+      "old_hp": 1089,
+      "new_hp": 871,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 23,
+      "old_hp": 1176,
+      "new_hp": 941,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 24,
+      "old_hp": 1265,
+      "new_hp": 1012,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 25,
+      "old_hp": 1359,
+      "new_hp": 1087,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 26,
+      "old_hp": 1460,
+      "new_hp": 1168,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 27,
+      "old_hp": 1566,
+      "new_hp": 1253,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 28,
+      "old_hp": 1679,
+      "new_hp": 1343,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 29,
+      "old_hp": 1796,
+      "new_hp": 1437,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 30,
+      "old_hp": 1920,
+      "new_hp": 1536,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "named",
+      "level": 31,
+      "old_hp": 2052,
+      "new_hp": 1662,
+      "inverse_q8": 316
+    },
+    {
+      "rank": "named",
+      "level": 32,
+      "old_hp": 2192,
+      "new_hp": 1797,
+      "inverse_q8": 312
+    },
+    {
+      "rank": "named",
+      "level": 33,
+      "old_hp": 2339,
+      "new_hp": 1941,
+      "inverse_q8": 308
+    },
+    {
+      "rank": "named",
+      "level": 34,
+      "old_hp": 2495,
+      "new_hp": 2096,
+      "inverse_q8": 305
+    },
+    {
+      "rank": "named",
+      "level": 35,
+      "old_hp": 2658,
+      "new_hp": 2259,
+      "inverse_q8": 301
+    },
+    {
+      "rank": "named",
+      "level": 36,
+      "old_hp": 2834,
+      "new_hp": 2437,
+      "inverse_q8": 298
+    },
+    {
+      "rank": "named",
+      "level": 37,
+      "old_hp": 3018,
+      "new_hp": 2626,
+      "inverse_q8": 294
+    },
+    {
+      "rank": "named",
+      "level": 38,
+      "old_hp": 3213,
+      "new_hp": 2827,
+      "inverse_q8": 291
+    },
+    {
+      "rank": "named",
+      "level": 39,
+      "old_hp": 3422,
+      "new_hp": 3046,
+      "inverse_q8": 288
+    },
+    {
+      "rank": "named",
+      "level": 40,
+      "old_hp": 3641,
+      "new_hp": 3277,
+      "inverse_q8": 284
+    },
+    {
+      "rank": "named",
+      "level": 41,
+      "old_hp": 3888,
+      "new_hp": 3538,
+      "inverse_q8": 281
+    },
+    {
+      "rank": "named",
+      "level": 42,
+      "old_hp": 4145,
+      "new_hp": 3813,
+      "inverse_q8": 278
+    },
+    {
+      "rank": "named",
+      "level": 43,
+      "old_hp": 4415,
+      "new_hp": 4106,
+      "inverse_q8": 275
+    },
+    {
+      "rank": "named",
+      "level": 44,
+      "old_hp": 4694,
+      "new_hp": 4412,
+      "inverse_q8": 272
+    },
+    {
+      "rank": "named",
+      "level": 45,
+      "old_hp": 4985,
+      "new_hp": 4736,
+      "inverse_q8": 269
+    },
+    {
+      "rank": "named",
+      "level": 46,
+      "old_hp": 5288,
+      "new_hp": 5076,
+      "inverse_q8": 267
+    },
+    {
+      "rank": "named",
+      "level": 47,
+      "old_hp": 5603,
+      "new_hp": 5435,
+      "inverse_q8": 264
+    },
+    {
+      "rank": "named",
+      "level": 48,
+      "old_hp": 5931,
+      "new_hp": 5812,
+      "inverse_q8": 261
+    },
+    {
+      "rank": "named",
+      "level": 49,
+      "old_hp": 6273,
+      "new_hp": 6210,
+      "inverse_q8": 259
+    },
+    {
+      "rank": "boss",
+      "level": 1,
+      "old_hp": 71,
+      "new_hp": 64,
+      "inverse_q8": 284
+    },
+    {
+      "rank": "boss",
+      "level": 2,
+      "old_hp": 114,
+      "new_hp": 102,
+      "inverse_q8": 286
+    },
+    {
+      "rank": "boss",
+      "level": 3,
+      "old_hp": 162,
+      "new_hp": 143,
+      "inverse_q8": 290
+    },
+    {
+      "rank": "boss",
+      "level": 4,
+      "old_hp": 212,
+      "new_hp": 186,
+      "inverse_q8": 292
+    },
+    {
+      "rank": "boss",
+      "level": 5,
+      "old_hp": 263,
+      "new_hp": 229,
+      "inverse_q8": 294
+    },
+    {
+      "rank": "boss",
+      "level": 6,
+      "old_hp": 320,
+      "new_hp": 277,
+      "inverse_q8": 296
+    },
+    {
+      "rank": "boss",
+      "level": 7,
+      "old_hp": 377,
+      "new_hp": 323,
+      "inverse_q8": 299
+    },
+    {
+      "rank": "boss",
+      "level": 8,
+      "old_hp": 440,
+      "new_hp": 374,
+      "inverse_q8": 301
+    },
+    {
+      "rank": "boss",
+      "level": 9,
+      "old_hp": 503,
+      "new_hp": 423,
+      "inverse_q8": 304
+    },
+    {
+      "rank": "boss",
+      "level": 10,
+      "old_hp": 569,
+      "new_hp": 472,
+      "inverse_q8": 309
+    },
+    {
+      "rank": "boss",
+      "level": 11,
+      "old_hp": 641,
+      "new_hp": 526,
+      "inverse_q8": 312
+    },
+    {
+      "rank": "boss",
+      "level": 12,
+      "old_hp": 717,
+      "new_hp": 581,
+      "inverse_q8": 316
+    },
+    {
+      "rank": "boss",
+      "level": 13,
+      "old_hp": 797,
+      "new_hp": 638,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 14,
+      "old_hp": 882,
+      "new_hp": 706,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 15,
+      "old_hp": 969,
+      "new_hp": 775,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 16,
+      "old_hp": 1067,
+      "new_hp": 854,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 17,
+      "old_hp": 1163,
+      "new_hp": 930,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 18,
+      "old_hp": 1268,
+      "new_hp": 1014,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 19,
+      "old_hp": 1376,
+      "new_hp": 1101,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 20,
+      "old_hp": 1493,
+      "new_hp": 1194,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 21,
+      "old_hp": 1616,
+      "new_hp": 1293,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 22,
+      "old_hp": 1743,
+      "new_hp": 1394,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 23,
+      "old_hp": 1881,
+      "new_hp": 1505,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 24,
+      "old_hp": 2024,
+      "new_hp": 1619,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 25,
+      "old_hp": 2175,
+      "new_hp": 1740,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 26,
+      "old_hp": 2336,
+      "new_hp": 1869,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 27,
+      "old_hp": 2504,
+      "new_hp": 2003,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 28,
+      "old_hp": 2684,
+      "new_hp": 2147,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 29,
+      "old_hp": 2871,
+      "new_hp": 2297,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 30,
+      "old_hp": 3071,
+      "new_hp": 2457,
+      "inverse_q8": 320
+    },
+    {
+      "rank": "boss",
+      "level": 31,
+      "old_hp": 3282,
+      "new_hp": 2658,
+      "inverse_q8": 316
+    },
+    {
+      "rank": "boss",
+      "level": 32,
+      "old_hp": 3506,
+      "new_hp": 2875,
+      "inverse_q8": 312
+    },
+    {
+      "rank": "boss",
+      "level": 33,
+      "old_hp": 3741,
+      "new_hp": 3105,
+      "inverse_q8": 308
+    },
+    {
+      "rank": "boss",
+      "level": 34,
+      "old_hp": 3992,
+      "new_hp": 3353,
+      "inverse_q8": 305
+    },
+    {
+      "rank": "boss",
+      "level": 35,
+      "old_hp": 4253,
+      "new_hp": 3615,
+      "inverse_q8": 301
+    },
+    {
+      "rank": "boss",
+      "level": 36,
+      "old_hp": 4533,
+      "new_hp": 3898,
+      "inverse_q8": 298
+    },
+    {
+      "rank": "boss",
+      "level": 37,
+      "old_hp": 4829,
+      "new_hp": 4201,
+      "inverse_q8": 294
+    },
+    {
+      "rank": "boss",
+      "level": 38,
+      "old_hp": 5141,
+      "new_hp": 4524,
+      "inverse_q8": 291
+    },
+    {
+      "rank": "boss",
+      "level": 39,
+      "old_hp": 5474,
+      "new_hp": 4872,
+      "inverse_q8": 288
+    },
+    {
+      "rank": "boss",
+      "level": 40,
+      "old_hp": 5823,
+      "new_hp": 5241,
+      "inverse_q8": 284
+    },
+    {
+      "rank": "boss",
+      "level": 41,
+      "old_hp": 6219,
+      "new_hp": 5659,
+      "inverse_q8": 281
+    },
+    {
+      "rank": "boss",
+      "level": 42,
+      "old_hp": 6632,
+      "new_hp": 6101,
+      "inverse_q8": 278
+    },
+    {
+      "rank": "boss",
+      "level": 43,
+      "old_hp": 7062,
+      "new_hp": 6568,
+      "inverse_q8": 275
+    },
+    {
+      "rank": "boss",
+      "level": 44,
+      "old_hp": 7508,
+      "new_hp": 7058,
+      "inverse_q8": 272
+    },
+    {
+      "rank": "boss",
+      "level": 45,
+      "old_hp": 7974,
+      "new_hp": 7575,
+      "inverse_q8": 269
+    },
+    {
+      "rank": "boss",
+      "level": 46,
+      "old_hp": 8459,
+      "new_hp": 8121,
+      "inverse_q8": 267
+    },
+    {
+      "rank": "boss",
+      "level": 47,
+      "old_hp": 8963,
+      "new_hp": 8694,
+      "inverse_q8": 264
+    },
+    {
+      "rank": "boss",
+      "level": 48,
+      "old_hp": 9491,
+      "new_hp": 9301,
+      "inverse_q8": 261
+    },
+    {
+      "rank": "boss",
+      "level": 49,
+      "old_hp": 10035,
+      "new_hp": 9935,
+      "inverse_q8": 259
+    }
+  ],
+  "scope": "ordinary default return paths, caller 145229DE0, UI8D8=0, rank0..3, monster0x211, no fixedHP, verified stats getter, protected level1..49",
+  "stack": "JMP islands inside original helper; no calls, stack changes or nonvolatile writes; original epilogue retained"
+}

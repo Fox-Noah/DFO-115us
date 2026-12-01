@@ -1,0 +1,727 @@
+{
+  "affixes": [
+    {
+      "id": 15,
+      "name": "力量",
+      "weight": 110,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_15_physicalattack.etc",
+      "note": ""
+    },
+    {
+      "id": 23,
+      "name": "力量百分比",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_23.etc",
+      "note": ""
+    },
+    {
+      "id": 16,
+      "name": "智力",
+      "weight": 110,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_16_magicalattack.etc",
+      "note": ""
+    },
+    {
+      "id": 24,
+      "name": "智力百分比",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_24.etc",
+      "note": ""
+    },
+    {
+      "id": 17,
+      "name": "体力",
+      "weight": 110,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_17_physicaldefense.etc",
+      "note": ""
+    },
+    {
+      "id": 47,
+      "name": "体力百分比",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_47.etc",
+      "note": ""
+    },
+    {
+      "id": 18,
+      "name": "精神",
+      "weight": 110,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_18_magicaldefense.etc",
+      "note": ""
+    },
+    {
+      "id": 48,
+      "name": "精神百分比",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_48.etc",
+      "note": ""
+    },
+    {
+      "id": 49,
+      "name": "物理攻击力",
+      "weight": 100,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_49.etc",
+      "note": ""
+    },
+    {
+      "id": 50,
+      "name": "物理攻击力百分比",
+      "weight": 80,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_50.etc",
+      "note": ""
+    },
+    {
+      "id": 59,
+      "name": "魔法攻击力",
+      "weight": 100,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_59.etc",
+      "note": ""
+    },
+    {
+      "id": 68,
+      "name": "魔法攻击力百分比",
+      "weight": 80,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_68.etc",
+      "note": ""
+    },
+    {
+      "id": 69,
+      "name": "独立攻击力",
+      "weight": 100,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_69.etc",
+      "note": ""
+    },
+    {
+      "id": 78,
+      "name": "独立攻击力百分比",
+      "weight": 80,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_78.etc",
+      "note": ""
+    },
+    {
+      "id": 79,
+      "name": "全能四维",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_79.etc",
+      "note": ""
+    },
+    {
+      "id": 91,
+      "name": "全能四维百分比",
+      "weight": 35,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_91.etc",
+      "note": ""
+    },
+    {
+      "id": 92,
+      "name": "全能三攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_92.etc",
+      "note": ""
+    },
+    {
+      "id": 93,
+      "name": "全能三攻百分比",
+      "weight": 35,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_93.etc",
+      "note": ""
+    },
+    {
+      "id": 41,
+      "name": "攻击速度",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_41_attackspeed.etc",
+      "note": ""
+    },
+    {
+      "id": 42,
+      "name": "施放速度",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_42_castspeed.etc",
+      "note": ""
+    },
+    {
+      "id": 94,
+      "name": "移动速度",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_94.etc",
+      "note": ""
+    },
+    {
+      "id": 95,
+      "name": "三速",
+      "weight": 25,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_95.etc",
+      "note": ""
+    },
+    {
+      "id": 240,
+      "name": "火属性强化",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_240_fireattack.etc",
+      "note": ""
+    },
+    {
+      "id": 244,
+      "name": "火属性攻击",
+      "weight": 60,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/randomoptions_244_fireelement.etc",
+      "note": ""
+    },
+    {
+      "id": 98,
+      "name": "火属性攻击与强化",
+      "weight": 30,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/local_seal_98.etc",
+      "note": ""
+    },
+    {
+      "id": 241,
+      "name": "冰属性强化",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_241_waterattack.etc",
+      "note": ""
+    },
+    {
+      "id": 245,
+      "name": "冰属性攻击",
+      "weight": 60,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/randomoptions_245_waterelement.etc",
+      "note": ""
+    },
+    {
+      "id": 99,
+      "name": "冰属性攻击与强化",
+      "weight": 30,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/local_seal_99.etc",
+      "note": ""
+    },
+    {
+      "id": 242,
+      "name": "暗属性强化",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_242_darkattack.etc",
+      "note": ""
+    },
+    {
+      "id": 246,
+      "name": "暗属性攻击",
+      "weight": 60,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/randomoptions_246_darkelement.etc",
+      "note": ""
+    },
+    {
+      "id": 127,
+      "name": "暗属性攻击与强化",
+      "weight": 30,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/local_seal_127.etc",
+      "note": ""
+    },
+    {
+      "id": 243,
+      "name": "光属性强化",
+      "weight": 85,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_243_lightattack.etc",
+      "note": ""
+    },
+    {
+      "id": 247,
+      "name": "光属性攻击",
+      "weight": 60,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/randomoptions_247_lightelement.etc",
+      "note": ""
+    },
+    {
+      "id": 128,
+      "name": "光属性攻击与强化",
+      "weight": 30,
+      "weapon_only": true,
+      "path": "etc/randomoption/options/local_seal_128.etc",
+      "note": ""
+    },
+    {
+      "id": 202,
+      "name": "破招追击",
+      "weight": 60,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_202_counter.etc",
+      "note": ""
+    },
+    {
+      "id": 203,
+      "name": "背击追击",
+      "weight": 60,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_203_back.etc",
+      "note": ""
+    },
+    {
+      "id": 64,
+      "name": "伤害增加",
+      "weight": 55,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_64_increase.etc",
+      "note": ""
+    },
+    {
+      "id": 66,
+      "name": "附加伤害",
+      "weight": 55,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_66_absolute_percent.etc",
+      "note": ""
+    },
+    {
+      "id": 204,
+      "name": "暴击伤害增加",
+      "weight": 55,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_204_critical.etc",
+      "note": ""
+    },
+    {
+      "id": 129,
+      "name": "人型特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_129.etc",
+      "note": ""
+    },
+    {
+      "id": 135,
+      "name": "野兽特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_135.etc",
+      "note": ""
+    },
+    {
+      "id": 136,
+      "name": "植物特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_136.etc",
+      "note": ""
+    },
+    {
+      "id": 137,
+      "name": "昆虫特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_137.etc",
+      "note": ""
+    },
+    {
+      "id": 138,
+      "name": "不死族特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_138.etc",
+      "note": ""
+    },
+    {
+      "id": 139,
+      "name": "恶魔特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_139.etc",
+      "note": ""
+    },
+    {
+      "id": 146,
+      "name": "龙族特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_146.etc",
+      "note": ""
+    },
+    {
+      "id": 147,
+      "name": "精灵特攻",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_147.etc",
+      "note": ""
+    },
+    {
+      "id": 1,
+      "name": "攻击附加失明",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_1_blind.etc",
+      "note": ""
+    },
+    {
+      "id": 2,
+      "name": "攻击附加冰冻",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_2_freeze.etc",
+      "note": ""
+    },
+    {
+      "id": 3,
+      "name": "攻击附加眩晕",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_3_stun.etc",
+      "note": ""
+    },
+    {
+      "id": 4,
+      "name": "攻击附加睡眠",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_4_sleep.etc",
+      "note": ""
+    },
+    {
+      "id": 5,
+      "name": "攻击附加束缚",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_5_hold.etc",
+      "note": ""
+    },
+    {
+      "id": 6,
+      "name": "攻击附加混乱",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_6_confuse.etc",
+      "note": ""
+    },
+    {
+      "id": 7,
+      "name": "攻击附加石化",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_7_stone.etc",
+      "note": ""
+    },
+    {
+      "id": 8,
+      "name": "攻击附加中毒",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_8_poison.etc",
+      "note": ""
+    },
+    {
+      "id": 9,
+      "name": "攻击附加出血",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_9_bleeding.etc",
+      "note": ""
+    },
+    {
+      "id": 10,
+      "name": "攻击附加感电",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_10_lightning.etc",
+      "note": ""
+    },
+    {
+      "id": 11,
+      "name": "攻击附加灼伤",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_11_burn.etc",
+      "note": ""
+    },
+    {
+      "id": 12,
+      "name": "攻击附加减速",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_12_slow.etc",
+      "note": ""
+    },
+    {
+      "id": 13,
+      "name": "攻击附加诅咒",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/randomoptions_13_curse.etc",
+      "note": ""
+    },
+    {
+      "id": 148,
+      "name": "攻击触发霸体",
+      "weight": 30,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_148.etc",
+      "note": "命中5～15%，持续3秒，内置冷却15秒"
+    },
+    {
+      "id": 149,
+      "name": "常驻霸体",
+      "weight": 10,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_149.etc",
+      "note": "原生super armor，非无敌，卸下装备清理"
+    },
+    {
+      "id": 181,
+      "name": "技能攻击力",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_181.etc",
+      "note": "原生APD逐件int参数；控制端点1/5经原生插值转int，实际1～4%；不使用默认SBR标签"
+    },
+    {
+      "id": 182,
+      "name": "混合异常",
+      "weight": 45,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_182.etc",
+      "note": "中毒／出血／灼伤各自独立判定3～7%，可以同时触发"
+    },
+    {
+      "id": 183,
+      "name": "最终伤害",
+      "weight": 55,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_183.etc",
+      "note": "现役装备原生stat by condition / all attack bonus rate；1～5%，沿用原生叠加规则"
+    },
+    {
+      "id": 184,
+      "name": "技能冷却缩短",
+      "weight": 75,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_184.etc",
+      "note": "原生装备stat by condition / skill cool time；端点-1%至-6%，按实际插值显示；旧三档退出新池"
+    }
+  ],
+  "eligible_equipment": 67631,
+  "excluded_no_group": [
+    "equipment/character/common/etc/bravery.equ",
+    "equipment/character/common/etc/101010291.equ",
+    "equipment/character/common/etc/101010290.equ",
+    "equipment/character/common/etc/101010289.equ",
+    "equipment/character/common/etc/100380072.equ",
+    "equipment/character/common/etc/100370000.equ",
+    "equipment/character/common/belt/larmor/100220449.equ",
+    "equipment/character/common/belt/larmor/100220448.equ",
+    "equipment/character/common/belt/larmor/100220447.equ",
+    "equipment/character/common/belt/larmor/100220215.equ",
+    "equipment/character/common/belt/larmor/100220214.equ",
+    "equipment/character/common/belt/larmor/100220213.equ",
+    "equipment/character/common/belt/larmor/100220212.equ"
+  ],
+  "rarity_counts": {
+    "0": 2501,
+    "1": 2616,
+    "2": 14636,
+    "3": 17853,
+    "4": 16220,
+    "6": 12035,
+    "7": 111,
+    "8": 1659
+  },
+  "modified_files": 63963,
+  "added_files": 41,
+  "legacy_aura_replacements": {
+    "28": "旧光环转为自身力量",
+    "29": "旧光环转为自身力量",
+    "30": "旧光环转为自身力量",
+    "31": "旧光环转为自身力量",
+    "32": "旧光环转为自身力量",
+    "33": "旧光环转为自身力量",
+    "34": "旧光环转为自身力量",
+    "35": "旧光环转为自身力量",
+    "36": "旧光环转为自身力量",
+    "37": "旧光环转为自身力量",
+    "38": "旧光环转为自身力量",
+    "39": "旧光环转为自身力量",
+    "40": "旧光环转为自身力量",
+    "82": "旧光环转为自身力量",
+    "83": "旧光环转为自身力量",
+    "84": "旧光环转为自身力量",
+    "85": "旧光环转为自身力量",
+    "86": "旧光环转为自身力量",
+    "87": "旧光环转为自身力量",
+    "88": "旧光环转为自身力量",
+    "89": "旧光环转为自身力量",
+    "90": "旧光环转为自身力量",
+    "108": "旧光环转为自身力量",
+    "109": "旧光环转为自身力量",
+    "110": "旧光环转为自身力量",
+    "111": "旧光环转为自身力量",
+    "112": "旧光环转为自身力量",
+    "113": "旧光环转为自身力量",
+    "114": "旧光环转为自身力量",
+    "115": "旧光环转为自身力量",
+    "116": "旧光环转为自身力量",
+    "155": "旧光环转为自身力量",
+    "156": "旧光环转为自身力量",
+    "157": "旧光环转为自身力量",
+    "158": "旧光环转为自身力量",
+    "165": "旧光环转为自身力量",
+    "166": "旧光环转为自身力量",
+    "167": "旧光环转为自身力量",
+    "168": "旧光环转为自身力量",
+    "169": "旧光环转为自身力量",
+    "170": "旧光环转为自身力量",
+    "174": "旧光环转为自身力量",
+    "175": "旧光环转为自身力量",
+    "176": "旧光环转为自身力量",
+    "177": "旧光环转为自身力量"
+  },
+  "unsupported": [
+    "骰子：原生资源存在，未闭合可复用的触发/结果模板，本批不加入",
+    "连击增伤与专属收窄判定：独立判定窗口未闭合，本批不以普通连击加成冒充"
+  ],
+  "native_appendages_extended": true,
+  "native_appendages": [
+    "appendage/equipment/local_magic_seal/temporary_super_armor.apd",
+    "appendage/equipment/local_magic_seal/permanent_super_armor.apd",
+    "etc/randomoption/options/local_seal_148.etc",
+    "etc/randomoption/options/local_seal_149.etc",
+    "appendage/equipment/local_magic_seal/cooldown_2.apd",
+    "etc/randomoption/options/local_seal_178.etc",
+    "appendage/equipment/local_magic_seal/cooldown_4.apd",
+    "etc/randomoption/options/local_seal_179.etc",
+    "appendage/equipment/local_magic_seal/cooldown_6.apd",
+    "etc/randomoption/options/local_seal_180.etc",
+    "appendage/equipment/local_magic_seal/skill_attack.apd",
+    "etc/randomoption/options/local_seal_181.etc",
+    "etc/randomoption/options/local_seal_182.etc",
+    "list/appendage.lst"
+  ],
+  "description_bridge": true,
+  "excluded_direct_tags": [
+    "[skill bonus rate]",
+    "[skill attack bonus rate]"
+  ],
+  "equipment_effect_contracts": [
+    {
+      "id": 64,
+      "effect": "伤害增加（黄字）",
+      "source": "equipment/character/common/title/100330105.equ",
+      "payload": "[unique increase damage] 0 % amount",
+      "bounds": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 66,
+      "effect": "附加伤害（白字）",
+      "source": "equipment/character/common/dfo/snorkel_1.equ",
+      "payload": "[add absolute damage buff] -1 all % amount",
+      "bounds": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 204,
+      "effect": "暴击伤害增加（暴伤）",
+      "source": "native randomoptions_204_critical.etc",
+      "payload": "[unique increase critical damage] -1 % amount",
+      "bounds": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 181,
+      "effect": "技能攻击力（技攻）",
+      "source": "appendage/creature/creature_1_skillattack_30.apd",
+      "payload": "native skill attack bonus rate appendage with int-data control",
+      "bounds": [
+        1,
+        4
+      ],
+      "control_endpoints": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 183,
+      "effect": "最终伤害",
+      "source": "equipment/character/common/support/100344527.equ",
+      "payload": "[stat by condition] all attack bonus rate % amount",
+      "bounds": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 184,
+      "effect": "技能冷却缩短",
+      "source": "equipment/character/common/jacket/plate/100090074.equ",
+      "payload": "[stat by condition] skill cool time % amount",
+      "bounds": [
+        -1,
+        -6
+      ]
+    }
+  ],
+  "retired_affixes": [
+    {
+      "id": 178,
+      "name": "技能冷却缩短2%",
+      "weight": 35,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_178.etc",
+      "note": "固定2%的独立随机档；同ID全套最多一层，避免重复叠加"
+    },
+    {
+      "id": 179,
+      "name": "技能冷却缩短4%",
+      "weight": 25,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_179.etc",
+      "note": "固定4%的独立随机档；同ID全套最多一层，避免重复叠加"
+    },
+    {
+      "id": 180,
+      "name": "技能冷却缩短6%",
+      "weight": 15,
+      "weapon_only": false,
+      "path": "etc/randomoption/options/local_seal_180.etc",
+      "note": "固定6%的独立随机档；同ID全套最多一层，避免重复叠加"
+    }
+  ],
+  "revision": 2,
+  "description_values": "generic effect and APD-control amounts are read from the native computed payload"
+}

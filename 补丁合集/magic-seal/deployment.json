@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-20",
+  "revision": 2,
+  "status": "deployed-awaiting-user-game-acceptance",
+  "eligible_equipment": 67631,
+  "active_affixes": 66,
+  "retired_fixed_cooldown_affixes": 3,
+  "unseal_gold": 100,
+  "selected_affix_change_gold": 50000,
+  "quantity_percent": [
+    60,
+    30,
+    10
+  ],
+  "quality_percent": [
+    40,
+    35,
+    20,
+    5
+  ],
+  "correction_pack_batches": [
+    {
+      "seconds": 46.435,
+      "touched": 0,
+      "missing": 0,
+      "added": 1,
+      "modified": 4
+    },
+    {
+      "seconds": 41.013,
+      "touched": 0,
+      "missing": 0,
+      "added": 1,
+      "modified": 4
+    },
+    {
+      "seconds": 21.408,
+      "touched": 0,
+      "missing": 0,
+      "added": 0,
+      "modified": 1
+    }
+  ],
+  "current_readback_entries": 7,
+  "current_readback_cells": 28147,
+  "current_readback_differences": 0,
+  "description_cases": 182400,
+  "description_uses_native_parameters": true,
+  "default_sbr_direct_tags_used": false,
+  "client_dll_deployed": true,
+  "server_ready": true,
+  "exe_modified": false,
+  "sk_dat_modified": false,
+  "game_started": false,
+  "user_game_accepted": false
+}

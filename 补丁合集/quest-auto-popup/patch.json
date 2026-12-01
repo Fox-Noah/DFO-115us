@@ -1,0 +1,27 @@
+{
+  "source": "DFO.exe",
+  "purpose": "Temporarily suppress automatic NEW_QUEST_SHOW popup; retain quest update and manual quest UI",
+  "function_va": "0x144F590C0",
+  "site_va": "0x144f59b70",
+  "site_rva": "0x4f59b70",
+  "file_offset": 83204976,
+  "original_hex": "e8ab297301",
+  "replacement_hex": "9090909090",
+  "context_va": "0x144F59B3F",
+  "context_original_hex": "4180bd1007000000742c488b0d28a17209e87b5372014885c0741b4533c94d8d8530020000ba3a080000488b0d08a17209e8ab29730141c6851007000000",
+  "call_target_va": "0x14668c520",
+  "arguments": {
+    "type": 2106,
+    "param": "quest_manager+0x230",
+    "fourth": 0
+  },
+  "restore": "At file_offset, require replacement_hex, then write original_hex only",
+  "preserved": [
+    "NOTI21/342 packet readers",
+    "current acceptable quest data",
+    "manual quest list/acceptance",
+    "quest condition update",
+    "reward close popup gates",
+    "source dialogue/movie dispatch"
+  ]
+}

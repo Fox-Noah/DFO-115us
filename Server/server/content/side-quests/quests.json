@@ -1,0 +1,5334 @@
+{
+  "version": 1,
+  "quests": [
+    {
+      "id": 2929,
+      "path": "n_quest/towers/towerofgrief_ach.qst",
+      "grade": "side",
+      "name": "悲叹之塔",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 6400,
+      "path": "n_quest/towers/achievement_towerofdazzlement_1.qst",
+      "grade": "side",
+      "name": "[眩惑之塔]传闻的真相",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        6401
+      ]
+    },
+    {
+      "id": 6401,
+      "path": "n_quest/towers/achievement_towerofdazzlement_2.qst",
+      "grade": "side",
+      "name": "[眩惑之塔]贮藏箱",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6400
+      ],
+      "relations": [
+        6402
+      ]
+    },
+    {
+      "id": 6402,
+      "path": "n_quest/towers/achievement_towerofdazzlement_3.qst",
+      "grade": "side",
+      "name": "[眩惑之塔]试炼继续",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6401
+      ],
+      "relations": [
+        6403
+      ]
+    },
+    {
+      "id": 6403,
+      "path": "n_quest/towers/achievement_towerofdazzlement_4.qst",
+      "grade": "side",
+      "name": "[眩惑之塔]有限的选择",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6402
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 677,
+      "path": "n_quest/lufthafen/pirateonthetrain/epic_65_pirateonthetrain_magic_stone_3.qst",
+      "grade": "side",
+      "name": "佩戴魔法石",
+      "original_level": 65,
+      "original_maximum_level": 10000,
+      "unlock_level": 65,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        650
+      ],
+      "relations": []
+    },
+    {
+      "id": 2109,
+      "path": "n_quest/common/alphraira/normal_1_alphraira_evol_belzebute_1.qst",
+      "grade": "common unique",
+      "name": "进化 - 贝雷斯普特 (1/3)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        2110
+      ]
+    },
+    {
+      "id": 2110,
+      "path": "n_quest/common/alphraira/normal_1_alphraira_evol_belzebute_2.qst",
+      "grade": "common unique",
+      "name": "进化 - 贝雷斯普特 (2/3)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        2109
+      ],
+      "relations": [
+        2111
+      ]
+    },
+    {
+      "id": 2710,
+      "path": "n_quest/expertjob/normal_60_expert_job_disjointer_2.qst",
+      "grade": "common unique",
+      "name": "副职业 - 分解师 (1/3)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[expert job]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 10020,
+      "path": "n_quest/expertjob/normal_60_expert_job_disjointer_3.qst",
+      "grade": "common unique",
+      "name": "副职业 - 分解师 (2/3)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        2710
+      ],
+      "relations": []
+    },
+    {
+      "id": 10021,
+      "path": "n_quest/expertjob/normal_60_expert_job_disjointer_4.qst",
+      "grade": "common unique",
+      "name": "副职业 - 分解师 (3/3)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        10020
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 2702,
+      "path": "n_quest/expertjob/normal_60_expert_job_enchanter_2.qst",
+      "grade": "common unique",
+      "name": "副职业 - 附魔师 (1/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[expert job]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 11007,
+      "path": "n_quest/expertjob/normal_60_expert_job_enchanter_3.qst",
+      "grade": "common unique",
+      "name": "副职业 - 附魔师 (2/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        2702
+      ],
+      "relations": []
+    },
+    {
+      "id": 11019,
+      "path": "n_quest/expertjob/normal_60_expert_job_enchanter_4.qst",
+      "grade": "common unique",
+      "name": "副职业 - 附魔师 (3/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        11007
+      ],
+      "relations": []
+    },
+    {
+      "id": 11009,
+      "path": "n_quest/expertjob/normal_60_expert_job_enchanter_5.qst",
+      "grade": "common unique",
+      "name": "副职业 - 附魔师 (4/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        11019
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 2708,
+      "path": "n_quest/expertjob/normal_60_expert_job_archemist_2.qst",
+      "grade": "common unique",
+      "name": "副职业 - 炼金术师 (1/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[expert job]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 11013,
+      "path": "n_quest/expertjob/normal_60_expert_job_archemist_3.qst",
+      "grade": "common unique",
+      "name": "副职业 - 炼金术师 (2/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        2708
+      ],
+      "relations": []
+    },
+    {
+      "id": 11014,
+      "path": "n_quest/expertjob/normal_60_expert_job_archemist_4.qst",
+      "grade": "common unique",
+      "name": "副职业 - 炼金术师 (3/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        11013
+      ],
+      "relations": []
+    },
+    {
+      "id": 11015,
+      "path": "n_quest/expertjob/normal_60_expert_job_archemist_5.qst",
+      "grade": "common unique",
+      "name": "副职业 - 炼金术师 (4/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        11014
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 2712,
+      "path": "n_quest/expertjob/normal_60_expert_job_doll_2.qst",
+      "grade": "common unique",
+      "name": "副职业 - 控偶师 (1/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[expert job]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 11016,
+      "path": "n_quest/expertjob/normal_60_expert_job_doll_3.qst",
+      "grade": "common unique",
+      "name": "副职业 - 控偶师 (2/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        2712
+      ],
+      "relations": []
+    },
+    {
+      "id": 11017,
+      "path": "n_quest/expertjob/normal_60_expert_job_doll_4.qst",
+      "grade": "common unique",
+      "name": "副职业 - 控偶师 (3/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        11016
+      ],
+      "relations": []
+    },
+    {
+      "id": 11018,
+      "path": "n_quest/expertjob/normal_60_expert_job_doll_5.qst",
+      "grade": "common unique",
+      "name": "副职业 - 控偶师 (4/4)",
+      "original_level": 20,
+      "original_maximum_level": 10000,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        11017
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 10100,
+      "path": "n_quest/special/poongjintraningroom/epic_poongjintraningroom.qst",
+      "grade": "side",
+      "name": "来自修炼道场的邀请",
+      "original_level": 17,
+      "original_maximum_level": 10000,
+      "unlock_level": 17,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 12735,
+      "path": "n_quest/icewall/nightmare_nightmare/epic_53_icewall_shield_elven_01.qst",
+      "grade": "side",
+      "name": "[盾牌]为了使命而觉醒",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2631,
+      "path": "n_quest/shonan/conflagration/epic_75_shonan_shield_elven_01.qst",
+      "grade": "side",
+      "name": "[盾牌]意志的形象",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 12746,
+      "path": "n_quest/slough/fruz/epic_83_powerstation_shield_elven_01.qst",
+      "grade": "side",
+      "name": "[盾牌]森林的香气",
+      "original_level": 86,
+      "original_maximum_level": 10000,
+      "unlock_level": 86,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 12786,
+      "path": "n_quest/icewall/nightmare_nightmare/epic_53_icewall_shield_chaos_01.qst",
+      "grade": "side",
+      "name": "[盾牌]为使命而觉醒",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2632,
+      "path": "n_quest/shonan/conflagration/epic_75_shonan_shield_chaos_01.qst",
+      "grade": "side",
+      "name": "[盾牌]质疑的萌生",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 12791,
+      "path": "n_quest/slough/grandine/epic_83_powerstation_shield_chaos_01.qst",
+      "grade": "side",
+      "name": "[盾牌]恶魔陷阱",
+      "original_level": 86,
+      "original_maximum_level": 10000,
+      "unlock_level": 86,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3100,
+      "path": "n_quest/storybook/story_book1.qst",
+      "grade": "side",
+      "name": "无翼的天使 (1/2)",
+      "original_level": 30,
+      "original_maximum_level": 10000,
+      "unlock_level": 30,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3101,
+      "path": "n_quest/storybook/story_book2.qst",
+      "grade": "side",
+      "name": "无翼的天使 (2/2)",
+      "original_level": 30,
+      "original_maximum_level": 10000,
+      "unlock_level": 30,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3102,
+      "path": "n_quest/storybook/story_book3.qst",
+      "grade": "side",
+      "name": "光职者之路",
+      "original_level": 24,
+      "original_maximum_level": 10000,
+      "unlock_level": 24,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3103,
+      "path": "n_quest/storybook/story_book4.qst",
+      "grade": "side",
+      "name": "愉快的魔法课",
+      "original_level": 24,
+      "original_maximum_level": 10000,
+      "unlock_level": 24,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3104,
+      "path": "n_quest/storybook/story_book5.qst",
+      "grade": "side",
+      "name": "[镜像]青之守护者",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3105,
+      "path": "n_quest/storybook/story_book6.qst",
+      "grade": "side",
+      "name": "大冒险家卡拉卡斯 (1/3)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3106,
+      "path": "n_quest/storybook/story_book7.qst",
+      "grade": "side",
+      "name": "大冒险家卡拉卡斯 (2/3)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3107,
+      "path": "n_quest/storybook/story_book8.qst",
+      "grade": "side",
+      "name": "大冒险家卡拉卡斯 (3/3)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3108,
+      "path": "n_quest/storybook/story_book9.qst",
+      "grade": "side",
+      "name": "有品位的阿拉德人必读百科知识 (1/5)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3109,
+      "path": "n_quest/storybook/story_book10.qst",
+      "grade": "side",
+      "name": "有品位的阿拉德人必读百科知识 (2/5)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3110,
+      "path": "n_quest/storybook/story_book11.qst",
+      "grade": "side",
+      "name": "有品位的阿拉德人必读百科知识 (3/5)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3111,
+      "path": "n_quest/storybook/story_book12.qst",
+      "grade": "side",
+      "name": "有品位的阿拉德人必读百科知识 (4/5)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3112,
+      "path": "n_quest/storybook/story_book13.qst",
+      "grade": "side",
+      "name": "有品位的阿拉德人必读百科知识 (5/5)",
+      "original_level": 1,
+      "original_maximum_level": 10000,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3113,
+      "path": "n_quest/storybook/story_book14.qst",
+      "grade": "side",
+      "name": "[镜像]炼金术师的朋友",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3114,
+      "path": "n_quest/storybook/story_book15.qst",
+      "grade": "side",
+      "name": "骑士日志(1/3)",
+      "original_level": 30,
+      "original_maximum_level": 10000,
+      "unlock_level": 30,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3115,
+      "path": "n_quest/storybook/story_book16.qst",
+      "grade": "side",
+      "name": "骑士日志(2/3)",
+      "original_level": 30,
+      "original_maximum_level": 10000,
+      "unlock_level": 30,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3116,
+      "path": "n_quest/storybook/story_book17.qst",
+      "grade": "side",
+      "name": "骑士日志(3/3)",
+      "original_level": 30,
+      "original_maximum_level": 10000,
+      "unlock_level": 30,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3117,
+      "path": "n_quest/storybook/story_book18.qst",
+      "grade": "side",
+      "name": "异能威胁论",
+      "original_level": 63,
+      "original_maximum_level": 10000,
+      "unlock_level": 63,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3118,
+      "path": "n_quest/storybook/story_book19.qst",
+      "grade": "side",
+      "name": "老朋友",
+      "original_level": 24,
+      "original_maximum_level": 10000,
+      "unlock_level": 24,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3119,
+      "path": "n_quest/storybook/story_book20.qst",
+      "grade": "side",
+      "name": "天界的清风 (1/4)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3120,
+      "path": "n_quest/storybook/story_book21.qst",
+      "grade": "side",
+      "name": "天界的清风 (2/4)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3121,
+      "path": "n_quest/storybook/story_book22.qst",
+      "grade": "side",
+      "name": "天界的清风 (3/4)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3122,
+      "path": "n_quest/storybook/story_book23.qst",
+      "grade": "side",
+      "name": "天界的清风 (4/4)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3123,
+      "path": "n_quest/storybook/story_book24.qst",
+      "grade": "side",
+      "name": "卡勒特秘史 (1/3)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3124,
+      "path": "n_quest/storybook/story_book25.qst",
+      "grade": "side",
+      "name": "卡勒特秘史 (2/3)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3125,
+      "path": "n_quest/storybook/story_book26.qst",
+      "grade": "side",
+      "name": "卡勒特秘史 (3/3)",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3126,
+      "path": "n_quest/storybook/story_book27.qst",
+      "grade": "side",
+      "name": "少年巴恩小传 (1/4)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3127,
+      "path": "n_quest/storybook/story_book28.qst",
+      "grade": "side",
+      "name": "少年巴恩小传 (2/4)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3128,
+      "path": "n_quest/storybook/story_book29.qst",
+      "grade": "side",
+      "name": "少年巴恩小传 (3/4)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3129,
+      "path": "n_quest/storybook/story_book30.qst",
+      "grade": "side",
+      "name": "少年巴恩小传 (4/4)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3130,
+      "path": "n_quest/storybook/story_book31.qst",
+      "grade": "side",
+      "name": "黯然心伤",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3131,
+      "path": "n_quest/storybook/story_book32.qst",
+      "grade": "side",
+      "name": "鲜红的罪恶 (1/3)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3132,
+      "path": "n_quest/storybook/story_book33.qst",
+      "grade": "side",
+      "name": "鲜红的罪恶 (2/3)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3133,
+      "path": "n_quest/storybook/story_book34.qst",
+      "grade": "side",
+      "name": "鲜红的罪恶 (3/3)",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3134,
+      "path": "n_quest/storybook/story_book35.qst",
+      "grade": "side",
+      "name": "森林之殇",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3135,
+      "path": "n_quest/storybook/story_book36.qst",
+      "grade": "side",
+      "name": "暗黑圣战报告书",
+      "original_level": 81,
+      "original_maximum_level": 10000,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3136,
+      "path": "n_quest/storybook/story_book37.qst",
+      "grade": "side",
+      "name": "泰波尔斯之光",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3137,
+      "path": "n_quest/storybook/story_book38.qst",
+      "grade": "side",
+      "name": "创神世纪",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3138,
+      "path": "n_quest/storybook/story_book39.qst",
+      "grade": "side",
+      "name": "奥汀最后的继承者",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3139,
+      "path": "n_quest/storybook/story_book40.qst",
+      "grade": "side",
+      "name": "淘气的魔道少女",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3140,
+      "path": "n_quest/storybook/story_book41.qst",
+      "grade": "side",
+      "name": "“和平之翼”的孩子们 (1/5)",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3141,
+      "path": "n_quest/storybook/story_book42.qst",
+      "grade": "side",
+      "name": "“和平之翼”的孩子们 (2/5)",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3142,
+      "path": "n_quest/storybook/story_book43.qst",
+      "grade": "side",
+      "name": "“和平之翼”的孩子们 (3/5)",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3143,
+      "path": "n_quest/storybook/story_book44.qst",
+      "grade": "side",
+      "name": "“和平之翼”的孩子们 (4/5)",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 3144,
+      "path": "n_quest/storybook/story_book45.qst",
+      "grade": "side",
+      "name": "“和平之翼”的孩子们 (5/5)",
+      "original_level": 85,
+      "original_maximum_level": 10000,
+      "unlock_level": 85,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2905,
+      "path": "n_quest/storybook/story_book46.qst",
+      "grade": "side",
+      "name": "苍穹上的漩涡 (1/3)",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2906,
+      "path": "n_quest/storybook/story_book47.qst",
+      "grade": "side",
+      "name": "苍穹上的漩涡 (2/3)",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2907,
+      "path": "n_quest/storybook/story_book48.qst",
+      "grade": "side",
+      "name": "苍穹上的漩涡 (3/3)",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 6141,
+      "path": "n_quest/storybook/story_book49.qst",
+      "grade": "side",
+      "name": "战斗的少女",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 6142,
+      "path": "n_quest/storybook/story_book50.qst",
+      "grade": "side",
+      "name": "锁国 (1/3)",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 6143,
+      "path": "n_quest/storybook/story_book51.qst",
+      "grade": "side",
+      "name": "锁国 (2/3)",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 6144,
+      "path": "n_quest/storybook/story_book52.qst",
+      "grade": "side",
+      "name": "锁国 (3/3)",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 6157,
+      "path": "n_quest/storybook/story_book53.qst",
+      "grade": "side",
+      "name": "使徒圣战史",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 5759,
+      "path": "n_quest/common/shonan_blue_dragon_fight.qst",
+      "grade": "side",
+      "name": "青龙的证明",
+      "original_level": 77,
+      "original_maximum_level": 10000,
+      "unlock_level": 77,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 5760,
+      "path": "n_quest/common/shonan_yellow_dragon_fight.qst",
+      "grade": "side",
+      "name": "黄龙的证明",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2888,
+      "path": "n_quest/new_quest/open_tera_dimension.qst",
+      "grade": "side",
+      "name": "[魔界裂缝]魔界出现的异次元裂缝",
+      "original_level": 90,
+      "original_maximum_level": 10000,
+      "unlock_level": 90,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 2903,
+      "path": "n_quest/lukeraid/luke_enter_01.qst",
+      "grade": "side",
+      "name": "[卢克讨伐战]制造者卢克 (1/2)",
+      "original_level": 43,
+      "original_maximum_level": 10000,
+      "unlock_level": 43,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        4870
+      ],
+      "relations": [
+        2904
+      ]
+    },
+    {
+      "id": 2904,
+      "path": "n_quest/lukeraid/luke_enter_02.qst",
+      "grade": "side",
+      "name": "[卢克讨伐战]制造者卢克 (2/2)",
+      "original_level": 43,
+      "original_maximum_level": 10000,
+      "unlock_level": 43,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        2903
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 2941,
+      "path": "n_quest/new_quest/open_legend.qst",
+      "grade": "side",
+      "name": "[异次元宇宙]冒险传说",
+      "original_level": 61,
+      "original_maximum_level": 10000,
+      "unlock_level": 61,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6352
+      ],
+      "relations": []
+    },
+    {
+      "id": 5927,
+      "path": "n_quest/new_quest/metrocenter/open_beast.qst",
+      "grade": "side",
+      "name": "魔兽研究者凯特丽娜",
+      "original_level": 61,
+      "original_maximum_level": 10000,
+      "unlock_level": 61,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[beast dungeon challenge]"
+      ],
+      "prerequisites": [
+        6352
+      ],
+      "relations": []
+    },
+    {
+      "id": 6082,
+      "path": "n_quest/new_quest/open_harlem_dimension.qst",
+      "grade": "side",
+      "name": "[黎明裂缝][哈林]地区出现的异次元裂缝",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6045
+      ],
+      "relations": [
+        6085
+      ]
+    },
+    {
+      "id": 6116,
+      "path": "n_quest/new_quest/open_legend_tayberrs.qst",
+      "grade": "side",
+      "name": "[泰波尔斯]灿烂的金色传说",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6045
+      ],
+      "relations": []
+    },
+    {
+      "id": 6119,
+      "path": "n_quest/new_quest/harlem/open_assult_01.qst",
+      "grade": "side",
+      "name": "[强袭模式]潜伏的暗影",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6045
+      ],
+      "relations": [
+        6084
+      ]
+    },
+    {
+      "id": 8653,
+      "path": "n_quest/quest_renewal/epic_quest/cosmofiend/fiendwar_enter.qst",
+      "grade": "side",
+      "name": "[超时空漩涡]奔赴前线",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 5970,
+      "path": "n_quest/new_quest/metrocenter/beast_acce_01.qst",
+      "grade": "side",
+      "name": "[野兽地下城]力量之泉",
+      "original_level": 61,
+      "original_maximum_level": 10000,
+      "unlock_level": 61,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        5927
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 6084,
+      "path": "n_quest/mission/harlem/mission_assultequipment_01.qst",
+      "grade": "side",
+      "name": "[强袭模式]特殊补给",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6119
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 6085,
+      "path": "n_quest/new_quest/open_harlem_dimension_guide.qst",
+      "grade": "side",
+      "name": "[黎明裂缝]珍贵的材料",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6082
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 13200,
+      "path": "n_quest/anton/anton_ordinary_acce_01.qst",
+      "grade": "side",
+      "name": "[安徒恩讨伐战] 贪食之巨兽",
+      "original_level": 38,
+      "original_maximum_level": 10000,
+      "unlock_level": 38,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        3778
+      ],
+      "relations": []
+    },
+    {
+      "id": 6235,
+      "path": "n_quest/quest_renewal/side_quest/boss_rush/boss_rush_open.qst",
+      "grade": "side",
+      "name": "[灵魂之冢]紧急求助",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6045
+      ],
+      "relations": [
+        6236
+      ]
+    },
+    {
+      "id": 6236,
+      "path": "n_quest/quest_renewal/side_quest/boss_rush/boss_rush_00.qst",
+      "grade": "side",
+      "name": "[灵魂之冢]净化灵魂之冢",
+      "original_level": 52,
+      "original_maximum_level": 10000,
+      "unlock_level": 52,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6235
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 6237,
+      "path": "n_quest/quest_renewal/side_quest/boss_rush/boss_rush_hard_open.qst",
+      "grade": "side",
+      "name": "[灵魂之冢]邪恶的冤魂",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 16001,
+      "path": "n_quest/quest_renewal/side_quest/siroco/siroco_side_partyframe.qst",
+      "grade": "side",
+      "name": "[希洛克攻坚战]幻影遗留之物",
+      "original_level": 73,
+      "original_maximum_level": 10000,
+      "unlock_level": 73,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12312
+      ],
+      "relations": []
+    },
+    {
+      "id": 6238,
+      "path": "n_quest/quest_renewal/side_quest/theoculus/theoculus_side_01.qst",
+      "grade": "side",
+      "name": "[复活圣殿]天空之城下端",
+      "original_level": 73,
+      "original_maximum_level": 10000,
+      "unlock_level": 73,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12167
+      ],
+      "relations": [
+        6239
+      ]
+    },
+    {
+      "id": 6239,
+      "path": "n_quest/quest_renewal/side_quest/theoculus/theoculus_side_02.qst",
+      "grade": "side",
+      "name": "[复活圣殿]安息",
+      "original_level": 73,
+      "original_maximum_level": 10000,
+      "unlock_level": 73,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        6238
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 12180,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/side_sky_01.qst",
+      "grade": "side",
+      "name": "[根特皇宫]艾德文的信",
+      "original_level": 68,
+      "original_maximum_level": 10000,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12122
+      ],
+      "relations": [
+        12181
+      ]
+    },
+    {
+      "id": 12181,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/side_sky_02.qst",
+      "grade": "side",
+      "name": "[根特皇宫]那一天的记忆",
+      "original_level": 68,
+      "original_maximum_level": 10000,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12180
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 12184,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step2/side_darktemple_01.qst",
+      "grade": "side",
+      "name": "[德洛斯矿山]异常现象",
+      "original_level": 71,
+      "original_maximum_level": 10000,
+      "unlock_level": 71,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12143
+      ],
+      "relations": []
+    },
+    {
+      "id": 12186,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/repeat_sky_01.qst",
+      "grade": "side",
+      "name": "[根特皇宫]帝国派遣骑士的记录",
+      "original_level": 68,
+      "original_maximum_level": 99,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12122
+      ],
+      "relations": []
+    },
+    {
+      "id": 12187,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/repeat_sky_02.qst",
+      "grade": "side",
+      "name": "[根特皇宫]帝国派遣骑士的记录",
+      "original_level": 68,
+      "original_maximum_level": 99,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12122
+      ],
+      "relations": []
+    },
+    {
+      "id": 12188,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/repeat_sky_03.qst",
+      "grade": "side",
+      "name": "[根特皇宫]帝国派遣骑士的记录",
+      "original_level": 68,
+      "original_maximum_level": 99,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12122
+      ],
+      "relations": []
+    },
+    {
+      "id": 12189,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/repeat_sky_04.qst",
+      "grade": "side",
+      "name": "[根特皇宫]帝国派遣骑士的记录",
+      "original_level": 68,
+      "original_maximum_level": 99,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12122
+      ],
+      "relations": []
+    },
+    {
+      "id": 12190,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step1/repeat_sky_05.qst",
+      "grade": "side",
+      "name": "[根特皇宫]帝国派遣骑士的记录",
+      "original_level": 68,
+      "original_maximum_level": 99,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12122
+      ],
+      "relations": []
+    },
+    {
+      "id": 12191,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step2/repeat_darktemple_01.qst",
+      "grade": "side",
+      "name": "[德洛斯矿山]坑道里传来的声音",
+      "original_level": 71,
+      "original_maximum_level": 99,
+      "unlock_level": 71,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12143
+      ],
+      "relations": []
+    },
+    {
+      "id": 12192,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step2/repeat_darktemple_02.qst",
+      "grade": "side",
+      "name": "[德洛斯矿山]暴戾搜捕团的祈祷文",
+      "original_level": 71,
+      "original_maximum_level": 99,
+      "unlock_level": 71,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12143
+      ],
+      "relations": []
+    },
+    {
+      "id": 12193,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step2/repeat_darktemple_03.qst",
+      "grade": "side",
+      "name": "[德洛斯矿山]暴戾搜捕团的祈祷文",
+      "original_level": 71,
+      "original_maximum_level": 99,
+      "unlock_level": 71,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12143
+      ],
+      "relations": []
+    },
+    {
+      "id": 12194,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step2/repeat_darktemple_04.qst",
+      "grade": "side",
+      "name": "[德洛斯矿山]暴戾搜捕团的祈祷文",
+      "original_level": 71,
+      "original_maximum_level": 99,
+      "unlock_level": 71,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12143
+      ],
+      "relations": []
+    },
+    {
+      "id": 12195,
+      "path": "n_quest/quest_renewal/side_quest/repetition/lv100_step2/repeat_darktemple_05.qst",
+      "grade": "side",
+      "name": "[德洛斯矿山]暴戾搜捕团的祈祷文",
+      "original_level": 71,
+      "original_maximum_level": 99,
+      "unlock_level": 71,
+      "maximum_level": 10000,
+      "reward_type": [],
+      "prerequisites": [
+        12143
+      ],
+      "relations": []
+    },
+    {
+      "id": 12330,
+      "path": "n_quest/quest_renewal/side_quest/siroco/siroco_side_01.qst",
+      "grade": "side",
+      "name": "[希洛克攻坚战]散落的花瓣",
+      "original_level": 73,
+      "original_maximum_level": 10000,
+      "unlock_level": 73,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12312
+      ],
+      "relations": []
+    },
+    {
+      "id": 12372,
+      "path": "n_quest/quest_renewal/side_quest/lucile_redmayne_favor/lucille_favor_01.qst",
+      "grade": "side",
+      "name": "消失的露西尔",
+      "original_level": 74,
+      "original_maximum_level": 10000,
+      "unlock_level": 74,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12361
+      ],
+      "relations": []
+    },
+    {
+      "id": 12373,
+      "path": "n_quest/quest_renewal/side_quest/lucile_redmayne_favor/lucille_favor_02.qst",
+      "grade": "side",
+      "name": "露西尔的感谢",
+      "original_level": 74,
+      "original_maximum_level": 10000,
+      "unlock_level": 74,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12372
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 12374,
+      "path": "n_quest/quest_renewal/side_quest/lucile_redmayne_favor/lucille_favor_03.qst",
+      "grade": "side",
+      "name": "偿还人情",
+      "original_level": 74,
+      "original_maximum_level": 10000,
+      "unlock_level": 74,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12372
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 12475,
+      "path": "n_quest/towers/tower_of_grave/tower_of_grave_1.qst",
+      "grade": "side",
+      "name": "[冥灵之塔] 请求援助",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        12476
+      ]
+    },
+    {
+      "id": 12476,
+      "path": "n_quest/towers/tower_of_grave/tower_of_grave_2.qst",
+      "grade": "side",
+      "name": "[冥灵之塔] 调查冥灵之塔",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12475
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 12430,
+      "path": "contents/2021/ozma_raid/quest/side_quest/ozma_side_1w.qst",
+      "grade": "side",
+      "name": "登上顶峰的英雄",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12392
+      ],
+      "relations": []
+    },
+    {
+      "id": 12431,
+      "path": "contents/2021/ozma_raid/quest/side_quest/ozma_side_2w.qst",
+      "grade": "side",
+      "name": "嫉妒英雄的老狮子",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12430
+      ],
+      "relations": []
+    },
+    {
+      "id": 12432,
+      "path": "contents/2021/ozma_raid/quest/side_quest/ozma_side_3w.qst",
+      "grade": "side",
+      "name": "从贪欲中孕育的混沌",
+      "original_level": 75,
+      "original_maximum_level": 10000,
+      "unlock_level": 75,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12431
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 12434,
+      "path": "n_quest/quest_renewal/side_quest/ozma/ozma_side_01.qst",
+      "grade": "side",
+      "name": "[奥兹玛攻坚战]混沌的哀嚎",
+      "original_level": 76,
+      "original_maximum_level": 10000,
+      "unlock_level": 76,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12422
+      ],
+      "relations": []
+    },
+    {
+      "id": 12435,
+      "path": "n_quest/quest_renewal/side_quest/ozma/ozma_side_partyframe.qst",
+      "grade": "side",
+      "name": "[奥兹玛攻坚战]暗黑圣战的英雄",
+      "original_level": 76,
+      "original_maximum_level": 10000,
+      "unlock_level": 76,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12422
+      ],
+      "relations": []
+    },
+    {
+      "id": 13598,
+      "path": "n_quest/storybook/story_book54.qst",
+      "grade": "side",
+      "name": "故事簿 - 栋梁 : 梁与柱",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 13599,
+      "path": "n_quest/storybook/story_book55.qst",
+      "grade": "side",
+      "name": "故事簿 - 天机 : 天之机密",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 13747,
+      "path": "contents/2022/110levelscenario/guidequest/110guidetonormal.qst",
+      "grade": "side",
+      "name": "[普通地下城]探索管制坐标",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]",
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 12990,
+      "path": "contents/2022/110levelscenario/guidequest/110guidetodcod_1.qst",
+      "grade": "side",
+      "name": "[毁坏的寂静城]吉赛尔的痕迹",
+      "original_level": 93,
+      "original_maximum_level": 10000,
+      "unlock_level": 93,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13488
+      ],
+      "relations": [
+        12991
+      ]
+    },
+    {
+      "id": 12991,
+      "path": "contents/2022/110levelscenario/guidequest/110guidetodcod_2.qst",
+      "grade": "side",
+      "name": "[毁坏的寂静城]畸形生命体",
+      "original_level": 93,
+      "original_maximum_level": 10000,
+      "unlock_level": 93,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12990
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 13600,
+      "path": "contents/2022/110levelscenario/guidequest/meisterlaboratory_1.qst",
+      "grade": "side",
+      "name": "[机械七战神实验室]库里欧的请求",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13734
+      ],
+      "relations": [
+        13699
+      ]
+    },
+    {
+      "id": 13699,
+      "path": "contents/2022/110levelscenario/guidequest/meisterlaboratory_2.qst",
+      "grade": "side",
+      "name": "[机械七战神实验室]清理实验室",
+      "original_level": 95,
+      "original_maximum_level": 10000,
+      "unlock_level": 95,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13600
+      ],
+      "relations": [
+        1
+      ],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 13741,
+      "path": "contents/2022/elvenmere/elvenmere_01.qst",
+      "grade": "side",
+      "name": "林中药师",
+      "original_level": 17,
+      "original_maximum_level": 10000,
+      "unlock_level": 17,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        13742
+      ]
+    },
+    {
+      "id": 13742,
+      "path": "contents/2022/elvenmere/elvenmere_02.qst",
+      "grade": "side",
+      "name": "“精灵之泪”艾尔文泪湖",
+      "original_level": 17,
+      "original_maximum_level": 10000,
+      "unlock_level": 17,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13741
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 12482,
+      "path": "contents/2022/110levelmiddledungeon/quest/middle_quest1.qst",
+      "grade": "side",
+      "name": "[风暴逆鳞]未知裂缝",
+      "original_level": 93,
+      "original_maximum_level": 10000,
+      "unlock_level": 93,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13488
+      ],
+      "relations": [
+        12608
+      ]
+    },
+    {
+      "id": 12608,
+      "path": "contents/2022/110levelmiddledungeon/quest/middle_quest2.qst",
+      "grade": "side",
+      "name": "[风暴逆鳞]前往风暴逆鳞",
+      "original_level": 93,
+      "original_maximum_level": 10000,
+      "unlock_level": 93,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12482
+      ],
+      "relations": [
+        12485
+      ]
+    },
+    {
+      "id": 12485,
+      "path": "contents/2022/110levelmiddledungeon/quest/middle_quest3.qst",
+      "grade": "side",
+      "name": "[风暴逆鳞]调查风暴逆鳞",
+      "original_level": 93,
+      "original_maximum_level": 10000,
+      "unlock_level": 93,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        12608
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 13714,
+      "path": "contents/2022/stolenlandispins_scenario/guide_quest/guidetoispins.qst",
+      "grade": "side",
+      "name": "[失落之地 : 伊斯大陆]尽人事， 听天命",
+      "original_level": 97,
+      "original_maximum_level": 10000,
+      "unlock_level": 97,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13763
+      ],
+      "relations": []
+    },
+    {
+      "id": 21656,
+      "path": "contents/2023/seon_scenario/quest/reward/ispins_side.qst",
+      "grade": "side",
+      "name": "[失落之地 : 伊斯大陆] 四方的龙息",
+      "original_level": 97,
+      "original_maximum_level": 10000,
+      "unlock_level": 97,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        13763
+      ],
+      "relations": []
+    },
+    {
+      "id": 21031,
+      "path": "contents/2022/bakal_scenario/quest/guide_quest/guidetobakal.qst",
+      "grade": "side",
+      "name": "[机械崛起 : 开战] 燃烧的火焰",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21019
+      ],
+      "relations": []
+    },
+    {
+      "id": 21090,
+      "path": "contents/2022/bakal_scenario/quest/raidguide_quest/raidguidetobakal.qst",
+      "grade": "side",
+      "name": "[巴卡尔攻坚战] 再一次， 化作天空",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21019
+      ],
+      "relations": []
+    },
+    {
+      "id": 21657,
+      "path": "contents/2023/seon_scenario/quest/reward/bakalraid_side.qst",
+      "grade": "side",
+      "name": "[机械崛起] 龙王的印章",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21019
+      ],
+      "relations": []
+    },
+    {
+      "id": 21093,
+      "path": "contents/2022/dimensioncloister_scenario/quest/guide/dimensioncloisterguide.qst",
+      "grade": "side",
+      "name": "[大魔法师的次元回廊] 回顾书籍",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21092
+      ],
+      "relations": []
+    },
+    {
+      "id": 21099,
+      "path": "contents/2022/dimensioncloister_scenario/quest/reward/dimensioncloisterreward.qst",
+      "grade": "side",
+      "name": "[大魔法师的次元回廊] 落星字体",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21092
+      ],
+      "relations": []
+    },
+    {
+      "id": 21658,
+      "path": "contents/2023/seon_scenario/quest/reward/dimensioncloister_side.qst",
+      "grade": "side",
+      "name": "[大魔法师的次元回廊] 记忆的碎片",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21092
+      ],
+      "relations": []
+    },
+    {
+      "id": 21263,
+      "path": "contents/2023/seon_scenario/watchvalue/the_dreamy_phenomenon.qst",
+      "grade": "side",
+      "name": "[梦境幻象] 雾的异常现象",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21237
+      ],
+      "relations": []
+    },
+    {
+      "id": 21264,
+      "path": "contents/2023/seon_scenario/solidaris/quest/guide_quest/solidaris_1.qst",
+      "grade": "side",
+      "name": "[索利达里斯] 露德米拉的来信",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21237
+      ],
+      "relations": [
+        21266
+      ]
+    },
+    {
+      "id": 21266,
+      "path": "contents/2023/seon_scenario/solidaris/quest/guide_quest/solidaris_2.qst",
+      "grade": "side",
+      "name": "[索利达里斯] 离队的蓝鹰成员们",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21264
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 21265,
+      "path": "contents/2023/seon_scenario/whitecloudvalley/quest/guide/guide_whitecloudvalley_1.qst",
+      "grade": "side",
+      "name": "[白云溪谷] 卢坦的请求",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21237
+      ],
+      "relations": [
+        21267
+      ]
+    },
+    {
+      "id": 21267,
+      "path": "contents/2023/seon_scenario/whitecloudvalley/quest/guide/guide_whitecloudvalley_2.qst",
+      "grade": "side",
+      "name": "[白云溪谷] 白云监视者的任务",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21265
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 21287,
+      "path": "contents/2023/seon_scenario/solidaris/quest/guide_quest/custom_1.qst",
+      "grade": "side",
+      "name": "收集悬浮石",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21237
+      ],
+      "relations": [
+        21288
+      ]
+    },
+    {
+      "id": 21288,
+      "path": "contents/2023/seon_scenario/solidaris/quest/guide_quest/custom_2.qst",
+      "grade": "side",
+      "name": "前往泰希缇的工坊",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21287
+      ],
+      "relations": [
+        22605
+      ],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 22754,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_01_01.qst",
+      "grade": "side",
+      "name": "[决斗场] 千斗万象 1/5",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        22755
+      ]
+    },
+    {
+      "id": 22755,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_01_02.qst",
+      "grade": "side",
+      "name": "[决斗场] 千斗万象 2/5",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22754
+      ],
+      "relations": [
+        22756
+      ]
+    },
+    {
+      "id": 22756,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_01_03.qst",
+      "grade": "side",
+      "name": "[决斗场] 千斗万象 3/5",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22755
+      ],
+      "relations": [
+        22757
+      ]
+    },
+    {
+      "id": 22757,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_01_04.qst",
+      "grade": "side",
+      "name": "[决斗场] 千斗万象 4/5",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22756
+      ],
+      "relations": [
+        22758
+      ]
+    },
+    {
+      "id": 22758,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_01_05.qst",
+      "grade": "side",
+      "name": "[决斗场] 千斗万象 5/5",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22757
+      ],
+      "relations": []
+    },
+    {
+      "id": 22759,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_02_01.qst",
+      "grade": "side",
+      "name": "[决斗场] 迈向更高境界 1/3",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22758
+      ],
+      "relations": [
+        22760
+      ]
+    },
+    {
+      "id": 22760,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_02_02.qst",
+      "grade": "side",
+      "name": "[决斗场] 迈向更高境界 2/3",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22759
+      ],
+      "relations": [
+        22761
+      ]
+    },
+    {
+      "id": 22761,
+      "path": "n_quest/pvp/pvp_tookuk_renewal_02_03.qst",
+      "grade": "side",
+      "name": "[决斗场] 迈向更高境界 3/3",
+      "original_level": 50,
+      "original_maximum_level": 10000,
+      "unlock_level": 50,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22760
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 22480,
+      "path": "contents/2023/duskyisland_scenario/quest/guide/duskyisland_guide.qst",
+      "grade": "side",
+      "name": "[幽暗岛] 追寻踪迹",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21284
+      ],
+      "relations": []
+    },
+    {
+      "id": 22481,
+      "path": "contents/2023/duskyisland_scenario/quest/reward/duskyislandreward.qst",
+      "grade": "side",
+      "name": "[幽暗岛] 五行残片",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21284
+      ],
+      "relations": []
+    },
+    {
+      "id": 22599,
+      "path": "contents/2024/theborderline/quest/theborderline_guide_00.qst",
+      "grade": "side",
+      "name": "[异面边界] 瑞琦的发明",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        21237
+      ],
+      "relations": [
+        22600
+      ]
+    },
+    {
+      "id": 22600,
+      "path": "contents/2024/theborderline/quest/theborderline_guide_01.qst",
+      "grade": "side",
+      "name": "[异面边界] 迷雾锁定设施",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22599
+      ],
+      "relations": [
+        22601
+      ]
+    },
+    {
+      "id": 22601,
+      "path": "contents/2024/theborderline/quest/theborderline_guide_02.qst",
+      "grade": "side",
+      "name": "[异面边界] 与瑞琦的交易",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22600
+      ],
+      "relations": [
+        22602
+      ]
+    },
+    {
+      "id": 22602,
+      "path": "contents/2024/theborderline/quest/theborderline_guide_03.qst",
+      "grade": "side",
+      "name": "[异面边界] 视而不见的追随者",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22601
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 22624,
+      "path": "contents/2024/asrahanpre_scenario/quest/guide_quest/guide_asrahan.qst",
+      "grade": "side",
+      "name": "[雾隐之地 : 雾之幕]探寻溯忆之界",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22625,
+      "path": "contents/2024/asrahanpre_scenario/quest/guide_quest/guide_asrahanweapon.qst",
+      "grade": "side",
+      "name": "[雾隐之地 : 雾之幕]记忆之螺旋",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        22651
+      ]
+    },
+    {
+      "id": 22651,
+      "path": "contents/2024/asrahanpre_scenario/quest/guide_quest/guide_asrahanweapon_raid.qst",
+      "grade": "side",
+      "name": "[雾隐之地 : 雾神攻坚战]千载春秋",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22625
+      ],
+      "relations": [
+        22751
+      ]
+    },
+    {
+      "id": 22751,
+      "path": "contents/2024/asrahanpre_scenario/quest/guide_quest/guide_asrahanweapon_last.qst",
+      "grade": "side",
+      "name": "[雾隐之地 : 雾神攻坚战] 传达之物",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22651
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 22714,
+      "path": "contents/2024/asrahanraid_scenario/quest/guide/cluster_of_stars.qst",
+      "grade": "side",
+      "name": "[星群录复原] 寻找遗失的光芒",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22736,
+      "path": "contents/2024/asrahanraid_scenario/quest/guide/asrahanraid_guide.qst",
+      "grade": "side",
+      "name": "[雾隐之地 : 雾神攻坚战] 无尽之梦的终结",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22737,
+      "path": "contents/2024/asrahanraid_scenario/quest/guide/asrahanraid_reward.qst",
+      "grade": "side",
+      "name": "[雾隐之地 : 雾神攻坚战] 守护重回的记忆",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22763,
+      "path": "contents/2024/forestofawakening/quest/forestofawakening_1.qst",
+      "grade": "side",
+      "name": "[苏醒之森] 再次陷入不安的森林",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22735
+      ],
+      "relations": []
+    },
+    {
+      "id": 22764,
+      "path": "contents/2024/forestofawakening/quest/forestofawakening_2.qst",
+      "grade": "side",
+      "name": "[苏醒之森] 前往隐者之林",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22735
+      ],
+      "relations": []
+    },
+    {
+      "id": 22775,
+      "path": "contents/2024/forestofawakening_scenario/quest/reward/forestofawakening_reward.qst",
+      "grade": "side",
+      "name": "[苏醒之森] 森之旋律",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22735
+      ],
+      "relations": []
+    },
+    {
+      "id": 22900,
+      "path": "contents/2025/templeofdeath_scenario/quest/side/side_templeofdeath.qst",
+      "grade": "side",
+      "name": "[幽冥之女神殿] 余震",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22899,
+      "path": "contents/2025/azuremain_scenario/quest/side/side_azuremain.qst",
+      "grade": "side",
+      "name": "[蔚蓝号] 彻底夺回",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22897,
+      "path": "contents/2025/moonlake_scenario/quest/side/moonlake.qst",
+      "grade": "side",
+      "name": "[沉月湖] 涌现的恶意",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22891,
+      "path": "contents/2025/memoryoffeat/quest/memoryoffeat_guide.qst",
+      "grade": "side",
+      "name": "[梦境之塔] 邦尼霍恩的提议",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22909,
+      "path": "contents/2025/venus_scenario/quest/side/venus_reward.qst",
+      "grade": "side",
+      "name": "[美神维纳斯]凋零的纯洁花瓣",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22932,
+      "path": "contents/2025/venus_scenario/quest/side/venus_guide.qst",
+      "grade": "side",
+      "name": "[美神维纳斯] 残留的维纳斯气息",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22893,
+      "path": "contents/2025/infiniteinflorescence/quest/q22893_infiniteinflorescence.qst",
+      "grade": "side",
+      "name": "[无尽妖谱] 花自飘零",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]",
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        22894
+      ]
+    },
+    {
+      "id": 22894,
+      "path": "contents/2025/infiniteinflorescence/quest/q22894_infiniteinflorescence.qst",
+      "grade": "side",
+      "name": "[无尽妖谱] 风暴中飘散的花瓣",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22893
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 22947,
+      "path": "contents/2025/artificialgodraid/quest/guide/artificialgodraid_guide.qst",
+      "grade": "side",
+      "name": "[人造神纳波尔] 迈向未来的脚步",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        22948
+      ]
+    },
+    {
+      "id": 22948,
+      "path": "contents/2025/artificialgodraid/quest/guide/artificialgodraid_reward.qst",
+      "grade": "side",
+      "name": "[人造神纳波尔 : 无知之恶] 完全掌控",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22947
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 22933,
+      "path": "contents/2025/unshacklednightmare/quest/unshacklednightmare_01.qst",
+      "grade": "side",
+      "name": "[噩梦循环]清醒后的噩梦",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 22949,
+      "path": "contents/2025/bleedingmine/quest/bleedingmine_1.qst",
+      "grade": "side",
+      "name": "[赤红铁矿]夺回红矿村的作战",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        22950
+      ]
+    },
+    {
+      "id": 22950,
+      "path": "contents/2025/bleedingmine/quest/bleedingmine_2.qst",
+      "grade": "side",
+      "name": "[赤红铁矿]前往赤红铁矿",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        22949
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 23012,
+      "path": "contents/2025/fortifieddiscipleofdoom/quest/fortifieddiscipleofdoom_01.qst",
+      "grade": "side",
+      "name": "[深渊 : 终末之边界] 前夜",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23019,
+      "path": "contents/2025/inaeduskwar/quest/guide/inaeduskwar_guide01.qst",
+      "grade": "side",
+      "name": "[雾岚黄昏战] 黄昏降临",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        23020
+      ]
+    },
+    {
+      "id": 23020,
+      "path": "contents/2025/inaeduskwar/quest/guide/inaeduskwar_guide02.qst",
+      "grade": "side",
+      "name": "[雾岚黄昏战] 黄昏之后",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23019
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 23021,
+      "path": "contents/2025/inaeduskwar/quest/guide/inaeduskwar_reward.qst",
+      "grade": "side",
+      "name": "[雾岚黄昏战] 修复平衡装置",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23019
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 23010,
+      "path": "contents/2025/worldbosscontagion/quest/q23010_worldbosscontagion.qst",
+      "grade": "side",
+      "name": "[世界领主 : 感染地] 瘟疫巨兽",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23029,
+      "path": "contents/2025/delezie_of_plague/quest/guide/delezie_of_plague_guide.qst",
+      "grade": "side",
+      "name": "[黑色瘟疫狄瑞吉] 为了驱逐病魔",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        23030
+      ]
+    },
+    {
+      "id": 23030,
+      "path": "contents/2025/delezie_of_plague/quest/guide/delezie_of_plague_reward.qst",
+      "grade": "side",
+      "name": "[黑色瘟疫狄瑞吉] 未完的旅程",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23029
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 23048,
+      "path": "contents/2025/delezie_of_plague/quest/guide/delezie_of_plague_item.qst",
+      "grade": "side",
+      "name": "[黑色瘟疫狄瑞吉] 瘟疫的结晶",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23049,
+      "path": "contents/system/seasonlevel/quest/guide.qst",
+      "grade": "side",
+      "name": "[迷雾融合] 渗透的迷雾",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23056,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_01.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 溶于雾之记忆",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23057,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_02.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 溶于记忆之雾",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23058,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_03.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 罗盘所指之处",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23059,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_04.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 仇恨终止之地",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23060,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_05.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 停驻于重力之泉的风",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23061,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_06.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 审视未来将行之路",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23062,
+      "path": "contents/2025/delezie_of_plague_epilogue/quest/delezie_of_plague_epilogue_07.qst",
+      "grade": "side",
+      "name": "[狄瑞吉后传] 循环中萌生的气息",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23028
+      ],
+      "relations": []
+    },
+    {
+      "id": 23068,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_01.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“黑暗”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23069,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_02.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“纯真”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23070,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_03.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“理想”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23071,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_04.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“野心”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23072,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_05.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“菁华”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23073,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_06.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“命运”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23074,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_07.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“克服”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23075,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_08.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“洪流”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23076,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_09.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“勇气”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23077,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_10.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“调和”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23078,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_11.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“共情”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23079,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/pledge_of_light_12.qst",
+      "grade": "side",
+      "name": "[光辉誓约] 对“边界”的领悟",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23080,
+      "path": "contents/2026/skyofthousandseas_scenario/quest/side/mist100.qst",
+      "grade": "side",
+      "name": "[迷雾誓约] 融会贯通",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        23049
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 23110,
+      "path": "contents/2026/grandconstellationturtlelibrary/quest/guide/side_library.qst",
+      "grade": "side",
+      "name": "[星座灵龟大书库] 终末的残余",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23111,
+      "path": "contents/2026/castleoftheapostate/quest/guide/side_apostate.qst",
+      "grade": "side",
+      "name": "[叛教者城堡] 光辉之名",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23112,
+      "path": "contents/2026/labyrinthofparadox/quest/guide/side_paradox.qst",
+      "grade": "side",
+      "name": "[悖论迷宫] 迷宫清理",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 23128,
+      "path": "contents/2026/apocalypse/quest/guide/side_apocalypse.qst",
+      "grade": "side",
+      "name": "[末世录] 未完的袭击",
+      "original_level": 100,
+      "original_maximum_level": 10000,
+      "unlock_level": 100,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 9600,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9600.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持1",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        9601
+      ]
+    },
+    {
+      "id": 9601,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9601.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持2",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9600
+      ],
+      "relations": [
+        9602
+      ]
+    },
+    {
+      "id": 9602,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9602.qst",
+      "grade": "common unique",
+      "name": "【异次元】驱魔装备辅助3",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9601
+      ],
+      "relations": [
+        9603
+      ]
+    },
+    {
+      "id": 9603,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9603.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持4",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9602
+      ],
+      "relations": [
+        9604
+      ]
+    },
+    {
+      "id": 9604,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9604.qst",
+      "grade": "common unique",
+      "name": "【异次元】驱魔装备辅助5",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9603
+      ],
+      "relations": [
+        9605
+      ]
+    },
+    {
+      "id": 9605,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9605.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持6",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9604
+      ],
+      "relations": [
+        9606
+      ]
+    },
+    {
+      "id": 9606,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9606.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持7",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9605
+      ],
+      "relations": [
+        9607
+      ]
+    },
+    {
+      "id": 9607,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9607.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持8",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9606
+      ],
+      "relations": [
+        9608
+      ]
+    },
+    {
+      "id": 9608,
+      "path": "n_quest/dfo/event/150804/ludmillasupport/9608.qst",
+      "grade": "common unique",
+      "name": "[轮回宇宙]驱魔装备支持9",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9607
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 9618,
+      "path": "n_quest/dfo/event/151020/9618.qst",
+      "grade": "common unique",
+      "name": "证明你的力量",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9617
+      ],
+      "relations": [
+        9619
+      ]
+    },
+    {
+      "id": 9619,
+      "path": "n_quest/dfo/event/151020/9619.qst",
+      "grade": "common unique",
+      "name": "[进化] Abnova冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9618
+      ],
+      "relations": [
+        9620
+      ]
+    },
+    {
+      "id": 9620,
+      "path": "n_quest/dfo/event/151020/9620.qst",
+      "grade": "common unique",
+      "name": "热身_1",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9619
+      ],
+      "relations": [
+        9621
+      ]
+    },
+    {
+      "id": 9621,
+      "path": "n_quest/dfo/event/151020/9621.qst",
+      "grade": "common unique",
+      "name": "[进化]崩溃冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9620
+      ],
+      "relations": [
+        9622
+      ]
+    },
+    {
+      "id": 9622,
+      "path": "n_quest/dfo/event/151020/9622.qst",
+      "grade": "common unique",
+      "name": "热身_2",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9621
+      ],
+      "relations": [
+        9623
+      ]
+    },
+    {
+      "id": 9623,
+      "path": "n_quest/dfo/event/151020/9623.qst",
+      "grade": "common unique",
+      "name": "[进化]漂流洞穴冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9622
+      ],
+      "relations": [
+        9624
+      ]
+    },
+    {
+      "id": 9624,
+      "path": "n_quest/dfo/event/151020/9624.qst",
+      "grade": "common unique",
+      "name": "热身_3",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9623
+      ],
+      "relations": [
+        9625
+      ]
+    },
+    {
+      "id": 9625,
+      "path": "n_quest/dfo/event/151020/9625.qst",
+      "grade": "common unique",
+      "name": "[进化]倒瀑布冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9624
+      ],
+      "relations": [
+        9626
+      ]
+    },
+    {
+      "id": 9626,
+      "path": "n_quest/dfo/event/151020/9626.qst",
+      "grade": "common unique",
+      "name": "热身_4",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9625
+      ],
+      "relations": [
+        9627
+      ]
+    },
+    {
+      "id": 9627,
+      "path": "n_quest/dfo/event/151020/9627.qst",
+      "grade": "common unique",
+      "name": "[进化]复仇之冰墙",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9626
+      ],
+      "relations": [
+        9628
+      ]
+    },
+    {
+      "id": 9628,
+      "path": "n_quest/dfo/event/151020/9628.qst",
+      "grade": "common unique",
+      "name": "热身_5",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9627
+      ],
+      "relations": [
+        9629
+      ]
+    },
+    {
+      "id": 9629,
+      "path": "n_quest/dfo/event/151020/9629.qst",
+      "grade": "common unique",
+      "name": "[进化]安特卫普冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9628
+      ],
+      "relations": [
+        9630
+      ]
+    },
+    {
+      "id": 9630,
+      "path": "n_quest/dfo/event/151020/9630.qst",
+      "grade": "common unique",
+      "name": "热身_6",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9629
+      ],
+      "relations": [
+        9631
+      ]
+    },
+    {
+      "id": 9631,
+      "path": "n_quest/dfo/event/151020/9631.qst",
+      "grade": "common unique",
+      "name": "[进化]漂流者洞穴的冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9630
+      ],
+      "relations": [
+        9632
+      ]
+    },
+    {
+      "id": 9632,
+      "path": "n_quest/dfo/event/151020/9632.qst",
+      "grade": "common unique",
+      "name": "热身_7",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9631
+      ],
+      "relations": [
+        9633
+      ]
+    },
+    {
+      "id": 9633,
+      "path": "n_quest/dfo/event/151020/9633.qst",
+      "grade": "common unique",
+      "name": "[进化]时间之门冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9632
+      ],
+      "relations": [
+        9634
+      ]
+    },
+    {
+      "id": 9634,
+      "path": "n_quest/dfo/event/151020/9634.qst",
+      "grade": "common unique",
+      "name": "热身_8",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9633
+      ],
+      "relations": [
+        9635
+      ]
+    },
+    {
+      "id": 9635,
+      "path": "n_quest/dfo/event/151020/9635.qst",
+      "grade": "common unique",
+      "name": "[进化]发电站冠军",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9634
+      ],
+      "relations": [
+        9636
+      ]
+    },
+    {
+      "id": 9636,
+      "path": "n_quest/dfo/event/151020/9636.qst",
+      "grade": "common unique",
+      "name": "[进化]维度优势_1",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9635
+      ],
+      "relations": [
+        9637
+      ]
+    },
+    {
+      "id": 9637,
+      "path": "n_quest/dfo/event/151020/9637.qst",
+      "grade": "common unique",
+      "name": "最终级别的培训",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9636
+      ],
+      "relations": [
+        9638
+      ]
+    },
+    {
+      "id": 9638,
+      "path": "n_quest/dfo/event/151020/9638.qst",
+      "grade": "common unique",
+      "name": "[进化]维度优势_2",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[evolve step up]"
+      ],
+      "prerequisites": [
+        9637
+      ],
+      "relations": []
+    },
+    {
+      "id": 9644,
+      "path": "n_quest/dfo/event/151215/9644.qst",
+      "grade": "common unique",
+      "name": "粉红尼扬科出现！",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        9645
+      ]
+    },
+    {
+      "id": 9645,
+      "path": "n_quest/dfo/event/151215/9645.qst",
+      "grade": "common unique",
+      "name": "我想要一些棒棒糖- 1",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9644
+      ],
+      "relations": [
+        9646
+      ]
+    },
+    {
+      "id": 9646,
+      "path": "n_quest/dfo/event/151215/9646.qst",
+      "grade": "common unique",
+      "name": "我想要一些棒棒糖- 2",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9645
+      ],
+      "relations": [
+        9647
+      ]
+    },
+    {
+      "id": 9647,
+      "path": "n_quest/dfo/event/151215/9647.qst",
+      "grade": "common unique",
+      "name": "我想要一些棒棒糖- 3",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9646
+      ],
+      "relations": [
+        9648
+      ]
+    },
+    {
+      "id": 9648,
+      "path": "n_quest/dfo/event/151215/9648.qst",
+      "grade": "common unique",
+      "name": "我想要一些棒棒糖4",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9647
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9649,
+      "path": "n_quest/dfo/event/151215/9649.qst",
+      "grade": "common unique",
+      "name": "金发女郎尼扬科出现！",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [
+        9650
+      ]
+    },
+    {
+      "id": 9650,
+      "path": "n_quest/dfo/event/151215/9650.qst",
+      "grade": "common unique",
+      "name": "我想要一些马卡龙-1",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9649
+      ],
+      "relations": [
+        9651
+      ]
+    },
+    {
+      "id": 9651,
+      "path": "n_quest/dfo/event/151215/9651.qst",
+      "grade": "common unique",
+      "name": "我想要一些马卡龙-2",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9650
+      ],
+      "relations": [
+        9652
+      ]
+    },
+    {
+      "id": 9652,
+      "path": "n_quest/dfo/event/151215/9652.qst",
+      "grade": "common unique",
+      "name": "我想要一些马卡龙-3",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9651
+      ],
+      "relations": [
+        9653
+      ]
+    },
+    {
+      "id": 9653,
+      "path": "n_quest/dfo/event/151215/9653.qst",
+      "grade": "common unique",
+      "name": "我想要一些马卡龙-4",
+      "original_level": 20,
+      "original_maximum_level": 99,
+      "unlock_level": 20,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9652
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9669,
+      "path": "n_quest/dfo/event/2016/0308/order01.qst",
+      "grade": "common unique",
+      "name": "暗杀令第一号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9670,
+      "path": "n_quest/dfo/event/2016/0308/order02.qst",
+      "grade": "common unique",
+      "name": "暗杀令第二号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9671,
+      "path": "n_quest/dfo/event/2016/0308/order03.qst",
+      "grade": "common unique",
+      "name": "暗杀令第三号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9672,
+      "path": "n_quest/dfo/event/2016/0308/order04.qst",
+      "grade": "common unique",
+      "name": "暗杀令第四号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9673,
+      "path": "n_quest/dfo/event/2016/0308/order05.qst",
+      "grade": "common unique",
+      "name": "暗杀令第五号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9674,
+      "path": "n_quest/dfo/event/2016/0308/order06.qst",
+      "grade": "common unique",
+      "name": "第六号暗杀令",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9675,
+      "path": "n_quest/dfo/event/2016/0308/order07.qst",
+      "grade": "common unique",
+      "name": "第七号暗杀令",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9676,
+      "path": "n_quest/dfo/event/2016/0308/order08.qst",
+      "grade": "common unique",
+      "name": "暗杀令第八号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9677,
+      "path": "n_quest/dfo/event/2016/0308/order09.qst",
+      "grade": "common unique",
+      "name": "暗杀令第九号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9678,
+      "path": "n_quest/dfo/event/2016/0308/order10.qst",
+      "grade": "common unique",
+      "name": "暗杀令第十号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9679,
+      "path": "n_quest/dfo/event/2016/0308/sdweapon.qst",
+      "grade": "common unique",
+      "name": "获取合适的武器",
+      "original_level": 15,
+      "original_maximum_level": 99,
+      "unlock_level": 15,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        3064
+      ],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9680,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order01.qst",
+      "grade": "common unique",
+      "name": "暗杀令第一号",
+      "original_level": 1,
+      "original_maximum_level": 99,
+      "unlock_level": 1,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9681,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order02.qst",
+      "grade": "common unique",
+      "name": "暗杀令第二号",
+      "original_level": 30,
+      "original_maximum_level": 99,
+      "unlock_level": 30,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    },
+    {
+      "id": 9682,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order03.qst",
+      "grade": "common unique",
+      "name": "暗杀令第三号",
+      "original_level": 45,
+      "original_maximum_level": 99,
+      "unlock_level": 45,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9683,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order04.qst",
+      "grade": "common unique",
+      "name": "暗杀令第四号",
+      "original_level": 53,
+      "original_maximum_level": 99,
+      "unlock_level": 53,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9684,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order05.qst",
+      "grade": "common unique",
+      "name": "暗杀令第五号",
+      "original_level": 63,
+      "original_maximum_level": 99,
+      "unlock_level": 63,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9685,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order06.qst",
+      "grade": "common unique",
+      "name": "第六号暗杀令",
+      "original_level": 68,
+      "original_maximum_level": 99,
+      "unlock_level": 68,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9686,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order07.qst",
+      "grade": "common unique",
+      "name": "第七号暗杀令",
+      "original_level": 73,
+      "original_maximum_level": 99,
+      "unlock_level": 73,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9687,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order08.qst",
+      "grade": "common unique",
+      "name": "暗杀令第八号",
+      "original_level": 78,
+      "original_maximum_level": 99,
+      "unlock_level": 78,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9688,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order09.qst",
+      "grade": "common unique",
+      "name": "暗杀令第九号",
+      "original_level": 81,
+      "original_maximum_level": 99,
+      "unlock_level": 81,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 9689,
+      "path": "n_quest/dfo/event/2016/0308/fixed/order10.qst",
+      "grade": "common unique",
+      "name": "暗杀令第十号",
+      "original_level": 84,
+      "original_maximum_level": 99,
+      "unlock_level": 84,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 9691,
+      "path": "n_quest/dfo/event/2016/0503/sainthorntravelagency/9691.qst",
+      "grade": "common unique",
+      "name": "旅行礼品包_1",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": []
+    },
+    {
+      "id": 9692,
+      "path": "n_quest/dfo/event/2016/0503/sainthorntravelagency/9692.qst",
+      "grade": "common unique",
+      "name": "旅行礼品包_2",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [
+        9691
+      ],
+      "relations": [],
+      "reward_policy": "chain_final",
+      "reward_pot": 199994003,
+      "reward_quality": "epic"
+    },
+    {
+      "id": 9693,
+      "path": "n_quest/dfo/event/2016/0503/sainthorntravelagency/9693.qst",
+      "grade": "common unique",
+      "name": "圣霍恩纪念品",
+      "original_level": 70,
+      "original_maximum_level": 99,
+      "unlock_level": 70,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994002,
+      "reward_quality": "legendary"
+    },
+    {
+      "id": 9700,
+      "path": "n_quest/dfo/event/2017/0321/9700.qst",
+      "grade": "common unique",
+      "name": "秘密小镇的“举止”",
+      "original_level": 17,
+      "original_maximum_level": 99,
+      "unlock_level": 17,
+      "maximum_level": 10000,
+      "reward_type": [
+        "[item]"
+      ],
+      "prerequisites": [],
+      "relations": [],
+      "reward_policy": "standalone_common",
+      "reward_pot": 199994001,
+      "reward_quality": "unique"
+    }
+  ],
+  "edges": [
+    [
+      2109,
+      2110
+    ],
+    [
+      2702,
+      11007
+    ],
+    [
+      2708,
+      11013
+    ],
+    [
+      2710,
+      10020
+    ],
+    [
+      2712,
+      11016
+    ],
+    [
+      2903,
+      2904
+    ],
+    [
+      5927,
+      5970
+    ],
+    [
+      6082,
+      6085
+    ],
+    [
+      6119,
+      6084
+    ],
+    [
+      6235,
+      6236
+    ],
+    [
+      6238,
+      6239
+    ],
+    [
+      6400,
+      6401
+    ],
+    [
+      6401,
+      6402
+    ],
+    [
+      6402,
+      6403
+    ],
+    [
+      9600,
+      9601
+    ],
+    [
+      9601,
+      9602
+    ],
+    [
+      9602,
+      9603
+    ],
+    [
+      9603,
+      9604
+    ],
+    [
+      9604,
+      9605
+    ],
+    [
+      9605,
+      9606
+    ],
+    [
+      9606,
+      9607
+    ],
+    [
+      9607,
+      9608
+    ],
+    [
+      9618,
+      9619
+    ],
+    [
+      9619,
+      9620
+    ],
+    [
+      9620,
+      9621
+    ],
+    [
+      9621,
+      9622
+    ],
+    [
+      9622,
+      9623
+    ],
+    [
+      9623,
+      9624
+    ],
+    [
+      9624,
+      9625
+    ],
+    [
+      9625,
+      9626
+    ],
+    [
+      9626,
+      9627
+    ],
+    [
+      9627,
+      9628
+    ],
+    [
+      9628,
+      9629
+    ],
+    [
+      9629,
+      9630
+    ],
+    [
+      9630,
+      9631
+    ],
+    [
+      9631,
+      9632
+    ],
+    [
+      9632,
+      9633
+    ],
+    [
+      9633,
+      9634
+    ],
+    [
+      9634,
+      9635
+    ],
+    [
+      9635,
+      9636
+    ],
+    [
+      9636,
+      9637
+    ],
+    [
+      9637,
+      9638
+    ],
+    [
+      9644,
+      9645
+    ],
+    [
+      9645,
+      9646
+    ],
+    [
+      9646,
+      9647
+    ],
+    [
+      9647,
+      9648
+    ],
+    [
+      9649,
+      9650
+    ],
+    [
+      9650,
+      9651
+    ],
+    [
+      9651,
+      9652
+    ],
+    [
+      9652,
+      9653
+    ],
+    [
+      9691,
+      9692
+    ],
+    [
+      10020,
+      10021
+    ],
+    [
+      11007,
+      11019
+    ],
+    [
+      11013,
+      11014
+    ],
+    [
+      11014,
+      11015
+    ],
+    [
+      11016,
+      11017
+    ],
+    [
+      11017,
+      11018
+    ],
+    [
+      11019,
+      11009
+    ],
+    [
+      12180,
+      12181
+    ],
+    [
+      12372,
+      12373
+    ],
+    [
+      12372,
+      12374
+    ],
+    [
+      12430,
+      12431
+    ],
+    [
+      12431,
+      12432
+    ],
+    [
+      12475,
+      12476
+    ],
+    [
+      12482,
+      12608
+    ],
+    [
+      12608,
+      12485
+    ],
+    [
+      12990,
+      12991
+    ],
+    [
+      13600,
+      13699
+    ],
+    [
+      13741,
+      13742
+    ],
+    [
+      21264,
+      21266
+    ],
+    [
+      21265,
+      21267
+    ],
+    [
+      21287,
+      21288
+    ],
+    [
+      22599,
+      22600
+    ],
+    [
+      22600,
+      22601
+    ],
+    [
+      22601,
+      22602
+    ],
+    [
+      22625,
+      22651
+    ],
+    [
+      22651,
+      22751
+    ],
+    [
+      22754,
+      22755
+    ],
+    [
+      22755,
+      22756
+    ],
+    [
+      22756,
+      22757
+    ],
+    [
+      22757,
+      22758
+    ],
+    [
+      22758,
+      22759
+    ],
+    [
+      22759,
+      22760
+    ],
+    [
+      22760,
+      22761
+    ],
+    [
+      22893,
+      22894
+    ],
+    [
+      22947,
+      22948
+    ],
+    [
+      22949,
+      22950
+    ],
+    [
+      23019,
+      23020
+    ],
+    [
+      23019,
+      23021
+    ],
+    [
+      23029,
+      23030
+    ],
+    [
+      23049,
+      23080
+    ]
+  ],
+  "incomplete_numbered_chains": [
+    2110
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "01",
+  "name": "怪物HP缩放",
+  "va_base": "0x140000000",
+  "required": false,
+  "applicable": "是（当前在役 EXE 已打）",
+  "applied_in_service": true,
+  "summary": "怪物HP getter 尾段的比例缩放改为无条件跳过，怪物血量按 PVF 原值链直通。",
+  "segments": [
+    {
+      "foa": "0x07220F48",
+      "va": "0x147220F48",
+      "len": 6,
+      "old": "0f86b2000000",
+      "new": "e9b300000090",
+      "desc": "jbe rel32 → jmp rel32 + nop"
+    }
+  ],
+  "applicable_now": true
+}

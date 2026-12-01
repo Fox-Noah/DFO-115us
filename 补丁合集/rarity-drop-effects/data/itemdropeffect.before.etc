@@ -1,0 +1,1692 @@
+#PVF_File
+[item lv group]
+[category]
+	stackable
+[group]
+	0	1000
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[/effect]
+[effect]
+	legendary
+	0
+[/effect]
+[effect]
+	epic
+	0
+[/effect]
+[effect]
+	unique
+	100004308
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/02_unique/2025DropBeamUnique_02.ani
+[/effect]
+[effect]
+	legendary
+	100004308
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendary_03.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLand_02.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_08.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_02.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_00.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/ClearReward/2025DropBeamLegendary_03.ani
+[/effect]
+[effect]
+	epic
+	100004308
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpic_07.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLand_02.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_11.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_09.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_03.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/ClearReward/2025DropBeamEpic_07.ani
+[/effect]
+[effect]
+	unique
+	100005014
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/02_unique/2025DropBeamUnique_02.ani
+[/effect]
+[effect]
+	legendary
+	100005014
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendary_03.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLand_02.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_08.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_02.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_00.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/ClearReward/2025DropBeamLegendary_03.ani
+[/effect]
+[effect]
+	epic
+	100005014
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpic_07.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLand_02.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_11.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_09.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_03.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/ClearReward/2025DropBeamEpic_07.ani
+[/effect]
+[effect]
+	primeval
+	100005014
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimval_06.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLand_03.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLoop_17.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLoop_03.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop08>
+	Common/CommonEffect/Animation/ItemdropEffect/Primeval/PrimevalItemPartyFrame/PrimevalItemDropExp_11.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[party draw effect]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimval_06.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/ClearReward/2025DropBeamPrimval_06.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	51	52	53	54	60	61	62	63	64	69
+[/equipment group list]
+[group]
+	0	115
+[/group]
+[group]
+	115	1000
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\02_unique\\2025DropBeamUnique_05.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\03_legendary\\2025DropBeamLegendary_06.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\03_legendary\\2025DropBeamLegendary_06.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\04_epic\\2025DropBeamEpic_23.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\04_epic\\2025DropBeamEpic_23.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\05_primeval\\2025DropBeamPrimval_33.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Equipment\\05_primeval\\2025DropBeamPrimval_33.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	254	255	256	257
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop/Rare/NewRareBeam_01.ani
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/02_unique/2025DropBeamUnique_02.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendary_03.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLand_02.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_08.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_02.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/2025DropBeamLegendaryDropLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_primer_Legendary>
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop/Legendary/NewLegendaryBeam_01.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/03_legendary/ClearReward/2025DropBeamLegendary_03.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpic_07.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLand_02.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_11.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_09.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/2025DropBeamEpicDropLoop_03.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_primer_Epic>
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop/Epic/NewEpicBeam_02.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/04_epic/ClearReward/2025DropBeamEpic_07.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimval_06.ani
+[landing]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLand_03.ani
+[landing]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLand_00.ani
+[loop normal]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLoop_17.ani
+[loop normal]
+	-1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLoop_03.ani
+[loop]
+	1
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/2025DropBeamPrimvalDropLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_primer_Primeval>
+	Common/CommonEffect/Animation/ItemdropEffect/Primeval/PrimevalItemPartyFrame/PrimevalItemDropExp_11.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common/CommonEffect/Animation/ItemdropEffect/2025_NewDrop_ver_2/05_primeval/ClearReward/2025DropBeamPrimval_06.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	311
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Shadow\\OathLandPrimevalSetEffectShadow_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	312
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Fairy\\OathLandPrimevalSetEffectFairy_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	313
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Gold\\OathLandPrimevalSetEffectGold_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	314
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Dragon\\OathLandPrimevalSetEffectDragon_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	315
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Darkness\\OathLandPrimevalSetEffectDarkness_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	316
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Serendipity\\OathLandPrimevalSetEffectSerendipity_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	317
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Energy\\OathLandPrimevalSetEffectEnergy_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	318
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Nature\\OathLandPrimevalSetEffectNature_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	319
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Valkyrie\\OathLandPrimevalSetEffectValkyrie_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	320
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Ethereal\\OathLandPrimevalSetEffectEthereal_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	321
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Hunt\\OathLandPrimevalSetEffectHunt_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]
+[item lv group]
+[category]
+	equipment
+[equipment group list]
+	322
+[/equipment group list]
+[group]
+	-1	-1
+[effect]
+	rare
+	0
+[/effect]
+[effect]
+	unique
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathObjUniqueDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_11.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueStart_03.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_06.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Unique\\OathLandUniqueLoop_00.ani
+[/effect]
+[effect]
+	legendary
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_10.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_10.ani
+[loop]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathLandLegendaryLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Legendary>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/EpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Legendary\\OathObjLegendaryDropBeam_00.ani
+[/effect]
+[effect]
+	epic
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_34.ani
+[landing]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicStart_02.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_24.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathLandEpicLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Epic>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/Frame/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Epic\\OathObjEpicDropBeam_00.ani
+[/effect]
+[effect]
+	primeval
+	0
+[appear]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[landing]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_34.ani
+[landing]
+	0
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalStart_02.ani
+[loop normal]
+	1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\Magic\\OathLandPrimevalSetEffectMagic_00.ani
+[loop]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_34.ani
+[loop normal]
+	-1
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathLandPrimevalLoop_00.ani
+[party frame effect]
+	{S08}<4::partyFrameItemDrop_Oath_Primeval>
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[party frame effect back]
+	Common/CommonEffect/Animation/ItemdropEffect/MistGear/PickEpicPartyFrame_00.ani
+[reward card effect]
+	Common\\CommonEffect\\Animation\\ItemdropEffect\\2026_DropEffect\\Oath\\Primeval\\OathObjPrimevalDropBeam_00.ani
+[/effect]
+[/group]
+[/item lv group]

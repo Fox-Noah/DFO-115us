@@ -1,0 +1,4254 @@
+[
+  {
+    "path": "monster/commonmonsterbaseparameter.tbl",
+    "kind": "rank_base_hp",
+    "edits": [
+      {
+        "level": 1,
+        "column": 5,
+        "before": 18,
+        "after": 16,
+        "numerator": 9,
+        "denominator": 10
+      },
+      {
+        "level": 2,
+        "column": 5,
+        "before": 29,
+        "after": 26,
+        "numerator": 25,
+        "denominator": 28
+      },
+      {
+        "level": 3,
+        "column": 5,
+        "before": 41,
+        "after": 36,
+        "numerator": 31,
+        "denominator": 35
+      },
+      {
+        "level": 4,
+        "column": 5,
+        "before": 53,
+        "after": 47,
+        "numerator": 123,
+        "denominator": 140
+      },
+      {
+        "level": 5,
+        "column": 5,
+        "before": 66,
+        "after": 58,
+        "numerator": 61,
+        "denominator": 70
+      },
+      {
+        "level": 6,
+        "column": 5,
+        "before": 80,
+        "after": 69,
+        "numerator": 121,
+        "denominator": 140
+      },
+      {
+        "level": 7,
+        "column": 5,
+        "before": 95,
+        "after": 81,
+        "numerator": 6,
+        "denominator": 7
+      },
+      {
+        "level": 8,
+        "column": 5,
+        "before": 110,
+        "after": 94,
+        "numerator": 17,
+        "denominator": 20
+      },
+      {
+        "level": 9,
+        "column": 5,
+        "before": 126,
+        "after": 106,
+        "numerator": 21,
+        "denominator": 25
+      },
+      {
+        "level": 10,
+        "column": 5,
+        "before": 143,
+        "after": 119,
+        "numerator": 83,
+        "denominator": 100
+      },
+      {
+        "level": 11,
+        "column": 5,
+        "before": 161,
+        "after": 132,
+        "numerator": 41,
+        "denominator": 50
+      },
+      {
+        "level": 12,
+        "column": 5,
+        "before": 180,
+        "after": 146,
+        "numerator": 81,
+        "denominator": 100
+      },
+      {
+        "level": 13,
+        "column": 5,
+        "before": 200,
+        "after": 160,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 14,
+        "column": 5,
+        "before": 221,
+        "after": 177,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 15,
+        "column": 5,
+        "before": 243,
+        "after": 194,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 16,
+        "column": 5,
+        "before": 267,
+        "after": 214,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 17,
+        "column": 5,
+        "before": 291,
+        "after": 233,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 18,
+        "column": 5,
+        "before": 317,
+        "after": 254,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 19,
+        "column": 5,
+        "before": 344,
+        "after": 275,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 20,
+        "column": 5,
+        "before": 374,
+        "after": 299,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 21,
+        "column": 5,
+        "before": 404,
+        "after": 323,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 22,
+        "column": 5,
+        "before": 437,
+        "after": 350,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 23,
+        "column": 5,
+        "before": 471,
+        "after": 377,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 24,
+        "column": 5,
+        "before": 506,
+        "after": 405,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 25,
+        "column": 5,
+        "before": 545,
+        "after": 436,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 26,
+        "column": 5,
+        "before": 584,
+        "after": 467,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 27,
+        "column": 5,
+        "before": 627,
+        "after": 502,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 28,
+        "column": 5,
+        "before": 672,
+        "after": 538,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 29,
+        "column": 5,
+        "before": 719,
+        "after": 575,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 30,
+        "column": 5,
+        "before": 768,
+        "after": 614,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 31,
+        "column": 5,
+        "before": 821,
+        "after": 665,
+        "numerator": 81,
+        "denominator": 100
+      },
+      {
+        "level": 32,
+        "column": 5,
+        "before": 876,
+        "after": 718,
+        "numerator": 41,
+        "denominator": 50
+      },
+      {
+        "level": 33,
+        "column": 5,
+        "before": 936,
+        "after": 777,
+        "numerator": 83,
+        "denominator": 100
+      },
+      {
+        "level": 34,
+        "column": 5,
+        "before": 998,
+        "after": 838,
+        "numerator": 21,
+        "denominator": 25
+      },
+      {
+        "level": 35,
+        "column": 5,
+        "before": 1064,
+        "after": 904,
+        "numerator": 17,
+        "denominator": 20
+      },
+      {
+        "level": 36,
+        "column": 5,
+        "before": 1134,
+        "after": 975,
+        "numerator": 43,
+        "denominator": 50
+      },
+      {
+        "level": 37,
+        "column": 5,
+        "before": 1208,
+        "after": 1051,
+        "numerator": 87,
+        "denominator": 100
+      },
+      {
+        "level": 38,
+        "column": 5,
+        "before": 1286,
+        "after": 1132,
+        "numerator": 22,
+        "denominator": 25
+      },
+      {
+        "level": 39,
+        "column": 5,
+        "before": 1370,
+        "after": 1219,
+        "numerator": 89,
+        "denominator": 100
+      },
+      {
+        "level": 40,
+        "column": 5,
+        "before": 1457,
+        "after": 1311,
+        "numerator": 9,
+        "denominator": 10
+      },
+      {
+        "level": 41,
+        "column": 5,
+        "before": 1556,
+        "after": 1416,
+        "numerator": 91,
+        "denominator": 100
+      },
+      {
+        "level": 42,
+        "column": 5,
+        "before": 1658,
+        "after": 1525,
+        "numerator": 23,
+        "denominator": 25
+      },
+      {
+        "level": 43,
+        "column": 5,
+        "before": 1766,
+        "after": 1642,
+        "numerator": 93,
+        "denominator": 100
+      },
+      {
+        "level": 44,
+        "column": 5,
+        "before": 1878,
+        "after": 1765,
+        "numerator": 47,
+        "denominator": 50
+      },
+      {
+        "level": 45,
+        "column": 5,
+        "before": 1994,
+        "after": 1894,
+        "numerator": 19,
+        "denominator": 20
+      },
+      {
+        "level": 46,
+        "column": 5,
+        "before": 2115,
+        "after": 2030,
+        "numerator": 24,
+        "denominator": 25
+      },
+      {
+        "level": 47,
+        "column": 5,
+        "before": 2241,
+        "after": 2174,
+        "numerator": 97,
+        "denominator": 100
+      },
+      {
+        "level": 48,
+        "column": 5,
+        "before": 2373,
+        "after": 2326,
+        "numerator": 49,
+        "denominator": 50
+      },
+      {
+        "level": 49,
+        "column": 5,
+        "before": 2510,
+        "after": 2485,
+        "numerator": 99,
+        "denominator": 100
+      }
+    ]
+  },
+  {
+    "path": "monster/namedmonsterbaseparameter.tbl",
+    "kind": "rank_base_hp",
+    "edits": [
+      {
+        "level": 1,
+        "column": 5,
+        "before": 45,
+        "after": 41,
+        "numerator": 9,
+        "denominator": 10
+      },
+      {
+        "level": 2,
+        "column": 5,
+        "before": 72,
+        "after": 64,
+        "numerator": 25,
+        "denominator": 28
+      },
+      {
+        "level": 3,
+        "column": 5,
+        "before": 102,
+        "after": 90,
+        "numerator": 31,
+        "denominator": 35
+      },
+      {
+        "level": 4,
+        "column": 5,
+        "before": 132,
+        "after": 116,
+        "numerator": 123,
+        "denominator": 140
+      },
+      {
+        "level": 5,
+        "column": 5,
+        "before": 165,
+        "after": 144,
+        "numerator": 61,
+        "denominator": 70
+      },
+      {
+        "level": 6,
+        "column": 5,
+        "before": 200,
+        "after": 173,
+        "numerator": 121,
+        "denominator": 140
+      },
+      {
+        "level": 7,
+        "column": 5,
+        "before": 236,
+        "after": 202,
+        "numerator": 6,
+        "denominator": 7
+      },
+      {
+        "level": 8,
+        "column": 5,
+        "before": 275,
+        "after": 234,
+        "numerator": 17,
+        "denominator": 20
+      },
+      {
+        "level": 9,
+        "column": 5,
+        "before": 315,
+        "after": 265,
+        "numerator": 21,
+        "denominator": 25
+      },
+      {
+        "level": 10,
+        "column": 5,
+        "before": 356,
+        "after": 295,
+        "numerator": 83,
+        "denominator": 100
+      },
+      {
+        "level": 11,
+        "column": 5,
+        "before": 401,
+        "after": 329,
+        "numerator": 41,
+        "denominator": 50
+      },
+      {
+        "level": 12,
+        "column": 5,
+        "before": 449,
+        "after": 364,
+        "numerator": 81,
+        "denominator": 100
+      },
+      {
+        "level": 13,
+        "column": 5,
+        "before": 498,
+        "after": 398,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 14,
+        "column": 5,
+        "before": 552,
+        "after": 442,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 15,
+        "column": 5,
+        "before": 606,
+        "after": 485,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 16,
+        "column": 5,
+        "before": 666,
+        "after": 533,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 17,
+        "column": 5,
+        "before": 728,
+        "after": 582,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 18,
+        "column": 5,
+        "before": 792,
+        "after": 634,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 19,
+        "column": 5,
+        "before": 860,
+        "after": 688,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 20,
+        "column": 5,
+        "before": 933,
+        "after": 746,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 21,
+        "column": 5,
+        "before": 1010,
+        "after": 808,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 22,
+        "column": 5,
+        "before": 1089,
+        "after": 871,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 23,
+        "column": 5,
+        "before": 1176,
+        "after": 941,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 24,
+        "column": 5,
+        "before": 1265,
+        "after": 1012,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 25,
+        "column": 5,
+        "before": 1359,
+        "after": 1087,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 26,
+        "column": 5,
+        "before": 1460,
+        "after": 1168,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 27,
+        "column": 5,
+        "before": 1566,
+        "after": 1253,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 28,
+        "column": 5,
+        "before": 1679,
+        "after": 1343,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 29,
+        "column": 5,
+        "before": 1796,
+        "after": 1437,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 30,
+        "column": 5,
+        "before": 1920,
+        "after": 1536,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 31,
+        "column": 5,
+        "before": 2052,
+        "after": 1662,
+        "numerator": 81,
+        "denominator": 100
+      },
+      {
+        "level": 32,
+        "column": 5,
+        "before": 2192,
+        "after": 1797,
+        "numerator": 41,
+        "denominator": 50
+      },
+      {
+        "level": 33,
+        "column": 5,
+        "before": 2339,
+        "after": 1941,
+        "numerator": 83,
+        "denominator": 100
+      },
+      {
+        "level": 34,
+        "column": 5,
+        "before": 2495,
+        "after": 2096,
+        "numerator": 21,
+        "denominator": 25
+      },
+      {
+        "level": 35,
+        "column": 5,
+        "before": 2658,
+        "after": 2259,
+        "numerator": 17,
+        "denominator": 20
+      },
+      {
+        "level": 36,
+        "column": 5,
+        "before": 2834,
+        "after": 2437,
+        "numerator": 43,
+        "denominator": 50
+      },
+      {
+        "level": 37,
+        "column": 5,
+        "before": 3018,
+        "after": 2626,
+        "numerator": 87,
+        "denominator": 100
+      },
+      {
+        "level": 38,
+        "column": 5,
+        "before": 3213,
+        "after": 2827,
+        "numerator": 22,
+        "denominator": 25
+      },
+      {
+        "level": 39,
+        "column": 5,
+        "before": 3422,
+        "after": 3046,
+        "numerator": 89,
+        "denominator": 100
+      },
+      {
+        "level": 40,
+        "column": 5,
+        "before": 3641,
+        "after": 3277,
+        "numerator": 9,
+        "denominator": 10
+      },
+      {
+        "level": 41,
+        "column": 5,
+        "before": 3888,
+        "after": 3538,
+        "numerator": 91,
+        "denominator": 100
+      },
+      {
+        "level": 42,
+        "column": 5,
+        "before": 4145,
+        "after": 3813,
+        "numerator": 23,
+        "denominator": 25
+      },
+      {
+        "level": 43,
+        "column": 5,
+        "before": 4415,
+        "after": 4106,
+        "numerator": 93,
+        "denominator": 100
+      },
+      {
+        "level": 44,
+        "column": 5,
+        "before": 4694,
+        "after": 4412,
+        "numerator": 47,
+        "denominator": 50
+      },
+      {
+        "level": 45,
+        "column": 5,
+        "before": 4985,
+        "after": 4736,
+        "numerator": 19,
+        "denominator": 20
+      },
+      {
+        "level": 46,
+        "column": 5,
+        "before": 5288,
+        "after": 5076,
+        "numerator": 24,
+        "denominator": 25
+      },
+      {
+        "level": 47,
+        "column": 5,
+        "before": 5603,
+        "after": 5435,
+        "numerator": 97,
+        "denominator": 100
+      },
+      {
+        "level": 48,
+        "column": 5,
+        "before": 5931,
+        "after": 5812,
+        "numerator": 49,
+        "denominator": 50
+      },
+      {
+        "level": 49,
+        "column": 5,
+        "before": 6273,
+        "after": 6210,
+        "numerator": 99,
+        "denominator": 100
+      }
+    ]
+  },
+  {
+    "path": "monster/bossmonsterbaseparameter.tbl",
+    "kind": "rank_base_hp",
+    "edits": [
+      {
+        "level": 1,
+        "column": 5,
+        "before": 71,
+        "after": 64,
+        "numerator": 9,
+        "denominator": 10
+      },
+      {
+        "level": 2,
+        "column": 5,
+        "before": 114,
+        "after": 102,
+        "numerator": 25,
+        "denominator": 28
+      },
+      {
+        "level": 3,
+        "column": 5,
+        "before": 162,
+        "after": 143,
+        "numerator": 31,
+        "denominator": 35
+      },
+      {
+        "level": 4,
+        "column": 5,
+        "before": 212,
+        "after": 186,
+        "numerator": 123,
+        "denominator": 140
+      },
+      {
+        "level": 5,
+        "column": 5,
+        "before": 263,
+        "after": 229,
+        "numerator": 61,
+        "denominator": 70
+      },
+      {
+        "level": 6,
+        "column": 5,
+        "before": 320,
+        "after": 277,
+        "numerator": 121,
+        "denominator": 140
+      },
+      {
+        "level": 7,
+        "column": 5,
+        "before": 377,
+        "after": 323,
+        "numerator": 6,
+        "denominator": 7
+      },
+      {
+        "level": 8,
+        "column": 5,
+        "before": 440,
+        "after": 374,
+        "numerator": 17,
+        "denominator": 20
+      },
+      {
+        "level": 9,
+        "column": 5,
+        "before": 503,
+        "after": 423,
+        "numerator": 21,
+        "denominator": 25
+      },
+      {
+        "level": 10,
+        "column": 5,
+        "before": 569,
+        "after": 472,
+        "numerator": 83,
+        "denominator": 100
+      },
+      {
+        "level": 11,
+        "column": 5,
+        "before": 641,
+        "after": 526,
+        "numerator": 41,
+        "denominator": 50
+      },
+      {
+        "level": 12,
+        "column": 5,
+        "before": 717,
+        "after": 581,
+        "numerator": 81,
+        "denominator": 100
+      },
+      {
+        "level": 13,
+        "column": 5,
+        "before": 797,
+        "after": 638,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 14,
+        "column": 5,
+        "before": 882,
+        "after": 706,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 15,
+        "column": 5,
+        "before": 969,
+        "after": 775,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 16,
+        "column": 5,
+        "before": 1067,
+        "after": 854,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 17,
+        "column": 5,
+        "before": 1163,
+        "after": 930,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 18,
+        "column": 5,
+        "before": 1268,
+        "after": 1014,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 19,
+        "column": 5,
+        "before": 1376,
+        "after": 1101,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 20,
+        "column": 5,
+        "before": 1493,
+        "after": 1194,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 21,
+        "column": 5,
+        "before": 1616,
+        "after": 1293,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 22,
+        "column": 5,
+        "before": 1743,
+        "after": 1394,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 23,
+        "column": 5,
+        "before": 1881,
+        "after": 1505,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 24,
+        "column": 5,
+        "before": 2024,
+        "after": 1619,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 25,
+        "column": 5,
+        "before": 2175,
+        "after": 1740,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 26,
+        "column": 5,
+        "before": 2336,
+        "after": 1869,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 27,
+        "column": 5,
+        "before": 2504,
+        "after": 2003,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 28,
+        "column": 5,
+        "before": 2684,
+        "after": 2147,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 29,
+        "column": 5,
+        "before": 2871,
+        "after": 2297,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 30,
+        "column": 5,
+        "before": 3071,
+        "after": 2457,
+        "numerator": 4,
+        "denominator": 5
+      },
+      {
+        "level": 31,
+        "column": 5,
+        "before": 3282,
+        "after": 2658,
+        "numerator": 81,
+        "denominator": 100
+      },
+      {
+        "level": 32,
+        "column": 5,
+        "before": 3506,
+        "after": 2875,
+        "numerator": 41,
+        "denominator": 50
+      },
+      {
+        "level": 33,
+        "column": 5,
+        "before": 3741,
+        "after": 3105,
+        "numerator": 83,
+        "denominator": 100
+      },
+      {
+        "level": 34,
+        "column": 5,
+        "before": 3992,
+        "after": 3353,
+        "numerator": 21,
+        "denominator": 25
+      },
+      {
+        "level": 35,
+        "column": 5,
+        "before": 4253,
+        "after": 3615,
+        "numerator": 17,
+        "denominator": 20
+      },
+      {
+        "level": 36,
+        "column": 5,
+        "before": 4533,
+        "after": 3898,
+        "numerator": 43,
+        "denominator": 50
+      },
+      {
+        "level": 37,
+        "column": 5,
+        "before": 4829,
+        "after": 4201,
+        "numerator": 87,
+        "denominator": 100
+      },
+      {
+        "level": 38,
+        "column": 5,
+        "before": 5141,
+        "after": 4524,
+        "numerator": 22,
+        "denominator": 25
+      },
+      {
+        "level": 39,
+        "column": 5,
+        "before": 5474,
+        "after": 4872,
+        "numerator": 89,
+        "denominator": 100
+      },
+      {
+        "level": 40,
+        "column": 5,
+        "before": 5823,
+        "after": 5241,
+        "numerator": 9,
+        "denominator": 10
+      },
+      {
+        "level": 41,
+        "column": 5,
+        "before": 6219,
+        "after": 5659,
+        "numerator": 91,
+        "denominator": 100
+      },
+      {
+        "level": 42,
+        "column": 5,
+        "before": 6632,
+        "after": 6101,
+        "numerator": 23,
+        "denominator": 25
+      },
+      {
+        "level": 43,
+        "column": 5,
+        "before": 7062,
+        "after": 6568,
+        "numerator": 93,
+        "denominator": 100
+      },
+      {
+        "level": 44,
+        "column": 5,
+        "before": 7508,
+        "after": 7058,
+        "numerator": 47,
+        "denominator": 50
+      },
+      {
+        "level": 45,
+        "column": 5,
+        "before": 7974,
+        "after": 7575,
+        "numerator": 19,
+        "denominator": 20
+      },
+      {
+        "level": 46,
+        "column": 5,
+        "before": 8459,
+        "after": 8121,
+        "numerator": 24,
+        "denominator": 25
+      },
+      {
+        "level": 47,
+        "column": 5,
+        "before": 8963,
+        "after": 8694,
+        "numerator": 97,
+        "denominator": 100
+      },
+      {
+        "level": 48,
+        "column": 5,
+        "before": 9491,
+        "after": 9301,
+        "numerator": 49,
+        "denominator": 50
+      },
+      {
+        "level": 49,
+        "column": 5,
+        "before": 10035,
+        "after": 9935,
+        "numerator": 99,
+        "denominator": 100
+      }
+    ]
+  },
+  {
+    "path": "contents/2022/new_scenario_renewal/season_1/behemoth/dungeon/goddesstemple/goddesstemple.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 498,
+        "after": 398,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 498,
+        "after": 398,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/2ndawakening/2ndawakening.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1556,
+        "after": 1416,
+        "basis": 41
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/grakkarak.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 66,
+        "after": 58,
+        "basis": 5
+      },
+      {
+        "field": "[named value per line]",
+        "before": 162,
+        "after": 141,
+        "basis": 5
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 162,
+        "after": 141,
+        "basis": 5
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/grakkarakburning.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 80,
+        "after": 69,
+        "basis": 6
+      },
+      {
+        "field": "[named value per line]",
+        "before": 180,
+        "after": 156,
+        "basis": 6
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 180,
+        "after": 156,
+        "basis": 6
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/lorieninside.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 18,
+        "after": 16,
+        "basis": 1
+      },
+      {
+        "field": "[named value per line]",
+        "before": 45,
+        "after": 41,
+        "basis": 1
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 45,
+        "after": 41,
+        "basis": 1
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/mirkwood.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 18,
+        "after": 16,
+        "basis": 1
+      },
+      {
+        "field": "[named value per line]",
+        "before": 45,
+        "after": 41,
+        "basis": 1
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 45,
+        "after": 41,
+        "basis": 1
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/mirkwooddeep.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 29,
+        "after": 26,
+        "basis": 2
+      },
+      {
+        "field": "[named value per line]",
+        "before": 72,
+        "after": 64,
+        "basis": 2
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 72,
+        "after": 64,
+        "basis": 2
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/mirkwoodfrost.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 53,
+        "after": 47,
+        "basis": 4
+      },
+      {
+        "field": "[named value per line]",
+        "before": 128,
+        "after": 112,
+        "basis": 4
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 128,
+        "after": 112,
+        "basis": 4
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/sunderland.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 29,
+        "after": 26,
+        "basis": 2
+      },
+      {
+        "field": "[named value per line]",
+        "before": 79,
+        "after": 71,
+        "basis": 2
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 79,
+        "after": 71,
+        "basis": 2
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/sunderlanddark.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 95,
+        "after": 81,
+        "basis": 7
+      },
+      {
+        "field": "[named value per line]",
+        "before": 198,
+        "after": 170,
+        "basis": 7
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 198,
+        "after": 170,
+        "basis": 7
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act1/sunderlandpoison.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 41,
+        "after": 36,
+        "basis": 3
+      },
+      {
+        "field": "[named value per line]",
+        "before": 113,
+        "after": 100,
+        "basis": 3
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 113,
+        "after": 100,
+        "basis": 3
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/darkentrance.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 161,
+        "after": 132,
+        "basis": 11
+      },
+      {
+        "field": "[named value per line]",
+        "before": 306,
+        "after": 251,
+        "basis": 11
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 306,
+        "after": 251,
+        "basis": 11
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/draconiantower.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 126,
+        "after": 106,
+        "basis": 9
+      },
+      {
+        "field": "[named value per line]",
+        "before": 261,
+        "after": 219,
+        "basis": 9
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 261,
+        "after": 219,
+        "basis": 9
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/draconiantower2.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 126,
+        "after": 106,
+        "basis": 9
+      },
+      {
+        "field": "[named value per line]",
+        "before": 315,
+        "after": 265,
+        "basis": 9
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 315,
+        "after": 265,
+        "basis": 9
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/floatingcastle.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 180,
+        "after": 146,
+        "basis": 12
+      },
+      {
+        "field": "[named value per line]",
+        "before": 351,
+        "after": 284,
+        "basis": 12
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 351,
+        "after": 284,
+        "basis": 12
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/golemtower.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 284,
+        "after": 233,
+        "basis": 11
+      },
+      {
+        "field": "[named value per line]",
+        "before": 284,
+        "after": 233,
+        "basis": 11
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 284,
+        "after": 233,
+        "basis": 11
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/hallofdoll.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 143,
+        "after": 119,
+        "basis": 10
+      },
+      {
+        "field": "[named value per line]",
+        "before": 261,
+        "after": 217,
+        "basis": 10
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 261,
+        "after": 217,
+        "basis": 10
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act2/palaceofload.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 180,
+        "after": 146,
+        "basis": 12
+      },
+      {
+        "field": "[named value per line]",
+        "before": 329,
+        "after": 266,
+        "basis": 12
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 329,
+        "after": 266,
+        "basis": 12
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/1stbackbone.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 554,
+        "after": 443,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 554,
+        "after": 443,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/2ndbackbone.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 617,
+        "after": 494,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 617,
+        "after": 494,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/bloodhell.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 585,
+        "after": 468,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 585,
+        "after": 468,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/breeding.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1286,
+        "after": 1132,
+        "basis": 38
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/darkhell.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 498,
+        "after": 398,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 498,
+        "after": 398,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/goddesstemple.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1134,
+        "after": 975,
+        "basis": 36
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2834,
+        "after": 2437,
+        "basis": 36
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2834,
+        "after": 2437,
+        "basis": 36
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/jungle.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 459,
+        "after": 367,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 459,
+        "after": 367,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/outerwall.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 432,
+        "after": 346,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 432,
+        "after": 346,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act3/whitenight.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 200,
+        "after": 160,
+        "basis": 13
+      },
+      {
+        "field": "[named value per line]",
+        "before": 522,
+        "after": 418,
+        "basis": 13
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 522,
+        "after": 418,
+        "basis": 13
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act4/darkelfcemetary.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 765,
+        "after": 612,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 765,
+        "after": 612,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act4/magmacave.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 833,
+        "after": 666,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 833,
+        "after": 666,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act4/marpissalair.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 684,
+        "after": 547,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 684,
+        "after": 547,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act4/shadowmaze.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 317,
+        "after": 254,
+        "basis": 18
+      },
+      {
+        "field": "[named value per line]",
+        "before": 792,
+        "after": 634,
+        "basis": 18
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 792,
+        "after": 634,
+        "basis": 18
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act4/shallowkeep.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 221,
+        "after": 177,
+        "basis": 14
+      },
+      {
+        "field": "[named value per line]",
+        "before": 684,
+        "after": 547,
+        "basis": 14
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 684,
+        "after": 547,
+        "basis": 14
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act4/underfoot.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 878,
+        "after": 702,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 878,
+        "after": 702,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/bwanga.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 95,
+        "after": 81,
+        "basis": 7
+      },
+      {
+        "field": "[named value per line]",
+        "before": 236,
+        "after": 202,
+        "basis": 7
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 236,
+        "after": 202,
+        "basis": 7
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/charnakridge.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 317,
+        "after": 254,
+        "basis": 18
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1575,
+        "after": 1260,
+        "basis": 18
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1575,
+        "after": 1260,
+        "basis": 18
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/icepalace.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 344,
+        "after": 275,
+        "basis": 19
+      },
+      {
+        "field": "[named value per line]",
+        "before": 860,
+        "after": 688,
+        "basis": 19
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 860,
+        "after": 688,
+        "basis": 19
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/ricuceiling.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 344,
+        "after": 275,
+        "basis": 19
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1620,
+        "after": 1296,
+        "basis": 19
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1620,
+        "after": 1296,
+        "basis": 19
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/scasalair.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 344,
+        "after": 275,
+        "basis": 19
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1733,
+        "after": 1386,
+        "basis": 19
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1733,
+        "after": 1386,
+        "basis": 19
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/snowforest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/theboywithcoldheart.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 344,
+        "after": 275,
+        "basis": 19
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1620,
+        "after": 1296,
+        "basis": 19
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 605,
+        "after": 484,
+        "basis": 19
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act5/whiteland.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 344,
+        "after": 275,
+        "basis": 19
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1665,
+        "after": 1332,
+        "basis": 19
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1665,
+        "after": 1332,
+        "basis": 19
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act6/astraythief.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1260,
+        "after": 1008,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1260,
+        "after": 1008,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act6/danceingbutterfly.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1418,
+        "after": 1134,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1418,
+        "after": 1134,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act6/suspiciousvillage.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1463,
+        "after": 1170,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act6/villageoftemptation.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1373,
+        "after": 1098,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1373,
+        "after": 1098,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/counterattack_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 374,
+        "after": 299,
+        "basis": 20
+      },
+      {
+        "field": "[named value per line]",
+        "before": 933,
+        "after": 746,
+        "basis": 20
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 933,
+        "after": 746,
+        "basis": 20
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/gentdefence_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 437,
+        "after": 350,
+        "basis": 22
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2025,
+        "after": 1620,
+        "basis": 22
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2025,
+        "after": 1620,
+        "basis": 22
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/genteastgate_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 374,
+        "after": 299,
+        "basis": 20
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1845,
+        "after": 1476,
+        "basis": 20
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1845,
+        "after": 1476,
+        "basis": 20
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/gentnorthgate_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 404,
+        "after": 323,
+        "basis": 21
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1913,
+        "after": 1530,
+        "basis": 21
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1913,
+        "after": 1530,
+        "basis": 21
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/gentsouthgate_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 404,
+        "after": 323,
+        "basis": 21
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1913,
+        "after": 1530,
+        "basis": 21
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1913,
+        "after": 1530,
+        "basis": 21
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/insidecanyon.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 437,
+        "after": 350,
+        "basis": 22
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1958,
+        "after": 1566,
+        "basis": 22
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1958,
+        "after": 1566,
+        "basis": 22
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/nightassault_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 437,
+        "after": 350,
+        "basis": 22
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2070,
+        "after": 1656,
+        "basis": 22
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2070,
+        "after": 1656,
+        "basis": 22
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/outergent_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 374,
+        "after": 299,
+        "basis": 20
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1778,
+        "after": 1422,
+        "basis": 20
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 657,
+        "after": 526,
+        "basis": 20
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act7/supplycut_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 437,
+        "after": 350,
+        "basis": 22
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2070,
+        "after": 1656,
+        "basis": 22
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2070,
+        "after": 1656,
+        "basis": 22
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act9/fruz_station.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 998,
+        "after": 838,
+        "basis": 34
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2495,
+        "after": 2096,
+        "basis": 34
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2495,
+        "after": 2096,
+        "basis": 34
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act9/kohlepowerstation.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 998,
+        "after": 838,
+        "basis": 34
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2495,
+        "after": 2096,
+        "basis": 34
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2495,
+        "after": 2096,
+        "basis": 34
+      }
+    ]
+  },
+  {
+    "path": "dungeon/act9/trombe.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1064,
+        "after": 904,
+        "basis": 35
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2658,
+        "after": 2259,
+        "basis": 35
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2658,
+        "after": 2259,
+        "basis": 35
+      }
+    ]
+  },
+  {
+    "path": "dungeon/ancient/q_cartelcommand.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/ancient/q_vilmark.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 821,
+        "after": 665,
+        "basis": 31
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2052,
+        "after": 1662,
+        "basis": 31
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2052,
+        "after": 1662,
+        "basis": 31
+      }
+    ]
+  },
+  {
+    "path": "dungeon/ancient/r_cartelcommand.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 998,
+        "after": 838,
+        "basis": 34
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2495,
+        "after": 2096,
+        "basis": 34
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2495,
+        "after": 2096,
+        "basis": 34
+      }
+    ]
+  },
+  {
+    "path": "dungeon/anton_quest/phase1/close_blacksmoke.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1208,
+        "after": 1051,
+        "basis": 37
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      }
+    ]
+  },
+  {
+    "path": "dungeon/anton_quest/phase1/strongleg_high.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1208,
+        "after": 1051,
+        "basis": 37
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      }
+    ]
+  },
+  {
+    "path": "dungeon/anton_quest/phase2/antonheart.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1286,
+        "after": 1132,
+        "basis": 38
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      }
+    ]
+  },
+  {
+    "path": "dungeon/anton_quest/phase2/blackvolcano.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1286,
+        "after": 1132,
+        "basis": 38
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      }
+    ]
+  },
+  {
+    "path": "dungeon/anton_quest/phase2/energycut.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1286,
+        "after": 1132,
+        "basis": 38
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3213,
+        "after": 2827,
+        "basis": 38
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act13/west_forest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 672,
+        "after": 538,
+        "basis": 28
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/86_pirateonthetrain.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 506,
+        "after": 405,
+        "basis": 24
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1265,
+        "after": 1012,
+        "basis": 24
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1265,
+        "after": 1012,
+        "basis": 24
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/87_seatrainretaking.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 506,
+        "after": 405,
+        "basis": 24
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1265,
+        "after": 1012,
+        "basis": 24
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1265,
+        "after": 1012,
+        "basis": 24
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/91_ghosttrain.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 545,
+        "after": 436,
+        "basis": 25
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1359,
+        "after": 1087,
+        "basis": 25
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1359,
+        "after": 1087,
+        "basis": 25
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/92_haze.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 545,
+        "after": 436,
+        "basis": 25
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1359,
+        "after": 1087,
+        "basis": 25
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1359,
+        "after": 1087,
+        "basis": 25
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/93_arden.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 584,
+        "after": 467,
+        "basis": 26
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1460,
+        "after": 1168,
+        "basis": 26
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1460,
+        "after": 1168,
+        "basis": 26
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/94_cartelcommand.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 584,
+        "after": 467,
+        "basis": 26
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1460,
+        "after": 1168,
+        "basis": 26
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1460,
+        "after": 1168,
+        "basis": 26
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/act15/96_armypost.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 291,
+        "after": 233,
+        "basis": 17
+      },
+      {
+        "field": "[named value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 728,
+        "after": 582,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/cataclysm/alflaylah/underfoot_outskirts.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 364,
+        "after": 291,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 923,
+        "after": 738,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 923,
+        "after": 738,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/event/2022_halloween/blueforest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[named value per line]",
+        "before": 9000,
+        "after": 7200,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 9000,
+        "after": 7200,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/event/2022_halloween/redforest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[named value per line]",
+        "before": 9000,
+        "after": 7200,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 9000,
+        "after": 7200,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "dungeon/event/chn_destroy_dungeon/chn_destroy_dungeon_machine.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 606,
+        "after": 485,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 606,
+        "after": 485,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/harlem/bordertown/bordertown.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 2373,
+        "after": 2326,
+        "basis": 48
+      },
+      {
+        "field": "[named value per line]",
+        "before": 5931,
+        "after": 5812,
+        "basis": 48
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 5931,
+        "after": 5812,
+        "basis": 48
+      }
+    ]
+  },
+  {
+    "path": "dungeon/harlem/darkcity/darkcity.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 2510,
+        "after": 2485,
+        "basis": 49
+      },
+      {
+        "field": "[named value per line]",
+        "before": 6273,
+        "after": 6210,
+        "basis": 49
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 6273,
+        "after": 6210,
+        "basis": 49
+      }
+    ]
+  },
+  {
+    "path": "dungeon/harlem/district9/district9.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 2510,
+        "after": 2485,
+        "basis": 49
+      },
+      {
+        "field": "[named value per line]",
+        "before": 6273,
+        "after": 6210,
+        "basis": 49
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 6273,
+        "after": 6210,
+        "basis": 49
+      }
+    ]
+  },
+  {
+    "path": "dungeon/harlem/totaleclipse/totaleclipse.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 2373,
+        "after": 2326,
+        "basis": 48
+      },
+      {
+        "field": "[named value per line]",
+        "before": 5931,
+        "after": 5812,
+        "basis": 48
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 5931,
+        "after": 5812,
+        "basis": 48
+      }
+    ]
+  },
+  {
+    "path": "dungeon/harlem/wasteland/wasteland.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 2373,
+        "after": 2326,
+        "basis": 48
+      },
+      {
+        "field": "[named value per line]",
+        "before": 5931,
+        "after": 5812,
+        "basis": 48
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 5931,
+        "after": 5812,
+        "basis": 48
+      }
+    ]
+  },
+  {
+    "path": "dungeon/infernomode/inferno_seatrain1.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1556,
+        "after": 1416,
+        "basis": 41
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      }
+    ]
+  },
+  {
+    "path": "dungeon/kcontents3/adventurequest/behemoth/goddesstemple/goddesstemple.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 506,
+        "after": 405,
+        "basis": 24
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1265,
+        "after": 1012,
+        "basis": 24
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1265,
+        "after": 1012,
+        "basis": 24
+      }
+    ]
+  },
+  {
+    "path": "dungeon/legend/tayberrs/tayberrs_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 2241,
+        "after": 2174,
+        "basis": 47
+      }
+    ]
+  },
+  {
+    "path": "dungeon/luke_normal/dark_altar_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1658,
+        "after": 1525,
+        "basis": 42
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4145,
+        "after": 3813,
+        "basis": 42
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4145,
+        "after": 3813,
+        "basis": 42
+      }
+    ]
+  },
+  {
+    "path": "dungeon/luke_normal/light_altar_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1658,
+        "after": 1525,
+        "basis": 42
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4145,
+        "after": 3813,
+        "basis": 42
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4145,
+        "after": 3813,
+        "basis": 42
+      }
+    ]
+  },
+  {
+    "path": "dungeon/luke_normal/sanctum_of_birth_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1556,
+        "after": 1416,
+        "basis": 41
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      }
+    ]
+  },
+  {
+    "path": "dungeon/luke_normal/sanctum_of_extinction_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1556,
+        "after": 1416,
+        "basis": 41
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      }
+    ]
+  },
+  {
+    "path": "dungeon/luke_normal/sanctum_of_spread_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1556,
+        "after": 1416,
+        "basis": 41
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3888,
+        "after": 3538,
+        "basis": 41
+      }
+    ]
+  },
+  {
+    "path": "dungeon/luke_normal/solium_quest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1658,
+        "after": 1525,
+        "basis": 42
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4145,
+        "after": 3813,
+        "basis": 42
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4145,
+        "after": 3813,
+        "basis": 42
+      }
+    ]
+  },
+  {
+    "path": "dungeon/metrocenter/canyon_of_beast/canyon_of_beast.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1766,
+        "after": 1642,
+        "basis": 43
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4415,
+        "after": 4106,
+        "basis": 43
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4415,
+        "after": 4106,
+        "basis": 43
+      }
+    ]
+  },
+  {
+    "path": "dungeon/metrocenter/gust_zone/gust_zone.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1878,
+        "after": 1765,
+        "basis": 44
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4694,
+        "after": 4412,
+        "basis": 44
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4694,
+        "after": 4412,
+        "basis": 44
+      }
+    ]
+  },
+  {
+    "path": "dungeon/metrocenter/hell/hell.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1994,
+        "after": 1894,
+        "basis": 45
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4985,
+        "after": 4736,
+        "basis": 45
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4985,
+        "after": 4736,
+        "basis": 45
+      }
+    ]
+  },
+  {
+    "path": "dungeon/metrocenter/hideout_of_fear/hideout_of_fear.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1766,
+        "after": 1642,
+        "basis": 43
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4415,
+        "after": 4106,
+        "basis": 43
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4415,
+        "after": 4106,
+        "basis": 43
+      }
+    ]
+  },
+  {
+    "path": "dungeon/metrocenter/time_plaza/time_plaza.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1994,
+        "after": 1894,
+        "basis": 45
+      },
+      {
+        "field": "[named value per line]",
+        "before": 4985,
+        "after": 4736,
+        "basis": 45
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 4985,
+        "after": 4736,
+        "basis": 45
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/fairyforest.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 672,
+        "after": 538,
+        "basis": 28
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/inspried_dream_m.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1208,
+        "after": 1051,
+        "basis": 37
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/investigate_the_blacksmoke.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1208,
+        "after": 1051,
+        "basis": 37
+      },
+      {
+        "field": "[named value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 3018,
+        "after": 2626,
+        "basis": 37
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/irisconsciousness.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 437,
+        "after": 350,
+        "basis": 22
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1089,
+        "after": 871,
+        "basis": 22
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1089,
+        "after": 871,
+        "basis": 22
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/lawlessdistrict.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 768,
+        "after": 614,
+        "basis": 30
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1920,
+        "after": 1536,
+        "basis": 30
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1920,
+        "after": 1536,
+        "basis": 30
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/moonlight.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 267,
+        "after": 214,
+        "basis": 16
+      },
+      {
+        "field": "[named value per line]",
+        "before": 666,
+        "after": 533,
+        "basis": 16
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 666,
+        "after": 533,
+        "basis": 16
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/timegate.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 672,
+        "after": 538,
+        "basis": 28
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      }
+    ]
+  },
+  {
+    "path": "dungeon/quest/trace_the_energy.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 267,
+        "after": 214,
+        "basis": 16
+      },
+      {
+        "field": "[named value per line]",
+        "before": 666,
+        "after": 533,
+        "basis": 16
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 666,
+        "after": 533,
+        "basis": 16
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/driftcave/ancient_times_heart.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1080,
+        "after": 972,
+        "basis": 40
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1080,
+        "after": 972,
+        "basis": 40
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1080,
+        "after": 972,
+        "basis": 40
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/driftcave/despot_king_altar.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 945,
+        "after": 756,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 945,
+        "after": 756,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/driftcave/gold_cave.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 267,
+        "after": 214,
+        "basis": 16
+      },
+      {
+        "field": "[named value per line]",
+        "before": 990,
+        "after": 792,
+        "basis": 16
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 990,
+        "after": 792,
+        "basis": 16
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/driftcave/spider_kingom.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 720,
+        "after": 576,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 720,
+        "after": 576,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/driftcave/tomb_of_the_heroes.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 243,
+        "after": 194,
+        "basis": 15
+      },
+      {
+        "field": "[named value per line]",
+        "before": 720,
+        "after": 576,
+        "basis": 15
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 720,
+        "after": 576,
+        "basis": 15
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/icewall/nightmare_darksnake.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1418,
+        "after": 1375,
+        "basis": 47
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1418,
+        "after": 1375,
+        "basis": 47
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1418,
+        "after": 1375,
+        "basis": 47
+      }
+    ]
+  },
+  {
+    "path": "dungeon/stormofmetastasis/icewall/sunderlanddark.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 1373,
+        "after": 1318,
+        "basis": 46
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1373,
+        "after": 1318,
+        "basis": 46
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1373,
+        "after": 1318,
+        "basis": 46
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/beginning.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 876,
+        "after": 718,
+        "basis": 32
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2192,
+        "after": 1797,
+        "basis": 32
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2192,
+        "after": 1797,
+        "basis": 32
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/black_church_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 672,
+        "after": 538,
+        "basis": 28
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1679,
+        "after": 1343,
+        "basis": 28
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/conflagration.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 719,
+        "after": 575,
+        "basis": 29
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1796,
+        "after": 1437,
+        "basis": 29
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1796,
+        "after": 1437,
+        "basis": 29
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/consciousness.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 936,
+        "after": 777,
+        "basis": 33
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2339,
+        "after": 1941,
+        "basis": 33
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2339,
+        "after": 1941,
+        "basis": 33
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/epidemic_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 719,
+        "after": 575,
+        "basis": 29
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1796,
+        "after": 1437,
+        "basis": 29
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1796,
+        "after": 1437,
+        "basis": 29
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/formacartel_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 768,
+        "after": 614,
+        "basis": 30
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1920,
+        "after": 1536,
+        "basis": 30
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1920,
+        "after": 1536,
+        "basis": 30
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/oldscreamingcave_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 876,
+        "after": 718,
+        "basis": 32
+      },
+      {
+        "field": "[named value per line]",
+        "before": 2192,
+        "after": 1797,
+        "basis": 32
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 2192,
+        "after": 1797,
+        "basis": 32
+      }
+    ]
+  },
+  {
+    "path": "dungeon/timegate/topsecretarea_r.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 768,
+        "after": 614,
+        "basis": 30
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1920,
+        "after": 1536,
+        "basis": 30
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1920,
+        "after": 1536,
+        "basis": 30
+      }
+    ]
+  },
+  {
+    "path": "dungeon/village/cartelarad/grozni.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 267,
+        "after": 214,
+        "basis": 16
+      },
+      {
+        "field": "[named value per line]",
+        "before": 1170,
+        "after": 936,
+        "basis": 16
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 1170,
+        "after": 936,
+        "basis": 16
+      }
+    ]
+  },
+  {
+    "path": "dungeon/village/cartelarad/odesa.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": true,
+    "edits": [
+      {
+        "field": "[value per line]",
+        "before": 267,
+        "after": 214,
+        "basis": 16
+      },
+      {
+        "field": "[named value per line]",
+        "before": 666,
+        "after": 533,
+        "basis": 16
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 666,
+        "after": 533,
+        "basis": 16
+      }
+    ]
+  },
+  {
+    "path": "live/event/univ/2023/0321_rgbwar/dungeon/d_blue.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[named value per line]",
+        "before": 20000,
+        "after": 16000,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 20000,
+        "after": 16000,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "live/event/univ/2023/0321_rgbwar/dungeon/d_green.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[named value per line]",
+        "before": 20000,
+        "after": 16000,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 20000,
+        "after": 16000,
+        "basis": 17
+      }
+    ]
+  },
+  {
+    "path": "live/event/univ/2023/0321_rgbwar/dungeon/d_red.dgn",
+    "kind": "explicit_gauge",
+    "source_reconciled": false,
+    "edits": [
+      {
+        "field": "[named value per line]",
+        "before": 20000,
+        "after": 16000,
+        "basis": 17
+      },
+      {
+        "field": "[boss value per line]",
+        "before": 20000,
+        "after": 16000,
+        "basis": 17
+      }
+    ]
+  }
+]

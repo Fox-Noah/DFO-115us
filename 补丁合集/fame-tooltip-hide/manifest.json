@@ -1,0 +1,78 @@
+{
+  "name": "fame-tooltip-hide",
+  "target": ".\\DFO.exe",
+  "description": "Hide only equipment tooltip fame rows: retain the existing generic composer clear; skip main equipment fame, buff fame, and fame-only comparison branches. Fame gameplay calculations, anti-evil values, oath points, other property comparisons, and PVF are not modified. Client runtime acceptance remains pending.",
+  "patches": [
+    {
+      "va": "0x143c9958c",
+      "foa": "0x3c9958c",
+      "before_hex": "418bbe78080000",
+      "after_hex": "31ff9090909090",
+      "comment": "mov edi,[r14+0x878] (fame value load) -> xor edi,edi + nop*5; following test edi,edi/je always skips the 冒险家名望 line block"
+    },
+    {
+      "va": "0x1430a0f81",
+      "foa": "0x30a0f81",
+      "before_hex": "0f8e4f090000",
+      "after_hex": "e95009000090",
+      "comment": "Main equipment fame producer: use existing nonpositive-fame return before any fame row/string construction; other tooltip producers continue.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468629ac",
+      "foa": "0x68629ac",
+      "before_hex": "0f8ee8000000",
+      "after_hex": "e9e900000090",
+      "comment": "Buff fame row: skip only definition +0x600 fame text and its line-count increment; continue other buff properties.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468b4f48",
+      "foa": "0x68b4f48",
+      "before_hex": "0f8e9e060000",
+      "after_hex": "e99f06000090",
+      "comment": "Comparison fame block 1: skip fame-only string before construction; retain preceding non-fame attribute comparison and shared cleanup.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468b50ee",
+      "foa": "0x68b50ee",
+      "before_hex": "0f8ef8040000",
+      "after_hex": "e9f904000090",
+      "comment": "Comparison fame block 2: use original no-fame cleanup target; other attribute comparisons remain.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468b5292",
+      "foa": "0x68b5292",
+      "before_hex": "0f8e54030000",
+      "after_hex": "e95503000090",
+      "comment": "Comparison fame block 3: use original no-fame cleanup target; other attribute comparisons remain.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468b539c",
+      "foa": "0x68b539c",
+      "before_hex": "0f8e4d020000",
+      "after_hex": "e94e02000090",
+      "comment": "Comparison fame block 4: preserve its original 55EF target; shared object cleanup continues.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468b558a",
+      "foa": "0x68b558a",
+      "before_hex": "7e60",
+      "after_hex": "eb60",
+      "comment": "Comparison fame block 5: short jle -> short jmp to original no-fame cleanup; no format string has been constructed.",
+      "introduced": "20261010"
+    },
+    {
+      "va": "0x1468b58ad",
+      "foa": "0x68b58ad",
+      "before_hex": "bb5bee0000",
+      "after_hex": "e9e8000000",
+      "comment": "Comparison kind 11 only: replace fame-template dispatch with existing empty native-wstring construction and normal return; other kinds remain.",
+      "introduced": "20261010"
+    }
+  ]
+}

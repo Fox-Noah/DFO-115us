@@ -1,0 +1,121 @@
+#PVF_File
+[name]
+	魔法秀
+[explain]
+	    向周围敌人狂乱发射魔法， 效果持续一定时间。\n    施放魔法时， 可以增加施放速度并减少技能冷却时间和蓄气时间上限。\n\n    觉醒技能、 无施放时间的技能、 物理技能、 增益技能不适用冷却时间减少效果。
+[basic explain]
+	    向周围敌人狂乱发射魔法， 效果持续一定时间。\n    施放魔法时， 可以增加施放速度并减少技能冷却时间和蓄气时间上限。\n    物理技能、 觉醒技能、 无施放时间的技能、 增益技能除外。
+[caption]
+	    技能持续时间内施放速度会增加， 技能冷却时间会减少。
+[special feature]
+	feature
+	无施放时间的技能、 觉醒技能、 物理技能、 增益技能不适用冷却时间减少效果。
+	feature
+	[转职为元素师后]\n- 学习[圣灵符文]后， 无法使用该技能
+	feature
+	[转职为魔道学者后]\n- 学习[贤者之石]后， 在地下城中全程适用
+[/special feature]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	0
+[maximum level]
+	10
+[growtype maximum level]
+	5	5	5	0	5	0
+[skill fitness growtype]
+	0	1	2	3	4
+[/skill fitness growtype]
+[skill command advantage]
+	150	250
+[consume MP]
+	928	3588
+[casting time]
+	1000	1000
+[durability decrease rate]
+	250
+[icon]
+	Character/Mage/Effect/SkillIcon.img
+	154
+[command]
+RAW	0501000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[cool time]
+	40000	40000
+[experience remove skill]
+	33
+[/experience remove skill]
+[static data]
+	11	15	16	18	17	25	28	57	26	31	56	55	59	58	27	111	113	307	34	390	315	22	21	24	23	49	80	44	50	78	79	77	76	45	46	47	198	311	313	310	72	312	100	43	92	99	101	98	105	106	103	104	114	87	400
+[/static data]
+[level info]
+	4	12000	216	562	562	12600	226	582	618	13200	236	602	674	13800	246	622	731	14400	256	642	756	15000	266	662	792	15000	276	682	828	15000	286	702	864	15000	296	722	900	15000	306	742	936
+[/level info]
+[dungeon]
+[cool time]
+	40000	40000
+[/dungeon]
+[pvp]
+[static data]
+	11	15	16	18	17	57	26	31	56	55	59	58	27	111	113	307	34	390	315	22	21	24	23	49	80	44	50	78	79	77	76	45	46	47	198	311	313	310	72	312	100	92	98	105	106	103	104	114	87	400
+[/static data]
+[level info]
+	4	20000	185	315	369	20000	194	330	387	20000	203	345	405	20000	212	360	423	20000	221	375	441	20000	230	390	459	20000	239	405	477	20000	248	420	495	20000	257	435	513	20000	266	450	531
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n冷却时间减少率 : <decimal1>%%\n施放速度增加 : <decimal1>%%\n蓄气时间上限减少率 : <decimal1>%%
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	2	0.1
+	level
+	3	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+	me
+	2
+	me
+	3
+[/buff tooltip]
+[preload]
+	Character/Mage/Effect/Animation/ElementalChain/LastElement10.ani
+	Character/Mage/Effect/Animation/ElementalChain/LastElement11.ani
+	Character/Mage/Effect/Animation/ElementalMaster.ani
+	Common/CommonEffect/Animation/BuffStartIcon.ani
+	Common/CommonEffect/Animation/BuffStartIconGlow.ani
+	Common/CommonEffect/Animation/selfbuff_end.ani
+	Common/CommonEffect/Animation/selfbuff_loop.ani
+	Common/CommonEffect/Animation/selfbuff_start.ani
+	Common/CommonEffect/Animation/status_effect/cast_speed_up.ani
+	Common/Etc/Animation/EndofCasting.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	0	0	1	1	2	1	3	1	4	0	5	1
+[/is hide in tool]
+[/skill damage tool data]

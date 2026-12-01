@@ -1,0 +1,135 @@
+#PVF_File
+[name]
+	五气朝元
+[basic explain]
+	    增加暴击伤害、 攻击速度和移动速度， 效果持续一段时间。
+[explain]
+	    通过蓄气激发自身的潜力， 增加暴击伤害、 攻击速度和移动速度， 效果持续一段时间。
+[purchase cost]
+	1
+[/purchase cost]
+[caption]
+	    增加暴击伤害、 攻击速度和移动速度， 效果持续一段时间。
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	0
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	0	5	0
+[skill fitness growtype]
+	4
+[/skill fitness growtype]
+[skill under cooltime effect]
+[/skill under cooltime effect]
+[durability decrease rate]
+	0
+[consume item]
+[/consume item]
+[shake screen]
+	2	10000
+[icon]
+	Character/Swordman/Effect/ATSkillIcon.img
+	194
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[buff icon sort priority]
+	1000
+[potential damage info]
+[potential data list]
+	level
+	*Increase1000
+	4
+[/potential data list]
+[additional calculation data]
+	0
+	none
+	*
+	5
+[/additional calculation data]
+[potential all list]
+	0
+[/potential all list]
+[/potential damage info]
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	0	0
+[maintain MP]
+	1.6	25.0
+[cool time]
+	40000	40000
+[casting time]
+	350	350
+[dungeon]
+[static data]
+[/static data]
+[level info]
+	5	12000	0	67	67	104	12000	0	82	69	139	12000	0	97	71	174	12000	0	112	73	209	12000	0	127	75	244	12000	0	142	77	279	12000	0	157	79	314	12000	0	172	81	349	12000	0	187	83	384	12000	0	202	85	419
+[/level info]
+[/dungeon]
+[pvp]
+[casting time]
+	350	350
+[consume MP]
+	1260	4978
+[maintain MP]
+	0	0
+[cool time]
+	40000	40000
+[static data]
+[/static data]
+[level info]
+	5	20000	0	10	10	30	20000	0	11	11	32	20000	0	12	12	34	20000	0	13	13	36	20000	0	14	14	38	20000	0	15	15	40	20000	0	16	16	42	20000	0	17	17	44	20000	0	18	18	46	20000	0	19	19	48
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	增益效果持续时间 : <decimal1>秒\n暴击伤害增加率 : <decimal1>%% X 5\n攻击、 移动速度增加 : <decimal1>%% X 5
+	level
+	0	0.001
+	level
+	4	0.1
+	level
+	2	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[skill damage tool data]
+[apply character stat]
+	physical critical damage rate
+	plus
+	4	0	0.005	-1
+	level
+	-1	99
+[current view tab]
+	99
+[is hide in tool]
+	4	1
+[/is hide in tool]
+[/skill damage tool data]
+[preload]
+	etc/preload/manual/PriortyAni.etc
+[/preload]

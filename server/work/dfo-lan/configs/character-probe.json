@@ -1,9 +1,0 @@
-{
-  "max_characters": 24,
-  "initial_level": 1,
-  "swordmaster_pilot": true,
-  "all_jobs_pilot": true,
-  "note": "Local bootstrap settings. Base capacity 24 plus persisted account expansion 76 opens all 100 native character slots. Existing characters, order and larger saved expansion remain unchanged. Character attributes and initial skills are imported from the supplied PVF.",
-  "default_character_slots_bonus": 76,
-  "native_max_characters": 100
-}

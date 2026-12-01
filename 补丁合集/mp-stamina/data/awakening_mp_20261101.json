@@ -1,0 +1,6977 @@
+{
+  "schema": 1,
+  "policy": "current endpoints / 3; half-up at original precision; zero preserved",
+  "registered_files": 3147,
+  "selected_files": [
+    {
+      "file": "skill/archer/eternalnight.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 136
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/finalespecialstory.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 68
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/introshineonme.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 65
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/israfil.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 344
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/jointdemolisher.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 104
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/jointroundup.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 95
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/ninepointeight.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 338
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/onthestage.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 57
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/outbust.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 133
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/partyofsacrifice.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 127
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/perfectaiming.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 101
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/polaris.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 30
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/sagittarius.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 33
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/unlinearentropyskip.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 347
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/archer/wildfire.skl",
+      "identities": [
+        {
+          "job": "archer",
+          "id": 24
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/badending.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 279
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/deathdoordestroy.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 274
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/destroyearthskydrop.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 105
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/doubleopen.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 281
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/emperorcombination.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 238
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/finalextremestrike.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 226
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/fireworks.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 230
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/flamelegs.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 41
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/glancethehost.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 243
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/heavenandearth.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 271
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/mortalfist.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 278
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/nenflower.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 67
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atfighter/typhoon.skl",
+      "identities": [
+        {
+          "job": "atfighter",
+          "id": 63
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/ancienttrigger.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 97
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/bloodnchain.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 239
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/bloodycarnival.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 233
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/crimsongarden.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 346
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/dday.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 165
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/decisivebattle.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 349
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/definitesolution.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 355
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/empstorm.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 98
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/g0.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 96
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/gxstardust.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 352
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/halo.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 441
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/mecabolt.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 250
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/moas.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 430
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/noenemy.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 437
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atgunner/operationraze.skl",
+      "identities": [
+        {
+          "job": "atgunner",
+          "id": 245
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/aracan.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 156
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/armageddonstrike.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 70
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/bloodstream.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 136
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/elementalbuster.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 49
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/extremityperish.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 153
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/finaltempest.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 140
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/forbiddenparty.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 144
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/godwind.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 82
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/horror.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 108
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/icechakram.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 48
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/judekatheeternal.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 57
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/microuniverse.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 147
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/nastrond.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 150
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/outergod.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 159
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atmage/tepes.skl",
+      "identities": [
+        {
+          "job": "atmage",
+          "id": 127
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/brionac.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 93
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/burnatthestake.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 51
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/cruxofvictoria.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 33
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/depravitysevensins.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 77
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/dreadfulflame.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 118
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/flowerofpurification.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 108
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/inferno.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 97
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/lastgenesis.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 105
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/lausdeangelus.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 121
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/ritualfordragon.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 64
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/skysorceressunite.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 112
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/wingsofrest.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 115
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atpriest/wrathofgoddragon.skl",
+      "identities": [
+        {
+          "job": "atpriest",
+          "id": 101
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/alcatraz.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 152
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/daybreak.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 297
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/diesirae.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 150
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/doomsday.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 74
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/fatalflower.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 73
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/gigablade.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 19
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/laevateinn.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 100
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/moonlightdance.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 151
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/moonlightslash.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 112
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/punishment.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 104
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/ragnarok.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 108
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/regionofsupreme.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 149
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/showdown.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 291
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/testament.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 300
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/atswordman/timeslash.skl",
+      "identities": [
+        {
+          "job": "atswordman",
+          "id": 54
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/creatormage/catastrophe.skl",
+      "identities": [
+        {
+          "job": "creatormage",
+          "id": 411
+        }
+      ],
+      "compact_design": false,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/creatormage/createspace.skl",
+      "identities": [
+        {
+          "job": "creatormage",
+          "id": 262
+        }
+      ],
+      "compact_design": false,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/creatormage/creatorcreate.skl",
+      "identities": [
+        {
+          "job": "creatormage",
+          "id": 261
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/creatormage/creatordestiny.skl",
+      "identities": [
+        {
+          "job": "creatormage",
+          "id": 410
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/creatormage/extinction.skl",
+      "identities": [
+        {
+          "job": "creatormage",
+          "id": 276
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": false
+    },
+    {
+      "file": "skill/creatormage/thetreeofsefirot.skl",
+      "identities": [
+        {
+          "job": "creatormage",
+          "id": 284
+        }
+      ],
+      "compact_design": false,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/auraforcejavelin.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 24
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/darkdestroyofspear.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 132
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/darkspearsuccessivethrowing.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 103
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/deathcharge.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 110
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/demonicinferno.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 66
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/destroylight.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 114
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/dragonslayer.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 86
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/extremeskillarts.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 62
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/huntingofredmoon.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 123
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/miragehallucination.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 129
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/nevermore.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 126
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demoniclancer/youdied.skl",
+      "identities": [
+        {
+          "job": "demoniclancer",
+          "id": 52
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demonicswordman/phantomsword.skl",
+      "identities": [
+        {
+          "job": "dsswordman",
+          "id": 250
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": false
+    },
+    {
+      "file": "skill/demonicswordman/theendoftime.skl",
+      "identities": [
+        {
+          "job": "dsswordman",
+          "id": 271
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/demonicswordman/timebreak.skl",
+      "identities": [
+        {
+          "job": "dsswordman",
+          "id": 255
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/blowtodestruction.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 124
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/doublelightningdragon.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 121
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/finaleofthequeen.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 117
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/finalheaven.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 48
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/hurricanesupersuplex.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 96
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/nenflower.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 67
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/nenofbrilliance.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 26
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/poisonmist.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 64
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/poisonsnake.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 59
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/snakecave.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 114
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/snakechaos.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 127
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/strongestlowkick.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 71
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/fighter/typhoon.skl",
+      "identities": [
+        {
+          "job": "fighter",
+          "id": 63
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/blackhorizon.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 112
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/blitzkrieg.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 72
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/burstfield.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 94
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/climax.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 109
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/dawnofflight.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 103
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/exceed.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 100
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/gwidow.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 34
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/incredible.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 40
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/keyfigureassassination.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 12
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/lastmission.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 106
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/mooneclipse.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 17
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunblader/wingsoftwilight.skl",
+      "identities": [
+        {
+          "job": "gunblader",
+          "id": 78
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/blackrose.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 70
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/bursterbeamnew.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 125
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/deathcrisis.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 338
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/deathfield.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 374
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/desperado.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 64
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/equalismr.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 381
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/finaldesperation.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 384
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/gaebolgpunch.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 67
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/gw16.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 291
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/hellmarch.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 122
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/orbitaldisaster.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 335
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/satellitelaser.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 54
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/seventhflow/seventhflow.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 130
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/supernova.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 116
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/gunner/wildrnessstorm.skl",
+      "identities": [
+        {
+          "job": "gunner",
+          "id": 341
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/atenadvent.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 105
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/charge.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 51
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/disaster.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 144
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/evilfestival.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 298
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/fantasyofnature.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 295
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/infinitynova.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 304
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/judgementcall.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 152
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/lastlight.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 156
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/priceofmistrust.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 121
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/thelastrevelation.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 301
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/twilightunicorn.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 101
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/knight/wonderfulrush.skl",
+      "identities": [
+        {
+          "job": "knight",
+          "id": 76
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/arsmagna.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 401
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/avatar.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 247
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/avatarfinish.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 406
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/bellatrix.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 83
+        }
+      ],
+      "compact_design": false,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/bugfall.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 314
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/casillasfinishattack.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 405
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/cosmiccalamity.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 391
+        }
+      ],
+      "compact_design": false,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/dellalionofpredation.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 394
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/elementalshower.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 74
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/exticion.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 398
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/fusioncraft.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 109
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/lastoneact.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 404
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/marionette.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 343
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/precencia.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 397
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/quasarexplosion.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 305
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/returntobm.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 319
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": false
+    },
+    {
+      "file": "skill/mage/sestoelemento.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 70
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/summoncasillas.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 82
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/summonramos.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 96
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/uroboros.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 245
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/mage/woodsofpuppet.skl",
+      "identities": [
+        {
+          "job": "mage",
+          "id": 350
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/advanceddragon.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 249
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/apocalypse.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 84
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/avengerguard.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 135
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": false
+    },
+    {
+      "file": "skill/priest/awakening.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 119
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/bigbangpunch.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 90
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/constellationoflemiedios.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 293
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/divinepunishment.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 238
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/execution.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 120
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/fourgoddoor.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 93
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/lastjudgment.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 289
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/mortalgospel.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 299
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/penalty.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 300
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/skyearthstrike.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 296
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/unholyfury.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 254
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/priest/wrathofgod.skl",
+      "identities": [
+        {
+          "job": "priest",
+          "id": 245
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/blache.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 87
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/bloodriven.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 238
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/certainextermination.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 114
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/extreamblood.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 345
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/ghostgate.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 343
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/handlingsword.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 245
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/hellbenter.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 85
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/hundredsword.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 86
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/infinitykilling.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 344
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/lightninggod.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 243
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/terriblekilling.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 303
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/ultimatecrossslash.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 297
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/waveeye.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 88
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/waveoflightning.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 338
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/swordman/zigadvent.skl",
+      "identities": [
+        {
+          "job": "swordman",
+          "id": 242
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/adesphantom.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 275
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/ballacreadvent.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 128
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/chainreaction.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 68
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/doomfield.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 97
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/horrorofmoros.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 266
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/novaremnant.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 121
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/phantomstrom.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 59
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/shadowless.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 272
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/silverstream.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 57
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/streamcloser.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 277
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/swordofkusanagi.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 72
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/yatagarasu.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 269
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    },
+    {
+      "file": "skill/thief/zetsuei.skl",
+      "identities": [
+        {
+          "job": "thief",
+          "id": 114
+        }
+      ],
+      "compact_design": true,
+      "native_awakening": true
+    }
+  ],
+  "counts": {
+    "consume mp": 219,
+    "nonzero_fields": 215,
+    "zero_fields": 5,
+    "maintain mp": 1
+  },
+  "modes": {
+    "global": 154,
+    "dungeon": 66
+  },
+  "changes": [
+    {
+      "file": "skill/archer/eternalnight.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3895",
+            "23521"
+          ],
+          "after": [
+            "1298",
+            "7840"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/finalespecialstory.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "2736",
+            "12549"
+          ],
+          "after": [
+            "912",
+            "4183"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/introshineonme.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3700",
+            "9744"
+          ],
+          "after": [
+            "1233",
+            "3248"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/israfil.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5538",
+            "14971"
+          ],
+          "after": [
+            "1846",
+            "4990"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/jointdemolisher.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4527",
+            "21361"
+          ],
+          "after": [
+            "1509",
+            "7120"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/jointroundup.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8548",
+            "14741"
+          ],
+          "after": [
+            "2849",
+            "4914"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/ninepointeight.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "7634",
+            "13226"
+          ],
+          "after": [
+            "2545",
+            "4409"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/onthestage.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5962",
+            "10252"
+          ],
+          "after": [
+            "1987",
+            "3417"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/outbust.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "6484",
+            "18503"
+          ],
+          "after": [
+            "2161",
+            "6168"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/partyofsacrifice.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8962",
+            "15764"
+          ],
+          "after": [
+            "2987",
+            "5255"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/perfectaiming.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "6211",
+            "16524"
+          ],
+          "after": [
+            "2070",
+            "5508"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/polaris.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5529",
+            "14943"
+          ],
+          "after": [
+            "1843",
+            "4981"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/sagittarius.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3935",
+            "19437"
+          ],
+          "after": [
+            "1312",
+            "6479"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/unlinearentropyskip.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3935",
+            "19437"
+          ],
+          "after": [
+            "1312",
+            "6479"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/archer/wildfire.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "7620",
+            "13202"
+          ],
+          "after": [
+            "2540",
+            "4401"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/badending.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/deathdoordestroy.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/destroyearthskydrop.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/doubleopen.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "848",
+            "7105"
+          ],
+          "after": [
+            "283",
+            "2368"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/emperorcombination.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/finalextremestrike.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/fireworks.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/flamelegs.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4957",
+            "8969"
+          ],
+          "after": [
+            "1652",
+            "2990"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/glancethehost.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "1837",
+            "5849"
+          ],
+          "after": [
+            "612",
+            "1950"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/heavenandearth.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10657"
+          ],
+          "after": [
+            "1339",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/mortalfist.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/nenflower.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atfighter/typhoon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/ancienttrigger.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/bloodnchain.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/bloodycarnival.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/crimsongarden.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "12137"
+          ],
+          "after": [
+            "1340",
+            "4046"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/dday.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/decisivebattle.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "15088"
+          ],
+          "after": [
+            "1340",
+            "5029"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/definitesolution.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/empstorm.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8222",
+            "14832"
+          ],
+          "after": [
+            "2741",
+            "4944"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/g0.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/gxstardust.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "15088"
+          ],
+          "after": [
+            "1340",
+            "5029"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/halo.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3250",
+            "14930"
+          ],
+          "after": [
+            "1083",
+            "4977"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/mecabolt.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/moas.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8603",
+            "14794"
+          ],
+          "after": [
+            "2868",
+            "4931"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/noenemy.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "5102",
+            "13446"
+          ],
+          "after": [
+            "1701",
+            "4482"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atgunner/operationraze.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/aracan.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/armageddonstrike.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/bloodstream.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "0",
+            "0"
+          ],
+          "after": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/elementalbuster.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5606",
+            "10114"
+          ],
+          "after": [
+            "1869",
+            "3371"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/extremityperish.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "0",
+            "0"
+          ],
+          "after": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/finaltempest.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "2932",
+            "7237"
+          ],
+          "after": [
+            "977",
+            "2412"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/forbiddenparty.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/godwind.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5606",
+            "10114"
+          ],
+          "after": [
+            "1869",
+            "3371"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/horror.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/icechakram.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/judekatheeternal.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/microuniverse.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/nastrond.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/outergod.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atmage/tepes.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "0",
+            "0"
+          ],
+          "after": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/brionac.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/burnatthestake.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8235",
+            "14855"
+          ],
+          "after": [
+            "2745",
+            "4952"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/cruxofvictoria.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/depravitysevensins.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "14016",
+            "25283"
+          ],
+          "after": [
+            "4672",
+            "8428"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/dreadfulflame.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/flowerofpurification.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "1497",
+            "4428"
+          ],
+          "after": [
+            "499",
+            "1476"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/inferno.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/lastgenesis.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "2932",
+            "7237"
+          ],
+          "after": [
+            "977",
+            "2412"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/lausdeangelus.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/ritualfordragon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/skysorceressunite.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3990",
+            "10585"
+          ],
+          "after": [
+            "1330",
+            "3528"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/wingsofrest.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atpriest/wrathofgoddragon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/alcatraz.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/daybreak.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/diesirae.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10657"
+          ],
+          "after": [
+            "1339",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/doomsday.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/fatalflower.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "13641",
+            "24571"
+          ],
+          "after": [
+            "4547",
+            "8190"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/gigablade.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "13641",
+            "24571"
+          ],
+          "after": [
+            "4547",
+            "8190"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/laevateinn.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/moonlightdance.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/moonlightslash.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/punishment.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/ragnarok.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/regionofsupreme.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/showdown.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/testament.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/atswordman/timeslash.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "9157",
+            "16518"
+          ],
+          "after": [
+            "3052",
+            "5506"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/creatormage/catastrophe.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/creatormage/createspace.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5767",
+            "11912"
+          ],
+          "after": [
+            "1922",
+            "3971"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/creatormage/thetreeofsefirot.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3990",
+            "3990"
+          ],
+          "after": [
+            "1330",
+            "1330"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/auraforcejavelin.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/darkdestroyofspear.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/darkspearsuccessivethrowing.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/deathcharge.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/demonicinferno.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/destroylight.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/dragonslayer.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9157",
+            "16518"
+          ],
+          "after": [
+            "3052",
+            "5506"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/extremeskillarts.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4053",
+            "8432"
+          ],
+          "after": [
+            "1351",
+            "2811"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/huntingofredmoon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/miragehallucination.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/nevermore.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demoniclancer/youdied.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9157",
+            "16518"
+          ],
+          "after": [
+            "3052",
+            "5506"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demonicswordman/phantomsword.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "6043",
+            "9206"
+          ],
+          "after": [
+            "2014",
+            "3069"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demonicswordman/theendoftime.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/demonicswordman/timebreak.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/blowtodestruction.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/doublelightningdragon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "6971"
+          ],
+          "after": [
+            "1340",
+            "2324"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/finaleofthequeen.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/finalheaven.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/hurricanesupersuplex.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/nenflower.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/nenofbrilliance.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/poisonmist.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/poisonsnake.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "12849",
+            "44075"
+          ],
+          "after": [
+            "4283",
+            "14692"
+          ]
+        },
+        {
+          "field": "maintain mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "20.4",
+            "288.2"
+          ],
+          "after": [
+            "6.8",
+            "96.1"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/snakecave.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "1896",
+            "1896"
+          ],
+          "after": [
+            "632",
+            "632"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/snakechaos.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/strongestlowkick.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/fighter/typhoon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/blackhorizon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/blitzkrieg.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9512",
+            "17158"
+          ],
+          "after": [
+            "3171",
+            "5719"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/burstfield.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "10550",
+            "19030"
+          ],
+          "after": [
+            "3517",
+            "6343"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/climax.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/dawnofflight.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/exceed.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4073",
+            "8415"
+          ],
+          "after": [
+            "1358",
+            "2805"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/gwidow.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9157",
+            "16518"
+          ],
+          "after": [
+            "3052",
+            "5506"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/incredible.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/keyfigureassassination.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8235",
+            "14855"
+          ],
+          "after": [
+            "2745",
+            "4952"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/lastmission.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/mooneclipse.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunblader/wingsoftwilight.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/blackrose.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/bursterbeamnew.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/deathcrisis.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/deathfield.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9952",
+            "17952"
+          ],
+          "after": [
+            "3317",
+            "5984"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/desperado.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/equalismr.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3844",
+            "7939"
+          ],
+          "after": [
+            "1281",
+            "2646"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/finaldesperation.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3992",
+            "10592"
+          ],
+          "after": [
+            "1331",
+            "3531"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/gaebolgpunch.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8235",
+            "14855"
+          ],
+          "after": [
+            "2745",
+            "4952"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/gw16.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "15088"
+          ],
+          "after": [
+            "1340",
+            "5029"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/hellmarch.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/orbitaldisaster.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10657"
+          ],
+          "after": [
+            "1339",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/satellitelaser.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "6082",
+            "10766"
+          ],
+          "after": [
+            "2027",
+            "3589"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/seventhflow/seventhflow.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/supernova.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/gunner/wildrnessstorm.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/atenadvent.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/charge.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8868",
+            "16489"
+          ],
+          "after": [
+            "2956",
+            "5496"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/disaster.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/evilfestival.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/fantasyofnature.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/infinitynova.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/judgementcall.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3400",
+            "7614"
+          ],
+          "after": [
+            "1133",
+            "2538"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/lastlight.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/priceofmistrust.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3292",
+            "5985"
+          ],
+          "after": [
+            "1097",
+            "1995"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/thelastrevelation.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/twilightunicorn.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/knight/wonderfulrush.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/arsmagna.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/avatar.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "2494",
+            "11126"
+          ],
+          "after": [
+            "831",
+            "3709"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/avatarfinish.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/bellatrix.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "1575",
+            "66150"
+          ],
+          "after": [
+            "525",
+            "22050"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/bugfall.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "499",
+            "4255"
+          ],
+          "after": [
+            "166",
+            "1418"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/casillasfinishattack.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "599",
+            "599"
+          ],
+          "after": [
+            "200",
+            "200"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/cosmiccalamity.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "64281"
+          ],
+          "after": [
+            "1339",
+            "21427"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/dellalionofpredation.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3214",
+            "12069"
+          ],
+          "after": [
+            "1071",
+            "4023"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/elementalshower.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/exticion.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/fusioncraft.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9344",
+            "16856"
+          ],
+          "after": [
+            "3115",
+            "5619"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/lastoneact.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/marionette.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/precencia.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "1497",
+            "12764"
+          ],
+          "after": [
+            "499",
+            "4255"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/quasarexplosion.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4754",
+            "7685"
+          ],
+          "after": [
+            "1585",
+            "2562"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/sestoelemento.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/summoncasillas.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/summonramos.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3828",
+            "9323"
+          ],
+          "after": [
+            "1276",
+            "3108"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/uroboros.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/mage/woodsofpuppet.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/advanceddragon.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/apocalypse.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "11213",
+            "20227"
+          ],
+          "after": [
+            "3738",
+            "6742"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/avengerguard.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "0",
+            "0"
+          ],
+          "after": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/awakening.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "14016",
+            "25283"
+          ],
+          "after": [
+            "4672",
+            "8428"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/bigbangpunch.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "7475",
+            "13485"
+          ],
+          "after": [
+            "2492",
+            "4495"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/constellationoflemiedios.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/divinepunishment.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/execution.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "0",
+            "0"
+          ],
+          "after": [
+            "0",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/fourgoddoor.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/lastjudgment.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4015",
+            "10657"
+          ],
+          "after": [
+            "1338",
+            "3552"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/mortalgospel.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/penalty.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "2494",
+            "2494"
+          ],
+          "after": [
+            "831",
+            "831"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/skyearthstrike.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "15086"
+          ],
+          "after": [
+            "1339",
+            "5029"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/unholyfury.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/priest/wrathofgod.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/blache.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "5606",
+            "10114"
+          ],
+          "after": [
+            "1869",
+            "3371"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/bloodriven.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/certainextermination.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/extreamblood.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4017",
+            "10658"
+          ],
+          "after": [
+            "1339",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/ghostgate.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/handlingsword.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/hellbenter.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8410",
+            "15170"
+          ],
+          "after": [
+            "2803",
+            "5057"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/hundredsword.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "9157",
+            "16518"
+          ],
+          "after": [
+            "3052",
+            "5506"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/infinitykilling.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3742",
+            "9930"
+          ],
+          "after": [
+            "1247",
+            "3310"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/lightninggod.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "2932",
+            "7237"
+          ],
+          "after": [
+            "977",
+            "2412"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/terriblekilling.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3515",
+            "7372"
+          ],
+          "after": [
+            "1172",
+            "2457"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/ultimatecrossslash.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "9325",
+            "16822"
+          ],
+          "after": [
+            "3108",
+            "5607"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/waveeye.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "14016",
+            "25283"
+          ],
+          "after": [
+            "4672",
+            "8428"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/waveoflightning.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/swordman/zigadvent.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/adesphantom.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "12137"
+          ],
+          "after": [
+            "1340",
+            "4046"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/ballacreadvent.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "2932",
+            "7237"
+          ],
+          "after": [
+            "977",
+            "2412"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/chainreaction.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "3868",
+            "7990"
+          ],
+          "after": [
+            "1289",
+            "2663"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/doomfield.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8235",
+            "14855"
+          ],
+          "after": [
+            "2745",
+            "4952"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/horrorofmoros.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4017",
+            "15086"
+          ],
+          "after": [
+            "1339",
+            "5029"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/novaremnant.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4784",
+            "11654"
+          ],
+          "after": [
+            "1595",
+            "3885"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/phantomstrom.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "8235",
+            "14855"
+          ],
+          "after": [
+            "2745",
+            "4952"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/shadowless.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/silverstream.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "7801",
+            "14057"
+          ],
+          "after": [
+            "2600",
+            "4686"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/streamcloser.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "848",
+            "7105"
+          ],
+          "after": [
+            "283",
+            "2368"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/swordofkusanagi.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4149",
+            "8217"
+          ],
+          "after": [
+            "1383",
+            "2739"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/yatagarasu.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "dungeon",
+          "context_path": [
+            [
+              "dungeon",
+              1
+            ]
+          ],
+          "before": [
+            "4019",
+            "10660"
+          ],
+          "after": [
+            "1340",
+            "3553"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "skill/thief/zetsuei.skl",
+      "fields": [
+        {
+          "field": "consume mp",
+          "occurrence": 0,
+          "mode": "global",
+          "context_path": [],
+          "before": [
+            "8235",
+            "14855"
+          ],
+          "after": [
+            "2745",
+            "4952"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+ "archer/15": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atfighter/36": {
+  "index": 3,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atfighter/37": {
+  "index": 2,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atfighter/43": {
+  "index": 10,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atfighter/50": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atgunner/261": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atgunner/46": {
+  "index": 5,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atgunner/60": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atgunner/62": {
+  "index": 2,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atmage/119": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atmage/28": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atmage/31": {
+  "index": 2,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atmage/75": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atmage/98": {
+  "index": 1,
+  "samples": 26,
+  "selector": "level"
+ },
+ "atpriest/44": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atpriest/57": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atpriest/82": {
+  "index": 12,
+  "samples": 5,
+  "selector": "level"
+ },
+ "atswordman/14": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atswordman/281": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atswordman/32": {
+  "index": 9,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atswordman/76": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "atswordman/84": {
+  "index": 4,
+  "samples": 2,
+  "selector": "level"
+ },
+ "demoniclancer/11": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "demoniclancer/56": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "demoniclancer/72": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "demoniclancer/94": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "dsswordman/262": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "fighter/30": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "fighter/37": {
+  "index": 2,
+  "samples": 2,
+  "selector": "level"
+ },
+ "fighter/38": {
+  "index": 5,
+  "samples": 2,
+  "selector": "level"
+ },
+ "fighter/50": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunblader/24": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunblader/46": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunblader/62": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunblader/88": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunner/261": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunner/365": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunner/46": {
+  "index": 5,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunner/60": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "gunner/62": {
+  "index": 2,
+  "samples": 2,
+  "selector": "level"
+ },
+ "knight/114": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "knight/137": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "knight/41": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "knight/80": {
+  "index": 5,
+  "samples": 2,
+  "selector": "level"
+ },
+ "mage/29": {
+  "index": 6,
+  "samples": 26,
+  "selector": "level"
+ },
+ "mage/306": {
+  "index": 1,
+  "samples": 26,
+  "selector": "level"
+ },
+ "mage/41": {
+  "index": 4,
+  "samples": 2,
+  "selector": "level"
+ },
+ "mage/81": {
+  "index": 5,
+  "samples": 2,
+  "selector": "level"
+ },
+ "priest/131": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "priest/258": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "priest/35": {
+  "index": 3,
+  "samples": 2,
+  "selector": "level"
+ },
+ "priest/47": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "priest/48": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "swordman/18": {
+  "index": 16,
+  "samples": 2,
+  "selector": "level"
+ },
+ "swordman/290": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "swordman/38": {
+  "index": 4,
+  "samples": 2,
+  "selector": "level"
+ },
+ "swordman/40": {
+  "index": 17,
+  "samples": 2,
+  "selector": "level"
+ },
+ "swordman/52": {
+  "index": 6,
+  "samples": 2,
+  "selector": "level"
+ },
+ "thief/101": {
+  "index": 1,
+  "samples": 2,
+  "selector": "level"
+ },
+ "thief/235": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "thief/50": {
+  "index": 0,
+  "samples": 2,
+  "selector": "level"
+ },
+ "thief/85": {
+  "index": 2,
+  "samples": 2,
+  "selector": "level"
+ }
+}

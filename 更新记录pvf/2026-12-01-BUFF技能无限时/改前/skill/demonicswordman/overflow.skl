@@ -1,0 +1,93 @@
+#PVF_File
+[name]
+	黑暗释放
+[explain]
+	    释放鬼手中蕴藏的黑暗气息， 完美支配武器， 对武器赋予暗属性并增加暴击伤害。 \n\n    ※该技能只能添加至扩展技能栏。
+[basic explain]
+	    释放鬼手中蕴藏的黑暗气息， 完美支配武器， 对武器赋予暗属性并增加暴击伤害。 \n\n    ※该技能只能添加至扩展技能栏。
+[caption]
+	    释放鬼手中蕴藏的黑暗气息， 完美支配武器， 对武器赋予暗属性并增加暴击伤害。 
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	5	5	0	0	0	0
+[skill fitness growtype]
+	0
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[icon]
+	Character/Swordman/Effect/SkillIcon.img
+	540
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[casting time]
+	500	500
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[cool time]
+	5000	5000
+[buff icon sort priority]
+	1000
+[potential damage info]
+[potential data list]
+	level
+	*Increase1000
+	0
+[/potential data list]
+[potential all list]
+	0
+[/potential all list]
+[/potential damage info]
+[dungeon]
+[cool time]
+	30000	30000
+[static data]
+	1000
+[/static data]
+[level info]
+	2	200	15	235	15	270	16	305	17	340	18	375	18	410	18	445	18	480	18	515	18
+[/level info]
+[/dungeon]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n暴击伤害增加率 : <decimal1>%%
+	level
+	1	1.0
+	level
+	0	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[skill damage tool data]
+[is hide in tool]
+	0	0
+[/is hide in tool]
+[/skill damage tool data]

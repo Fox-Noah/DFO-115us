@@ -1,0 +1,20 @@
+{
+  "id": "02",
+  "name": "会话密钥指针",
+  "va_base": "0x140000000",
+  "required": true,
+  "applicable": "是（当前在役 EXE 未打，必需）",
+  "applied_in_service": false,
+  "summary": "把 ChannelInfo 会话密钥的 tagged ArenaStringPtr 改为正确解引用；缺此补丁进选角即断线。",
+  "segments": [
+    {
+      "foa": "0x052C803E",
+      "va": "0x1452C803E",
+      "len": 29,
+      "old": "4965ab06216aa59e4243dfdd61e94bc75d5389c77d6871ab57ebe63072",
+      "new": "4883e2fc488b12488d4b08e8f2169e0190909090909090909090909090",
+      "desc": "and rdx,~3 ; mov rdx,[rdx] ; lea rcx,[rbx+8] ; call … ; NOP 填充"
+    }
+  ],
+  "applicable_now": true
+}

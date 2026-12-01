@@ -1,0 +1,30 @@
+{
+  "schema": "dnf115-native-monster-alias-config-v1",
+  "image_base": "0x140000000",
+  "fallback_va": "0x146467b5b",
+  "fallback_expected_hex": "4181fe43b86006",
+  "cave_va": "0x149185760",
+  "cave_capacity": 160,
+  "aliases": [
+    {
+      "render_template": 500002812,
+      "source_template": 1,
+      "render_mob": "monster/goblin/goblin_balance_boss_20261003.mob",
+      "source_mob": "monster/goblin/goblin.mob",
+      "native_case_va": "0x1464684e4",
+      "native_ctor_va": "0x14657be70",
+      "actor_bytes": 39344,
+      "purpose": "Retain clone HP32 in level acc/master while using the original goblin actor class."
+    },
+    {
+      "render_template": 500002859,
+      "source_template": 5004,
+      "render_mob": "monster/lugaru/penril_balance_boss_20261003.mob",
+      "source_mob": "monster/lugaru/penril.mob",
+      "native_case_va": "0x14646ab2f",
+      "native_ctor_va": "0x14659bfc0",
+      "actor_bytes": 39280,
+      "purpose": "Retain clone top-level HP44 and original ordinary HP40 while using the original Penril actor class."
+    }
+  ]
+}

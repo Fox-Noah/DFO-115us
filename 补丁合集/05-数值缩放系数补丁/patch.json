@@ -1,0 +1,44 @@
+{
+  "id": "05",
+  "name": "数值缩放系数（未登记）",
+  "va_base": "0x140000000",
+  "required": false,
+  "applicable": "否 —— 当前在役 EXE 该区域为 0 填充，基线布局不同，前提校验会失败",
+  "applied_in_service": false,
+  "summary": "两段跳板的数值缩放由「条件 ×1.2f」改为「无条件 ×1.1f」；来源未登记。",
+  "segments": [
+    {
+      "foa": "0x09185647",
+      "va": "0x149185647",
+      "len": 22,
+      "old": "83bf440000001a7508f30f59354b000000e9fcedebfd",
+      "new": "f30f593574000000e905eeebfd000000000000000000",
+      "desc": "跳板A：cmp [rdi+44h],1Ah + jnz + mulss xmm6,[1.2f] → mulss xmm6,[1.1f]"
+    },
+    {
+      "foa": "0x09185687",
+      "va": "0x149185687",
+      "len": 22,
+      "old": "83bf440000001a7508f30f59350b000000e9d0edebfd",
+      "new": "f30f593534000000e9d9edebfd000000000000000000",
+      "desc": "跳板B：同型第二处"
+    },
+    {
+      "foa": "0x0918569F",
+      "va": "0x14918569F",
+      "len": 8,
+      "old": "9a99993f9a99993f",
+      "new": "0000000000000000",
+      "desc": "原 1.2f×2 常量清零"
+    },
+    {
+      "foa": "0x091856BF",
+      "va": "0x1491856BF",
+      "len": 8,
+      "old": "0000000000000000",
+      "new": "cdcc8c3fcdcc8c3f",
+      "desc": "写入 1.1f×2 常量"
+    }
+  ],
+  "applicable_now": false
+}

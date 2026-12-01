@@ -1,0 +1,99 @@
+#PVF_File
+[name]
+	暗黑仪式
+[explain]
+	    增加黑夜术士的技能攻击力。
+[basic explain]
+	    增加黑夜术士的技能攻击力。
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[caption]
+	    用禁忌的仪式增加技能攻击力。
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	2
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[casting time]
+	250	250
+[icon]
+	Character/Thief/Effect/SkillIcon.img
+	94
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[cool time]
+	45000	45000
+[increase all skill damage]
+	0
+[increase skill damage auto start off]
+[buff icon sort priority]
+	1000
+[static data]
+[/static data]
+[level info]
+	2	500	13500	545	14175	590	14850	635	15525	680	16200	725	16875	770	16875	815	16875	860	16875	905	16875
+[/level info]
+[pvp]
+[casting time]
+	500	500
+[cool time]
+	40000	40000
+[level info]
+	2	250	20000	260	20000	270	20000	280	20000	290	20000	300	20000	310	20000	320	20000	330	20000	340	20000
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	技能攻击力增加率 : <decimal1>%%\n持续时间 : <quorum>秒 
+	level
+	0	0.1
+	level
+	1	0.001
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	0
+[/buff tooltip]
+[preload]
+	Character/Thief/Effect/Animation/DarkRitual/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

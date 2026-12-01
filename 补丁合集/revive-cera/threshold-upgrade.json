@@ -1,0 +1,53 @@
+{
+  "schema": "dnf115-revive-cera-100-upgrade-v1",
+  "client": "./DFO.exe",
+  "image_base": "0x140000000",
+  "entry_rva": "0x8861010",
+  "size_of_image": "0xf89f000",
+  "file_size": 246480896,
+  "patches": [
+    {
+      "name": "Paid revive window balance threshold is 100 CERA",
+      "kind": "hook",
+      "rva": "0x5596a5a",
+      "foa": "0x5596a5a",
+      "before_hex": "4183f80f909090",
+      "after_hex": "4183f864909090"
+    },
+    {
+      "name": "Paid revive key balance threshold is 100 CERA",
+      "kind": "hook",
+      "rva": "0x66a7452",
+      "foa": "0x66a7452",
+      "before_hex": "4183f80f909090",
+      "after_hex": "4183f864909090"
+    }
+  ],
+  "guards": [
+    {
+      "name": "Confirmation handler prologue and paid-only selector",
+      "foa": "0x67b9200",
+      "expected_hex": "40534883ec3048c7442420feffffff488bd94883b990050000007458"
+    },
+    {
+      "name": "Other confirmation path",
+      "foa": "0x67b9274",
+      "expected_hex": "488b8988050000e830662b0033d2488b8b880500004883c4305be90d192b00"
+    },
+    {
+      "name": "Confirmation dispatcher closes the dialog after Yes",
+      "foa": "0x67baad9",
+      "expected_hex": "84c07418488b03488bcbff90b0030000488b03488bcbff900801000048"
+    },
+    {
+      "name": "Keyboard confirmation dispatcher closes the dialog after Yes",
+      "foa": "0x67baa29",
+      "expected_hex": "84c07418488b03488bcbff90b0030000488b03488bcbff900801000048"
+    },
+    {
+      "name": "Existing paid revival CMD41 adapter",
+      "foa": "0x67b921c",
+      "expected_hex": "e88f1d74ff4885c07431488bc8e8329652ff8bd8e8cbad5b00ba29000000488bc8e89eb45b00e8b9ad5b000fb7d3488bc8e82ecf5b00e899c85b004883c4305bc39090909090909090909090909090909090909090909090"
+    }
+  ]
+}

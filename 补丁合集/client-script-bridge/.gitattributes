@@ -1,0 +1,2 @@
+# Preserve the pinned third-party source bytes, including original whitespace.
+vendor/** -text

@@ -1,0 +1,2598 @@
+{
+  "schema": 1,
+  "scope": "normal-world-and-featured-only",
+  "equipment": [
+    {
+      "id": 101000027,
+      "name": "镇魂之封灵短剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101000028,
+      "name": "释魂之真灵短剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101000497,
+      "name": "荒古遗尘短剑",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 101000632,
+      "name": "释魂之真灵短剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101000728,
+      "name": "圣耀救赎短剑",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 101000747,
+      "name": "双剑 - 百鬼乱舞",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 101000783,
+      "name": "苍穹幕落短剑",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101000805,
+      "name": "夜语黑瞳短剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101000806,
+      "name": "界 · 夜语黑瞳短剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101001014,
+      "name": "封印的信仰令牌：卡利本",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101001015,
+      "name": "战场的封印激情：安吉瓦迪尔",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101010044,
+      "name": "镇魂之封灵巨剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101010045,
+      "name": "释魂之真灵巨剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101010653,
+      "name": "荒古遗尘太刀",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 101010789,
+      "name": "释魂之真灵太刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101010864,
+      "name": "圣耀救赎太刀",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 101010883,
+      "name": "血舞旋月刀",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 101010927,
+      "name": "苍穹幕落太刀",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101010950,
+      "name": "夜语黑瞳太刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101010951,
+      "name": "界 · 夜语黑瞳太刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101011186,
+      "name": "封印太极帝王剑",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101011187,
+      "name": "封印先锋",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101020046,
+      "name": "镇魂之封灵太刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101020047,
+      "name": "释魂之真灵太刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101020459,
+      "name": "荒古遗尘骨棒",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 101020601,
+      "name": "释魂之真灵骨槌",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101020674,
+      "name": "圣耀救赎钝器",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 101020693,
+      "name": "地狱邪目",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 101020736,
+      "name": "苍穹幕落钝器",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101020754,
+      "name": "夜语黑瞳钝器",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101020755,
+      "name": "界 · 夜语黑瞳钝器",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101020948,
+      "name": "封印的哈蒂月亮觊觎者",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101020949,
+      "name": "封印的混乱火焰",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101030041,
+      "name": "镇魂之封灵骨槌",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101030042,
+      "name": "释魂之真灵骨槌",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101030517,
+      "name": "荒古遗尘巨剑",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 101030660,
+      "name": "释魂之真灵巨剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101030741,
+      "name": "圣耀救赎巨剑",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 101030760,
+      "name": "逸龙剑 - 抉择",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 101030803,
+      "name": "苍穹幕落巨剑",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101030827,
+      "name": "夜语黑瞳巨剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101030828,
+      "name": "界 · 夜语黑瞳巨剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101031056,
+      "name": "密封卡西姆的赞巴托",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101031057,
+      "name": "密封的上帝意象",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101040045,
+      "name": "镇魂之封灵光剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101040046,
+      "name": "释魂之真灵光剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101040332,
+      "name": "荒古遗尘光剑",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 101040456,
+      "name": "释魂之真灵光剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 101040493,
+      "name": "圣耀救赎光剑",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 101040510,
+      "name": "天脊乾坤剑",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 101040526,
+      "name": "苍穹幕落光剑",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101040548,
+      "name": "夜语黑瞳光剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101040549,
+      "name": "界 · 夜语黑瞳光剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 101040725,
+      "name": "封印星海：巴德那胡",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 101040726,
+      "name": "封印毁灭性的红色光剑",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102000056,
+      "name": "镇魂之封灵手套",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102000057,
+      "name": "释魂之真灵手套",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102000327,
+      "name": "荒古遗尘手套",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 102000487,
+      "name": "释魂之真灵手套",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102000514,
+      "name": "圣耀救赎手套",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 102000532,
+      "name": "千莲护元",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 102000549,
+      "name": "苍穹幕落手套",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102000569,
+      "name": "夜语黑瞳手套",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102000570,
+      "name": "界 · 夜语黑瞳手套",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102000779,
+      "name": "封印咆哮白虎",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102000780,
+      "name": "密封的明确意志",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102010113,
+      "name": "镇魂之封灵臂铠",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102010114,
+      "name": "释魂之真灵臂铠",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102010392,
+      "name": "荒古遗尘臂铠",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 102010551,
+      "name": "释魂之真灵臂铠",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102010577,
+      "name": "圣耀救赎臂铠",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 102010595,
+      "name": "青龙腾海臂铠",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 102010612,
+      "name": "苍穹幕落臂铠",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102010632,
+      "name": "夜语黑瞳臂铠",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102010633,
+      "name": "界 · 夜语黑瞳臂铠",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102010827,
+      "name": "封印阴女神：圣灵",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102010828,
+      "name": "密封破坏性压力",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102020049,
+      "name": "镇魂之封灵鬼爪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102020050,
+      "name": "释魂之真灵鬼爪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102020300,
+      "name": "荒古遗尘利爪",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 102020457,
+      "name": "释魂之真灵鬼爪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102020483,
+      "name": "圣耀救赎利爪",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 102020501,
+      "name": "魔女残影爪",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 102020518,
+      "name": "苍穹幕落爪",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102020538,
+      "name": "夜语黑瞳利爪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102020539,
+      "name": "界 · 夜语黑瞳利爪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102020726,
+      "name": "密封的疯狂旋风",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102020727,
+      "name": "痛苦的封印之路",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102030045,
+      "name": "镇魂之封灵东方棍",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102030046,
+      "name": "释魂之真灵东方棍",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102030331,
+      "name": "荒古遗尘拳套",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 102030459,
+      "name": "释魂之真灵拳套",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102030485,
+      "name": "圣耀救赎拳套",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 102030501,
+      "name": "极皇拳套",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 102030517,
+      "name": "苍穹幕落拳套",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102030537,
+      "name": "夜语黑瞳拳套",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102030538,
+      "name": "界 · 夜语黑瞳拳套",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102030704,
+      "name": "封印火焰猎人",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102030705,
+      "name": "密封电子助推器",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102040045,
+      "name": "镇魂之封灵拳套",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102040046,
+      "name": "释魂之真灵拳套",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102040364,
+      "name": "荒古遗尘东方棍",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 102040522,
+      "name": "释魂之真灵东方棍",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 102040548,
+      "name": "圣耀救赎东方棍",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 102040566,
+      "name": "飞龙幻影棍",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 102040584,
+      "name": "苍穹幕落东方棍",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102040600,
+      "name": "夜语黑瞳东方棍",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102040601,
+      "name": "界 · 夜语黑瞳东方棍",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 102040765,
+      "name": "封印蓝玉通法",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 102040766,
+      "name": "密封攻击性风筝",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104000046,
+      "name": "镇魂之封灵左轮",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104000047,
+      "name": "释魂之真灵左轮",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104000341,
+      "name": "荒古遗尘左轮枪",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 104000523,
+      "name": "释魂之真灵左轮",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104000549,
+      "name": "圣耀救赎左轮枪",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 104000567,
+      "name": "夕阳骑士",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 104000588,
+      "name": "苍穹幕落左轮枪",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104000608,
+      "name": "夜语黑瞳左轮枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104000609,
+      "name": "界 · 夜语黑瞳左轮枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104000801,
+      "name": "密封的午夜俄罗斯轮盘赌",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104000802,
+      "name": "封印血注射助推器",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104010040,
+      "name": "镇魂之封灵手枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104010041,
+      "name": "释魂之真灵手枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104010322,
+      "name": "荒古遗尘自动手枪",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 104010509,
+      "name": "释魂之真灵手枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104010535,
+      "name": "圣耀救赎自动手枪",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 104010554,
+      "name": "枪械之神 - 闪",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 104010572,
+      "name": "苍穹幕落自动手枪",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104010592,
+      "name": "夜语黑瞳自动手枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104010593,
+      "name": "界 · 夜语黑瞳自动手枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104010780,
+      "name": "密封遵守国家",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104010781,
+      "name": "密封巨型冲击发射器",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104020042,
+      "name": "镇魂之封灵手弩",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104020043,
+      "name": "释魂之真灵手弩",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104020323,
+      "name": "荒古遗尘步枪",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 104020507,
+      "name": "释魂之真灵步枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104020533,
+      "name": "圣耀救赎步枪",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 104020551,
+      "name": "死亡步枪",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 104020568,
+      "name": "苍穹幕落步枪",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104020586,
+      "name": "夜语黑瞳步枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104020587,
+      "name": "界 · 夜语黑瞳步枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104020759,
+      "name": "密封的动荡",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104020760,
+      "name": "密封前锋-X",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104030049,
+      "name": "镇魂之封灵步枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104030050,
+      "name": "释魂之真灵步枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104030327,
+      "name": "荒古遗尘手炮",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 104030511,
+      "name": "释魂之真灵手炮",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104030537,
+      "name": "圣耀救赎手炮",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 104030555,
+      "name": "吞日者",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 104030572,
+      "name": "苍穹幕落手炮",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104030592,
+      "name": "夜语黑瞳手炮",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104030593,
+      "name": "界 · 夜语黑瞳手炮",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104030789,
+      "name": "密封革命冲锋",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104030790,
+      "name": "密封的超额资格上升",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104040044,
+      "name": "镇魂之封灵手炮",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104040045,
+      "name": "释魂之真灵手炮",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104040343,
+      "name": "荒古遗尘手弩",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 104040527,
+      "name": "释魂之真灵手弩",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 104040553,
+      "name": "圣耀救赎手弩",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 104040571,
+      "name": "旋风斗星弩",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 104040588,
+      "name": "苍穹幕落手弩",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104040606,
+      "name": "夜语黑瞳手弩",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104040607,
+      "name": "界 · 夜语黑瞳手弩",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 104040788,
+      "name": "密封定制立管弓",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 104040789,
+      "name": "封印吟游诗人的曼德勒",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106000044,
+      "name": "镇魂之封灵战矛",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106000045,
+      "name": "释魂之真灵战矛",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106000279,
+      "name": "荒古遗尘战矛",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 106000414,
+      "name": "释魂之真灵战矛",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106000500,
+      "name": "圣耀救赎战矛",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 106000518,
+      "name": "赤龙守护矛",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 106000535,
+      "name": "苍穹幕落矛",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106000555,
+      "name": "夜语黑瞳矛",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106000556,
+      "name": "界 · 夜语黑瞳矛",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106000753,
+      "name": "封印毁灭者",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106000754,
+      "name": "封印空灵之枪：不朽之灵",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106010043,
+      "name": "镇魂之封灵魔杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106010044,
+      "name": "释魂之真灵魔杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106010307,
+      "name": "荒古遗尘长棍",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 106010443,
+      "name": "释魂之真灵战棍",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106010528,
+      "name": "圣耀救赎棍棒",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 106010546,
+      "name": "贤者屠魔棍",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 106010566,
+      "name": "苍穹幕落棍棒",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106010584,
+      "name": "夜语黑瞳棍棒",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106010585,
+      "name": "界 · 夜语黑瞳棍棒",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106010770,
+      "name": "密封伍迪布吉",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106010771,
+      "name": "封印的混乱种子",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106020041,
+      "name": "镇魂之封灵战棍",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106020042,
+      "name": "释魂之真灵战棍",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106020368,
+      "name": "荒古遗尘魔杖",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 106020507,
+      "name": "释魂之真灵魔杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106020573,
+      "name": "圣耀救赎魔杖",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 106020591,
+      "name": "安格雷赫的召鼠笛",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 106020609,
+      "name": "苍穹幕落魔杖",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106020629,
+      "name": "夜语黑瞳魔杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106020630,
+      "name": "界 · 夜语黑瞳魔杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106020817,
+      "name": "封印的火焰地狱",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106020818,
+      "name": "封印的马纳之泉：卡斯塔利亚",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106030043,
+      "name": "镇魂之封灵法杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106030044,
+      "name": "释魂之真灵法杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106030403,
+      "name": "荒古遗尘法杖",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 106030539,
+      "name": "释魂之真灵法杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106030605,
+      "name": "圣耀救赎法杖",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 106030623,
+      "name": "威利的戒言法杖",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 106030639,
+      "name": "苍穹幕落法杖",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106030659,
+      "name": "夜语黑瞳法杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106030660,
+      "name": "界 · 夜语黑瞳法杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106030850,
+      "name": "封印世界树根",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106030851,
+      "name": "密封的月亮祝福",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106040047,
+      "name": "镇魂之封灵扫把",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106040048,
+      "name": "释魂之真灵扫把",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106040284,
+      "name": "荒古遗尘扫把",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 106040416,
+      "name": "释魂之真灵扫把",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 106040472,
+      "name": "圣耀救赎扫把",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 106040488,
+      "name": "领悟者的涂鸦笔 ",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 106040507,
+      "name": "苍穹幕落扫把",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106040532,
+      "name": "夜语黑瞳扫把",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106040533,
+      "name": "界 · 夜语黑瞳扫把",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 106040725,
+      "name": "封印的世界树灵",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 106040726,
+      "name": "密封的纯白祈祷",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108000044,
+      "name": "镇魂之封灵光杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108000045,
+      "name": "释魂之真灵光杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108000315,
+      "name": "荒古遗尘光杖",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 108000440,
+      "name": "释魂之真灵光杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108000466,
+      "name": "圣耀救赎光杖",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 108000520,
+      "name": "席蒿待罪",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 108000538,
+      "name": "苍穹幕落光杖",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108000558,
+      "name": "夜语黑瞳光杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108000559,
+      "name": "界 · 夜语黑瞳光杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108000742,
+      "name": "为神圣而密封",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108000743,
+      "name": "第一千一百零八章封印的璀璨荣耀",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108010042,
+      "name": "镇魂之封灵念珠",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108010043,
+      "name": "释魂之真灵念珠",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108010285,
+      "name": "荒古遗尘念珠",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 108010410,
+      "name": "释魂之真灵念珠",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108010436,
+      "name": "圣耀救赎念珠",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 108010509,
+      "name": "卡拉斯 - 逐龙",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 108010526,
+      "name": "苍穹幕落念珠",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108010546,
+      "name": "夜语黑瞳念珠",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108010547,
+      "name": "界 · 夜语黑瞳念珠",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108010725,
+      "name": "封印龙：幻影龙",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108010726,
+      "name": "封印古代圣人的记忆",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108020041,
+      "name": "镇魂之封灵图腾",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108020042,
+      "name": "释魂之真灵图腾",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108020261,
+      "name": "荒古遗尘图腾",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 108020392,
+      "name": "释魂之真灵图腾",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108020420,
+      "name": "圣耀救赎图腾",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 108020427,
+      "name": "班图族的五行图腾",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 108020444,
+      "name": "苍穹幕落图腾",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108020462,
+      "name": "夜语黑瞳图腾",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108020463,
+      "name": "界 · 夜语黑瞳图腾",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108020629,
+      "name": "封印最后的混战",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108020630,
+      "name": "密封的探路者之路",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108030040,
+      "name": "镇魂之封灵战斧",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108030041,
+      "name": "释魂之真灵战斧",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108030320,
+      "name": "荒古遗尘战镰",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 108030444,
+      "name": "释魂之真灵战镰",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108030470,
+      "name": "圣耀救赎镰刀",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 108030530,
+      "name": "即死领悟 - 死神之镰",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 108030547,
+      "name": "苍穹幕落镰刀",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108030567,
+      "name": "夜语黑瞳镰刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108030568,
+      "name": "界 · 夜语黑瞳镰刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108030753,
+      "name": "密封松散的推理",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108030754,
+      "name": "封印邪教领袖的审判",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108040041,
+      "name": "镇魂之封灵战镰",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108040042,
+      "name": "释魂之真灵战镰",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108040275,
+      "name": "荒古遗尘战斧",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 108040398,
+      "name": "释魂之真灵战斧",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 108040424,
+      "name": "圣耀救赎战斧",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 108040478,
+      "name": "泰坦的疾风战斧",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 108040495,
+      "name": "苍穹幕落战斧",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108040515,
+      "name": "夜语黑瞳战斧",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108040516,
+      "name": "界 · 夜语黑瞳战斧",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 108040704,
+      "name": "密封的火山口第二痕迹",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 108040705,
+      "name": "密封的信仰重量",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109000042,
+      "name": "镇魂之封灵匕首",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109000043,
+      "name": "释魂之真灵匕首",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109000262,
+      "name": "荒古遗尘匕首",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 109000447,
+      "name": "释魂之真灵匕首",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109000482,
+      "name": "圣耀救赎匕首",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 109000488,
+      "name": "哈雷斯的疾光刃",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 109000506,
+      "name": "苍穹幕落匕首",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109000524,
+      "name": "夜语黑瞳匕首",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109000525,
+      "name": "界 · 夜语黑瞳匕首",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109000705,
+      "name": "封印的利刃暗影者",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109000706,
+      "name": "封印刺客大师的玉刀",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109010041,
+      "name": "镇魂之封灵双剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109010042,
+      "name": "释魂之真灵双剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109010251,
+      "name": "荒古遗尘双剑",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 109010414,
+      "name": "释魂之真灵双剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109010440,
+      "name": "圣耀救赎双剑",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 109010446,
+      "name": "音速疾风刃",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 109010463,
+      "name": "苍穹幕落双剑",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109010481,
+      "name": "夜语黑瞳双剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109010482,
+      "name": "界 · 夜语黑瞳双剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109010649,
+      "name": "密封的浮华伎俩",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109010650,
+      "name": "封印猩红化装舞会",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109020039,
+      "name": "镇魂之封灵权杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109020040,
+      "name": "释魂之真灵权杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109030148,
+      "name": "荒古遗尘权杖",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 109030306,
+      "name": "释魂之真灵权杖",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109030332,
+      "name": "圣耀救赎手杖",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 109030338,
+      "name": "千年蟾蜍",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 109030355,
+      "name": "苍穹幕落手杖",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109030453,
+      "name": "夜语黑瞳手杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109030454,
+      "name": "界 · 夜语黑瞳手杖",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109030626,
+      "name": "封印了蓝色生活的另一面",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109030627,
+      "name": "封印的高贵仙女遗物",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109040072,
+      "name": "镇魂之封灵苦无",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109040073,
+      "name": "释魂之真灵苦无",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109040091,
+      "name": "荒古遗尘苦无",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 109040283,
+      "name": "释魂之真灵苦无",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 109040315,
+      "name": "圣耀救赎苦无",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 109040321,
+      "name": "火之迦具土",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 109040337,
+      "name": "苍穹幕落苦无",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109040355,
+      "name": "夜语黑瞳苦无",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109040356,
+      "name": "界 · 夜语黑瞳苦无",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 109040480,
+      "name": "封印的血腥红宝石之眼",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 109040481,
+      "name": "封印桃花扇",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114000096,
+      "name": "荒古遗尘长枪",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 114000100,
+      "name": "镇魂之封灵长枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114000101,
+      "name": "释魂之真灵长枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114000102,
+      "name": "释魂之真灵长枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114000237,
+      "name": "圣耀救赎长枪",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 114000243,
+      "name": "影子猎人",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 114000264,
+      "name": "苍穹幕落长枪",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114000284,
+      "name": "夜语黑瞳长枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114000285,
+      "name": "界 · 夜语黑瞳长枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114000402,
+      "name": "封印的无尽幻想",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114000403,
+      "name": "封印战场先锋",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114010082,
+      "name": "荒古遗尘战戟",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 114010086,
+      "name": "镇魂之封灵战戟",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114010087,
+      "name": "释魂之真灵战戟",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114010088,
+      "name": "释魂之真灵战戟",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114010216,
+      "name": "圣耀救赎战戟",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 114010226,
+      "name": "魔枪 : 安德拉斯",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 114010246,
+      "name": "苍穹幕落战戟",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114010266,
+      "name": "夜语黑瞳战戟",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114010267,
+      "name": "界 · 夜语黑瞳战戟",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114010382,
+      "name": "封印哭泣守门人",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114010383,
+      "name": "封印沙漠圣石",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114020107,
+      "name": "镇魂之封灵光枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114020108,
+      "name": "释魂之真灵光枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114020109,
+      "name": "释魂之真灵光枪",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114020120,
+      "name": "荒古遗尘光枪",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 114020122,
+      "name": "圣耀救赎光枪",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 114020124,
+      "name": "创世神之怒",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 114020157,
+      "name": "苍穹幕落光枪",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114020175,
+      "name": "夜语黑瞳光枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114020176,
+      "name": "界 · 夜语黑瞳光枪",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114020273,
+      "name": "密封电解",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114020274,
+      "name": "封天将军：传承之光",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114030097,
+      "name": "镇魂之封灵暗矛",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114030098,
+      "name": "释魂之真灵暗矛",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114030099,
+      "name": "释魂之真灵暗矛",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 114030113,
+      "name": "荒古遗尘暗矛",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 114030115,
+      "name": "纯真时代",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 114030116,
+      "name": "圣耀救赎暗矛",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 114030157,
+      "name": "苍穹幕落暗矛",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114030175,
+      "name": "夜语黑瞳暗矛",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114030176,
+      "name": "界 · 夜语黑瞳暗矛",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 114030273,
+      "name": "封印无声毒液",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 114030274,
+      "name": "密封Giga钻机",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116000115,
+      "name": "镇魂之封灵长刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116000117,
+      "name": "释魂之真灵长刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116000118,
+      "name": "释魂之真灵长刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116000143,
+      "name": "轮回之悖论",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 116000144,
+      "name": "荒古遗尘长刀",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 116000145,
+      "name": "圣耀救赎长刀",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 116000169,
+      "name": "苍穹幕落长刀",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116000187,
+      "name": "夜语黑瞳长刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116000188,
+      "name": "界 · 夜语黑瞳长刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116000292,
+      "name": "封印的金刚石小达",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116000293,
+      "name": "密封的诺克斯卡莱奥",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116010105,
+      "name": "镇魂之封灵小太刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116010107,
+      "name": "释魂之真灵小太刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116010108,
+      "name": "释魂之真灵小太刀",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116010122,
+      "name": "荒古遗尘小太刀",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 116010124,
+      "name": "纳斯卡 : 禁忌的遗产",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 116010125,
+      "name": "圣耀救赎小太刀",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 116010143,
+      "name": "苍穹幕落小太刀",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116010161,
+      "name": "夜语黑瞳小太刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116010162,
+      "name": "界 · 夜语黑瞳小太刀",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116010267,
+      "name": "密封的冷酷坚硬的红色火焰",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116010268,
+      "name": "封印黑炎死神",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116020107,
+      "name": "镇魂之封灵重剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116020108,
+      "name": "释魂之真灵重剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116020109,
+      "name": "释魂之真灵重剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116020121,
+      "name": "荒古遗尘重剑",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 116020122,
+      "name": "圣耀救赎重剑",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 116020124,
+      "name": "苍月伯爵",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 116020145,
+      "name": "苍穹幕落重剑",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116020163,
+      "name": "夜语黑瞳重剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116020164,
+      "name": "界 · 夜语黑瞳重剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116020269,
+      "name": "密封的原子文件",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116020270,
+      "name": "密封的红色火焰雷管",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116030137,
+      "name": "镇魂之封灵源力剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116030138,
+      "name": "释魂之真灵源力剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116030139,
+      "name": "释魂之真灵源力剑",
+      "family": "镇魂释魂制作",
+      "evidence": "stackable/recipe/2651402.stk"
+    },
+    {
+      "id": 116030150,
+      "name": "荒古遗尘源力剑",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 116030152,
+      "name": "圣耀救赎源力剑",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 116030154,
+      "name": "反乌托邦之终结",
+      "family": "史诗制作",
+      "evidence": "etc/epicproduction/epicproduction.etc"
+    },
+    {
+      "id": 116030183,
+      "name": "苍穹幕落源力剑",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116030201,
+      "name": "夜语黑瞳源力剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116030202,
+      "name": "界 · 夜语黑瞳源力剑",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 116030304,
+      "name": "密封的Vetus Corr",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 116030305,
+      "name": "密封的超核心项目",
+      "family": "我的游侠学院活动成长封印",
+      "evidence": "stackable/10320001/10320968.stk; stackable/10321001/10321035.stk; event/equipmentconversionevent.evt"
+    },
+    {
+      "id": 117000093,
+      "name": "荒古遗尘神弦弓",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 117000104,
+      "name": "圣耀救赎神弦弓",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 117000114,
+      "name": "苍穹幕落神弦弓",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117000116,
+      "name": "夜语黑瞳神弦弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117000117,
+      "name": "界 · 夜语黑瞳神弦弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117010103,
+      "name": "荒古遗尘玄机弓",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 117010115,
+      "name": "圣耀救赎玄机弓",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 117010125,
+      "name": "苍穹幕落玄机弓",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117010127,
+      "name": "夜语黑瞳玄机弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117010128,
+      "name": "界 · 夜语黑瞳玄机弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117020096,
+      "name": "荒古遗尘强攻弩",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 117020106,
+      "name": "圣耀救赎强攻弩",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 117020116,
+      "name": "苍穹幕落强攻弩",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117020117,
+      "name": "夜语黑瞳强攻弩",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117020118,
+      "name": "界 · 夜语黑瞳强攻弩",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117030096,
+      "name": "荒古遗尘妖影弓",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 117030106,
+      "name": "圣耀救赎妖影弓",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 117030116,
+      "name": "苍穹幕落妖影弓",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117030117,
+      "name": "夜语黑瞳妖影弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117030118,
+      "name": "界 · 夜语黑瞳妖影弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117040087,
+      "name": "荒古遗尘嵌合弓",
+      "family": "安徒恩荒古",
+      "evidence": "stackable/10094001/10094738.stk"
+    },
+    {
+      "id": 117040088,
+      "name": "圣耀救赎嵌合弓",
+      "family": "卢克圣耀",
+      "evidence": "stackable/10159001/10159666.stk"
+    },
+    {
+      "id": 117040089,
+      "name": "苍穹幕落嵌合弓",
+      "family": "泰波尔斯苍穹",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117040091,
+      "name": "夜语黑瞳嵌合弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    },
+    {
+      "id": 117040092,
+      "name": "界 · 夜语黑瞳嵌合弓",
+      "family": "普雷夜语",
+      "evidence": "etc/equipmentupgradesystem.etc"
+    }
+  ]
+}

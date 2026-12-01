@@ -1,0 +1,11 @@
+{
+  "id": "08",
+  "name": "客户端Lua原生逻辑桥v12",
+  "required": false,
+  "applicable_now": false,
+  "applied_in_service": true,
+  "summary": "现有DNFUI→DNFLog→DNFLua链；独立Lua解释硬编码扩展规则和补丁参数，只按正式组件update更新DLL，不属于批量EXE字节补丁。",
+  "deploy_script": ".\\补丁合集\\client-script-bridge\\deploy_bridge.py",
+  "module_sha256": "26b87e14762ac3cfa5ed5ad358f1a3e383be0f8a4652a702741f1a7f4d468874",
+  "segments": []
+}

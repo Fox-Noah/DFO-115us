@@ -1,0 +1,217 @@
+# ==============================================================================
+# DFO 115级项目 Git 忽略规则 (.gitignore)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. 外部依赖与通用运行环境 (Third-party runtimes & Toolchains)
+# 说明：tools/ 包含 Go 编译器 (255MB)、PostgreSQL 16.4 与 pgAdmin (967MB)、
+# Python 3.11 及第三方库与安装包压缩包。
+# 这些属于通用便携环境/外部依赖，由环境脚本或安装包解包还原，
+# 严禁纳入源码仓库。
+# ------------------------------------------------------------------------------
+/tools/
+/gm-tool/python/
+# Python 是 GM 工具专属依赖，放在整合包外的 gm-tool\python（2026-10-05 移出 tools/）。
+# 包内 gm-tool\python 曾有一份没有 python.exe 的残缺副本（1039 个文件被误提交），已停跟踪并删除。
+
+
+# ------------------------------------------------------------------------------
+# 2. 数据库存储与运行时持久化状态 (Database storage & Runtime states)
+# 说明：pgdata 是正在运行的 PostgreSQL 数据集群目录，每次事务均有底层随机 IO；
+# roles_* 为单次启动的动态调试追踪会话记录；*.log 为运行日志。
+# 纳入版本控制会导致数据损坏和仓库无限膨胀。
+# ------------------------------------------------------------------------------
+/server/work/dfo-lan/runtime/*
+!/server/work/dfo-lan/runtime/characters_ok.bin
+!/server/work/dfo-lan/runtime/login_ok.bin
+!/server/work/dfo-lan/runtime/name_ok.bin
+!/server/work/dfo-lan/runtime/precheck_ok.bin
+/server/work/dfo-lan/runtime/storage/pgdata/
+/server/work/dfo-lan/runtime/storage/*.log
+/server/work/dfo-lan/runtime/roles_*/
+*.log
+
+# ------------------------------------------------------------------------------
+# 3. 本地机器/私有连接配置 (Local host specific configurations & credentials)
+# 说明：local.json 记录本机随机生成的数据库密码与绝对路径；launcher.local.json
+# 包含当前开发者的磁盘路径映射。应保留 example 模板，忽略 local 实体。
+# ------------------------------------------------------------------------------
+/server/work/dfo-lan/runtime/storage/local.json
+/server/work/dfo-lan/configs/server.local.json
+/server/work/dfo-lan/configs/launcher.local.json
+/server/launcher.local.json
+# 启动器运行期资源缓存（不是配置，不入库；2026-10-07 门禁点名，业主确认不入库）
+/.launcher-resource-cache.json
+# 「本机实验档」一律按本机私有用处理：沉月湖单刷档 moon-solo.local.json、raid 入口次数表
+# raid-entries.local.json 都属此类（2026-10-07 业主确认不入库）。前者源码已改为按 PVF 自动
+# 推导（bootstrap.go 注释「也不再需要 -moon-solo-config 这种手工配置档」），后者依赖的
+# loadRaidEntriesConfig 从未接线，两者当前都零代码引用。
+/server/work/dfo-lan/configs/*.local.json
+
+# ------------------------------------------------------------------------------
+# 4. 补丁构建过程中的中间临时产物与备份 (Build intermediate artifacts & Backups)
+# 说明：Script.inner.pvf 为中间打包解包产物 (726MB)，Script.required.pvf 与
+# 单机补丁/Script.pvf 完全一致，避免产生重复存储；*.orig-bak 为手工备份。
+# ------------------------------------------------------------------------------
+*.orig-bak
+*.bak
+# version.json 的手工备份（version.json.bak-<时间戳>）：上面的 *.bak 通配盖不住这种命名
+/version.json.bak-*
+# 增量更新包安装时在游戏根目录生成的备份目录（scripts/incremental-package），用于一键还原，不入库
+/_update-backup/
+
+# ------------------------------------------------------------------------------
+# 5. Python 编译缓存、系统文件与 IDE 配置
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Windows 系统文件
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Agent 运行任务记录
+/.pi/
+
+# 本地私有运行脚本与临时调试工具
+_pi.bat
+_*.bat
+_*.cmd
+
+# 大文件
+*.exe
+*.i64
+*.dat
+*.aes
+*.dll
+*.pvf
+*.so
+*.idb
+*.zip
+*.tar.gz
+/runtime
+server/work/dfo-lan/configs/equipment-full.data
+
+# ------------------------------------------------------------------------------
+# 6. 逆向取证中间产物 (Reverse-engineering evidence dumps)
+# 说明：analysis/dumps/ 下的这些目录是 IDA 伪代码/反汇编导出与扫描结果，
+# 单次取证可达数十 MB。它们由同目录的 ida_*.py / analysis/tools/
+# 包内 gm-tool\python 曾有一份没有 python.exe 的残缺副本（1039 个文件被误提交），已停跟踪并删除。
+pe_*.py
+# 脚本可复现，只提交脚本与本目录的说明文档，产物不入库。
+# 《客户端机制与真值索引》见 analysis/dumps/CLIENT-MECHANICS.md。
+# ------------------------------------------------------------------------------
+analysis/dumps/va-decompile/
+analysis/dumps/va-listings/
+analysis/dumps/ctp-readers/
+analysis/dumps/cursor-binding/
+analysis/dumps/cursor-bind-sites/
+analysis/dumps/dispatch-survey/
+analysis/dumps/handler-survey/
+analysis/dumps/legion-survey/
+analysis/dumps/noti-callsites/
+analysis/dumps/noti-registry/
+analysis/dumps/noti-targeted/
+analysis/dumps/p3-survey/
+analysis/dumps/registry-expand/
+analysis/dumps/registry-survey/
+analysis/dumps/sender-callers/
+analysis/dumps/rip-scan*.json
+analysis/dumps/decoded-names-*.json
+analysis/dumps/matches.json
+
+# ------------------------------------------------------------------------------
+# 7. 运行时缓存与重建产物（2026-10-03 合并前快照补充）
+# server/runtime/pvf-cache：PVF 直读的磁盘派生缓存（约 7.8GB，可随时重建）；
+# client-build 的 *.stale-* 为内层 PVF 重建前的旧档备份；Script.inner.manifest.json
+# 为内层 PVF 重建时生成的派生清单（勿入库）；analysis/tmp-* 为
+# 信道抓包临时解码产物；.tmp/ 为 wireprobe 构建中间目录。
+# ------------------------------------------------------------------------------
+/server/runtime/
+/server/work/dfo-lan/.tmp/
+*.stale-*
+analysis/tmp-*/
+server/work/client-build/Script.inner.manifest.json
+
+# ------------------------------------------------------------------------------
+# 仓库根的 .tmp/：构建/抓包临时中间产物（内含 gocache 等，禁止入库；见 scripts/check-commit-hygiene.ps1）
+/.tmp/
+
+# Local GUI launcher build and render output.
+/launcher-115us/build/
+/launcher-115us/rsrc.syso
+
+# ------------------------------------------------------------------------------
+# MSVC中间产物；客户端源码现由项目根补丁合集自己的.gitignore管理。
+#   *.dll / *.zip 由上面的通用规则覆盖。
+# ------------------------------------------------------------------------------
+*.obj
+*.exp
+
+# ------------------------------------------------------------------------------
+# mod 本体不入库，只留 mod 框架 —— 2026-10-07 业主定调
+#
+# 玩家下载的服务器代码不得自带预设 mod。以下 mod **本体**一律不跟踪（本机磁盘
+# 文件保留；装卸由 modkit/启动器管理，分发只走 mod 包 zip +「导入 mod…」）：
+#   · 仓库根：mods/<mod-id>/ —— odyssey.hardcore、odyssey-hardcore、newchar-kit、
+#     difficulty.rules、qol.*、client-mods 等条目及其 lua/脚本
+#   · 服务端侧：server/work/dfo-lan/mods/<mod-id>/、mods/scripts/、enabled.json
+#     （已装 mod、规则脚本、启用名单都是本机运行期内容）
+#
+# mod **框架**保留跟踪：框架文档（README / MOD-*.md）、modkit-web 管理器、
+# examples 示例、服务端侧加载器 zz_mods_gen.go（干净形态）与 modtest。
+# 加载器必须留在库里：cmd/wireprobe/main.go import dfolan/mods，缺它全新 clone
+# 编不过；库里只留干净形态（不 import 任何 mod），本机那份由启动器重算覆盖。
+# ------------------------------------------------------------------------------
+/mods/*
+!/mods/README.md
+!/mods/MOD-*.md
+!/mods/modkit-web/
+!/mods/examples/
+# examples 的打包产物仍属中间输出，随时可用 build-mod.cmd 重建
+/mods/examples/*/dist/
+/mods/examples/*/dist-nopvf/
+
+/server/work/dfo-lan/mods/*
+!/server/work/dfo-lan/mods/README.md
+!/server/work/dfo-lan/mods/zz_mods_gen.go
+!/server/work/dfo-lan/mods/zz_mods_test.go
+# ------------------------------------------------------------------------------
+# 8. SQLite 运行期临时文件与字体备份二进制（2026-10-27 用户上传任务补充）
+# 说明：-wal/-shm 是 sqlite 运行期伴随文件，随事务变化，不含可交付内容；
+# fonts-backup/ 是字体替换补丁留存的原字体备份（60MB+ 二进制），
+# 属于本机还原素材，可由系统字体重建，不纳入源码仓库。
+# ------------------------------------------------------------------------------
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Local state and generated artifacts
+/.agents/
+/server/work/client-build/
+/server/work/dfo-lan/bin/
+/launcher.settings.json
+*.sqlite
+*.sqlite3
+*.db
+*.pvfc
+*.pdb
+*.dmp
+*.7z
+.env
+.env.*
+!.env.example
+
+# GM 工作台从 PVF 派生的时装缓存（体积大、可重建，不入库）
+/avatar.appearance-v7.json
+/avatar.sets.json
+/server/work/dfo-lan/configs/appearance.anim.json

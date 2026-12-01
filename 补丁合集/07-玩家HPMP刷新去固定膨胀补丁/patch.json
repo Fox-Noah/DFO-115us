@@ -1,0 +1,20 @@
+{
+  "id": "07",
+  "name": "玩家HPMP刷新去固定膨胀",
+  "va_base": "0x140000000",
+  "required": false,
+  "applicable": "是（当前在役 EXE 已打）",
+  "applied_in_service": true,
+  "summary": "把玩家 HP/MP 刷新阶段的除数从 10.0 改为 100.0，消除协议定点数被重复当作玩法倍率造成的固定十倍膨胀。",
+  "segments": [
+    {
+      "foa": "0x05CCE559",
+      "va": "0x145CCE559",
+      "len": 3,
+      "old": "c70950",
+      "new": "6b044f",
+      "desc": "movss 的 RIP 相对位移：10.0f 常量改指向 100.0f 常量"
+    }
+  ],
+  "applicable_now": true
+}

@@ -1,0 +1,119 @@
+#PVF_File
+[name]
+	不灭战戟
+[basic explain]
+	    瞬间解放为了不被魔枪支配而抑制的魔枪之力， 在一段时间内使自身的破坏力极大化。
+[explain]
+	    瞬间解放为了不被魔枪支配而抑制的魔枪之力， 在一段时间内使自身的破坏力极大化。\n\n    增加物理暴击率和暴击伤害。
+[caption]
+	    瞬间解放为了不被魔枪支配而抑制的魔枪之力， 在一段时间内使自身的破坏力极大化。 增加物理暴击率和暴击伤害。
+[purchase cost]
+	1
+[/purchase cost]
+[pre required skill]
+	57	1
+[/pre required skill]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	5	0	0	0	0
+[skill fitness growtype]
+	1
+[/skill fitness growtype]
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	1.6	25.0
+[casting time]
+	500	500
+[cool time]
+	40000	40000
+[durability decrease rate]
+	0
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[icon]
+	Character/DemonicLancer/Effect/SkillIcon.img
+	74
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[buff icon sort priority]
+	1000
+[potential damage info]
+[potential data list]
+	level
+	*Increase1000
+	1
+[/potential data list]
+[potential all list]
+	0
+[/potential all list]
+[/potential damage info]
+[static data]
+	140
+[/static data]
+[level info]
+	3	0	300	200	0	340	220	0	380	240	0	420	260	0	460	280	0	500	300	0	540	320	0	580	340	0	620	360	0	660	380
+[/level info]
+[pvp]
+[consume MP]
+	4255	16728
+[maintain MP]
+	0	0
+[cool time]
+	40000	40000
+[level info]
+	3	20000	200	100	20000	220	110	20000	240	120	20000	260	130	20000	280	140	20000	300	150	20000	320	160	20000	340	170	20000	360	180	20000	380	190
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	增益效果持续时间 : <quorum>秒\n暴击伤害增加率 : <decimal1>%%\n物理暴击率增加 : <quorum>%%
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	2	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[skill damage tool data]
+[apply character stat]
+	physical critical damage rate
+	multiply
+	1	1	0.001	-1
+	level
+	-1	99
+[current view tab]
+	99
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]
+[preload]
+	Character/DemonicLancer/Effect/Animation/DemonicLanceRelease/
+[/preload]

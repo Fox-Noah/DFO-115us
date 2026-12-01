@@ -1,0 +1,1605 @@
+{
+  "dungeon": {
+    "path": "dungeon/cataclysm/changeclass/7142_changeclass.dgn",
+    "sha256": "565e60e4551ed0d446020eed0a60616e3ded32bbc093484ae81f7e9bcf943294",
+    "cells": [
+      {
+        "type": 3,
+        "value": 157673341,
+        "text": "[name]"
+      },
+      {
+        "type": 6,
+        "value": 500934621,
+        "text": "领悟时间"
+      },
+      {
+        "type": 3,
+        "value": 157680133,
+        "text": "[explain]"
+      },
+      {
+        "type": 6,
+        "value": 500934631,
+        "text": "转职体验"
+      },
+      {
+        "type": 3,
+        "value": 185044449,
+        "text": "[experience increasing point]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 184980071,
+        "text": "[background pos]"
+      },
+      {
+        "type": 0,
+        "value": 80
+      },
+      {
+        "type": 3,
+        "value": 184980105,
+        "text": "[cutscene image]"
+      },
+      {
+        "type": 6,
+        "value": 185749663,
+        "text": "Map/CutScene/PVP_town.img"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 184980539,
+        "text": "[minimum required level]"
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 3,
+        "value": 184980589,
+        "text": "[basis level]"
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 3,
+        "value": 184980617,
+        "text": "[champion]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 184980639,
+        "text": "[pathgate object]"
+      },
+      {
+        "type": 0,
+        "value": 109001825
+      },
+      {
+        "type": 0,
+        "value": 109001829
+      },
+      {
+        "type": 0,
+        "value": 109001833
+      },
+      {
+        "type": 0,
+        "value": 109001826
+      },
+      {
+        "type": 0,
+        "value": 109001830
+      },
+      {
+        "type": 0,
+        "value": 109001834
+      },
+      {
+        "type": 0,
+        "value": 109001827
+      },
+      {
+        "type": 0,
+        "value": 109001831
+      },
+      {
+        "type": 0,
+        "value": 109001828
+      },
+      {
+        "type": 0,
+        "value": 109001832
+      },
+      {
+        "type": 3,
+        "value": 184981497,
+        "text": "[maze info]"
+      },
+      {
+        "type": 3,
+        "value": 172069227,
+        "text": "[size]"
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 3,
+        "value": 184981559,
+        "text": "[greed]"
+      },
+      {
+        "type": 6,
+        "value": 185047301,
+        "text": "BB"
+      },
+      {
+        "type": 3,
+        "value": 184981633,
+        "text": "[map specification]"
+      },
+      {
+        "type": 6,
+        "value": 171964033,
+        "text": "map"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 76032
+      },
+      {
+        "type": 3,
+        "value": 184981673,
+        "text": "[/map specification]"
+      },
+      {
+        "type": 3,
+        "value": 184981715,
+        "text": "[start map]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 184981739,
+        "text": "[/start map]"
+      },
+      {
+        "type": 3,
+        "value": 184981765,
+        "text": "[boss map]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 184981787,
+        "text": "[/boss map]"
+      },
+      {
+        "type": 3,
+        "value": 184980777,
+        "text": "[hackcheck exception in start dungeon]"
+      },
+      {
+        "type": 3,
+        "value": 185454759,
+        "text": "[does not draw boss icon]"
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 3,
+        "value": 185044623,
+        "text": "[disable drop item]"
+      },
+      {
+        "type": 3,
+        "value": 185044663,
+        "text": "[disable clear reward]"
+      },
+      {
+        "type": 3,
+        "value": 184990005,
+        "text": "[no giveup panalty]"
+      },
+      {
+        "type": 3,
+        "value": 185047307,
+        "text": "[enter without fatigue]"
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 3,
+        "value": 185044623,
+        "text": "[disable drop item]"
+      },
+      {
+        "type": 3,
+        "value": 185044663,
+        "text": "[disable clear reward]"
+      },
+      {
+        "type": 3,
+        "value": 185044709,
+        "text": "[no experience monster and result]"
+      },
+      {
+        "type": 3,
+        "value": 185044779,
+        "text": "[gold card use]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      }
+    ]
+  },
+  "map": {
+    "path": "map/cataclysm/changeclass/76032_changeclass_s_(0,0).map",
+    "sha256": "937a5553840d02c9261fa4c048a710617975cf71720bfb5daf1c2faf99ac18cc",
+    "cells": [
+      {
+        "type": 3,
+        "value": 396405611,
+        "text": "[player number]"
+      },
+      {
+        "type": 0,
+        "value": 2
+      },
+      {
+        "type": 0,
+        "value": 8
+      },
+      {
+        "type": 3,
+        "value": 401155965,
+        "text": "[Use SkillChange]"
+      },
+      {
+        "type": 0,
+        "value": 1
+      },
+      {
+        "type": 3,
+        "value": 396405683,
+        "text": "[pvp start area]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 87898005,
+        "text": "[dungeon]"
+      },
+      {
+        "type": 0,
+        "value": 7142
+      },
+      {
+        "type": 3,
+        "value": 210314289,
+        "text": "[/dungeon]"
+      },
+      {
+        "type": 3,
+        "value": 147066155,
+        "text": "[type]"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 3,
+        "value": 184981559,
+        "text": "[greed]"
+      },
+      {
+        "type": 6,
+        "value": 396623297,
+        "text": "BB BB"
+      },
+      {
+        "type": 3,
+        "value": 166550463,
+        "text": "[tile]"
+      },
+      {
+        "type": 6,
+        "value": 396679247,
+        "text": "Tile/back0.til"
+      },
+      {
+        "type": 6,
+        "value": 396679277,
+        "text": "Tile/back1.til"
+      },
+      {
+        "type": 6,
+        "value": 396679307,
+        "text": "Tile/back2.til"
+      },
+      {
+        "type": 6,
+        "value": 396679337,
+        "text": "Tile/back3.til"
+      },
+      {
+        "type": 6,
+        "value": 396679367,
+        "text": "Tile/back4.til"
+      },
+      {
+        "type": 6,
+        "value": 401355623,
+        "text": "Tile/back5.til"
+      },
+      {
+        "type": 6,
+        "value": 401355653,
+        "text": "Tile/back6.til"
+      },
+      {
+        "type": 3,
+        "value": 166550477,
+        "text": "[/tile]"
+      },
+      {
+        "type": 3,
+        "value": 214388759,
+        "text": "[extended tile]"
+      },
+      {
+        "type": 3,
+        "value": 214388791,
+        "text": "[tile files]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679397,
+        "text": "Tile/back_EX.til"
+      },
+      {
+        "type": 3,
+        "value": 214389577,
+        "text": "[/tile files]"
+      },
+      {
+        "type": 3,
+        "value": 214389605,
+        "text": "[tile map]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 214389627,
+        "text": "[/tile map]"
+      },
+      {
+        "type": 3,
+        "value": 214389651,
+        "text": "[/extended tile]"
+      },
+      {
+        "type": 3,
+        "value": 397396111,
+        "text": "[dungeon movable area]"
+      },
+      {
+        "type": 0,
+        "value": 205
+      },
+      {
+        "type": 0,
+        "value": 143
+      },
+      {
+        "type": 0,
+        "value": 1180
+      },
+      {
+        "type": 0,
+        "value": 225
+      },
+      {
+        "type": 3,
+        "value": 397396157,
+        "text": "[/dungeon movable area]"
+      },
+      {
+        "type": 3,
+        "value": 396406109,
+        "text": "[pathgate pos]"
+      },
+      {
+        "type": 0,
+        "value": -284
+      },
+      {
+        "type": 0,
+        "value": 49
+      },
+      {
+        "type": 0,
+        "value": -171
+      },
+      {
+        "type": 0,
+        "value": 337
+      },
+      {
+        "type": 0,
+        "value": 930
+      },
+      {
+        "type": 0,
+        "value": 160
+      },
+      {
+        "type": 0,
+        "value": 225
+      },
+      {
+        "type": 0,
+        "value": 711
+      },
+      {
+        "type": 3,
+        "value": 396406139,
+        "text": "[dungeon start area]"
+      },
+      {
+        "type": 0,
+        "value": 120
+      },
+      {
+        "type": 0,
+        "value": 120
+      },
+      {
+        "type": 0,
+        "value": 50
+      },
+      {
+        "type": 0,
+        "value": 50
+      },
+      {
+        "type": 3,
+        "value": 298796689,
+        "text": "[sound]"
+      },
+      {
+        "type": 6,
+        "value": 408547473,
+        "text": "M_PVP_PRACTICE"
+      },
+      {
+        "type": 3,
+        "value": 396362917,
+        "text": "[/sound]"
+      },
+      {
+        "type": 3,
+        "value": 186198975,
+        "text": "[animation]"
+      },
+      {
+        "type": 6,
+        "value": 408547503,
+        "text": "Animation/fighter_m.ani"
+      },
+      {
+        "type": 6,
+        "value": 7020463,
+        "text": "[closeback]"
+      },
+      {
+        "type": 0,
+        "value": 300
+      },
+      {
+        "type": 0,
+        "value": -99
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 408547551,
+        "text": "Animation/fighter_g.ani"
+      },
+      {
+        "type": 6,
+        "value": 7020463,
+        "text": "[closeback]"
+      },
+      {
+        "type": 0,
+        "value": 705
+      },
+      {
+        "type": 0,
+        "value": -1
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 408547599,
+        "text": "Animation/pungjin.ani"
+      },
+      {
+        "type": 6,
+        "value": 7020463,
+        "text": "[closeback]"
+      },
+      {
+        "type": 0,
+        "value": 1010
+      },
+      {
+        "type": 0,
+        "value": 50
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679471,
+        "text": "Animation/Aganzo_chair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 88
+      },
+      {
+        "type": 0,
+        "value": 183
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679471,
+        "text": "Animation/Aganzo_chair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1435
+      },
+      {
+        "type": 0,
+        "value": 166
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679471,
+        "text": "Animation/Aganzo_chair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1555
+      },
+      {
+        "type": 0,
+        "value": 356
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 408547643,
+        "text": "Animation/atfighter_a.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 116
+      },
+      {
+        "type": 0,
+        "value": 293
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 408547695,
+        "text": "Animation/atfighter_b.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 119
+      },
+      {
+        "type": 0,
+        "value": 213
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 408547747,
+        "text": "Animation/atfighter_c.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 50
+      },
+      {
+        "type": 0,
+        "value": 376
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679525,
+        "text": "Animation/fighter_a.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1443
+      },
+      {
+        "type": 0,
+        "value": 367
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679573,
+        "text": "Animation/fighter_b.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1515
+      },
+      {
+        "type": 0,
+        "value": 174
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679621,
+        "text": "Animation/fighter_b2.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1466
+      },
+      {
+        "type": 0,
+        "value": 288
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679671,
+        "text": "Animation/tablechair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 121
+      },
+      {
+        "type": 0,
+        "value": 359
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679671,
+        "text": "Animation/tablechair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1534
+      },
+      {
+        "type": 0,
+        "value": 278
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679671,
+        "text": "Animation/tablechair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1500
+      },
+      {
+        "type": 0,
+        "value": 380
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679471,
+        "text": "Animation/Aganzo_chair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 53
+      },
+      {
+        "type": 0,
+        "value": 273
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679671,
+        "text": "Animation/tablechair.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1433
+      },
+      {
+        "type": 0,
+        "value": 227
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 166629203,
+        "text": "Animation/Stay.ani"
+      },
+      {
+        "type": 6,
+        "value": 35527353,
+        "text": "[normal]"
+      },
+      {
+        "type": 0,
+        "value": 1167
+      },
+      {
+        "type": 0,
+        "value": 60
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 57
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 505
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 281
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 729
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": -167
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 953
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 1177
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 1401
+      },
+      {
+        "type": 0,
+        "value": 500
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": -67
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 381
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 157
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 605
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 1053
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 1501
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 1277
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 6,
+        "value": 396679721,
+        "text": "Animation/tile_ex.ani"
+      },
+      {
+        "type": 6,
+        "value": 9324695,
+        "text": "[bottom]"
+      },
+      {
+        "type": 0,
+        "value": 829
+      },
+      {
+        "type": 0,
+        "value": 540
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 186199231,
+        "text": "[/animation]"
+      },
+      {
+        "type": 3,
+        "value": 162449095,
+        "text": "[passive object]"
+      },
+      {
+        "type": 0,
+        "value": 25242
+      },
+      {
+        "type": 0,
+        "value": 140
+      },
+      {
+        "type": 0,
+        "value": 290
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 25242
+      },
+      {
+        "type": 0,
+        "value": 1400
+      },
+      {
+        "type": 0,
+        "value": 200
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 162449827,
+        "text": "[/passive object]"
+      },
+      {
+        "type": 3,
+        "value": 396406613,
+        "text": "[event monster position]"
+      },
+      {
+        "type": 0,
+        "value": 192
+      },
+      {
+        "type": 0,
+        "value": 132
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 192
+      },
+      {
+        "type": 0,
+        "value": 132
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 192
+      },
+      {
+        "type": 0,
+        "value": 132
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 192
+      },
+      {
+        "type": 0,
+        "value": 132
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 396406663,
+        "text": "[/event monster position]"
+      },
+      {
+        "type": 3,
+        "value": 397237511,
+        "text": "[static player start pos]"
+      },
+      {
+        "type": 3,
+        "value": 397237563,
+        "text": "[player 1]"
+      },
+      {
+        "type": 0,
+        "value": 613
+      },
+      {
+        "type": 0,
+        "value": 255
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 397240553,
+        "text": "[player 2]"
+      },
+      {
+        "type": 0,
+        "value": 623
+      },
+      {
+        "type": 0,
+        "value": 255
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 397237585,
+        "text": "[player 3]"
+      },
+      {
+        "type": 0,
+        "value": 633
+      },
+      {
+        "type": 0,
+        "value": 255
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 397237607,
+        "text": "[player 4]"
+      },
+      {
+        "type": 0,
+        "value": 643
+      },
+      {
+        "type": 0,
+        "value": 255
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 397237629,
+        "text": "[/static player start pos]"
+      },
+      {
+        "type": 3,
+        "value": 396406715,
+        "text": "[map name]"
+      },
+      {
+        "type": 6,
+        "value": 494512439,
+        "text": "PVP无名"
+      },
+      {
+        "type": 3,
+        "value": 396423279,
+        "text": "[wide mode camera vertical correction]"
+      },
+      {
+        "type": 0,
+        "value": -20
+      },
+      {
+        "type": 3,
+        "value": 396488287,
+        "text": "[limit map camera move]"
+      },
+      {
+        "type": 3,
+        "value": 396488335,
+        "text": "[top edge]"
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 0,
+        "value": 0
+      },
+      {
+        "type": 3,
+        "value": 396488357,
+        "text": "[/limit map camera move]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": "dnf115-basic-attack-scale-config-v1",
+  "image_base": "0x140000000",
+  "hook_va": "0x145EE8B9A",
+  "hook_expected_hex": "0f28c8488bcb",
+  "cave_va": "0x149185790",
+  "cave_capacity": 112,
+  "skill_id_offset": 240,
+  "skill_id_xor": "0x1F2A025C",
+  "skill_id_encoding_add": 4,
+  "basic_skill_id_min": 481,
+  "basic_skill_id_max": 486,
+  "protected_reader_va": "0x146E920A0",
+  "protected_reader_expected_hex": "8b01355c022a1f83e8048902c3",
+  "scale": 0.5,
+  "consumer_anchor_call_sites": ["0x145CDAEB3", "0x145CDA703", "0x145CE0E05"],
+  "original_helper_va": "0x145EE8B40",
+  "original_helper_size": 156,
+  "writer_va": "0x1474B3870",
+  "parallel_writer": {
+    "hook_va": "0x145EE8BFD",
+    "hook_expected_hex": "0f28ce488bcb",
+    "original_helper_va": "0x145EE8BE0",
+    "original_helper_size": 51,
+    "cave_va": "0x149185AD0",
+    "cave_capacity": 512,
+    "caller_return_stack_offset": 64,
+    "consumer_anchor_call_sites": ["0x1405A8C2D", "0x1405A8FEA", "0x146213A34", "0x146214060"]
+  }
+}

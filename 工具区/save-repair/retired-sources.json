@@ -1,0 +1,113 @@
+{
+  "format": "115us-retired-save-repair-sources-v1",
+  "files": [
+    {
+      "path": "Server/server/work/dfo-lan/cmd/wireprobe/avatar_standard_migration.go",
+      "sha256": [
+        "a27796ba6f3416197fe6201f9dcf18b5ad9e35b82742ffe2d65b692d490bd2ff"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/cmd/wireprobe/earned_awakening_repair.go",
+      "sha256": [
+        "d46eb14f1e456cbe168f1b2fc01a9146d3880d85098d93f8f00e60116e9dd105"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/cmd/wireprobe/earned_awakening_repair_test.go",
+      "sha256": [
+        "aa04bc36a58a447c3ac3af6da41450856a6560b09977dafd7e121bbc04cbdff6"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/character/awakening_vp_grant_storage_test.go",
+      "sha256": [
+        "8a869202943ce6ece00d95e5791aa03eb5956809c8f22450bdd7c8c7b6b8b291"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/database/avatar_standard_stores.go",
+      "sha256": [
+        "f7a5da43b5cdd546da191d2431c44d2a10a89f7e72e0b8bbdbb33dc8c95ba092"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/database/source_rebaseline.go",
+      "sha256": [
+        "20e4db04db34a38e2408b1cf093a3d075a791c11b560dacc3e13e91fadd456ec"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/inventory/box_contract_boundary_test.go",
+      "sha256": [
+        "ed71852e271f2cd017cc17e4cdbb120034d53c8760005ad52f0227ebf5108358"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/inventory/companion_progress_repair.go",
+      "sha256": [
+        "5146df2c3fd278afd2d16c86ed4c28a8889e4fa1345654a0b560b1f5f766fff2"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/inventory/pet_container_test.go",
+      "sha256": [
+        "dca11240c894a582c1ca93e841fb2db18226657538a5a02a3ede641dbe1d18e9"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/loot/box_contract_boundary_test.go",
+      "sha256": [
+        "6e426765010897c903d30c871b6d968657dc0b09eb4a2db5cfd0b5e981adbbac"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/workflow/avatar_standard.go",
+      "sha256": [
+        "0895090a0222eb31e0b39409c2a72845b3436223c6070606c8223a6d030dd6c1"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/workflow/clone_avatar.go",
+      "sha256": [
+        "2db56355bde1cc22e51f3657891071987c541f04207c9f47a0ca7c4d955f2c21"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo-lan/internal/workflow/clone_avatar_test.go",
+      "sha256": [
+        "f614214852d8495e8348c281e4c0c32a28a98755de7a102fe7ec0273b83b67e0"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo_probe_tools/apply_incremental_defaults.py",
+      "sha256": [
+        "0d9bdcb2e2391d3ee8196a590c980845f4efb7e75821176f4d13bb0af311dd20"
+      ]
+    },
+    {
+      "path": "Server/server/work/dfo_probe_tools/maintenance_windows.ps1",
+      "sha256": [
+        "29ad6ad91bfa6126d3b91a45540334c5c7169496f15f646294c3e8c6feed486b"
+      ]
+    },
+    {
+      "path": "一键应用增量修改.bat",
+      "sha256": [
+        "204b692ee3c9b4be290bd38d5ed1c0e7dec828d9e6e21f90ad4a6afe3e951c69"
+      ]
+    },
+    {
+      "path": "工具区/save-repair/apply_incremental_defaults.py",
+      "sha256": [
+        "9ba1cff2de5399a725d95c27446c02639ac11f88de04e9138665a936710cf63d"
+      ]
+    },
+    {
+      "path": "工具区/save-repair/save-repair.exe",
+      "sha256": [
+        "378aca01a52c10d6fe7d37ec3aaccdb7f7a8af6e97e4d8d97f17d1a688b25874"
+      ]
+    }
+  ]
+}

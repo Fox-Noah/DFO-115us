@@ -1,0 +1,40 @@
+{
+  "schema": "dnf115-running-collision-half-config-v1",
+  "scale": 0.5,
+  "actor_bonus_offset": 2632,
+  "xor_key": "0x1F2A025C",
+  "encoding_add": 4,
+  "guard_add": 196,
+  "setter_return_stack_offset": 96,
+  "main_consumer_return_va": "0x145D3BDB8",
+  "wrapper_returns": [
+    {"return_va": "0x142A907D2", "consumer_stack_offset": 144, "function_va": "0x142A907C0", "function_size": 126},
+    {"return_va": "0x143B29E4E", "consumer_stack_offset": 144, "function_va": "0x143B29E40", "function_size": 27},
+    {"return_va": "0x14634EF6E", "consumer_stack_offset": 160, "function_va": "0x14634EF60", "function_size": 159},
+    {"return_va": "0x1463F5E12", "consumer_stack_offset": 144, "function_va": "0x1463F5D20", "function_size": 276}
+  ],
+  "source_context_guards": [
+    {"va": "0x14578FC10", "size": 10},
+    {"va": "0x145D30370", "size": 346},
+    {"va": "0x145D304D1", "size": 605},
+    {"va": "0x145C39CE0", "size": 113},
+    {"va": "0x145D3BD90", "size": 64}
+  ],
+  "routes": [
+    {
+      "name": "true-copy-running-collision",
+      "hook_va": "0x145D304CA",
+      "hook_expected_hex": "83be7002000004",
+      "cave_va": "0x149185B80",
+      "cave_capacity": 512,
+      "replay": "literal"
+    }
+  ],
+  "native_contract_guards": [
+    {"va": "0x14578FC10", "expected_hex": "4885d20f8557075a00c3"},
+    {"va": "0x145D30370", "expected_hex": "48895c241048896c241848897424205741544155415641574883ec30"},
+    {"va": "0x146E920A0", "expected_hex": "8b01355c022a1f83e8048902c3"},
+    {"va": "0x146E923C6", "expected_hex": "418b06488b6c245883c004355c022a1f8906"},
+    {"va": "0x1474B3948", "expected_hex": "8b4f208b44245005c400000003c8894f24"}
+  ]
+}

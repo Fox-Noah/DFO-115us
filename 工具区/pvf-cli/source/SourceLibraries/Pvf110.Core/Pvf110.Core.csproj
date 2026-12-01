@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Pvf110.Core</RootNamespace>
+    <AssemblyName>Pvf110.Core</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <DefineConstants>$(DefineConstants);PVF_CLASSIC_CRYPTO_CORE</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PvfIncludeEmbeddedKeys)' == 'false'">
+    <DefineConstants>$(DefineConstants);PVF_NO_EMBEDDED_KEYS</DefineConstants>
+    <OutputPath>$(BaseOutputPath)$(Configuration)\server-reader\</OutputPath>
+    <IntermediateOutputPath>$(BaseIntermediateOutputPath)$(Configuration)\server-reader\</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reuse the recovered classic PVF crypto without bringing GUI dependencies into the AI CLI. -->
+    <Compile Include="..\PvfCode.Models\PvfCode\Models\Pvf\PvfAlgorithmHelper.cs" Link="Classic\PvfAlgorithmHelper.cs" />
+  </ItemGroup>
+
+</Project>

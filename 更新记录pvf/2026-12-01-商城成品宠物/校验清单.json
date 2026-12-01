@@ -1,0 +1,111 @@
+{
+  "before_archive_sha256": "007ca052046c5afa84cd834ac855fff7e3bffeb9abb774445abe5f59fe442269",
+  "after_archive_sha256": "fdfdafb8c4e4fbca0680c4968516cee2f50f47269c27745a00eeaf1370696cac",
+  "entries": [
+    {
+      "path": "etc/(r)cerashop.etc",
+      "before_sha256": "a5b4f56ca4b2165650e1c02dcfb4d6546ac309259529968c59b0489c16e1da47",
+      "after_sha256": "28a2f9e44e8957207a877fe6957e04e0d5755fc45a477bc4ef1864e841417e86"
+    },
+    {
+      "path": "etc/cerashopfilter.dat",
+      "before_sha256": "070ec047516636d33ee41da83bc4b850e91791dad34b34fd7fe81597b40efc85",
+      "after_sha256": "3bd41701956a4f88ebc23e7c9c80fb65a0b1a7342c18c36adf5e5c3829bd2f4a"
+    },
+    {
+      "path": "creature/dfo/2021/1207/ignis/ignis.cre",
+      "before_sha256": "1296cb62ae113393537ab53eca20cc7901d125353b6f145bef119211d5c911c5",
+      "after_sha256": "99c48ed527bd29eaffe75bd1a48ad4fe877815549d41115d7f4064cdd15849e2"
+    },
+    {
+      "path": "creature/dfo/2021/1207/rumenus/rumenus.cre",
+      "before_sha256": "5ee4a0d44f08db7950c394d7e926cad2d5356246ca8283d30d846ee742efc075",
+      "after_sha256": "a10aa434fc7854c06dbc91a2122d13e21118d184c7b047db349ced8dc339b7a7"
+    },
+    {
+      "path": "creature/dfo/2021/1207/tenebris/tenebris.cre",
+      "before_sha256": "086c26f279bc61cd0b5023658b6d87cca42046eb2de3bae7db182a50e43dc7dd",
+      "after_sha256": "3008953a984675dafc5ac99e39beff1c2509a6f6b9b77a91b4572888b5fa0b70"
+    },
+    {
+      "path": "creature/dfo/2022/0712/danji/alonse/alonse.cre",
+      "before_sha256": "f873bb2243436669b3331e02f65cb5a1b1b036675fbd20334b5db338eb5694d7",
+      "after_sha256": "b87f26fecd8f19713fdbc90a36748b88249113b3cb7ef31dfeb0d470c0e7ba1d"
+    },
+    {
+      "path": "creature/dfo/2022/0712/danji/elonse/elonse.cre",
+      "before_sha256": "21f873a1a689e247b2e5649498c8b42883a2f8a9b5548fadeefc26b772a039b2",
+      "after_sha256": "08f9c713d706345c145c0cd38edce9acf1a5fb67f8bec387b5f6dcde87707bc8"
+    },
+    {
+      "path": "creature/local_monster_companions/town/61065/idle.ani",
+      "before_sha256": "b84ed6ced7337f438688ac41b820987f724ff582305e1ef93ba3e6d519362b4b",
+      "after_sha256": "efa2d61982d83d2595d0b9af3ae0e4cd3a3d8fecfe0ac03dc66fda7465cec4ae"
+    },
+    {
+      "path": "creature/local_monster_companions/town/61065/move.ani",
+      "before_sha256": "a2a206032bde42272e83706a8f3f0f814e34bf8623a4506b37caab1ef640d44c",
+      "after_sha256": "278ab98c67e371fe352322de817353d25d66274170fdf9766c82ea94ec3b8e81"
+    },
+    {
+      "path": "creature/local_monster_companions/town/61065/skill.ani",
+      "before_sha256": "1d737a91635828d624b57fd843ebfa56548165c2c8cd53612cb5dcf37571eae5",
+      "after_sha256": "91e7d5352a64d04e1e01246b95b07cce9dde5b1666e56d6e91dd0ac3b41971b9"
+    },
+    {
+      "path": "creature/2022_dnfduel/animation/22dnfduelwarrior_call.ani",
+      "before_sha256": "aca1d0207ee6beff020cfe9cb41b6688dd572175e30eef8002e50cf30610cf79",
+      "after_sha256": "09e35ca40106fb3916480078605559d6f73f6ff5051316d404c8e0cdd373f22c"
+    },
+    {
+      "path": "creature/2022_dnfduel/animation/22dnfduelwarrior_idle.ani",
+      "before_sha256": "29a7df14c85d84b5282310dae0fb1a9ae2297d930d0c94aa2c65aed9784857b1",
+      "after_sha256": "469f32207bc41d6e170513eb825cc236e0f1fbcb88158ca701ed8bf8164bee94"
+    },
+    {
+      "path": "creature/2022_dnfduel/animation/22dnfduelwarrior_random_001.ani",
+      "before_sha256": "2ac98e8b7b866c3087e80caf4899839176f2ae87b642b3ad65b6e4545cb3a37d",
+      "after_sha256": "8474bbf4facaa33ee428f249db012ee291679bbc7d890e4eef2f1d50f23b794d"
+    },
+    {
+      "path": "creature/2022_dnfduel/animation/22dnfduelwarrior_random_002.ani",
+      "before_sha256": "602d9a5ddbbe2b1d641bccd30e54a78d84c6f3255d9b8e761fee3ca0564d0027",
+      "after_sha256": "0a2879b0c83e4fb2e98d32aeffb58398b5f0a4e1e8ca73460e3a50c2bb763588"
+    },
+    {
+      "path": "creature/2022_dnfduel/animation/22dnfduelwarrior_random_003.ani",
+      "before_sha256": "a85d2bedd4e28b737ad12bc811f52b83d6d8cee0e9061d63b19272e449d19a52",
+      "after_sha256": "f6bd85fcf1a97dbb12ac669c59e1c8e7a510048893ff05d3ffd242bee75cf9a3"
+    },
+    {
+      "path": "creature/2022_dnfduel/animation/22dnfduelwarrior_run.ani",
+      "before_sha256": "bb05b19f311443093a2dc19c0a82eee285a18ca5bf36c4fc0c0616a465376b85",
+      "after_sha256": "487415ac2fe5daf29cf5a1473616fb0100af0d00059dfb35f4deff067d11fda3"
+    },
+    {
+      "path": "creature/2021_arad_explorer_6/400990601/animation/chn_2021_arad_explorer_s6_call.ani",
+      "before_sha256": "2221d4baaa410b5b66b4f50735e6a5e175b921ab30ad75ffb9e9b55322a9a0c7",
+      "after_sha256": "f6503a614588ee496cbef762b7fbb611ef59541fadaae8781fc266f3f0f3254e"
+    },
+    {
+      "path": "creature/2021_arad_explorer_6/400990601/animation/chn_2021_arad_explorer_s6_idle.ani",
+      "before_sha256": "f360d14b7b05d55c852d611c9768a26a6e85991c271fd6c3a31a033808582afb",
+      "after_sha256": "d02c5c12a3630101975db7ae40144c8bca109b891a5d45a1b01e9c1af351a087"
+    },
+    {
+      "path": "creature/2021_arad_explorer_6/400990601/animation/chn_2021_arad_explorer_s6_random.ani",
+      "before_sha256": "0a3efdceae93a9997ce35a2dd5aefa68a9f5b583033cf9e3284c730f956d8aba",
+      "after_sha256": "819f70bcf57d25d7e05374bc115c8a1fd8b7f333aa50716f7ab4ad845c03ee46"
+    },
+    {
+      "path": "creature/2021_arad_explorer_6/400990601/animation/chn_2021_arad_explorer_s6_run.ani",
+      "before_sha256": "683b1575d8f6d1c1cf6350795d024dbbb3882f887fe77c9aded3e553e8235d7e",
+      "after_sha256": "8d86dd7868be4c13179924fd251ad3f72bac79f001eb9f6e67d9366447690f6c"
+    },
+    {
+      "path": "creature/2021_arad_explorer_6/400990601/animation/chn_2021_arad_explorer_s6_walk.ani",
+      "before_sha256": "af05f557c4804d00d52e95c982647e453d407c6f18e032f8da77321a28291713",
+      "after_sha256": "c9e5bbd9a58864c5f634c62b219793c534334d317b56d09d8fccf54489eda43b"
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+#PVF_File
+[name]
+	禁术吟咏
+[basic explain]
+	    以坏坏兔为媒介， 向周围散播厄运的气息。 对范围内的队友施加禁术吟咏， 以队友的生命力为担保， 使其获取强大的力量。\n    禁术吟咏可以提升队友的物攻、 魔攻、 独立攻击力、 力量、 智力和命中率， 并对偏爱的对象赋予更强的力量。 同时， 增加自身的基本攻击力、 技能攻击力和命中率。
+[explain]
+	    以坏坏兔为媒介， 向周围散播厄运的气息。 对范围内的队友施加禁术吟咏， 以队友的生命力为担保， 使其获取强大的力量。\n    禁术吟咏可以提升队友的物攻、 魔攻、 独立攻击力、 力量、 智力和命中率， 并对偏爱的对象赋予更强的力量。 同时， 增加自身的基本攻击力、 技能攻击力和命中率。\n    达到20级以上后， 不再增加自身基本攻击力和技能攻击力， 且物理/魔法/独立攻击力、 力量、 智力增加效果不适用于自身。\n    施放者的智力越高， 物攻、 魔攻、 独立攻击力、 力量、 智力提升量越高。\n    小魔女的[禁术吟咏]效果不与光明骑士 (男/女) 的[勇气祝福]、 [荣誉祝福]、 缪斯的[可爱节拍]、 协战师的[军械强化]的技能效果叠加。\n    从厄运剩余20秒开始， 开始出现厄运的副作用。\n\n    - [厄运副作用] -\n    强行激发力量的厄运气息会蚕食厄运对象的生命力， 每5秒减少厄运对象5%%的生命值。\n    厄运结束或者再次施放技能更新持续时间时， 副作用会解除。 小魔女自身和偏爱的对象不受副作用影响。
+[caption]
+	    以坏坏兔为媒介， 向周围散播厄运的气息。 对范围内的队友施加禁术吟咏， 以队友的生命力为担保， 使其获取强大的力量。
+[purchase cost]
+	1
+[/purchase cost]
+[pre required skill]
+	330	1
+[/pre required skill]
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[buff skill]
+[type]
+	[active]
+[skill class]
+	5
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	0	0	5
+[skill fitness growtype]
+	5
+[/skill fitness growtype]
+[required level]
+	1
+[required level range]
+	10
+[durability decrease rate]
+	0
+[consume item]
+[/consume item]
+[icon]
+	Character/Mage/Effect/SkillIcon.img
+	719
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	0	0
+[cool time]
+	40000	40000
+[casting time]
+	800	800
+[increase skill damage auto start off]
+[increase all skill damage]
+	1
+[buff icon sort priority]
+	3000
+[static data]
+	900	2993	2993	2993	2993	2993	3	20000	50	5000	5	7	42	20	-50	0	80	0	0	0	2993	4800	20	9765
+[/static data]
+[add static data]
+	15
+	+
+	495	1	0
+[/add static data]
+[level info]
+	8	12000	400	540	540	540	260	260	232	12600	440	555	555	555	268	268	242	13200	480	571	571	571	275	275	252	13800	520	586	586	586	283	283	262	14400	560	601	601	601	291	291	272	15000	600	617	617	617	298	298	282	15000	640	632	632	632	306	306	292	15000	680	648	648	648	314	314	302	15000	720	663	663	663	321	321	312	15000	760	678	678	678	329	329	322
+[/level info]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n\n- [适用于小魔女的效果] -\n基本攻击力和技能攻击力增加率 : <quorum>%%\n命中率增加 : <decimal1>%%\n\n- [适用于队友的效果] -\n物理攻击力增加 : <quorum>\n魔法攻击力增加 : <quorum>\n独立攻击力增加 : <quorum>\n力量增加 : <quorum>\n智力增加 : <quorum>\n命中率增加 : <decimal1>%%\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	7	0.1
+	level
+	2	0.09765
+	level
+	3	0.09765
+	level
+	4	0.09765
+	level
+	5	0.9765
+	level
+	6	0.9765
+	level
+	7	0.1
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[/dungeon]
+[pvp]
+[cool time]
+	40000	40000
+[consume MP]
+	207	794
+[static data]
+	900	675	675	675	675	675	3	20000	50	5000	5	7	42	20	-50	0	0	0	0	0	0	0	20	10000
+[/static data]
+[level info]
+	8	60000	200	240	170	400	206	194	0	60000	220	250	170	410	214	202	0	60000	240	260	180	420	223	212	0	60000	260	270	190	440	229	218	0	60000	280	280	190	450	236	226	0	60000	300	290	200	470	244	235	0	60000	320	290	210	480	252	244	0	60000	340	300	220	490	260	253	0	60000	360	310	230	510	269	262	0	60000	380	320	240	520	275	270	0
+[/level info]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n\n- [适用于小魔女的效果] -\n基本攻击力和技能攻击力增加率 : <quorum>%%\n命中率增加 : <decimal1>%%\n\n- [适用于队友的效果] -\n物理攻击力增加 : <quorum>\n魔法攻击力增加 : <quorum>\n独立攻击力增加 : <quorum>\n力量增加 : <quorum>\n智力增加 : <quorum>\n命中率增加 : <decimal1>%%\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	7	0.1
+	level
+	2	0.1
+	level
+	3	0.1
+	level
+	4	0.1
+	level
+	5	1.0
+	level
+	6	1.0
+	level
+	7	0.1
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[/pvp]
+[assist skill]
+	1
+[buff feature]
+	2	0	1	1	3	0	1	2	4	0	1	3	5	0	1	4	6	0	1	5	2	1	1	20	21	-1	-1	3	1	1	20	21	-1	-1	4	1	1	20	21	-1	-1	5	1	1	20	21	-1	-1	6	1	1	20	21	-1	-1	2	2	15	16	3	2	15	16	4	2	15	16	5	2	15	16	6	2	15	16
+[/buff feature]
+[buff tooltip]
+[/buff tooltip]
+[preload]
+	Character/Mage/Effect/Animation/ForbiddenCurse/
+[/preload]
+[skill damage tool data]
+[specific skill entity]
+	buff equipment physical
+	add
+	2	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff equipment physical
+	divineStat
+	1	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff equipment physical
+	multiply
+	6	1	0.001	337
+	static
+	-1	99
+[specific skill entity]
+	buff equipment physical
+	multiply
+	-1	1.15	0	-1
+	static
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	add
+	3	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	divineStat
+	2	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	multiply
+	6	1	0.001	337
+	static
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	multiply
+	-1	1.15	0	-1
+	static
+	-1	99
+[specific skill entity]
+	buff genuine
+	add
+	4	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff genuine
+	divineStat
+	3	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff genuine
+	multiply
+	6	1	0.001	337
+	static
+	-1	99
+[specific skill entity]
+	buff genuine
+	multiply
+	-1	1.15	0	-1
+	static
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	add
+	5	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	divineStat
+	4	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	multiply
+	6	1	0.001	337
+	static
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	multiply
+	-1	1.15	0	-1
+	static
+	-1	99
+[current view tab]
+	99
+[is hide in tool]
+	5	0
+[/is hide in tool]
+[/skill damage tool data]

@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "path": "monster/newmonsters/cataclysm/behemoth/boss_lotus_q/lotus.mob",
+  "template": 107004987,
+  "scope": "main-story only; ordinary3002 and Odyssey unchanged",
+  "fields": [
+    {
+      "field": "EQUIPMENT_PHYSICAL_ATTACK",
+      "operator": "*",
+      "old": "130",
+      "new": "100"
+    },
+    {
+      "field": "EQUIPMENT_PHYSICAL_DEFENSE",
+      "operator": "*",
+      "old": "160",
+      "new": "115"
+    },
+    {
+      "field": "EQUIPMENT_MAGICAL_ATTACK",
+      "operator": "*",
+      "old": "130",
+      "new": "100"
+    },
+    {
+      "field": "EQUIPMENT_MAGICAL_DEFENSE",
+      "operator": "*",
+      "old": "160",
+      "new": "115"
+    },
+    {
+      "field": "HP MAX",
+      "operator": "*",
+      "old": "400",
+      "new": "200"
+    }
+  ],
+  "before": "#PVF_File\r\n[name]\r\n\t{S08}<7::name_855>\r\n[attack speed]\r\n\t1000\t1000\r\n[face image]\r\n\tMonster/MonsterFace.img\r\n\t73\r\n[die effect]\r\n\t0\t9\t1\r\n[category]\r\n\t[fort armor]\r\n\t[melee combat]\r\n\t[close-carefully]\r\n\t[fixture]\r\n[/category]\r\n[tribe]\r\n\t[marine organism]\r\n[/tribe]\r\n[ability category]\r\n\t[EQUIPMENT_PHYSICAL_ATTACK]\r\n\t*\r\n\t130\r\n\t[EQUIPMENT_PHYSICAL_DEFENSE]\r\n\t*\r\n\t160\r\n\t[EQUIPMENT_MAGICAL_ATTACK]\r\n\t*\r\n\t130\r\n\t[EQUIPMENT_MAGICAL_DEFENSE]\r\n\t*\r\n\t160\r\n\t[HP MAX]\r\n\t*\r\n\t400\r\n[/ability category]\r\n[level]\r\n\t28\t28\r\n[warlike]\r\n\t150\r\n[fire resistance]\r\n\t-20\t-20\r\n[water resistance]\r\n\t100\t100\r\n[slow resistance]\r\n\t180\t180\r\n[freeze resistance]\r\n\t180\t180\r\n[slow resistance]\r\n\t20\t20\r\n[freeze resistance]\r\n\t20\t20\r\n[poison resistance]\r\n\t0\t0\r\n[stun resistance]\r\n\t20\t20\r\n[curse resistance]\r\n\t0\t0\r\n[blind resistance]\r\n\t0\t0\r\n[sleep resistance]\r\n\t0\t0\r\n[lightning resistance]\r\n\t0\t0\r\n[stone resistance]\r\n\t20\t20\r\n[bleeding resistance]\r\n\t0\t0\r\n[confuse resistance]\r\n\t0\t0\r\n[hold resistance]\r\n\t20\t20\r\n[burn resistance]\r\n\t0\t0\r\n[cast speed]\r\n\t1000\t1000\r\n[hit recovery]\r\n\t1000\t1000\r\n[weight]\r\n\t700000\t700000\r\n[stuckbonus on damage]\r\n\t10\t10\t10\t10\r\n[waiting action]\r\n\tAction/Stay.act\r\n[attack action]\r\n\tAction/leg_1_S.act\r\n\tAction/leg_2_S.act\r\n\tAction/leg_3_S.act\r\n\tAction/leg_4_S.act\r\n\tAction/leg_combo_S.act\r\n\tAction/leg_1_L.act\r\n\tAction/leg_2_L.act\r\n\tAction/leg_3_L.act\r\n\tAction/leg_4_L.act\r\n\tAction/leg_combo_L.act\r\n\tAction/swing.act\r\n\tAction/blow.act\r\n\tAction/mind_Attack.act\r\n\tAction/rock_drop.act\r\n\tAction/call_leg.act\r\n\tAction/call_leg_multi.act\r\n[/attack action]\r\n[proc action]\r\n\tAction/proc.act\r\n[last action]\r\n\tAction/Last.act\r\n[attack info ex]\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tSwing\r\n\tBoss_Lotus_Q.atk\r\n\tFoward\r\n\t\r\n\t\r\n\t\r\n\t\r\n\t\r\n\t\r\n[/attack info ex]\r\n[cooltime]\r\n\t10000\t10000\t10000\t10000\t20000\t10000\t10000\t10000\t10000\t20000\t20000\t25000\t25000\t25000\t35000\t25000\r\n[/cooltime]\r\n[think term]\r\n\t600\r\n[destination change term]\r\n\t600\r\n[ai pattern]\r\n[all difficulty]\r\n[normal]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/normal]\r\n[expert]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/expert]\r\n[master]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/master]\r\n[king]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/king]\r\n[slayer]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/slayer]\r\n[/all difficulty]\r\n[/ai pattern]\r\n[vision]\r\n\t1650\r\n[lie frame]\r\n\t1\t2\t3\t3\t4\r\n[fix direction]\r\n\t[left]\r\n",
+  "after": "#PVF_File\r\n[name]\r\n\t{S08}<7::name_855>\r\n[attack speed]\r\n\t1000\t1000\r\n[face image]\r\n\tMonster/MonsterFace.img\r\n\t73\r\n[die effect]\r\n\t0\t9\t1\r\n[category]\r\n\t[fort armor]\r\n\t[melee combat]\r\n\t[close-carefully]\r\n\t[fixture]\r\n[/category]\r\n[tribe]\r\n\t[marine organism]\r\n[/tribe]\r\n[ability category]\r\n\t[EQUIPMENT_PHYSICAL_ATTACK]\r\n\t*\r\n\t100\r\n\t[EQUIPMENT_PHYSICAL_DEFENSE]\r\n\t*\r\n\t115\r\n\t[EQUIPMENT_MAGICAL_ATTACK]\r\n\t*\r\n\t100\r\n\t[EQUIPMENT_MAGICAL_DEFENSE]\r\n\t*\r\n\t115\r\n\t[HP MAX]\r\n\t*\r\n\t200\r\n[/ability category]\r\n[level]\r\n\t28\t28\r\n[warlike]\r\n\t150\r\n[fire resistance]\r\n\t-20\t-20\r\n[water resistance]\r\n\t100\t100\r\n[slow resistance]\r\n\t180\t180\r\n[freeze resistance]\r\n\t180\t180\r\n[slow resistance]\r\n\t20\t20\r\n[freeze resistance]\r\n\t20\t20\r\n[poison resistance]\r\n\t0\t0\r\n[stun resistance]\r\n\t20\t20\r\n[curse resistance]\r\n\t0\t0\r\n[blind resistance]\r\n\t0\t0\r\n[sleep resistance]\r\n\t0\t0\r\n[lightning resistance]\r\n\t0\t0\r\n[stone resistance]\r\n\t20\t20\r\n[bleeding resistance]\r\n\t0\t0\r\n[confuse resistance]\r\n\t0\t0\r\n[hold resistance]\r\n\t20\t20\r\n[burn resistance]\r\n\t0\t0\r\n[cast speed]\r\n\t1000\t1000\r\n[hit recovery]\r\n\t1000\t1000\r\n[weight]\r\n\t700000\t700000\r\n[stuckbonus on damage]\r\n\t10\t10\t10\t10\r\n[waiting action]\r\n\tAction/Stay.act\r\n[attack action]\r\n\tAction/leg_1_S.act\r\n\tAction/leg_2_S.act\r\n\tAction/leg_3_S.act\r\n\tAction/leg_4_S.act\r\n\tAction/leg_combo_S.act\r\n\tAction/leg_1_L.act\r\n\tAction/leg_2_L.act\r\n\tAction/leg_3_L.act\r\n\tAction/leg_4_L.act\r\n\tAction/leg_combo_L.act\r\n\tAction/swing.act\r\n\tAction/blow.act\r\n\tAction/mind_Attack.act\r\n\tAction/rock_drop.act\r\n\tAction/call_leg.act\r\n\tAction/call_leg_multi.act\r\n[/attack action]\r\n[proc action]\r\n\tAction/proc.act\r\n[last action]\r\n\tAction/Last.act\r\n[attack info ex]\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tShort\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tLong\r\n\tBoss_Lotus_Q.atk\r\n\tSwing\r\n\tBoss_Lotus_Q.atk\r\n\tFoward\r\n\t\r\n\t\r\n\t\r\n\t\r\n\t\r\n\t\r\n[/attack info ex]\r\n[cooltime]\r\n\t10000\t10000\t10000\t10000\t20000\t10000\t10000\t10000\t10000\t20000\t20000\t25000\t25000\t25000\t35000\t25000\r\n[/cooltime]\r\n[think term]\r\n\t600\r\n[destination change term]\r\n\t600\r\n[ai pattern]\r\n[all difficulty]\r\n[normal]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/normal]\r\n[expert]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/expert]\r\n[master]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/master]\r\n[king]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/king]\r\n[slayer]\r\n\tai/Event.ai\r\n\tai/DestinationSelect.ai\r\n\tai/Action.lua\r\n\tai/MoveMethod.ai\r\n[/slayer]\r\n[/all difficulty]\r\n[/ai pattern]\r\n[vision]\r\n\t1650\r\n[lie frame]\r\n\t1\t2\t3\t3\t4\r\n[fix direction]\r\n\t[left]\r\n",
+  "client_started": false
+}

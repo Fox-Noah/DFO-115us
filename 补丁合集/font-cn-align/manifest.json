@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "client": ".\\DFO.exe",
+  "image_base": 5368709120,
+  "purpose": "把 115US 字体链对齐国服（地下城与勇士：创新世纪）",
+  "evidence": {
+    "cn_sample": "D:\\迅雷下载\\DNF.exe (56.1.14.0, 299,630,592B)",
+    "us_base": "D:\\迅雷下载\\DFO.exe (2.38.2.34, 246,480,896B)",
+    "tool": "D:\\Game\\DNF\\通用工具区\\逆向工具\\pe_static\\pe_reverse.py"
+  },
+  "cave_region": {
+    "va": "0x149185d80",
+    "end": "0x149186000",
+    "why": ".text 末页零填充区（.text raw 覆盖至 0x149186000），页内可执行"
+  },
+  "patches": [
+    {
+      "group": "A-gfx-revert",
+      "name": "font-clarity-r9b",
+      "va": "0x14700c31f",
+      "rva": 117490463,
+      "before": "01",
+      "after": "02",
+      "note": "font-clarity 模块把默认字体载入策略 mov r9b 从 2 改成 1；国服与美服原版均为 2 -> 回退"
+    },
+    {
+      "group": "A-gfx-revert",
+      "name": "font-clarity-r8b",
+      "va": "0x14700c327",
+      "rva": 117490471,
+      "before": "00",
+      "after": "0b",
+      "note": "font-clarity 模块把 mov r8b 从 0x0b 改成 0；国服与美服原版均为 0x0b -> 回退"
+    },
+    {
+      "group": "A-gfx-revert",
+      "name": "font-cap-max",
+      "va": "0x14dc6c270",
+      "rva": 231129712,
+      "before": "80010000",
+      "after": "60000000",
+      "note": "font-cap/unpacked-repatch 把字号上限 96 改成 384；国服同址常量同为 96 -> 回退"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599950f",
+      "va": "0x14599950f",
+      "rva": 93951247,
+      "before": "488d0d3a5ef604",
+      "after": "488d0d6ac87e03",
+      "note": "slot0 路径：改回国服 slot0 的 Fonts/gulim.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599957a",
+      "va": "0x14599957a",
+      "rva": 93951354,
+      "before": "488d0d0f5ef604",
+      "after": "488d0dc7768205",
+      "note": "blk0 面名：美服原版 NanumSquare Neo Bold -> 国服 SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-1459995aa",
+      "va": "0x1459995aa",
+      "rva": 93951402,
+      "before": "488d0d6f5af604",
+      "after": "488d0dcfc77e03",
+      "note": "blk0 备路径：美服原版 Fonts/NanumSquareNeoOTF-cBd.otf -> Fonts/gulim.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999b03",
+      "va": "0x145999b03",
+      "rva": 93952771,
+      "before": "488d0d0e58f604",
+      "after": "488d0d3e718205",
+      "note": "共享面名槽 [rsp+0x40]：美服原版 Calibri -> 国服 SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999b14",
+      "va": "0x145999b14",
+      "rva": 93952788,
+      "before": "488d0dfd57f604",
+      "after": "488d0d2d718205",
+      "note": "面名：美服原版 Tahoma -> 国服 SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999b91",
+      "va": "0x145999b91",
+      "rva": 93952913,
+      "before": "488d0db857f604",
+      "after": "488d0d0055f604",
+      "note": "路径：美服原版 Fonts\tahoma.ttf -> 国服 Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999d6c",
+      "va": "0x145999d6c",
+      "rva": 93953388,
+      "before": "488d0d1d56f604",
+      "after": "488d0dd56e8205",
+      "note": "面名：美服原版 NanumSquare Neo Bold -> 国服 SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999d9a",
+      "va": "0x145999d9a",
+      "rva": 93953434,
+      "before": "488d0d7f52f604",
+      "after": "488d0d03c07e03",
+      "note": "备路径：美服原版 Fonts/NanumSquareNeoOTF-cBd.otf -> Fonts\\SimSun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999e15",
+      "va": "0x145999e15",
+      "rva": 93953557,
+      "before": "488d0d3455f604",
+      "after": "488d0d7c52f604",
+      "note": "路径：Fonts\tahoma.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999e4e",
+      "va": "0x145999e4e",
+      "rva": 93953614,
+      "before": "488d0dc354f604",
+      "after": "488d0df36d8205",
+      "note": "面名：Tahoma -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-145999fcc",
+      "va": "0x145999fcc",
+      "rva": 93953996,
+      "before": "488d0d4553f604",
+      "after": "488d0d756c8205",
+      "note": "面名：Calibri -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599a079",
+      "va": "0x14599a079",
+      "rva": 93954169,
+      "before": "488d0dd052f604",
+      "after": "488d0d1850f604",
+      "note": "路径：Fonts\\calibri.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599a137",
+      "va": "0x14599a137",
+      "rva": 93954359,
+      "before": "488d0dda51f604",
+      "after": "488d0d0a6b8205",
+      "note": "面名：Tahoma -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599a1de",
+      "va": "0x14599a1de",
+      "rva": 93954526,
+      "before": "488d0d6b51f604",
+      "after": "488d0db34ef604",
+      "note": "路径：Fonts\tahoma.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599aa7a",
+      "va": "0x14599aa7a",
+      "rva": 93956730,
+      "before": "488d0d9748f604",
+      "after": "488d0dc7618205",
+      "note": "面名：Calibri -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599aadd",
+      "va": "0x14599aadd",
+      "rva": 93956829,
+      "before": "488d0d6c48f604",
+      "after": "488d0db445f604",
+      "note": "路径：Fonts\\calibri.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599ab24",
+      "va": "0x14599ab24",
+      "rva": 93956900,
+      "before": "488d0ded47f604",
+      "after": "488d0d1d618205",
+      "note": "面名：Tahoma -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599ab5d",
+      "va": "0x14599ab5d",
+      "rva": 93956957,
+      "before": "488d0dec47f604",
+      "after": "488d0d3445f604",
+      "note": "路径：Fonts\tahoma.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599ad3b",
+      "va": "0x14599ad3b",
+      "rva": 93957435,
+      "before": "488d0dd645f604",
+      "after": "488d0d065f8205",
+      "note": "面名：Calibri -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599ad74",
+      "va": "0x14599ad74",
+      "rva": 93957492,
+      "before": "488d0dd545f604",
+      "after": "488d0d1d43f604",
+      "note": "路径：Fonts\\calibri.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599adc7",
+      "va": "0x14599adc7",
+      "rva": 93957575,
+      "before": "488d0d4a45f604",
+      "after": "488d0d7a5e8205",
+      "note": "面名：Tahoma -> SimSun"
+    },
+    {
+      "group": "B-initfont-cn",
+      "name": "bind-14599ae00",
+      "va": "0x14599ae00",
+      "rva": 93957632,
+      "before": "488d0d4945f604",
+      "after": "488d0d9142f604",
+      "note": "路径：Fonts\tahoma.ttf -> Fonts\\simsun.ttc"
+    },
+    {
+      "group": "C-cave-blob",
+      "name": "cave-Fonts-slash-gulim.ttc",
+      "va": "0x149185d80",
+      "rva": 152591744,
+      "before": "000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "a12c000046006f006e00740073002f00670075006c0069006d002e007400740063000000",
+      "note": "写入新 blob：A1 2C 00 00 + UTF-16LE \"Fonts/gulim.ttc\" + NUL（解码 thunk 命中 0x2CA1 哨兵直接返回 +4）"
+    },
+    {
+      "group": "C-cave-blob",
+      "name": "cave-Fonts-bslash-SimSun.ttc",
+      "va": "0x149185da4",
+      "rva": 152591780,
+      "before": "0000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "a12c000046006f006e00740073005c00530069006d00530075006e002e007400740063000000",
+      "note": "写入新 blob：A1 2C 00 00 + UTF-16LE \"Fonts\\SimSun.ttc\" + NUL"
+    },
+    {
+      "group": "D-facetbl-cn",
+      "name": "cave-Noto-Sans-KR-Regular",
+      "va": "0x149185dd0",
+      "rva": 152591824,
+      "before": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "a12c00004e006f0074006f002000530061006e00730020004b005200200052006500670075006c00610072000000",
+      "note": "代码洞写入 face 表用 blob: Noto Sans KR Regular"
+    },
+    {
+      "group": "D-facetbl-cn",
+      "name": "cave-Noto-Sans-KR-Medium",
+      "va": "0x149185e00",
+      "rva": 152591872,
+      "before": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "a12c00004e006f0074006f002000530061006e00730020004b00520020004d0065006400690075006d000000",
+      "note": "代码洞写入 face 表用 blob: Noto Sans KR Medium"
+    },
+    {
+      "group": "D-facetbl-cn",
+      "name": "cave-Noto-Sans-KR-Bold",
+      "va": "0x149185e30",
+      "rva": 152591920,
+      "before": "00000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after": "a12c00004e006f0074006f002000530061006e00730020004b005200200042006f006c0064000000",
+      "note": "代码洞写入 face 表用 blob: Noto Sans KR Bold"
+    },
+    {
+      "group": "D-facetbl-cn",
+      "name": "facetbl-146ebf338",
+      "va": "0x146ebf338",
+      "rva": 116126520,
+      "before": "488d0d59ffa303",
+      "after": "488d0d916a2c02",
+      "note": "face 名表槽 11/12/13 (Noto Sans KR Regular): 美服原版与国服均为 Noto Sans KR Regular，115US 被改成 Noto Sans SC * -> 回归"
+    },
+    {
+      "group": "D-facetbl-cn",
+      "name": "facetbl-146ebf38a",
+      "va": "0x146ebf38a",
+      "rva": 116126602,
+      "before": "488d0d87ffa303",
+      "after": "488d0d6f6a2c02",
+      "note": "face 名表槽 11/12/13 (Noto Sans KR Medium): 美服原版与国服均为 Noto Sans KR Medium，115US 被改成 Noto Sans SC * -> 回归"
+    },
+    {
+      "group": "D-facetbl-cn",
+      "name": "facetbl-146ebf3af",
+      "va": "0x146ebf3af",
+      "rva": 116126639,
+      "before": "488d0ddaffa303",
+      "after": "488d0d7a6a2c02",
+      "note": "face 名表槽 11/12/13 (Noto Sans KR Bold): 美服原版与国服均为 Noto Sans KR Bold，115US 被改成 Noto Sans SC * -> 回归"
+    },
+    {
+      "group": "E-composer-cn",
+      "name": "composer-default-path",
+      "va": "0x14700e07d",
+      "rva": 117497981,
+      "before": "488d0dcc128f03",
+      "after": "488d0d340f8f03",
+      "note": "composer default path: BASE/CN = Fonts/gulim.ttc, 115US = Fonts/NotoSansSC-Regular.otf -> 回归"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "dnf115-native-monster-alias-patch-v1",
+  "client": ".\\DFO.exe",
+  "file_size": 258972712,
+  "image_base": "0x140000000",
+  "config": ".\\补丁合集\\monster-native-alias\\aliases.json",
+  "aliases": [
+    {
+      "render_template": 500002812,
+      "source_template": 1,
+      "render_mob": "monster/goblin/goblin_balance_boss_20261003.mob",
+      "source_mob": "monster/goblin/goblin.mob",
+      "native_case_va": "0x1464684e4",
+      "native_ctor_va": "0x14657be70",
+      "actor_bytes": 39344,
+      "purpose": "Retain clone HP32 in level acc/master while using the original goblin actor class."
+    },
+    {
+      "render_template": 500002859,
+      "source_template": 5004,
+      "render_mob": "monster/lugaru/penril_balance_boss_20261003.mob",
+      "source_mob": "monster/lugaru/penril.mob",
+      "native_case_va": "0x14646ab2f",
+      "native_ctor_va": "0x14659bfc0",
+      "actor_bytes": 39280,
+      "purpose": "Retain clone top-level HP44 and original ordinary HP40 while using the original Penril actor class."
+    }
+  ],
+  "unmodified_native_case_guards": [
+    {
+      "va": "0x1464684e4",
+      "foa": 105284836,
+      "expected_hex": "b9b0990000e8b26da300488945d84885c0741541b901000000458bc7418bd6488bc8e865391100"
+    },
+    {
+      "va": "0x14646ab2f",
+      "foa": 105294639,
+      "expected_hex": "b970990000e86747a300488945d84885c0741541b901000000458bc7418bd6488bc8e86a141300"
+    }
+  ],
+  "writes": [
+    {
+      "name": "stub",
+      "va": "0x149185760",
+      "foa": 152590176,
+      "before_hex": "0000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "after_hex": "4181fefc6fcd1d0f84772d2efd4181fe2b70cd1d0f84b5532efd4181fe43b86006e9dc232efd"
+    },
+    {
+      "name": "hook",
+      "va": "0x146467b5b",
+      "foa": 105282395,
+      "before_hex": "4181fe43b86006",
+      "after_hex": "e900dcd1029090"
+    }
+  ],
+  "unchanged": [
+    "PE headers",
+    "section layout",
+    "file length",
+    "certificate overlay",
+    "native JG/JE bytes",
+    "MOB definitions",
+    "r14d render template",
+    "rank and level"
+  ]
+}

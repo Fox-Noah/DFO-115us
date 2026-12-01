@@ -1,0 +1,321 @@
+{
+  "schema": "monster-companion-evolution-v1",
+  "egg": {
+    "item": 65080,
+    "name": "神秘的宠物蛋",
+    "shop": 22,
+    "icon": [
+      "item/creature/creature_egg.img",
+      1
+    ],
+    "hatches_to": "hatchling"
+  },
+  "experience": {
+    "room_by_difficulty": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "dungeon_clear": 25,
+    "first_level_cost": 10,
+    "last_level_cost": 1000,
+    "max_level": 100
+  },
+  "stages": [
+    "幼体",
+    "成长期",
+    "成熟期",
+    "完全体",
+    "究极体"
+  ],
+  "level_gates": [
+    10,
+    25,
+    45,
+    70
+  ],
+  "guaranteed_levels": [
+    10,
+    30,
+    60,
+    90
+  ],
+  "roll": {
+    "base_chance": 25,
+    "points_per_chance": 4,
+    "max_point_chance": 25,
+    "pity_per_failure": 15,
+    "max_chance": 100,
+    "points_per_weight_bonus": 10,
+    "max_weight_bonus": 5
+  },
+  "forms": {
+    "hatchling": {
+      "stage": 0,
+      "name": "神秘的蛋"
+    },
+    "goblin": {
+      "stage": 1,
+      "name": "哥布林",
+      "reference": "monster/goblin/goblin.mob",
+      "combat": "接近后以棍击打单个敌人",
+      "ultimate": "全力挥击"
+    },
+    "frost_goblin": {
+      "stage": 2,
+      "name": "冰霜哥布林",
+      "reference": "monster/goblin/flagseagab.mob",
+      "combat": "保持距离投掷冰块",
+      "ultimate": "冰岩投掷"
+    },
+    "thrower": {
+      "stage": 2,
+      "name": "投掷哥布林",
+      "reference": "monster/goblin/goblinthrower.mob",
+      "combat": "远距离投掷，贴近时后退",
+      "ultimate": "乱石齐投"
+    },
+    "rider": {
+      "stage": 2,
+      "name": "章鱼怪骑乘者",
+      "reference": "monster/newmonsters/goblin/tentaclerider/tentaclerider.mob",
+      "combat": "侧移后向敌人冲撞",
+      "ultimate": "潮涌突袭"
+    },
+    "ice_beast": {
+      "stage": 2,
+      "name": "寒冰虎",
+      "reference": "monster/icetiger/icetiger.mob",
+      "combat": "跃向敌人，落地后撕咬近敌",
+      "ultimate": "冰牙扑击"
+    },
+    "captain": {
+      "stage": 2,
+      "name": "哥布林十夫长",
+      "reference": "monster/goblin/goblintaskmaster.mob",
+      "combat": "靠近并横扫，优先攻击接近主人的敌人",
+      "ultimate": "号令突击"
+    },
+    "tentacle": {
+      "stage": 2,
+      "name": "合体型章鱼怪",
+      "reference": "monster/newmonsters/gbl/combinetentacle/combinetentacle.mob",
+      "combat": "以触手扫击前方和近身敌人",
+      "ultimate": "触手合击"
+    },
+    "headless_knight": {
+      "stage": 4,
+      "name": "无头骑士",
+      "reference": "monster/headlessknight/headlessknight.mob",
+      "ultimate": "回旋冲锋"
+    }
+  },
+  "edges": [
+    {
+      "from": "hatchling",
+      "to": "goblin",
+      "tag": "adventure",
+      "min_points": 10,
+      "weight": 10
+    },
+    {
+      "from": "goblin",
+      "to": "frost_goblin",
+      "tag": "frost",
+      "min_points": 12,
+      "weight": 14
+    },
+    {
+      "from": "goblin",
+      "to": "thrower",
+      "tag": "adventure",
+      "min_points": 0,
+      "weight": 4
+    },
+    {
+      "from": "goblin",
+      "to": "rider",
+      "tag": "lotus",
+      "min_points": 12,
+      "weight": 14
+    }
+  ],
+  "production_count": 453,
+  "route_policy": {
+    "preferred_routes": 4,
+    "max_routes": 6,
+    "related_themes": {
+      "adventure": [
+        "forest",
+        "beast"
+      ],
+      "beast": [
+        "forest",
+        "dragon"
+      ],
+      "forest": [
+        "beast",
+        "adventure"
+      ],
+      "frost": [
+        "lotus",
+        "beast"
+      ],
+      "lotus": [
+        "frost",
+        "beast"
+      ],
+      "flame": [
+        "dragon",
+        "spirit"
+      ],
+      "dragon": [
+        "flame",
+        "beast"
+      ],
+      "machine": [
+        "flame"
+      ],
+      "spirit": [
+        "flame"
+      ]
+    },
+    "lineages": {
+      "701": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "702": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "704": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "711": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "909": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "41021": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "50068": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "70144": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "70145": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "109012448": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "107001008": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "107001002": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "107001003": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "107001004": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "107001005": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "107001006": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "64035": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "63508": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "63031": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "64038": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "1081": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      },
+      "64037": {
+        "group": "ancient_armored",
+        "theme": "spirit"
+      }
+    },
+    "preferred_family_links": {
+      "702": [
+        711,
+        1081
+      ],
+      "12": [
+        15,
+        17
+      ],
+      "56162": [
+        109017822,
+        109015305
+      ],
+      "56163": [
+        109017822,
+        109015305
+      ],
+      "56804": [
+        66467
+      ],
+      "56805": [
+        66467
+      ],
+      "56124": [
+        70121
+      ],
+      "8": [
+        1016,
+        5,
+        61805
+      ],
+      "2": [
+        1016,
+        5,
+        61805
+      ],
+      "61110": [
+        61805,
+        1016
+      ],
+      "5": [
+        1081
+      ]
+    },
+    "stage_basis": "actual_companion_combat_v1"
+  }
+}

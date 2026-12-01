@@ -1,0 +1,230 @@
+#PVF_File
+[name]
+	勇气祝福
+[basic explain]
+	    使范围内的队友增加物理/魔法/独立攻击力、 力量、 智力和命中率， 并增加自身基本攻击力和技能攻击力， 效果持续一段时间。
+[explain]
+	    使范围内的队友增加物理/魔法/独立攻击力、 力量、 智力和命中率， 并增加自身基本攻击力和技能攻击力， 效果持续一段时间。\n\n    施放者的智力越高， 物理/魔法/独立攻击力、 力量、 智力的增加量越多。\n\n    达到20级以上后， 不再增加自身基本攻击力和技能攻击力， 且物理/魔法/独立攻击力、 力量、 智力增加效果不适用于自身。\n\n    效果不与光明骑士 (男) 的[荣誉祝福]、 小魔女的[禁术吟咏]、 缪斯的[可爱节拍]、 协战师的[军械强化]的技能效果叠加。
+[caption]
+	    使范围内的队友增加物理/魔法/独立攻击力、 力量、 智力和命中率， 并增加自身基本攻击力和技能攻击力， 效果持续一段时间。
+[pre required skill]
+	21	1
+[/pre required skill]
+[purchase cost]
+	1
+[/purchase cost]
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[buff skill]
+[type]
+	[active]
+[skill class]
+	0
+[maximum level]
+	10
+[growtype maximum level]
+	5	5	0	0	0	0
+[skill fitness growtype]
+	0	1
+[/skill fitness growtype]
+[required level]
+	1
+[required level range]
+	10
+[durability decrease rate]
+	0
+[consume item]
+[/consume item]
+[icon]
+	Character/Priest/Effect/ATSkillIcon.img
+	84
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	0	0
+[cool time]
+	40000	40000
+[casting time]
+	500	500
+[increase skill damage auto start off]
+[increase all skill damage]
+	7
+[buff icon sort priority]
+	3000
+[static data]
+	900	2993	2993	2993	2993	2993	0	0	0	0	0	0	80	0	0	0	2993	4800	20	0	10160
+[/static data]
+[add static data]
+	11
+	+
+	491	1	0
+[/add static data]
+[level info]
+	8	0	28	19	46	211	223	232	400	0	33	20	47	217	233	242	440	0	38	20	49	224	243	252	480	0	43	21	50	230	253	262	520	0	48	22	51	237	262	272	560	0	53	23	53	243	272	282	600	0	58	23	54	249	282	292	640	0	62	24	55	256	292	302	680	0	67	25	57	262	302	312	720	0	72	25	58	269	312	322	760
+[/level info]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n物理/魔法/独立攻击力增加 : <quorum>\n力量/智力增加 : <quorum>\n命中率增加率 : <decimal1>%%\n\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	1	0.1016
+	level
+	4	1.016
+	level
+	6	0.1
+	level
+	7	0.1
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[/dungeon]
+[pvp]
+[start cool time]
+	10000	10000
+[cool time]
+	40000	40000
+[static data]
+	900	700	700	700	700	700	0	0	0	0	0	0	0	0	0	0	0	0	20	0	10000
+[/static data]
+[level info]
+	8	60000	240	170	400	206	194	30	150	60000	250	170	410	214	202	33	165	60000	260	180	420	223	212	36	180	60000	270	190	440	229	218	39	195	60000	280	190	450	236	226	42	210	60000	290	200	470	244	235	45	225	60000	290	210	480	252	244	48	240	60000	300	220	490	260	253	51	255	60000	310	230	510	269	262	54	270	60000	320	240	520	275	270	57	285
+[/level info]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n物理攻击力增加 : <quorum>\n魔法攻击力增加 : <quorum>\n独立攻击力增加 : <quorum>\n力量增加 : <quorum>\n智力增加 : <quorum>\n命中率增加 : <decimal1>%%\n\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n\n[范围信息]\n增益效果范围 : <quorum>px
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	2	0.1
+	level
+	3	0.1
+	level
+	4	1.0
+	level
+	5	1.0
+	level
+	6	0.1
+	level
+	7	0.1
+	static
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[/pvp]
+[assist skill]
+	1
+[buff feature]
+	1	0	1	1	2	0	1	2	3	0	1	3	4	0	1	4	5	0	1	5	1	1	1	16	17	-1	-1	2	1	1	16	17	-1	-1	3	1	1	16	17	-1	-1	4	1	1	16	17	-1	-1	5	1	1	16	17	-1	-1	1	2	11	12	2	2	11	12	3	2	11	12	4	2	11	12	5	2	11	12
+[/buff feature]
+[buff tooltip]
+[/buff tooltip]
+[preload]
+	Character/Priest/Effect/Animation/ATBlessOfCourage/BuffGlow.ani
+	Character/Priest/Effect/Animation/ATBlessOfCourage/StartA_Effect_Back_Floor.ani
+	Character/Priest/Effect/Animation/ATBlessOfCourage/StartA_Effect_Back_glow.ani
+	Character/Priest/Effect/Animation/ATBlessOfCourage/StartA_Effect_Front_d1.ani
+	Character/Priest/Effect/Animation/ATBlessOfCourage/StartB_Effect_1.ani
+[/preload]
+[skill damage tool data]
+[specific skill entity]
+	buff equipment physical
+	add
+	1	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff equipment physical
+	divineStat
+	1	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff equipment physical
+	multiply
+	8	1	0.01	24
+	static
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	add
+	2	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	divineStat
+	2	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff equipment magical
+	multiply
+	8	1	0.01	24
+	static
+	-1	99
+[specific skill entity]
+	buff genuine
+	add
+	3	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff genuine
+	divineStat
+	3	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff genuine
+	multiply
+	8	1	0.01	24
+	static
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	add
+	4	0	1	-1
+	level
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	divineStat
+	4	0	1	-1
+	static
+	-1	99
+[specific skill entity]
+	buff physical and magical
+	multiply
+	8	1	0.01	24
+	static
+	-1	99
+[current view tab]
+	99
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]
