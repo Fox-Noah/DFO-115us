@@ -690,6 +690,10 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 // presetItemsFromSources 把 2064 载荷里的来源槽映射成模板号。
 // sourceKind=0 表示预设格里放的是当前穿戴装扮，去 Worn 按槽号取；
 // sourceKind=1 才去衣柜 Special[1]。取不到时该槽留 0，不造新行。
+//
+// ★ 这份结果只对"新增槽"（旧记录该槽为空）有效：玩家刚放进去的装扮，
+// 载荷来源就是它当前的位置。历史槽由 reconcilePresetSources 用旧记录模板
+// 覆盖，不采信载荷槽号 —— 背包格子位置会变，模板号才是装扮身份。
 func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]uint32, []uint32, []uint32) {
 	items := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
 	kept := make([]uint32, protocol.OfficialAvatarPresetRecordsPerPage)
@@ -726,34 +730,60 @@ func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]u
 	return items, kept, keptKind
 }
 
-// reconcilePresetSources 把 2064 载荷与旧记录对齐：历史槽以旧记录的模板为准。
+// reconcilePresetSources 把 2064 载荷与旧记录对齐成"装扮身份优先"的预设。
 //
-// ★ 模板是装扮的身份，来源槽会随穿戴而失效。穿戴预设1后切到预设3追加一件：
+// ★ 装扮身份 = 模板号，不是背包格子位置（2026-12-01 用户确认）：
 //
-//	预设3老槽位对象里还残留着预设1穿戴时的来源（kind=0 + Worn 槽号），
-//	CMD2064 把这些残留原样发出，若照单全收，服务端就会从身上取出预设1的
-//	装扮写进预设3 —— 表现就是"加一件新部件，其他历史部件全变成预设1的"。
-//	反过来，重建预设页时客户端会清空来源字段，载荷里老槽位又是空的。
-//	两种情况都要按旧记录模板在 Worn / 装扮栏里现找原件，重建来源。
+//	背包里没有稳定的实例 UID，装扮可能被移动到任意格子、被别的装扮顶替。
+//	2064 载荷只带"来源容器 + 槽号"，服务端若按槽号去背包取模板，格子一换
+//	装扮就存错 —— 玩家把装扮栏第 18 格的头部 A 换成头部 B 后保存预设，
+//	预设就变成了头部 B，这不是玩家想要的。
 //
-// cleared 是玩家明确移除的槽（有效标志清掉且来源槽空），必须保持空；
-// 整页清空（没有任何未移除的有效槽）时不复活旧条目，尊重玩家操作。
-// 旧记录该槽为空则是玩家新增，直接采信载荷来源。
+//	正确口径：预设槽里"原本那件装扮"由旧记录的模板号固定（它是身份），
+//	每次保存只按模板号在当前 Worn / 装扮栏里重新定位它的位置。位置变了
+//	能找到 → 更新来源；找不到（装扮真没了）→ 保留模板、来源置空，预览仍
+//	显示那件装扮，穿戴时按模板兜底找，找不到就跳过，绝不拿别的装扮顶替。
+//
+// 新增槽（旧记录该槽为空）才采信载荷里的来源；玩家明确移除的槽（cleared）
+// 保持空；整页清空时不复活旧条目。
 func reconcilePresetSources(state json.RawMessage, old avatarPresetRecord,
 	items, sources, kinds []uint32, cleared []bool) {
-	if len(old.Items) == 0 || len(items) == 0 {
+	if len(items) == 0 {
 		return
 	}
-	hasNew := false
-	for j, item := range items {
-		if item != 0 && !(j < len(cleared) && cleared[j]) {
-			hasNew = true
+	// 1. 历史槽以旧记录模板为身份，来源交给第 3 步按模板重新定位。
+	//    新增槽保留 presetItemsFromSources 从载荷取到的模板与来源。
+	for slot, oldTemplate := range old.Items {
+		if slot >= len(items) || oldTemplate == 0 {
+			continue
+		}
+		if slot < len(cleared) && cleared[slot] {
+			items[slot] = 0 // 玩家主动移除：保持空，不能用旧记录复活
+			if slot < len(sources) {
+				sources[slot] = 0xFFFFFFFF
+			}
+			continue
+		}
+		items[slot] = oldTemplate
+		if slot < len(sources) {
+			sources[slot] = 0xFFFFFFFF
+		}
+		if slot < len(kinds) {
+			kinds[slot] = protocol.AvatarPresetSourceCloset
+		}
+	}
+	// 2. 整页清空（没有任何装扮）时不复活旧条目，尊重玩家清空操作。
+	hasAny := false
+	for _, item := range items {
+		if item != 0 {
+			hasAny = true
 			break
 		}
 	}
-	if !hasNew {
+	if !hasAny {
 		return
 	}
+	// 3. 按模板号在当前 Worn / 装扮栏里重新定位来源（不按格子位置）。
 	bag, err := inventory.ReadBag(state)
 	if err != nil {
 		return
@@ -765,40 +795,25 @@ func reconcilePresetSources(state json.RawMessage, old avatarPresetRecord,
 		{bag.Special[protocol.AvatarContainerID], protocol.AvatarPresetSourceCloset},
 		{bag.Worn, protocol.AvatarPresetSourceWorn},
 	}
-	findTemplate := func(template uint32) (uint32, uint32, bool) {
+	for slot, template := range items {
+		if template == 0 || slot >= len(sources) || sources[slot] != 0xFFFFFFFF {
+			continue // 新增槽已有载荷来源；空槽不用找
+		}
 		for _, container := range containers {
 			for _, row := range container.rows {
-				if row.Template == template {
-					return container.kind, uint32(row.Slot), true
+				if row.Template != template {
+					continue
 				}
+				sources[slot] = uint32(row.Slot)
+				if slot < len(kinds) {
+					kinds[slot] = container.kind
+				}
+				break
+			}
+			if sources[slot] != 0xFFFFFFFF {
+				break
 			}
 		}
-		return 0, 0, false
-	}
-	for slot, oldTemplate := range old.Items {
-		if slot >= len(items) || oldTemplate == 0 {
-			continue
-		}
-		if slot < len(cleared) && cleared[slot] {
-			continue // 玩家主动移除：保持空，不能用旧记录复活
-		}
-		need := items[slot] == 0
-		// 载荷模板与旧记录不符且来源是穿戴槽：几乎一定是切页残留（玩家
-		// 从衣柜替换装扮时来源是 kind=1，不会被这里纠正）。
-		if !need && items[slot] != oldTemplate && slot < len(kinds) &&
-			kinds[slot] == protocol.AvatarPresetSourceWorn {
-			need = true
-		}
-		if !need {
-			continue
-		}
-		kind, source, ok := findTemplate(oldTemplate)
-		if !ok {
-			continue
-		}
-		items[slot] = oldTemplate
-		sources[slot] = source
-		kinds[slot] = kind
 	}
 }
 
