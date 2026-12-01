@@ -26,6 +26,8 @@ func avatarPresetTicketUsePackets(state json.RawMessage, slot uint16, applied bo
 	pages := bag.AvatarPresetCount()
 	names := map[string]string{}
 	items := map[string][]uint32{}
+	sources := map[string][]uint32{}
+	kinds := map[string][]uint32{}
 	if records, recErr := readAvatarPresetRecords(state); recErr == nil {
 		for k, rec := range records {
 			if rec.Name != "" {
@@ -33,10 +35,12 @@ func avatarPresetTicketUsePackets(state json.RawMessage, slot uint16, applied bo
 			}
 			if len(rec.Items) > 0 {
 				items[k] = rec.Items
+				sources[k] = rec.Sources
+				kinds[k] = rec.SourceKind
 			}
 		}
 	}
-	list, err := protocol.AvatarPresetListWithItems(pages, names, items)
+	list, err := protocol.AvatarPresetListWithDetailsOnPage(pages, names, items, sources, kinds, 1)
 	if err != nil {
 		return nil, err
 	}

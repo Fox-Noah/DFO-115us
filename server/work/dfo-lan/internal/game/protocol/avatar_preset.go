@@ -106,7 +106,23 @@ func AvatarPresetListWithItems(pages byte, names map[string]string, items map[st
 // 会把客户端切回预设1，随后 cmd1585 ACK 把新名字落到预设1，表现就是"改预设2却
 // 看到预设1被改名，重选角色后预设1又没变"。
 func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items map[string][]uint32, current byte) ([]byte, error) {
-	return avatarPresetListWithItemsOnPage(pages, names, items, current, false)
+	return AvatarPresetListWithDetailsOnPage(pages, names, items, nil, nil, current)
+}
+
+// AvatarPresetListWithDetailsOnPage 在 AvatarPresetListWithItemsOnPage 基础上把
+// 保存时记录的来源容器/槽号也写进 50B 记录。
+//
+// ★ 为什么必须带来源（2026-12-01 实机确认）：客户端 0x1410c5630 重建预设页时
+// 会把 12 个槽位对象的 +0x40/+0x41（来源容器/槽号）清空，只按记录的模板号
+// 重建预览。玩家在预设2已有头部/帽子的情况下再加脸部并保存，cmd2064 载荷里
+// 就只有脸部那一格有来源，其余 11 格全是 0xFFFFFFFF —— 服务端只能把新加的
+// 那一件存下来。把来源写进记录 blob 的 object+0x40..+0x48 对应偏移，客户端
+// 就能在保存前把老槽位的来源还原回槽位对象，2064 载荷恢复成完整的 12 槽。
+//
+// sources/kinds 的 key 与 items 一样是 1 起页号，value 下标 0..11；
+// 传 nil 时保持旧的官方模板行为（测试与登录缺省路径零回归）。
+func AvatarPresetListWithDetailsOnPage(pages byte, names map[string]string, items, sources, kinds map[string][]uint32, current byte) ([]byte, error) {
+	return avatarPresetListWithItemsOnPage(pages, names, items, sources, kinds, current, false)
 }
 
 // AvatarPresetListWithItemsNoSelection 构造一帧“没有任何选中页”的 noti1585。
@@ -116,10 +132,16 @@ func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items 
 // 就是“改名后要切到别的页再切回来”。先发一帧 current=0（客户端页对象数组里
 // 找不到 0，属性被置 0），再发正常 current，就能强制触发一次真实的页变更。
 func AvatarPresetListWithItemsNoSelection(pages byte, names map[string]string, items map[string][]uint32) ([]byte, error) {
-	return avatarPresetListWithItemsOnPage(pages, names, items, 0, true)
+	return AvatarPresetListWithDetailsNoSelection(pages, names, items, nil, nil)
 }
 
-func avatarPresetListWithItemsOnPage(pages byte, names map[string]string, items map[string][]uint32, current byte, allowNoSelection bool) ([]byte, error) {
+// AvatarPresetListWithDetailsNoSelection 与 AvatarPresetListWithItemsNoSelection
+// 相同，但保留 12 槽来源字段（改名强制刷页时不能把预设里已存的来源冲掉）。
+func AvatarPresetListWithDetailsNoSelection(pages byte, names map[string]string, items, sources, kinds map[string][]uint32) ([]byte, error) {
+	return avatarPresetListWithItemsOnPage(pages, names, items, sources, kinds, 0, true)
+}
+
+func avatarPresetListWithItemsOnPage(pages byte, names map[string]string, items, sources, kinds map[string][]uint32, current byte, allowNoSelection bool) ([]byte, error) {
 	if pages == 0 || pages > MaxAvatarPresetPages {
 		return nil, fmt.Errorf("invalid avatar preset pages %d", pages)
 	}
@@ -136,23 +158,58 @@ func avatarPresetListWithItemsOnPage(pages byte, names map[string]string, items 
 			}
 		}
 		page := make([]byte, 0, 1+4+len(name)+1+int(OfficialAvatarPresetRecordsPerPage)*avatarPresetRecordSize)
-		page = append(page, 1) // 页状态，官方定值
+		// ★ 每页状态字节写**页号**（1 起），不能恒写 1。noti1585 handler
+		// 0x14335a378/0x14335a7c0 会把这个字节写进页对象首 dword，再拿它和
+		// 当前页索引逐页比较；改名 ACK handler 0x143358d81 也用同一 dword
+		// 定位要写名字的页对象。官方只有 1 页所以"状态=1"和"页号=1"重合，
+		// 多页时恒 1 会让第 2..10 页永远匹配不上 —— 表现就是只有预设1改名
+		// 能实时刷新，其余页要切走再切回才显示新名字。
+		page = append(page, i+1)
 		page = append(page, add32(nil, uint32(len(name)))...)
 		page = append(page, name...)
 		page = append(page, OfficialAvatarPresetRecordsPerPage)
 		saved := items[pageNo]
+		savedSources := sources[pageNo]
+		savedKinds := kinds[pageNo]
+		withDetails := sources != nil && kinds != nil
 		for j := byte(0); j < OfficialAvatarPresetRecordsPerPage; j++ {
 			record := make([]byte, avatarPresetRecordSize)
 			// [0] 是槽序号，官方帧 00..0B，客户端 handler 用它做槽位对象排序键，
 			// 有装扮时也**必须保留**，不能拿模板号覆盖。
 			record[0] = j
-			if int(j) < len(saved) && saved[j] != 0 {
+			hasItem := int(j) < len(saved) && saved[j] != 0
+			if hasItem {
 				// 模板号写 [1:5]：handler 把记录 [1:17] movups 到槽位对象 +0x20，
 				// 预览函数 0x1410c5744 从 +0x20 读 u32 当模板号。
 				// 同时写 [5:9] 与 [13:17]，覆盖 handler 里另外两个 u32 分支。
 				binary.LittleEndian.PutUint32(record[1:5], saved[j])
 				binary.LittleEndian.PutUint32(record[5:9], saved[j])
 				binary.LittleEndian.PutUint32(record[13:17], saved[j])
+			}
+			if withDetails {
+				// 记录 blob 的 30B 段整体 movups 到槽位对象 +0x30..+0x4f：
+				// blob[16] -> 对象 +0x40（有效标志），blob[17:21] -> +0x41
+				// （来源容器 kind），blob[21:25] -> +0x45（来源槽号）。
+				// cmd2064 sender 0x1410c4e30 正是从 +0x40 起拷贝 9B 进载荷，
+				// 这三项决定"保存的到底是原本那件还是新造的一件"。
+				if hasItem {
+					record[33] = 1
+					kind := uint32(AvatarPresetSourceCloset)
+					if int(j) < len(savedKinds) {
+						kind = savedKinds[j]
+					}
+					source := uint32(0xFFFFFFFF)
+					if int(j) < len(savedSources) {
+						source = savedSources[j]
+					}
+					binary.LittleEndian.PutUint32(record[34:38], kind)
+					binary.LittleEndian.PutUint32(record[38:42], source)
+				} else {
+					// 与客户端 0x1410c56de 的清空值一致：标志 0 + 来源全 1。
+					for k := 34; k < 42; k++ {
+						record[k] = 0xFF
+					}
+				}
 			}
 			page = append(page, record...)
 		}
@@ -271,6 +328,7 @@ func DecodeAvatarPresetRename(p []byte) (page byte, name string, err error) {
 // DecodeAvatarPresetSelect 解 cmd1586 的两种形状：
 //   - 15B 变体：客户端栈残留前 13 字节，索引在 p[13]、标志在 p[14]；
 //   - 6B 变体：u32 0 | u8 值 | u8 0，索引在 p[4]。
+//
 // 返回 (索引, 删除标志, 是否解析成功)。标志非 0 表示删除，0 表示选中。
 func DecodeAvatarPresetSelect(p []byte) (index byte, remove bool, ok bool) {
 	if len(p) >= 15 {

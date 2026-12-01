@@ -74,11 +74,13 @@ func TestAvatarPresetListPages(t *testing.T) {
 		if body[1] != pages {
 			t.Fatalf("pages=%d page count byte = %d", pages, body[1])
 		}
-		// 每页起点都必须是同样的官方页结构：状态 1 + 长度 11 + 页名 + 条目数 12
+		// 每页起点都是同样的官方页结构：长度 11 + 页名 + 条目数 12。
+		// 状态字节写页号（1 起）：客户端 noti1585 handler 用它做页对象匹配键，
+		// 恒写 1 会让 2..N 页的改名 ACK 找不到页对象（只有预设1能实时改名）。
 		for p := 0; p < int(pages); p++ {
 			base := 2 + p*pageSize
-			if body[base] != 1 {
-				t.Fatalf("pages=%d page %d state = %d", pages, p, body[base])
+			if body[base] != byte(p+1) {
+				t.Fatalf("pages=%d page %d state = %d, want %d", pages, p, body[base], p+1)
 			}
 			if got := string(body[base+5 : base+5+len(AvatarPresetPageName)]); got != AvatarPresetPageName {
 				t.Fatalf("pages=%d page %d name = %q", pages, p, got)

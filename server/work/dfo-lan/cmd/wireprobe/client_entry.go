@@ -456,6 +456,8 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 		// 只发名字、不发记录内容时，玩家看到的就是"保存成功但全是空预设"。
 		presetNames := map[string]string{}
 		presetItems := map[string][]uint32{}
+		presetSources := map[string][]uint32{}
+		presetKinds := map[string][]uint32{}
 		if records, recErr := readAvatarPresetRecords(role.State); recErr == nil {
 			for k, rec := range records {
 				if rec.Name != "" {
@@ -463,10 +465,12 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 				}
 				if len(rec.Items) > 0 {
 					presetItems[k] = rec.Items
+					presetSources[k] = rec.Sources
+					presetKinds[k] = rec.SourceKind
 				}
 			}
 		}
-		if list, listErr := protocol.AvatarPresetListWithItems(presetPages, presetNames, presetItems); listErr == nil {
+		if list, listErr := protocol.AvatarPresetListWithDetailsOnPage(presetPages, presetNames, presetItems, presetSources, presetKinds, 1); listErr == nil {
 			plan.AvatarPresetList = list
 		} else {
 			client.event(map[string]any{"kind": "avatar_preset_list_build_error", "character_id": role.ID, "error": listErr.Error()})

@@ -204,6 +204,8 @@ func (client *gameConnection) sendAvatarPresetList(current byte, allowNoSelectio
 	}
 	names := map[string]string{}
 	items := map[string][]uint32{}
+	sources := map[string][]uint32{}
+	kinds := map[string][]uint32{}
 	if records, err := readAvatarPresetRecords(state); err == nil {
 		for k, rec := range records {
 			if rec.Name != "" {
@@ -211,15 +213,17 @@ func (client *gameConnection) sendAvatarPresetList(current byte, allowNoSelectio
 			}
 			if len(rec.Items) > 0 {
 				items[k] = rec.Items
+				sources[k] = rec.Sources
+				kinds[k] = rec.SourceKind
 			}
 		}
 	}
 	var list []byte
 	var err error
 	if allowNoSelection {
-		list, err = protocol.AvatarPresetListWithItemsNoSelection(pages, names, items)
+		list, err = protocol.AvatarPresetListWithDetailsNoSelection(pages, names, items, sources, kinds)
 	} else {
-		list, err = protocol.AvatarPresetListWithItemsOnPage(pages, names, items, current)
+		list, err = protocol.AvatarPresetListWithDetailsOnPage(pages, names, items, sources, kinds, current)
 	}
 	if err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_list_build_error", "error": err.Error()})
@@ -643,6 +647,12 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 			}
 			items, sources, kinds := presetItemsFromSources(current.State, save.Sources, save.SourceKind)
 			rec := records[pageKey]
+			// 客户端重建预设页时会清空槽位对象的来源字段，2064 载荷常常只带
+			// 本次新增的那一格。新 DLL 会按记录回填来源，这里再加一道服务端
+			// 兜底：旧槽位模板若仍在背包/衣柜里，按实际所在容器重建来源，
+			// 避免"加一件新装扮把老装扮从预设里挤掉"。整页清空（没有任何
+			// 有效来源）时不复活旧条目，保留玩家的清空操作。
+			keepExistingPresetSources(current.State, rec, items, sources, kinds)
 			rec.Payload = encoded
 			rec.Items = items
 			rec.Sources = sources
@@ -689,6 +699,59 @@ func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]u
 		}
 	}
 	return items, kept, keptKind
+}
+
+// keepExistingPresetSources 把本次 2064 载荷里缺掉的旧槽位补回来。
+//
+// 只补"载荷里至少还有一件新装扮"的情况：整页都是 0xFFFFFFFF 说明玩家主动
+// 清空，尊重他的选择。补的时候不信任旧记录里的来源槽号（玩家可能把那件
+// 装扮从身上脱进衣柜），而是按模板号在 Worn / 装扮栏里现找，找到哪就在
+// 哪个容器，确保应用预设时拿得到原件。
+func keepExistingPresetSources(state json.RawMessage, old avatarPresetRecord,
+	items, sources, kinds []uint32) {
+	if len(old.Items) == 0 || len(items) == 0 {
+		return
+	}
+	hasNew := false
+	for _, source := range sources {
+		if source != 0xFFFFFFFF {
+			hasNew = true
+			break
+		}
+	}
+	if !hasNew {
+		return
+	}
+	bag, err := inventory.ReadBag(state)
+	if err != nil {
+		return
+	}
+	containers := []struct {
+		rows []inventory.BagEquipment
+		kind uint32
+	}{
+		{bag.Special[protocol.AvatarContainerID], protocol.AvatarPresetSourceCloset},
+		{bag.Worn, protocol.AvatarPresetSourceWorn},
+	}
+	for slot, template := range old.Items {
+		if slot >= len(items) || template == 0 || items[slot] != 0 {
+			continue
+		}
+		for _, container := range containers {
+			for _, row := range container.rows {
+				if row.Template != template {
+					continue
+				}
+				items[slot] = template
+				sources[slot] = uint32(row.Slot)
+				kinds[slot] = container.kind
+				break
+			}
+			if items[slot] != 0 {
+				break
+			}
+		}
+	}
 }
 
 // persistAvatarPresetName 保存页名（改名）。
