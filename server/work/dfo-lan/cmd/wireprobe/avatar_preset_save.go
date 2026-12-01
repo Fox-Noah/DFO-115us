@@ -746,6 +746,11 @@ func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]u
 //
 // 新增槽（旧记录该槽为空）才采信载荷里的来源；玩家明确移除的槽（cleared）
 // 保持空；整页清空时不复活旧条目。
+//
+// ★ 玩家在预设界面**直接替换**装扮时，预览模板与页记录不一致，客户端 hook
+// 不回填旧来源，载荷来源变成新装扮的位置（与旧记录来源不同）。用这个差异
+// 区分"背包格子被换"（来源不变，保持旧模板）和"玩家主动替换"（来源变了，
+// 采信载荷新模板），两种操作都能正确保存。
 func reconcilePresetSources(state json.RawMessage, old avatarPresetRecord,
 	items, sources, kinds []uint32, cleared []bool) {
 	if len(items) == 0 {
@@ -755,13 +760,33 @@ func reconcilePresetSources(state json.RawMessage, old avatarPresetRecord,
 	//    新增槽保留 presetItemsFromSources 从载荷取到的模板与来源。
 	for slot, oldTemplate := range old.Items {
 		if slot >= len(items) || oldTemplate == 0 {
-			continue
+			continue // 新增槽：采信载荷取到的模板/来源
 		}
 		if slot < len(cleared) && cleared[slot] {
 			items[slot] = 0 // 玩家主动移除：保持空，不能用旧记录复活
 			if slot < len(sources) {
 				sources[slot] = 0xFFFFFFFF
 			}
+			continue
+		}
+		// ★ 区分"背包格子被换"与"玩家在预设界面直接替换"：
+		//   - 客户端 hook 只在预览模板与页记录模板一致时回填旧记录来源。
+		//     玩家只是把装扮栏某格换成别的装扮、没动预设界面 → 模板一致 →
+		//     2064 载荷带的仍是旧记录来源 → 保持旧模板（装扮身份不变）。
+		//   - 玩家在预设界面把皮肤 A 换成 B → 模板不一致 → hook 不回填 →
+		//     载荷来源变成 B 所在的位置，与旧记录来源不同 → 采信载荷新模板。
+		// 实测直接替换时 slot8 来源从 0x34 变 0x1f/0x1e，判据成立。
+		loadSource := uint32(0xFFFFFFFF)
+		if slot < len(sources) {
+			loadSource = sources[slot]
+		}
+		oldSource := uint32(0xFFFFFFFF)
+		if slot < len(old.Sources) {
+			oldSource = old.Sources[slot]
+		}
+		if loadSource != 0xFFFFFFFF && oldSource != 0xFFFFFFFF && loadSource != oldSource {
+			// 玩家主动替换：items[slot] 已是 presetItemsFromSources 从载荷
+			// 新来源取到的模板，保留它，不做旧模板覆盖。
 			continue
 		}
 		items[slot] = oldTemplate
