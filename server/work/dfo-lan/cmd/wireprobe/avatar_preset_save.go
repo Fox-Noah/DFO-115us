@@ -127,10 +127,19 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	// 拿到登录帧 noti1585 才正常。kind 必须是 0：kind=1 会被当成命令响应
 	// 消费掉（改名 cmd1585 的 ACK 也是 1585），不会走列表 handler。
 	// 即时列表必须保留用户正在编辑的页；固定回第 1 页会让改名 ACK 落到预设1。
-	client.refreshAvatarPresetList(avatarPresetCommandPage(id, requestData.plaintext))
+	page := avatarPresetCommandPage(id, requestData.plaintext)
+	client.refreshAvatarPresetList(page)
 	if err := client.output.send(1, id, ack); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
+	}
+	// 改名 ACK handler（0x143358c90）只把新名字写进它按页号匹配到的页对象，
+	// 并刷新 UI 属性 0xf（当前页），并不会重绘当前显示的名字文本；表现就是
+	// "改名后要切到别的预设页再切回来才看到新名字"。ACK 之后再补发一帧
+	// noti1585：该 handler 会整表重建并按当前页刷新所有控件，是唯一能让
+	// 名字立即显示的路径。只对改名补发，保存/应用不补，避免重置选中态。
+	if id == 1585 {
+		client.refreshAvatarPresetList(page)
 	}
 	// 应用预设（1586 非删除）的换装帧：ACK 之后立刻下发，让角色模型跟着换。
 	// 客户端 1586 回包 handler 只做本地 UI 刷新（0x143359170 → 0x1458dbc30

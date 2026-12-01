@@ -77,9 +77,25 @@ func AvatarPresetListNamed(pages byte, names map[string]string) ([]byte, error) 
 // 的装扮模板写回 noti1585。
 //
 // items 的 key 与 names 一样是**1 起**的页号；value 下标是 0..11 的穿戴槽，
-// 0 表示该槽没有装扮。客户端 0x1410c5630 从记录的 u32[1]/u32[5]/u32[13]
-// 取模板号初始化 12 个槽位对象；官方默认帧这三处全 0，所以只存 230B 原始
-// 载荷、回包仍用空模板时，玩家看到的就是"保存成功但全是空预设"。
+// 0 表示该槽没有装扮。
+//
+// ★ 记录 50B 的字段偏移由 noti1585 handler 0x14335a230 逐字段读包钉死
+// （读原语 0x146ea0ba0=u32 / 0x146ea1920=u16 / 0x146ea09f0=u8）：
+//
+//	[0:4]   u32 槽位对象 ID / 模板号（官方帧 = 槽序号 0..11，空装扮）
+//	[4:8]   u32 装扮模板号（官方全 0）
+//	[8:10]  u16
+//	[10:12] u16
+//	[12:16] u32
+//	[16:46] 30B
+//	[46:48] u16
+//	[48]    u8
+//
+// handler 把整条记录的前 16B 原样写进槽位对象 +0x20（movups xmm6），预览
+// 函数 0x1410c5630 从槽位对象 +0x20 读 u32 当模板号 ⇒ 预览读的是记录 [0:4]。
+// 官方空帧 [0:4]=槽序号 0..11（非 0 但客户端当空预设，因为真模板号字段另有
+// 其位），真装扮时服务端必须把模板号写进 [0:4] 客户端才会显示对应外观。
+// ⚠ 写 [0:4] 会改变官方金标准帧；金标准只在 items=nil 时空档保持不变。
 func AvatarPresetListWithItems(pages byte, names map[string]string, items map[string][]uint32) ([]byte, error) {
 	return AvatarPresetListWithItemsOnPage(pages, names, items, 1)
 }
@@ -112,11 +128,16 @@ func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items 
 		saved := items[pageNo]
 		for j := byte(0); j < OfficialAvatarPresetRecordsPerPage; j++ {
 			record := make([]byte, avatarPresetRecordSize)
-			record[0] = j // 穿戴槽序号（官方 0..11）
+			// 官方空帧每条记录 [0:4] = 槽序号 0..11，其余全 0；原样保留，
+			// 保证 items=nil 的金标准逐字节不变。
+			binary.LittleEndian.PutUint32(record[0:4], uint32(j))
 			if int(j) < len(saved) && saved[j] != 0 {
-				binary.LittleEndian.PutUint32(record[1:5], saved[j])
-				binary.LittleEndian.PutUint32(record[5:9], saved[j])
-				binary.LittleEndian.PutUint32(record[13:17], saved[j])
+				// 真装扮：noti1585 handler 0x14335a230 把记录前 16B 原样写进
+				// 槽位对象 +0x20，预览函数 0x1410c5630 从 +0x20 读 u32 当模板号。
+				// 有装扮时把模板号写满前两个 u32，覆盖客户端可能读的任一分支；
+				// 空槽仍保留官方槽序号，不会误显示成装扮。
+				binary.LittleEndian.PutUint32(record[0:4], saved[j])
+				binary.LittleEndian.PutUint32(record[4:8], saved[j])
 			}
 			page = append(page, record...)
 		}

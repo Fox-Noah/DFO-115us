@@ -2,6 +2,7 @@ package protocol
 
 import (
 	"bytes"
+	"encoding/binary"
 	"encoding/hex"
 	"strings"
 	"testing"
@@ -86,6 +87,27 @@ func TestAvatarPresetListPages(t *testing.T) {
 				t.Fatalf("pages=%d page %d record count byte wrong", pages, p)
 			}
 		}
+	}
+}
+
+// TestAvatarPresetListRecordTemplateOffset 锁死装扮模板号在 50B 记录里的位置。
+// noti1585 handler 0x14335a230 把整条记录 memcpy 到槽位对象 +0x20，预览函数
+// 0x1410c5630 从 +0x20 读模板号 ⇒ 必须在记录 [2:6]（槽号在 [1]）。
+// 之前错写 [1:5] 导致预览永远读到 0，显示成当前穿戴外观。
+func TestAvatarPresetListRecordTemplateOffset(t *testing.T) {
+	const tmpl = uint32(101552333)
+	items := map[string][]uint32{"1": {tmpl}}
+	body, err := AvatarPresetListWithItems(1, nil, items)
+	if err != nil {
+		t.Fatalf("AvatarPresetListWithItems: %v", err)
+	}
+	base := 2 + 1 + 4 + len(AvatarPresetPageName) + 1 // 帧头 + 页状态/名/条目数
+	rec := body[base : base+avatarPresetRecordSize]
+	if got := binary.LittleEndian.Uint32(rec[0:4]); got != tmpl {
+		t.Fatalf("record[0:4] template = %d, want %d", got, tmpl)
+	}
+	if got := binary.LittleEndian.Uint32(rec[4:8]); got != tmpl {
+		t.Fatalf("record[4:8] template = %d, want %d", got, tmpl)
 	}
 }
 
