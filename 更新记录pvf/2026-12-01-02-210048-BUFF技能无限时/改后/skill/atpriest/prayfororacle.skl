@@ -1,0 +1,111 @@
+#PVF_File
+[name]
+	神谕之祈愿
+[explain]
+	    向神龙祈祷， 给自身降下神谕。\n\n    受到神谕后， 增加驱魔师的基本攻击力和技能攻击力， 并增加物理/魔法防御力。\n\n    [用虔诚的心传承意志吧。]
+[basic explain]
+	    受到神谕后， 增加驱魔师的基本攻击力和技能攻击力， 并增加物理/魔法防御力。
+[caption]
+	    召唤神龙， 获得增加基本攻击力和技能攻击力的效果。
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	5	0	0
+[skill fitness growtype]
+	3
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	1.6	35.4
+[cool time]
+	45000	45000
+[casting time]
+	300	300
+[icon]
+	Character/Priest/Effect/ATSkillIcon.img
+	142
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[increase skill damage auto start off]
+[increase all skill damage]
+	0
+[buff icon sort priority]
+	1000
+[static data]
+	550	900	100
+[/static data]
+[level info]
+	6	450	13431	200	0	0	13431	495	14103	200	0	0	14103	540	14774	200	0	0	14774	585	15446	200	0	0	15446	630	16117	200	0	0	16117	675	16789	200	0	0	16789	720	17460	200	0	0	17460	765	18132	200	0	0	18132	810	18803	200	0	0	18803	855	19475	200	0	0	19475
+[/level info]
+[pvp]
+[cool time]
+	40000	40000
+[static data]
+	350	900	100
+[/static data]
+[level info]
+	6	200	6991	0	0	20000	9721	210	7427	0	0	20000	10324	220	7427	0	0	20000	10324	230	7874	0	0	20000	10941	240	7874	0	0	20000	10941	250	8332	0	0	20000	11573	260	8332	0	0	20000	11573	270	8801	0	0	20000	12220	280	8801	0	0	20000	12220	290	9281	0	0	20000	12882
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	基本攻击力和技能攻击力增加率 : <decimal1>%%\n物理防御力增加 : <quorum>\n魔法防御力增加 : <quorum>\n增益效果持续时间 : <quorum>秒
+	level
+	0	0.1
+	level
+	1	1.0
+	level
+	5	1.0
+	level
+	4	0.001
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	0
+[/buff tooltip]
+[preload]
+	PassiveObject/Character/Priest/Animation/ATPrayForOracle/PrayForOracle_DragonEnd_Disappear.ani
+	PassiveObject/Character/Priest/Animation/ATPrayForOracle/PrayForOracle_DragonLoop_ShineA.ani
+	PassiveObject/Character/Priest/Animation/ATPrayForOracle/PrayForOracle_DragonStart_SummonEffect.ani
+	PassiveObject/Character/Priest/Animation/ATPrayForOracle/PrayForOracle_LoopCircle_1.ani
+	PassiveObject/Character/Priest/Animation/ATPrayForOracle/PrayForOracle_StartCircle_1.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	3	0
+[/is hide in tool]
+[/skill damage tool data]

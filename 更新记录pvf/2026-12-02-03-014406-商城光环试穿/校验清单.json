@@ -1,0 +1,22 @@
+{
+  "before_archive_sha256": "011d562f9691c4e8be706dd49198375495cd77cffd9281cd50345c5e9d24cbd9",
+  "after_archive_sha256": "af4af3ab20940c909bd9ad675d87dd2c6addcfb40b25dd4743c4b696f4c5c9a7",
+  "client_dll_sha256": "cc178e6cd9af19d5570a28f358efd6fd48585377ad6095061aff4522dccbcda5",
+  "entries": [
+    {
+      "path": "etc/cerashopoption.cos",
+      "before_sha256": "de192ea9e95fe7667b9fe06e227f27fd65a120eebd3373bf5ee09ceaad80567d",
+      "after_sha256": "fc8b715be8fdda951b43fafe0bc799cce3379c897a706c34b7ba2138e9166a53"
+    },
+    {
+      "path": "ui/cerashop/character_preview_info.xui",
+      "before_sha256": "8fc4a04a52ac7d38de16b82f37241488d368df5767325f103c7b796572605146",
+      "after_sha256": "7b32c0a7499a80b79c24d88c2795e3493365615770cf68c1c792c7e3c899fd8c"
+    },
+    {
+      "path": "ui/cerashop/character_preview_info_default.xui",
+      "before_sha256": "dc5cf393e78ae42273a5dfd6da6af5186420bfe6187bfe1490c741b5020655ec",
+      "after_sha256": "a5da9603b651a969464fca8c8c193991a44f7dc879d10a9e4e84a897921ad55d"
+    }
+  ]
+}

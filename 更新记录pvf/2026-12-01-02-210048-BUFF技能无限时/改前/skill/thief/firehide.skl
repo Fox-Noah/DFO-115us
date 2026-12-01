@@ -1,0 +1,111 @@
+#PVF_File
+[name]
+	火遁·红莲
+[basic explain]
+	    生成强化忍者之力的红莲之火。
+[explain]
+	    生成强化忍者之力的红莲之火。\n    红莲之火在持续时间内赋予忍者武器火属性， 增加基本攻击力和技能攻击力。\n    并在忍者周围旋转， 提高忍者的物理/魔法防御力。\n    物理/魔法防御力增加效果即时生效。
+[caption]
+	    生成强化忍者之力的红莲之火。
+[special feature]
+	utility
+	无敌
+	feature
+	[学习八尺琼勾玉后]\n- 增加物理、 魔法防御力
+[/special feature]
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	5	0	0
+[skill fitness growtype]
+	3
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[icon]
+	Character/Thief/Effect/SkillIcon.img
+	232
+[increase skill damage auto start off]
+[increase all skill damage]
+	2
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[buff icon sort priority]
+	1000
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	0	0
+[cool time]
+	45000	45000
+[static data]
+	0	0	0	0	3	3	3	3	3	3	3	1
+[/static data]
+[level info]
+	5	13500	0	430	250	250	13500	0	475	263	263	13500	0	520	275	275	13500	0	565	288	288	13500	0	610	300	300	13500	0	655	313	313	13500	0	700	325	325	13500	0	745	338	338	13500	0	790	350	350	13500	0	835	363	363
+[/level info]
+[/dungeon]
+[pvp]
+[cool time]
+	40000	40000
+[static data]
+	1	1	1	1	6	3	4	4	5	5	6
+[/static data]
+[level info]
+	5	20000	0	200	7147	9699	20000	0	210	7594	10301	20000	0	220	8050	10918	20000	0	230	8519	11549	20000	0	240	8999	12195	20000	0	250	9490	12856	20000	0	260	9994	13535	20000	0	270	10511	14230	20000	0	280	11041	14942	20000	0	290	11585	15672
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	增益效果持续时间 : <decimal1>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n物理防御力增加 : <decimal1>\n魔法防御力增加 : <decimal1>
+	level
+	0	0.001
+	level
+	2	0.1
+	level
+	3	1.0
+	level
+	4	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+[/buff tooltip]
+[preload]
+	PassiveObject/Character/Thief/Animation/FireHide/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	3	0
+[/is hide in tool]
+[/skill damage tool data]

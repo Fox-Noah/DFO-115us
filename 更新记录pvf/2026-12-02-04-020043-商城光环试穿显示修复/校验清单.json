@@ -1,0 +1,17 @@
+{
+  "before_archive_sha256": "af4af3ab20940c909bd9ad675d87dd2c6addcfb40b25dd4743c4b696f4c5c9a7",
+  "after_archive_sha256": "a4dddb400d99ea6e8287ec4f45165424cb5acc43bd3dd757a0fec3619edb21e1",
+  "client_dll_sha256": "8858e7a46cc16f1b9acc13e56b478a1b3ed9d72f701969544e9ea80a7a4e91b3",
+  "entries": [
+    {
+      "path": "ui/cerashop/character_preview_info.xui",
+      "before_sha256": "7b32c0a7499a80b79c24d88c2795e3493365615770cf68c1c792c7e3c899fd8c",
+      "after_sha256": "84cd28f57c264539c24ab7d79a02eeae870878f057ff18b3e80b16d6905a78b0"
+    },
+    {
+      "path": "ui/cerashop/character_preview_info_default.xui",
+      "before_sha256": "a5da9603b651a969464fca8c8c193991a44f7dc879d10a9e4e84a897921ad55d",
+      "after_sha256": "fcb30a78ecdfb6b4e688dec390ea3b79812bf570320ede29a771c94357929b7b"
+    }
+  ]
+}

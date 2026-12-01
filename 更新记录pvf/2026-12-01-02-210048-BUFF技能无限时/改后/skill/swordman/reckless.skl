@@ -1,0 +1,158 @@
+#PVF_File
+[name]
+	暴走
+[basic explain]
+	    使自身进入暴走状态， 可以增加技能攻击力、 移动速度、 攻击速度、 眩晕和睡眠异常状态抗性和硬直， 效果持续一定时间； 但自身的智力、 物防、 魔防将减少。
+[explain]
+	    使自身进入暴走状态， 可以增加技能攻击力、 移动速度、 攻击速度、 眩晕和睡眠异常状态抗性和硬直， 效果持续一定时间； 但自身的智力、 物防、 魔防将减少。\n    暴走状态下， 增加[狂暴之力]基本攻击和[崩山击]、 [十字刃]技能的僵直度， 减少动作延迟。
+[caption]
+	    使自身进入暴走状态， 可以增加技能攻击力、 移动速度、 攻击速度、 眩晕和睡眠异常状态抗性和硬直， 效果持续一定时间； 但自身的智力、 物防、 魔防将减少。
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	2
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	5	0	0
+[skill fitness growtype]
+	3
+[/skill fitness growtype]
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	2.2	42.8
+[casting time]
+	500	500
+[cool time]
+	5000	5000
+[durability decrease rate]
+	0
+[disable preset]
+[icon]
+	Character/Swordman/Effect/SkillIcon.img
+	78
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[increase skill damage auto start off]
+[increase all skill damage]
+	7
+[/increase all skill damage]
+[buff icon sort priority]
+	1000
+[dungeon]
+[cool time]
+	40000	40000
+[static data]
+	50	50	1000
+[/static data]
+[level info]
+	8	0	5	5	139	300	300	1000	444	0	5	5	143	315	315	1000	489	0	5	5	146	330	330	1000	534	0	5	5	150	345	345	1000	579	0	5	5	154	360	360	1000	624	0	5	5	158	375	375	1000	669	0	5	5	161	390	390	1000	714	0	5	5	165	405	405	1000	759	0	5	5	169	420	420	1000	804	0	5	5	173	435	435	1000	849
+[/level info]
+[/dungeon]
+[pvp]
+[consume MP]
+	783	3068
+[maintain MP]
+	0	0
+[cool time]
+	40000	40000
+[static data]
+	5	5	100
+[/static data]
+[level info]
+	8	30000	30	15	84	116	116	200	180	30000	30	15	86	122	122	200	190	30000	30	15	89	128	128	200	200	30000	30	15	91	133	133	200	210	30000	30	15	93	139	139	200	220	30000	30	15	95	145	145	200	230	30000	30	15	98	151	151	200	240	30000	30	15	100	156	156	200	250	30000	30	15	102	162	162	200	260	30000	30	15	104	168	168	200	270
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n攻击速度增加量 : <quorum>%%\n移动速度增加量 : <quorum>%%\n眩晕、 睡眠异常状态抗性增加量 : <quorum>%%\n智力减少量 : <quorum>\n物理防御力减少量 : <decimal1>%%\n魔法防御力减少量 : <decimal1>%%\n硬直增加 : <quorum>\n[十字刃]、 [崩山击]、 [狂暴之力]基本攻击僵直增加 : <quorum>%%\n[十字刃]、 [崩山击]、 [狂暴之力]基本攻击动作延迟减少 : <quorum>%%
+	level
+	0	0.001
+	level
+	7	0.1
+	level
+	5	0.1
+	level
+	4	0.1
+	level
+	6	0.1
+	level
+	3	1.0
+	level
+	1	1.0
+	level
+	2	1.0
+	static
+	2	1.0
+	static
+	0	1.0
+	static
+	1	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+	me
+	2
+	me
+	3
+	me
+	4
+	me
+	5
+	me
+	6
+	me
+	7
+	me
+	8
+	me
+	9
+	me
+	10
+	me
+	11
+[/buff tooltip]
+[preload]
+	Character/Swordman/Effect/Animation/Frenzy/Buff.ani
+	Common/CommonEffect/Animation/AttackPowerUp.ani
+	Common/CommonEffect/Animation/BuffStartIcon.ani
+	Common/CommonEffect/Animation/BuffStartIconGlow.ani
+	Common/CommonEffect/Animation/FieldItemParticle1.ani
+	Common/CommonEffect/Animation/FieldItemParticle2.ani
+	Common/CommonEffect/Animation/selfbuff_end.ani
+	Common/CommonEffect/Animation/selfbuff_loop.ani
+	Common/CommonEffect/Animation/selfbuff_start.ani
+	Common/Etc/Animation/EndofCasting.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	3	1
+[/is hide in tool]
+[/skill damage tool data]

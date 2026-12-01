@@ -1,0 +1,120 @@
+#PVF_File
+[name]
+	潜能爆发
+[explain]
+	    增加基本攻击力以及所有重火器技能的命中率和攻击力， 并使远距离的敌人无法判定枪炮师的位置， 效果持续一定时间。
+[basic explain]
+	    增加基本攻击力以及所有重火器技能的命中率和攻击力， 并使远距离的敌人无法判定枪炮师的位置， 效果持续一定时间。
+[caption]
+	    提升基本攻击力以及重火器的命中率和攻击力。
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	2.9	46.0
+[casting time]
+	500	500
+[cool time]
+	5000	5000
+[durability decrease rate]
+	0
+[icon]
+	Character/Gunner/Effect/ATSkillIcon.img
+	150
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[buff icon sort priority]
+	1000
+[potential damage info]
+[potential data list]
+	level
+	*Increase1000
+	2
+[/potential data list]
+[potential appoint list]
+	47	-1	0	12	-1	0	13	-1	0	14	-1	0	36	-1	0	39	-1	0	40	-1	0	45	-1	0	97	-1	0	406	-1	0	75	-1	0	38	-1	0	73	-1	0	107	-1	0	108	-1	0	244	-1	0	245	-1	0	273	-1	0	348	-1	0	349	-1	0
+[/potential appoint list]
+[/potential damage info]
+[level info]
+	3	0	100	250	0	110	290	0	120	330	0	130	370	0	140	410	0	150	450	0	160	490	0	170	530	0	180	570	0	190	610
+[/level info]
+[dungeon]
+[cool time]
+	40000	40000
+[/dungeon]
+[pvp]
+[consume MP]
+	1420	5576
+[maintain MP]
+	0	0
+[casting time]
+	300	300
+[cool time]
+	40000	40000
+[level info]
+	3	20000	60	150	20000	66	170	20000	72	180	20000	78	200	20000	84	210	20000	90	230	20000	96	240	20000	102	260	20000	108	270	20000	114	290
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n重火器命中率增加率 : <decimal1>%%\n基本攻击和重火器攻击力增加率 : <decimal1>%%
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	2	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+	me
+	2
+[/buff tooltip]
+[preload]
+	Common/CommonEffect/Animation/BuffStartIcon.ani
+	Common/CommonEffect/Animation/BuffStartIconGlow.ani
+	Common/CommonEffect/Animation/FieldItemParticle1.ani
+	Common/CommonEffect/Animation/FieldItemParticle2.ani
+	Common/CommonEffect/Animation/selfbuff_end.ani
+	Common/CommonEffect/Animation/selfbuff_loop.ani
+	Common/CommonEffect/Animation/selfbuff_start.ani
+	Common/Etc/Animation/EndofCasting.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

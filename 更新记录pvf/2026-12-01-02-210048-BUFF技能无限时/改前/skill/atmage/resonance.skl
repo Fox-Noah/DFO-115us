@@ -1,0 +1,117 @@
+#PVF_File
+[name]
+	寒冰之境
+[explain]
+	    使黑暗之眼与冰结师周围的魔法能量产生共鸣， 增加自身的基本攻击力和技能攻击力。
+[basic explain]
+	    使黑暗之眼与冰结师周围的魔法能量产生共鸣， 增加自身的基本攻击力和技能攻击力。
+[caption]
+	    使黑暗之眼与冰结师周围的魔法能量产生共鸣， 增加自身的基本攻击力和技能攻击力。
+[purchase cost]
+	1
+[/purchase cost]
+[pre required skill]
+	22	1
+[/pre required skill]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	0
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	1	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[maintain MP]
+	2.9	46.0
+[cool time]
+	5000	5000
+[casting time]
+	500	500
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[durability decrease rate]
+	0
+[icon]
+	Character/Mage/Effect/ATSkillIcon.img
+	50
+[command]
+RAW	050B000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[increase skill damage auto start off]
+[increase all skill damage]
+	2
+[/increase all skill damage]
+[buff icon sort priority]
+	1000
+[static data]
+	1000
+[/static data]
+[level info]
+	3	20000	0	250	21000	0	270	22000	0	290	23000	0	310	24000	0	330	25000	0	350	25000	0	370	25000	0	390	25000	0	410	25000	0	430
+[/level info]
+[dungeon]
+[cool time]
+	40000	40000
+[/dungeon]
+[pvp]
+[maintain MP]
+	0	0
+[consume MP]
+	1606	6274
+[cool time]
+	30000	30000
+[level info]
+	3	30000	0	30	30000	0	32	30000	0	34	30000	0	36	30000	0	38	30000	0	40	30000	0	42	30000	0	44	30000	0	46	30000	0	48
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n基本攻击和技能攻击增加率 : <decimal1>%%
+	level
+	0	0.001
+	level
+	2	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+[/buff tooltip]
+[preload]
+	Character/Mage/Effect/Animation/ATResonance/0_body_dodge.ani
+	Character/Mage/Effect/Animation/ATResonance/1_s_normal.ani
+	Character/Mage/Effect/Animation/ATResonance/2_s_dodge.ani
+	Character/Mage/Effect/Animation/ATResonance/3_m_dodge.ani
+	Character/Mage/Effect/Animation/ATResonance/4_s-1_dodge.ani
+	Character/Mage/Effect/Animation/ATResonance/5_e_dodge.ani
+	Character/Mage/Effect/Animation/ATResonance/buff.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

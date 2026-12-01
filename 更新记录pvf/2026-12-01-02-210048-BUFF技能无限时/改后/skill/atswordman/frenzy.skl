@@ -1,0 +1,120 @@
+#PVF_File
+[name]
+	唤魔 : 狂暴
+[basic explain]
+	    让魔王塔莫斯的精神支配着契魔者进行战斗。
+[explain]
+	    让魔王塔莫斯的精神支配着契魔者进行战斗。\n     增加攻击速度、 移动速度、 基本攻击力和技能攻击力。
+[caption]
+	    让魔王塔莫斯的精神支配着契魔者进行战斗。
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[type]
+	[active]
+[buff skill]
+[skill class]
+	3
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	5	0	0
+[skill fitness growtype]
+	3
+[/skill fitness growtype]
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[durability decrease rate]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[casting time]
+	300	300
+[cool time]
+	5000	5000
+[increase skill damage auto start off]
+[increase all skill damage]
+	9
+[icon]
+	Character/Swordman/Effect/ATSkillIcon.img
+	76
+[buff icon sort priority]
+	1000
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[dungeon]
+[cool time]
+	40000	40000
+[static data]
+	3
+[/static data]
+[level info]
+	10	100	100	0	474	4812	387	0	0	0	400	115	115	0	520	5180	410	0	0	0	440	130	130	0	566	5548	433	0	0	0	480	145	145	0	612	5916	456	0	0	0	520	160	160	0	658	6284	479	0	0	0	560	175	175	0	704	6652	502	0	0	0	600	190	190	0	750	7020	525	0	0	0	640	205	205	0	796	7388	548	0	0	0	680	220	220	0	842	7756	571	0	0	0	720	235	235	0	888	8124	594	0	0	0	760
+[/level info]
+[/dungeon]
+[pvp]
+[consume MP]
+	1763	6968
+[cool time]
+	40000	40000
+[static data]
+	3
+[/static data]
+[level info]
+	10	50	50	20000	100	5000	80	200	2500	50	50	53	53	20000	105	5184	82	210	2500	52	52	55	55	20000	109	5368	85	220	2500	54	54	58	58	20000	114	5553	87	230	2500	56	56	60	60	20000	119	5737	89	240	2500	58	58	63	63	20000	123	5921	92	250	2500	60	60	65	65	20000	128	6105	94	260	2500	62	62	68	68	20000	132	6289	96	270	2500	64	64	70	70	20000	137	6474	99	280	2500	66	66	73	73	20000	142	6658	101	290	2500	68	68
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n攻击速度增加 : <decimal1>%%\n移动速度增加 : <decimal1>%%
+	level
+	2	0.001
+	level
+	9	0.1
+	level
+	1	0.1
+	level
+	0	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+[/buff tooltip]
+[preload]
+	Character/Swordman/Effect/Animation/ATFrenzy/cast_start_effect.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/cast_start_floor.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/cast_start_front.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/loop_loop.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/loop_up.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/start_effect.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/start_floor.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/start_front.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/start_newLayer.ani
+	Character/Swordman/Effect/Animation/ATFrenzy/start_up.ani
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	3	0
+[/is hide in tool]
+[/skill damage tool data]

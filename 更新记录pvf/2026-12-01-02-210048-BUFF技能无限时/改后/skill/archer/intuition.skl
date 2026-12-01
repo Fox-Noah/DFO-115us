@@ -1,0 +1,110 @@
+#PVF_File
+[name]
+	旅人的直觉
+[explain]
+	    虽然旅人看起来总是拥有好运气， 但实际上靠的是旅行者特有的敏锐直觉。\n\n旅人可以通过流浪协会流传下来的独特专注法提高自身能力。\n\n    自身的回避率、 暴击率、 暴击伤害增加。
+[basic explain]
+	    增加自身的回避率、 暴击率和暴击伤害。
+[caption]
+	    增加自身的回避率、 暴击率、 暴击伤害。
+[special feature]
+	feature
+	[学习流浪之星的纹章后]\n- 进入地下城时自动施放 
+[/special feature]
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[skill command advantage]
+	150	250
+[consume MP]
+	2671	9806
+[maintain MP]
+	3.5	16.4
+[cool time]
+	5000	5000
+[casting time]
+	300	300
+[icon]
+	Character/Archer/Effect/SkillIcon.img
+	67
+[command]
+RAW	050B000000
+RAW	0725EA3703
+RAW	050B000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[potential damage info]
+[potential data list]
+	level
+	*Increase1000
+	2
+[/potential data list]
+[potential all list]
+	0
+[/potential all list]
+[/potential damage info]
+[dungeon]
+[cool time]
+	40000	40000
+[static data]
+	0
+[/static data]
+[level info]
+	3	47	200	200	57	220	235	67	240	270	77	260	305	87	280	340	97	300	375	107	320	410	117	340	445	127	360	480	137	380	515
+[/level info]
+[/dungeon]
+[pvp]
+[level info]
+	3	10	20	20	11	21	22	12	22	24	13	23	26	14	24	28	15	25	30	16	26	32	17	27	34	18	28	36	19	29	38
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <quorum>秒\n回避率增加 : <decimal1>%%\n暴击率增加 : <decimal1>%%\n暴击伤害增加率 : <decimal1>%%
+	static
+	0	0.001
+	level
+	0	0.1
+	level
+	1	0.1
+	level
+	2	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+[/buff tooltip]
+[preload]
+	Character/Archer/Effect/Animation/Intuition/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

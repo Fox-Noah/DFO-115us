@@ -1,0 +1,339 @@
+#PVF_File
+[name]
+	狂狮怒吼
+[explain]
+	    发出可以对周围敌人造成光属性伤害的狮吼。\n    可以解除我方队员的异常状态； 狮吼可以增加我方队员的命中率和回避率， 该效果持续一定时间。
+[basic explain]
+	    发出可以对周围敌人造成光属性伤害的狮吼， 可以解除我方队员的异常状态并施加增益效果， 效果持续一定时间。
+[caption]
+	    发出可以对周围敌人造成光属性伤害的狮吼， 可以解除我方队员的异常状态并施加增益效果， 效果持续一定时间。
+[special feature]
+	feature
+	解除自身及范围内队友的异常状态。
+	feature
+	在一段时间内增加自身及队友的命中率和回避率。
+[/special feature]
+[vp explain]
+[explain group]
+[type]
+	vp1
+[name]
+	狮威聚魔
+[explain]
+	[狂狮怒吼]\n施放时吸附敌人\n- 吸附范围和攻击范围相同\n\n命中时3秒内， 所受伤害 -60%%\n\n攻击范围 +20%%
+[basic explain]
+	所受伤害减少\n可聚集敌人\n范围增加
+[special feature]
+	聚集敌人
+[/explain group]
+[explain group]
+[type]
+	vp2
+[name]
+	万虎帝星
+[explain]
+	[狂狮怒吼]\n施放[狂狮怒吼]时， 初始化[狮子吼]的冷却时间\n- [狮子吼]攻击力 -33%%\n\n[狮子吼]、 [狂狮怒吼]技能施放时间 -20%%
+[basic explain]
+	初始化[狮子吼]冷却时间\n施放时间减少
+[variation skill]
+	15
+[/variation skill]
+[/explain group]
+[/vp explain]
+[purchase cost]
+	3
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	15
+[growtype maximum level]
+	0	0	0	0	0	0
+[awakening maximum level]
+	0	10	0	0	0	0	0	10	0	0	0	0	0	10	0	0	0	0
+[/awakening maximum level]
+[skill fitness growtype]
+[/skill fitness growtype]
+[skill fitness second growtype]
+	1	1
+[/skill fitness second growtype]
+[durability decrease rate]
+	210
+[weapon effect type]
+	[magical]
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[consume item]
+	3037	2	2
+[/consume item]
+[icon]
+	Character/Fighter/Effect/SkillIcon.img
+	214
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0519000000
+RAW	0725EA3703
+RAW	0501000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	0537000000
+[/command]
+[static and level data path]
+	100
+	SajahuEx.etc
+[/static and level data path]
+[skill command advantage]
+	150	250
+[dungeon]
+[damage info]
+[damage]
+	1360
+[attack list]
+	attack
+[/attack list]
+[damage group]
+[type]
+	default
+[base attack]
+	attack
+	1
+[/base attack]
+[multi hit]
+	attack
+	code
+	5	100
+[/damage group]
+[damage group]
+[type]
+	vp1
+[base attack]
+	attack
+	1
+[/base attack]
+[multi hit]
+	attack
+	code
+	5	100
+[/damage group]
+[damage group]
+[type]
+	vp2
+[base attack]
+	attack
+	1
+[/base attack]
+[multi hit]
+	attack
+	code
+	5	100
+[/damage group]
+[check change old info]
+	attack
+	2
+[/check change old info]
+[/damage info]
+[consume MP]
+	672	9813
+[casting time]
+	700	700
+[cool time]
+	30000	30000
+[variation point]
+[intension1]
+[skill data up]
+	100
+	[damage]
+	-1
+	%
+	550
+[/skill data up]
+[/intension1]
+[intension2]
+[skill data up]
+	100
+	[damage]
+	-1
+	%
+	380	100
+	[cooltime]
+	0
+	%
+	-150
+[/skill data up]
+[/intension2]
+[option1]
+[skill data up]
+	100
+	[static]
+	7
+	+
+	218	100
+	[static]
+	10
+	+
+	3000	100
+	[static]
+	11
+	+
+	60	100
+	[level]
+	0
+	%
+	20
+[/skill data up]
+[/option1]
+[option2]
+[skill data up]
+	100
+	[static]
+	6
+	+
+	1	100
+	[casting time]
+	0
+	%
+	-20	15
+	[casting time]
+	0
+	%
+	-20	15
+	[damage]
+	-1
+	%
+	-330
+[/skill data up]
+[/option2]
+[/variation point]
+[static data]
+	400	100	5	0	50	100	0	0	1600	1000	0	0
+[/static data]
+[level info]
+	6	160	2	12217	0	10	100	166	2	14696	0	10	100	176	3	18415	0	10	100	185	4	22134	0	10	100	192	4	24613	0	10	100	198	5	27092	0	10	100	208	6	30810	0	10	100	217	6	34529	0	10	100	224	7	37008	0	10	100	230	8	39487	0	10	100	230	8	43205	0	10	100	230	9	46924	0	10	100	230	10	49403	0	10	100	230	10	51882	0	10	100	230	10	51882	0	10	100
+[/level info]
+[/dungeon]
+[pvp]
+[start cool time]
+	600000	600000
+[cool time]
+	50000	50000
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	攻击力 : <quorum>%%\n多段攻击次数 : <quorum>次\n解除异常状态数量上限 : <quorum>个\n队友命中率增加 : <decimal1>%%\n队友回避率增加 : <decimal1>%%\n增益效果持续时间 : <decimal2>秒\n\n[范围信息]\n[狂狮怒吼]范围 : <quorum>%%
+	damage
+	0	1.0
+	multihit count
+	0	1.0
+	level
+	1	1.0
+	level
+	4	1.0
+	level
+	5	0.1
+	level
+	3	0.001
+	level
+	0	1.0
+[/tooltip data]
+[/option group]
+[option group]
+[type]
+	vp1
+[tooltip data]
+	1	99
+	攻击力 : <quorum>%%\n多段攻击次数 : <quorum>次\n解除异常状态数量上限 : <quorum>个\n队友命中率增加 : <decimal1>%%\n队友回避率增加 : <decimal1>%%\n增益效果持续时间 : <decimal2>秒\n攻击成功时， 3秒内所受伤害减少 : <quorum>%%\n\n[范围信息]\n[狂狮怒吼]范围 : <quorum>%%
+	damage
+	0	1.0
+	multihit count
+	0	1.0
+	level
+	1	1.0
+	level
+	4	1.0
+	level
+	5	0.1
+	level
+	3	0.001
+	static
+	11	1
+	level
+	0	1.0
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[preload]
+	Character/Fighter/Effect/Animation/RoarStunEx/
+	PassiveObject/Character/Fighter/Animation/RoarStunEx/
+[/preload]
+[skill damage tool data]
+[tool Cool Time]
+	30000
+[Tab]
+	0
+[tool PreDelay]
+	435
+[tool AttackTime]
+	713
+[tool SkillPlayTime]
+	645
+[tool AttackRangeX]
+	555
+[tool AttackRangeY]
+	217
+[tool CubeSkill]
+[tool DummyVariable]
+	332.0462
+[tool Final AttackRate]
+	443.8135
+[/Tab]
+[Tab]
+	1
+[tool Final AttackRate]
+	100
+[/Tab]
+[Tab]
+	2
+[tool Final AttackRate]
+	100
+[/Tab]
+[Tab]
+	3
+[tool Final AttackRate]
+	100
+[/Tab]
+[Tab]
+	4
+[tool Final AttackRate]
+	100
+[/Tab]
+[tool AttackRate Level Data]
+	2	1	5	0
+	none
+[tool Skill AttackRate Mul Data]
+	2	50.0
+[tool AttackRate Level Data]
+	3	1	5	99
+	none
+[current view tab]
+	99
+[tool Etc Explain]
+[customize Explain]
+[is hide in tool]
+	1	0
+[/is hide in tool]
+[/skill damage tool data]

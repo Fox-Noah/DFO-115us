@@ -1,0 +1,278 @@
+[cera shop script real] `Etc/CeraShop.etc`
+[cera shop script first] `Etc/CeraShop.etc`
+[cera shop script real test] `Etc/CeraShop.etc`
+[cera shop script first test] `Etc/CeraShop.etc`
+[mileage shop script real] `Etc/MileageShop.etc`
+[mileage shop script first] `Etc/MileageShop.etc`
+[mileage shop script real test] `Etc/MileageShop.etc`
+[mileage shop script first test] `Etc/MileageShop.etc`
+[xui]
+ [window xui path] `UI/CeraShop/main.xui`
+ [slot xui path] `UI/CeraShop/slot.xui`
+ [slot pool count] 30
+ [slot noti xui path] `UI/CeraShop/add_cart_anim.xui`
+ [slot noti pool count] 10
+ [slot noti inventory ani path] `UI/CeraShop/CartNoti_Slot_01.ani` 
+ [preview main xui path] `UI/CeraShop/default_preview.xui`
+ [preview sub xui path] `UI/CeraShop/DetailInfoWindow/sub_preview.xui`
+ [sub window frame path] `UI/CeraShop/sub_window_base_ver2.xui`
+ [cart window path] `UI/CeraShop/purchase_body.xui`
+ [result window path] `UI/CeraShop/result_body.xui`
+ [gift confirm window path] `UI/CeraShop/gift_confirm.xui`
+ [message window path] `UI/CeraShop/message_body.xui`
+ [loading purchase window path] `UI/CeraShop/loading_purchase_body.xui`
+ [loading recv window path] `UI/CeraShop/loading_recv_body.xui`
+ [currency window path] `UI/CeraShop/currency_body.xui`
+ [repeat purchase window path] `UI/CeraShop/body_repeat_purchase.xui`
+ [sub menu pack large path] `UI/CeraShop/sub_menu_pack_large.xui`
+ [sub menu pack small path] `UI/CeraShop/sub_menu_pack_small.xui`
+ [preview utility default path] `UI/CeraShop/character_preview_info_default.xui`
+ [preview utility package path] `UI/CeraShop/character_preview_info_package.xui`
+ [preview utility solo path] `UI/CeraShop/character_preview_info_solo.xui`
+ [preview utility creature path] `UI/CeraShop/character_preview_info_creature.xui`
+ [avatar dyeing window path] `UI/CeraShop/Cerashop_AvatarDyeingWindow.xui`
+[/xui]
+[slot property]
+ [purchase button]
+  `cera`    4 5 88 89 90 91
+  `mileage`   6 7 16 17 18 19
+  `gold`    8 9 0 1 2 3
+ [/purchase button] 
+[/slot property]
+[basis screen size]
+ 800 600                      
+ 1067 600                        
+ 960 600                        
+[/basis screen size]
+[basis banner size]
+ 800 140                      
+ 1067 140                        
+ 960 140                        
+[/basis banner size]
+[menu table]
+ [menu] `none` `home` `<20::CeraShopRenew_Menu_0>`       `gold coin`      
+ [menu] `none` `package` `<20::CeraShopRenew_Menu_1>`     `gold coin`      
+ [menu] `none` `item` `<20::CeraShopRenew_Menu_2>`      `gold coin`      
+ [menu] `none` `avatar` `<20::CeraShopRenew_Menu_3>`      `gold coin`      
+ [menu] `none` `mileage` `<20::CeraShopRenew_Menu_4>`     `gold coin`      
+ [menu] `none` `event` `<20::CeraShopRenew_Menu_5>`      `gold coin`      
+ [menu] `package` `package item` `<20::CeraShopRenew_Menu_1>`   `gold coin`      
+ [menu] `package` `package related` `<20::CeraShopRenew_SubMenu_18>`  `gold coin`      
+ [menu] `item` `item dungeon` `<20::CeraShopRenew_SubMenu_0>`   `gold coin`      
+ [menu] `item` `item equipment` `<20::CeraShopRenew_SubMenu_1>`   `gold coin`      
+ [menu] `item` `item expansion` `<20::CeraShopRenew_SubMenu_2>`   `gold coin`       
+ [menu] `item` `item contract` `<20::CeraShopRenew_SubMenu_3>`   `gold coin`       
+ [menu] `item` `item creature` `<20::CeraShopRenew_SubMenu_4>`   `gold coin`       
+ [menu] `item` `item etc` `<20::CeraShopRenew_SubMenu_5>`    `gold coin`       
+ [menu] `avatar` `avatar jacket` `<20::CeraShopRenew_SubMenu_6>`   `gold coin`       
+ [menu] `avatar` `avatar pants` `<20::CeraShopRenew_SubMenu_7>`   `gold coin`       
+ [menu] `avatar` `avatar hair` `<20::CeraShopRenew_SubMenu_8>`   `gold coin`       
+ [menu] `avatar` `avatar headgear` `<20::CeraShopRenew_SubMenu_9>`  `gold coin`       
+ [menu] `avatar` `avatar face` `<20::CeraShopRenew_SubMenu_10>`   `gold coin`       
+ [menu] `avatar` `avatar breast` `<20::CeraShopRenew_SubMenu_11>`  `gold coin`       
+ [menu] `avatar` `avatar waist` `<20::CeraShopRenew_SubMenu_12>`   `gold coin`       
+ [menu] `avatar` `avatar shoes` `<20::CeraShopRenew_SubMenu_13>`   `gold coin`       
+ [menu] `avatar` `avatar skin` `<20::CeraShopRenew_SubMenu_14>`   `gold coin`       
+ [menu] `avatar` `avatar clone` `<20::CeraShopRenew_SubMenu_15>`   `gold coin`       
+ [menu] `avatar` `avatar dye` `<20::CeraShopRenew_SubMenu_16>`   `gold coin`       
+ [menu] `avatar` `avatar weapon` `<20::CeraShopRenew_SubMenu_17>`  `gold coin`       
+ [menu] `mileage` `mileage item` `<20::CeraShopRenew_Menu_2>`   `gold coin`       
+ [menu] `mileage` `mileage equipment` `<20::CeraShopRenew_SubMenu_1>` `gold coin`       
+ [menu] `mileage` `mileage avatar` `<20::CeraShopRenew_Menu_3>`   `gold coin`       
+ [menu] `mileage` `mileage event` `<20::CeraShopRenew_Menu_5>`   `gold coin`       
+ [menu] `event` `event item` `<20::CeraShopRenew_Menu_5>`    `gold coin`       
+[/menu table]
+[menu order]
+ [main]
+  [type] `home`
+ [/main]
+ [main]
+  [type] `package`
+  [sub]
+   `package item`
+   `package related`
+  [/sub]
+ [/main]
+ [main]
+  [type] `item`
+  [sub]
+   `item dungeon`
+   `item equipment`
+   `item expansion`
+   `item contract`
+   `item creature`
+   `item etc`
+  [/sub]
+ [/main]
+ [main]
+  [type] `avatar`
+  [sub]
+   `avatar jacket`
+   `avatar pants`
+   `avatar hair`
+   `avatar headgear`
+   `avatar face`
+   `avatar breast`
+   `avatar waist`
+   `avatar shoes`
+   `avatar skin`
+   `avatar clone`
+   `avatar weapon`
+   `avatar dye`
+  [/sub]
+ [/main]
+ [main]
+  [type] `mileage`
+  [sub]
+   `mileage item`
+  [/sub]
+ [/main]
+ [main]
+  [type] `event`
+  [sub]
+   `event item`
+  [/sub]
+ [/main]
+[/menu order]
+[job order]
+ [job] <20::CeraShopRenew_Job_0> `swordman` `demonic swordman`
+ [job] <20::CeraShopRenew_Job_1> `at swordman`
+ [job] <20::CeraShopRenew_Job_2> `at fighter`
+ [job] <20::CeraShopRenew_Job_3> `fighter` 
+ [job] <20::CeraShopRenew_Job_4> `gunner`
+ [job] <20::CeraShopRenew_Job_5> `at gunner`
+ [job] <20::CeraShopRenew_Job_6> `at mage`
+ [job] <20::CeraShopRenew_Job_7> `mage` `creator mage`
+ [job] <20::CeraShopRenew_Job_8> `priest`
+ [job] <20::CeraShopRenew_Job_9> `at priest`
+ [job] <20::CeraShopRenew_Job_10> `thief` 
+ [job] <20::CeraShopRenew_Job_11> `knight`
+ [job] <20::CeraShopRenew_Job_12> `demonic lancer`
+ [job] <20::CeraShopRenew_Job_13> `gun blader`
+ [job] <20::CeraShopRenew_Job_14> `archer`
+[/job order]
+[hard code info]
+ [real]
+  `cera gift ticket 5` 12996 133
+  `cera gift ticket 10` 12997 134
+  `cera gift ticket 30` 12998 135
+  `cera gift ticket 50` 12999 136
+  `inventory expansion 0` 3000147 2660296
+  `inventory expansion 1` 3000148 2660297
+  `inventory expansion next` -1 2660298                                                        
+  `character slot expansion 0` 3000152 2660239                     
+  `skill style expansion 0` 3000150 821                      
+  `avatar inventory expansion 0` 3400013 590704238
+  `unlimit owl 0` 3000128 2660234              
+  `unlimit owl 1` 4030411 2660234                  
+  `guild name change 0` 104986 745
+  `guild name change 1` 124507 745
+  `cube contract cera 7` 3500016 10000389
+  `cube contract gold 7` 3000678 10000389
+  `creature skin slot expansion` 3001201 10309084
+  `aura skin slot expansion` 3001002 50006401       
+  `avatar preset slot expansion` 3003017 590723098
+  `gldf avatar closet expansion 1` 3001197 50022562                         
+  `gldf avatar closet expansion 2` 3001198 50022563                         
+  `gldf avatar closet expansion 3` 3001199 50022564                         
+ [/real]
+ [first]
+  `cera gift ticket 5` 12996 133
+  `cera gift ticket 10` 12997 134
+  `cera gift ticket 30` 12998 135
+  `cera gift ticket 50` 12999 136
+  `inventory expansion 0` 3000147 2660296
+  `inventory expansion 1` 3000148 2660297
+  `inventory expansion next` -1 2660298                                                        
+  `character slot expansion 0` 3000152 2660239                     
+  `skill style expansion 0` 3000150 821                      
+  `avatar inventory expansion 0` 3400013 590704238
+  `unlimit owl 0` 3000128 2660234              
+  `unlimit owl 1` 4030411 2660234                  
+  `guild name change 0` 104986 745
+  `guild name change 1` 124507 745
+  `cube contract cera 7` 3500016 10000389
+  `cube contract gold 7` 3000678 10000389
+  `creature skin slot expansion` 3001201 10309084
+  `aura skin slot expansion` 3001002 50006401       
+  `avatar preset slot expansion` 3003017 590723098
+  `gldf avatar closet expansion 1` 3001197 50022562                         
+  `gldf avatar closet expansion 2` 3001198 50022563                         
+  `gldf avatar closet expansion 3` 3001199 50022564                         
+ [/first]
+ [first test]
+  `cera gift ticket 5` 12996 133
+  `cera gift ticket 10` 12997 134
+  `cera gift ticket 30` 12998 135
+  `cera gift ticket 50` 12999 136
+  `inventory expansion 0` 3000147 2660296
+  `inventory expansion 1` 3000148 2660297
+  `inventory expansion next` -1 2660298                                                        
+  `character slot expansion 0` 3000152 2660239                     
+  `skill style expansion 0` 3000150 821                      
+  `avatar inventory expansion 0` 3400013 590704238
+  `unlimit owl 0` 3000128 2660234              
+  `unlimit owl 1` 4030411 2660234                  
+  `guild name change 0` 104986 745
+  `guild name change 1` 124507 745
+  `cube contract cera 7` 3500016 10000389
+  `cube contract gold 7` 3000678 10000389
+  `creature skin slot expansion` 3001201 10309084
+  `aura skin slot expansion` 3001002 50006401       
+  `avatar preset slot expansion` 3003017 590723098
+  `gldf avatar closet expansion 1` 3001197 50022562                         
+  `gldf avatar closet expansion 2` 3001198 50022563                         
+  `gldf avatar closet expansion 3` 3001199 50022564                         
+ [/first test]
+ [real test]
+  `cera gift ticket 5` 12996 133
+  `cera gift ticket 10` 12997 134
+  `cera gift ticket 30` 12998 135
+  `cera gift ticket 50` 12999 136
+  `inventory expansion 0` 3000147 2660296
+  `inventory expansion 1` 3000148 2660297
+  `inventory expansion next` -1 2660298                                                        
+  `character slot expansion 0` 3000152 2660239                     
+  `skill style expansion 0` 3000150 821                      
+  `avatar inventory expansion 0` 3400013 590704238
+  `unlimit owl 0` 3000128 2660234              
+  `unlimit owl 1` 4030411 2660234                  
+  `guild name change 0` 104986 745
+  `guild name change 1` 124507 745
+  `cube contract cera 7` 3500016 10000389
+  `cube contract gold 7` 3000678 10000389
+  `creature skin slot expansion` 3001201 10309084
+  `aura skin slot expansion` 3001002 50006401       
+  `avatar preset slot expansion` 3003017 590723098
+  `gldf avatar closet expansion 1` 3001197 50022562                         
+  `gldf avatar closet expansion 2` 3001198 50022563                         
+  `gldf avatar closet expansion 3` 3001199 50022564                         
+ [/real test]
+[/hard code info]
+[underwear]
+ `swordman` 112550263 101502442 112540275 101512515 42200 101502467
+ `demonic swordman` 101502442 112540275 101512515 42200 101502467 
+ `at swordman` 112520256 112501607 112540275 112511515 101502467 
+ `at fighter` 103501845 112540275 103511780 29205 101502467 
+ `fighter` 102502380 112540275 102512296 46200 101502467 
+ `gunner` 112550263 112520256 104502379 112540275 104512470 101502467
+ `at gunner` 112550263 105502068 112540275 105511995 1680000 101502467
+ `at mage` 107501645 112540275 107511570 112530263 2160000 101502467
+ `mage` 112550263 106502276 112540275 106512192 54200 101502467
+ `creator mage` 112550263 106502276 112540275 106512192 2190081 101502467
+ `priest` 108502209 112540275 108512154 58200 101502467
+ `at priest` 115500788 112540275 115510721 115580000 101502467 
+  `thief` 112550263 112520256 109501962 112540275 109511893 101502467
+ `knight` 112520256 113501125 112540275 113510995 113580000 101502467
+ `demonic lancer` 114500896 112540275 114510841 114580091 101502467 
+ `gun blader` 116500679 112540275 116510632 112530263 116580000 101502467
+ `archer` 112550263 117500139 112540275 117510135 117580000 101502467
+[/underwear]
+[valid cart type]
+`none`                                                                              
+`cera`
+`mileage`
+`gold`
+`gold coin`
+[/valid cart type]
+ 

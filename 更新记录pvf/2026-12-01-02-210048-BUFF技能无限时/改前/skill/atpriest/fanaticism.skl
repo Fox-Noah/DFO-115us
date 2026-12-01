@@ -1,0 +1,114 @@
+#PVF_File
+[name]
+	狂热信仰
+[basic explain]
+	    通过狂热信仰增加物理暴击率和物理暴击伤害。
+[explain]
+	    通过狂热信仰增加物理暴击率和物理暴击伤害。\n\n    [信仰带来生命与希望， 忠诚引领未来和方向。]
+[caption]
+	    通过狂热信仰增加物理暴击率和物理暴击伤害。
+[executable states]
+	[stand]
+	[attack]
+	[dash]
+[/executable states]
+[purchase cost]
+	1
+[/purchase cost]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	2
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[skill command advantage]
+	150	250
+[consume MP]
+	0	0
+[cool time]
+	45000	45000
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[icon]
+	Character/Priest/Effect/ATSkillIcon.img
+	178
+[buff icon sort priority]
+	1000
+[potential damage info]
+[potential data list]
+	level
+	*Increase1000
+	0
+[/potential data list]
+[potential all list]
+	0
+[/potential all list]
+[/potential damage info]
+[static data]
+[/static data]
+[level info]
+	3	400	100	13500	440	120	14175	480	140	14850	520	160	15525	560	180	16200	600	200	16875	640	220	16875	680	240	16875	720	260	16875	760	280	16875
+[/level info]
+[pvp]
+[cool time]
+	40000	40000
+[level info]
+	3	200	100	20000	210	110	20000	220	120	20000	230	130	20000	240	140	20000	250	150	20000	260	160	20000	270	170	20000	280	180	20000	290	190	20000
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <decimal1>秒\n物理暴击伤害增加率 : <decimal1>%%\n物理暴击率增加 : <decimal1>%%
+	level
+	2	0.001
+	level
+	0	0.1
+	level
+	1	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[skill damage tool data]
+[apply character stat]
+	physical critical damage rate
+	multiply
+	0	1	0.001	-1
+	level
+	-1	99
+[current view tab]
+	99
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]
+[preload]
+	Character/Priest/Effect/Animation/ATFanaticism/FanaticismBuff.ani
+	Character/Priest/Effect/Animation/ATFanaticism/FanaticismFloor_Floor.ani
+	Character/Priest/Effect/Animation/ATFanaticism/Fanaticism_Eff_00.ani
+	Character/Priest/Effect/Animation/ATFanaticism/Fanaticism_Eff_01.ani
+	Character/Priest/Effect/Animation/ATFanaticism/Fanaticism_Eff_02.ani
+	Character/Priest/Effect/Animation/ATFanaticism/Fanaticism_Eff_03.ani
+	Character/Priest/Effect/Animation/ATFanaticism/Fanaticism_Eff_04.ani
+[/preload]

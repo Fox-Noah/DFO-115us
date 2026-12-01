@@ -1,0 +1,107 @@
+#PVF_File
+[name]
+	斗志昂扬
+[explain]
+	    旅行总是充满了令人兴奋的奇遇， 清澈的阳光照耀着前方的道路， 旅人已准备好迎接每一场旅行。\n\n    增加自身基本攻击力、 技能攻击力和移动速度。
+[basic explain]
+	    增加自身基本攻击力、 技能攻击力和移动速度。
+[caption]
+	    增加自身基本攻击力、 技能攻击力和移动速度。
+[purchase cost]
+	1
+[/purchase cost]
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	5	0	0	0
+[skill fitness growtype]
+	2
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[consume item]
+[/consume item]
+[icon]
+	Character/Archer/Effect/SkillIcon.img
+	64
+[command]
+RAW	0527000000
+RAW	0725EA3703
+RAW	0527000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[buff icon sort priority]
+	1000
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	0	0
+[maintain MP]
+	6.1	28.4
+[cool time]
+	30000	30000
+[increase skill damage auto start off]
+[increase all skill damage]
+	0
+[dungeon]
+[static data]
+	0
+[/static data]
+[level info]
+	2	190	100	225	115	260	130	295	145	330	160	365	175	400	190	435	205	470	220	505	235
+[/level info]
+[/dungeon]
+[pvp]
+[cool time]
+	40000	40000
+[static data]
+	20000
+[/static data]
+[level info]
+	2	30	20	33	22	36	24	39	26	42	28	45	30	48	32	51	34	54	36	57	38
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <quorum>秒\n基本攻击和技能攻击力增加率 : <decimal1>%%\n移动速度增加 : <decimal1>%%
+	static
+	0	0.001
+	level
+	0	0.1
+	level
+	1	0.1
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+[/buff tooltip]
+[preload]
+	Character/Archer/Effect/Animation/Exciting/
+[/preload]
+[skill damage tool data]
+[is hide in tool]
+	2	0
+[/is hide in tool]
+[/skill damage tool data]

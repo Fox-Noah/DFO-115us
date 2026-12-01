@@ -1,0 +1,1347 @@
+{
+  "before_archive_sha256": "902c34972c7bf2a2685b400fc82fd71bba56540e9b51e9449ca7893e550018d5",
+  "after_archive_sha256": "ed009d0a8f5e40938c4a5a76088afaacd2b50d3fe686968f44f82f0038313271",
+  "client_dll_sha256": "795fe67cb791d06939a8cceefc6ca07e1c71d26501d7052b22bcb53bf74a2b34",
+  "entries": [
+    {
+      "path": "equipment/character/mage/at_avatar/aura/aura_2180000.equ",
+      "before_sha256": "66cbfe199950b4f3c26518658c3dc2fab57036264cae83d716655c90588857d3",
+      "after_sha256": "4dfc8fa6bc163840a5f27c0036283d453202c240490069dd02425fbb1e9620a4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590007.equ",
+      "before_sha256": "869588eab634ed7d68de6703645fd33e47aed9ec4e83cddc6b697cf18c6c0673",
+      "after_sha256": "eb2cd0a91b174cc5ef7a50cc64fddd2cabdeb1476af352c93fa794c7aba6f6b4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590217.equ",
+      "before_sha256": "80160c9d85dc32ccdaf78f2e2605fdcb7d2e00b47dc491acda67c342fedef971",
+      "after_sha256": "be9a105deb8372fd6c17485fb7e424cac755de74380d5bc8cdd2f1607ccf3843"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590224.equ",
+      "before_sha256": "6269b1c0d016225ec46c5c9f38874cd6daf4ded89b85313da52cfc32356c94a2",
+      "after_sha256": "70dab530509cc45dcd4521f214df4b423567edef8fe6b658428da639d96f6aa1"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590229.equ",
+      "before_sha256": "0882f6f971ff8ed3415f1420838bd5f211fc4d50335c0bb4291bd033b90971d8",
+      "after_sha256": "d47898cfcd46a410199c8466c66bb983a556aa60fa06e27e319a4778192da22e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590232.equ",
+      "before_sha256": "5c2323fa07c6dad9837ee57fcee875d80b1dce542d1f9054a122e2197eca762c",
+      "after_sha256": "c432abe40f9325479442c777ea6358c2576d9efcb79a7327e7be72904d3ad03f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590233.equ",
+      "before_sha256": "9d7e8df2c483a428d27467319613396a9fb9d708674724032b348e150aee9719",
+      "after_sha256": "8062b16b4004ef5496d2e2181176f14338a663c3db908b1dfe0897d04863286a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590234.equ",
+      "before_sha256": "888d9e8d1b51b2b5a086e91b4347a2489cc968f04539ed1810a7fac0bff06085",
+      "after_sha256": "d48fbe393fa0dcb89afed5874fec5460ef21626caa2b89c25aa0a3ada2c35bff"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590235.equ",
+      "before_sha256": "e64b4fdd4149ae8cea2bf8accd47abe3c6ae13dbf886e47c0dfc99c8c742994b",
+      "after_sha256": "0df7fc3ca7601d6ed0fadec2ceb3740c0fcad0f55d4849613fc929ced048a385"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590236.equ",
+      "before_sha256": "044db614bfd89cef87a5a138245ed45f80282133830b555739479e1fd824039e",
+      "after_sha256": "04065305cfc68f012cbc46046f7704d35b7197ec4a280666e5056b97dd8334da"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590239.equ",
+      "before_sha256": "aa73d5da60b25cbeeafd26116a44e75b3453bb7f2babd24d5444308b53a2c551",
+      "after_sha256": "fd4e717f91f9aa28961165ac63ecb28de77668020ec508211bd5ba19b340d151"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590241.equ",
+      "before_sha256": "33e26caa12467168067a792d4b4a994b69f63f72a254e1fff95974caa72866a4",
+      "after_sha256": "d8bdfff23c6005dd8335d7a1a730c82580ed71047b6dfd0150ef72af52ab04ce"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590242.equ",
+      "before_sha256": "9ad473e6081b4108e94bbf3bc9f34ac161a34e23712ca7dedd8dadca568b6bb7",
+      "after_sha256": "ec4f1e89383eef9e185b011bf3fd94f6849ea242b55fe689dadf8ef014deaebd"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590243.equ",
+      "before_sha256": "6cadaa4aafe2e9fea40219ce3520fe1d9e88914de0a57e09a39a27682a4cd8eb",
+      "after_sha256": "be36930087204c7318ddbc0dca00c6b5556a6ab45efd230059f3cae6da3c8ed8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590250.equ",
+      "before_sha256": "00168cc9ce5996cf055fe6f2ee2dd02821e534257f998cc195b114b7fa1ad71a",
+      "after_sha256": "439729d4e9685786446bbc0c16f19167859868e3f17fcadac1c73f2afb2ca1a9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590251.equ",
+      "before_sha256": "1137e61251cb66a9e6a3bc44c883f17bf75efc64a21378a02e73e2067c6aa2a9",
+      "after_sha256": "1dc9562afd329fa0b874ac9dcc60ddf4eb4abaa1b50b111d4597efbd3c772b0a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590252.equ",
+      "before_sha256": "4a67821a143c4e358a73d6edab1d0a456deb776e41c2d307167b5e08e0444218",
+      "after_sha256": "9cb8eccf19faca2d38e7d20e59799b7ebea0df6c37b6d02e904c19aa4369a1f8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590253.equ",
+      "before_sha256": "e8fba0570a65e1657ffbcfb04ac7af7e7b73e806c9345ff5f1ab1569761cc284",
+      "after_sha256": "c792b7f227c3182f64b088245b304d44168cac2813e4a8790aa3d61f6fc2ada7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590254.equ",
+      "before_sha256": "8c72adc99bbeb2c6b7b62c26c775f4382137da6d1ad6e8ffd93203713aa27e4e",
+      "after_sha256": "4d05535330afd5275c3feb14a41b1cd3e9bd1bcc5ef80f1e00f450723a20a34a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590255.equ",
+      "before_sha256": "bbf469298b221f06911b61209f68cbea17b4254c03a94dd088b29cded67c02b5",
+      "after_sha256": "5217e46e0fde788b928bb3c922149dfa9453e1eea47770b39802f2d49de0c862"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590256.equ",
+      "before_sha256": "a8ab18e9a47e19835e77a46301d0d92d0c4894e13ed38d73bbbc1d9d5a74bd2e",
+      "after_sha256": "c474d7b9ecfb62f48f05f27b1e7777a935ba0ebf4cd3385f46175a04204138f9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590260.equ",
+      "before_sha256": "12c0401a734f8fc7d9077a3e1d93cf4b8436318c256b67d6023f4e20e21250d0",
+      "after_sha256": "977cd5398d8cd60b6ae6d2f6511af7d719b366b63998c2e8d71ffd334ab400da"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590261.equ",
+      "before_sha256": "19ae93990d84f8be1535ede55f7a9f991e85adafe0a2e9398fd6710146a3e973",
+      "after_sha256": "aad644bd7de2b4e56ee447a2ff5d988e68be65ac8db45c6182bebf743bde8988"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590262.equ",
+      "before_sha256": "372f6d1712f970e24a4653cfe3a58818a19d9ec773c9a6247ee7f41434e0a2e4",
+      "after_sha256": "35aa8369cc4ad788197d2d3d46fa5fe4d648c5c724ef2489285abbc93cac96cd"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590263.equ",
+      "before_sha256": "5234c904f53adfd201cff55982a24e17a6a458094da22dde571ac2cafb226e84",
+      "after_sha256": "f1c5df55ce1ad628f719a562a51a14eba2e071105b92450ecfcf51eb4815a0e4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590264.equ",
+      "before_sha256": "d40f4b637f85162e2bd8077ff947a959b14983bc98bcc79c2247becd992fbff2",
+      "after_sha256": "835488e8e5b9511f5a16bd3a6a25bf0831ddda0fcb1e39e489550c23e761017e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590265.equ",
+      "before_sha256": "44e285fb8a13f885a836d0d3d1cfe94175d7227b0f083ba883695461adbc47d9",
+      "after_sha256": "54852c9b0f729d4ff6ce8914e91fa77877d1e5153bb15bd9c4cfa97c5f653de4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590266.equ",
+      "before_sha256": "1e98929443cfd8401490c3308ec617a7a6aa55726fd0891996413dddeb59e661",
+      "after_sha256": "152e922cafd1a59d8d6a1ccfcc8a9852e39c8afe7015aa7240080a3309dd0a65"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590267.equ",
+      "before_sha256": "637d126ced9fcb01c5ed7a2af62fb6c22234e70fbda830aca5a944786850063b",
+      "after_sha256": "505bcc2e48f52a20498fce6b6f92ff9492b098a12cfd772c613494f96e3a44e8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590268.equ",
+      "before_sha256": "d2f45c0def5a3bdfdee84e2ee84ff78cb9bcd834b5d416c5e6c7c22d620d3862",
+      "after_sha256": "b4b844cc7b7c0bb7ac20c70fe48427ef751f3d5041c98f0ad330490ec1a3f00a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590276.equ",
+      "before_sha256": "6e4215e4e6741bc559860d6b574d4077e27ca555c8f4f1163993ad3726005d22",
+      "after_sha256": "6c672e831c4c8fb59182451fb4b68d36228a22dd19af60b3bfb1e76aca525dfa"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590277.equ",
+      "before_sha256": "82dc246a9b8c3f4342589f99c24b9c0bc530c145bd58ed1c83e8ba7101c40080",
+      "after_sha256": "386253a0a44462fdcaae6f18425c4ba1f976d7e9d2d9d4a2980ee01a33e0fcad"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590278.equ",
+      "before_sha256": "ab10541c67d59c11d45706bdcd866547607a9b272d9fa311aefaed0fb81c0d6a",
+      "after_sha256": "1d66ca6627992a84f0f4ed5ad02f2ab9dabb7a0320b743bb6c115d2485238adb"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590279.equ",
+      "before_sha256": "be40f1369683c9ebc76a98c40124e0e1af0be0b92d925b5a79be41878a281413",
+      "after_sha256": "186e27038727b6996fc4b389026c71e6db74ec8389793eb72542b27634f43e3f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590288.equ",
+      "before_sha256": "ac865487cbccfe13a641b9acb8b9b0c1f723a483c9ee60d9aa9ba87a1b029cea",
+      "after_sha256": "8f6cf98730ba2790e98e6ff8baa6ddc56fe61c4d70713531b3e37425772a71dc"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590289.equ",
+      "before_sha256": "8aaff88c0a1e36348eaca90989baa8058defb4b0cd54872910ecf8981bdd8aa4",
+      "after_sha256": "33966374985d5de0ce556e8244aa7a817cd19fe9e50e837efdde65c2c094bb35"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590290.equ",
+      "before_sha256": "42aca538d1611542714e4357c5e1d2a6beaf80d9fc5a628a838c11a84967ead9",
+      "after_sha256": "f8ce9dd5e4dcfc42bdde213c084b9c0f82d52c750f4e16fd6722cfd4fb37d2a0"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590291.equ",
+      "before_sha256": "fa749a1a327a7c86839453099178525c9c4ca54fca0069bae7f889cfb158222a",
+      "after_sha256": "5f1b2c0f8aa21323e2f533b9f7a31babba196e071030d0c89168f89c974789c9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590292.equ",
+      "before_sha256": "f10cd792b74319d822dc867ee991347ed2fb16909dc7213acf35f56068073d26",
+      "after_sha256": "f63b75b870630482ac15230d5a58599efb209f9863a8303c10c812121be412c5"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590293.equ",
+      "before_sha256": "90d3d2fceae68ae8a83879d37044a3c0cb2a587effdf251b053d53c0cd8373ac",
+      "after_sha256": "95d4ed48effc8d708d8736376fdb12d753804ead16c59686586f6e7524067eb9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590294.equ",
+      "before_sha256": "753b2e3be6b473b40e25f069e69f4933a39ebccf685e647dc5c7e95f25ab6d6b",
+      "after_sha256": "31d4367da5c5fdc5621e6649afd4bded70fdfd267b1b90dc017a2c45f6d95052"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590295.equ",
+      "before_sha256": "bf72c42c776abaff0bc27014e8679d35f6a3eb2e433478b29372fe96faf537db",
+      "after_sha256": "2f6f4fb7455b880f7bf99e0406643943a03e3028122ada60e1d34abbe62ed44e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590296.equ",
+      "before_sha256": "203cc90634a26a8d7f20a14006e127b627119b80f10498e9822ff1e60f0e0e4b",
+      "after_sha256": "b84ec69e8253901f7af2da90cdd4e4055c071600cf9b679e6dbe2d6de2a107d3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590297.equ",
+      "before_sha256": "fb3987893a852e73ce116b4f830d18a694af2e42279118f026b4f0c8897fa3aa",
+      "after_sha256": "366708a54eb7c415bf5c0bbb161e0bc04394ef0238e20fc9b1a00a676d1aa253"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590298.equ",
+      "before_sha256": "20cf2b0d44e9e8462dc44e7a2f89f13e9c7699082be08e9a6104ed5c6ab7f6f1",
+      "after_sha256": "1099df568e291c10139ff6ad95fa7a9a750372714a70da14fb73319769e847b0"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590300.equ",
+      "before_sha256": "a44b43f423d8dda5659227e44a7045f318202c91a9ea158f4cd7aef1cff3464d",
+      "after_sha256": "156935db56770fa603527cb340f78f68697da7efede325efa4556617eb86f8f1"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590301.equ",
+      "before_sha256": "a72bd3a1ba41e427351389563915109cba61e583cd43394762b739659ad0b7b9",
+      "after_sha256": "1d465a9057c36f6712d7101496153ab8e0f0aa06156350f9f605069b38112fc6"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590302.equ",
+      "before_sha256": "238fa778b1f95998dd0da60a202dd5f14f83f710b340d0e1a46394e6852f6d1a",
+      "after_sha256": "b7ff2fd7e0144da9055fbef36a41343bb9822bb871515ad875f147220bc80a06"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590303.equ",
+      "before_sha256": "5a6b5d2ea42635aa6c3293b71cc7bb195856ae6b5522933c92d42671b978e140",
+      "after_sha256": "ef320afda8de6872d70bd2e6333bf3385381c3d3602274d2744ba2c20b9a39e0"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590304.equ",
+      "before_sha256": "2f0681e118b21dbc1e6e9ace9aeb5047d292c07572b2aededb31654ddfd58ee8",
+      "after_sha256": "d80795c698081f2b292894551bdde7c59468381ab4ca0b214f22d21409c25eb8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590305.equ",
+      "before_sha256": "87e860fc1676f9af2fb2b5078261a66aac7ca273e3061669d56d8a9f3b8b2e2b",
+      "after_sha256": "08b4c69e60aff3b26bac7f4d2949095450d21ffecc901eebae75e287ffa2c14a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590306.equ",
+      "before_sha256": "fa0fd55da09445a4cc44ce81c37fddff4902be05ffa036bfabd1474d2413c6d7",
+      "after_sha256": "c4cd86882b8af1e91eade45c58d3dfef9d19c2cbeb05a4f699e7a2179c433ead"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590307.equ",
+      "before_sha256": "b59059bfea997ec7d9a89fcb18d8dd72c9d0f51dbeb20309c5050a96894eea41",
+      "after_sha256": "cc5c2f50a9daa47da14cb63139aca409ae31697705ef920f1d303e67bc49b135"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590308.equ",
+      "before_sha256": "16ab800a5dbefa2f2b75ddd349cfe06a26062bdb3a806c1a604e02814720ae44",
+      "after_sha256": "e3a2fc3621827c756cf8877f14394f66998e1a30764aebf99e9e85d7cd79e0b3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590309.equ",
+      "before_sha256": "5faf40b0787381d9f2b216a3165bdbb07aef94d80dd52a810947005ba4e85360",
+      "after_sha256": "ff0e0b45b022e88e05e0c4662d92ca858e438372212567e3f039663eafed5f3d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590310.equ",
+      "before_sha256": "1b20cf2f291d54b8942a04d28ac71899a8dc68e2a2343af5a6c9e7a59e56f330",
+      "after_sha256": "91baeb116b4fe429a66299af104ac8df30558c3a90d5be0bb2f3d6ca02b90661"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590311.equ",
+      "before_sha256": "fc970c65902ecaeb20bb97f7f9c73ea989ba65afe763dae98a079e3e526b2e70",
+      "after_sha256": "db9c4e7069fca22bcf86c5e1e47fb1e20ff79b7ce5d511b120e81e6fc7eda1cf"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590312.equ",
+      "before_sha256": "3b91c32122c2c055e599c289ffa6266417911297e7f977992016c934d5ca4b31",
+      "after_sha256": "ff595acbdb339639277cf9559710b5e6d83a3290a3acccec1e2f0ac3319c3c90"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590313.equ",
+      "before_sha256": "deb782a5e8e416975bc9daa9bc638d9fdc141ad2077e2bd81e82651af70c586c",
+      "after_sha256": "0920e6909f845904b92210ebbed1c634e0c66fb678f9d90e15dc99bf7db14f32"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590314.equ",
+      "before_sha256": "aecb2346a201da387689831631abd4891a014c383c30936468dfcea50dc369dc",
+      "after_sha256": "626d44c999572d816a5fdf935b2c2328059fcf26def6e27cbb44dadada56cc2e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590315.equ",
+      "before_sha256": "6d3537dbce0e02d0f495f71beb621c36adec942094e93ca889798fdccff6ddf7",
+      "after_sha256": "f12718c4c5fbc9b827790335d71ade0c0c3fb9a9103c4c41f632094c1cb2474f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590316.equ",
+      "before_sha256": "93dd23b4703ca712d8a2ea4f31daa9662f256912b2d679fed28d6c9b478f9966",
+      "after_sha256": "170887e0d5a400c005d0742f72d35071deb0e2faf5a1f66367fc01a3b34e99e9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590317.equ",
+      "before_sha256": "5ee526936fb989a7b150e4b2b0bfe2cae472f7ad5172739f076d719f62f4dfc1",
+      "after_sha256": "8d50f23b29c78ffa303a9d688ebb0b910223331235c68c42e5296c72f43e6e25"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590321.equ",
+      "before_sha256": "23771a809953dfceabeb43784f2bca18b05be97ffe9b20386bece76a06a89633",
+      "after_sha256": "4c5c7aff84ddd2f195390f60d5ac15dece233bf72e25254095d14787704d704d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590322.equ",
+      "before_sha256": "dc40b77ba206df96d275a16c95be3a9863bfa312fda809ee6c9eb889f5c72ea9",
+      "after_sha256": "d90a1166fe848e2ab1ddbff8714673969d90419a0196f1ef206ea6f12ace05c5"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590323.equ",
+      "before_sha256": "202161b61ce63d695ff7acd30c7ba18530a0963b495565881350b00774d4fd02",
+      "after_sha256": "5d8188d4ad0bd918ee5b2fe9973c027f3c75a1b7c93aef6ddebdfd179b7d46b7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590325.equ",
+      "before_sha256": "e2affb09f5e8764fc514867fc680e2572d9f2a52576d8b7ee25f7f2b062c9ca4",
+      "after_sha256": "bfc05d0f57c05a9828b651576bff3d16fb5205dce925e19d435a5281046cf2b9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590326.equ",
+      "before_sha256": "3316343298778fe539b39b0d320fd7418d0ad1b373d440c302c70e5145cc115d",
+      "after_sha256": "cc4076db3cc3b872fe45d0e3efbe8a8c007eb717d6689cfef85ea91e9781678a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590327.equ",
+      "before_sha256": "930f0a3ab01ecc845384e136d274b5124dfdfe9823529398bc2be935efb4e0c5",
+      "after_sha256": "518fac4ccfc4e80d29c43aac7bad2e3f0e7662bdc15887f9a7e6465f0587dda3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590328.equ",
+      "before_sha256": "df0a59999638b33c60c228b1f3be833af84eea993cb6818160902bb60dee23a8",
+      "after_sha256": "8aa52f1438801dd839d7707914011a917ce95e141cf38321acc474a3eb77f77f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590329.equ",
+      "before_sha256": "2a1ef4e6291a65342a2f5b4db5114fc965be25e215c51a9a69fce4eb934e77a1",
+      "after_sha256": "b001c9408d636cc7aeda8dee20ac8cd34b2424183bb110123e352d5bab8a808a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590330.equ",
+      "before_sha256": "33f2b22e1e0d5bddf28b885c737313f9751f83891adfcf9157e6b8ff93f7dee7",
+      "after_sha256": "813ac66c420e3305c355ec57cb436574bdaa699af623c9e293486227b47d42ce"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590337.equ",
+      "before_sha256": "6cc043c5da1a3912b06297426434e112aaf115797389a5d097ead379ef09eadc",
+      "after_sha256": "570fb2f3610c1c14ca449bc806281d24b7b19d027090f3f5064307d496b6c083"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590338.equ",
+      "before_sha256": "74697b41e4113245c9b830ce144485bbdd1a3a73561f0049ebcba9cdce0809ac",
+      "after_sha256": "685ffc8bec7bce8cbb3da1f71d10809ebaa68dafacbfc5b935b1d4be986b6fe4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590339.equ",
+      "before_sha256": "02434fd770263fa145263367fe6bf68dffc3797dbdf82949eb7feec47aebb95d",
+      "after_sha256": "fa66503926f61202453dd44c902851ab9535e29604f42a3b870f8c2653a38f96"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590340.equ",
+      "before_sha256": "e0d2929867de3c86a9e16f3e053aa5bd8f59bc790e1de8333b96d581eb572102",
+      "after_sha256": "26abca1f58f2b53225cec4476ab33893fd32de1034a14bc70701110e03675466"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590341.equ",
+      "before_sha256": "84b9db54810c2c8d3868f9e76f5a19a32e72f6a4c398668d66a73357a084ef09",
+      "after_sha256": "cf1fee07f172ccfddf2a31e205e14fa7053df2ae9e51c1c55fe9bad035c29a1e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590342.equ",
+      "before_sha256": "8726daf29b6350edeb516fcf9688581608a74cc1b11d1465e4cffcf68bffdcd6",
+      "after_sha256": "ab94c64be60c153ddc4fc495c4a2e10bed5df71d4dbf01366ea1c5380eb31a20"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590343.equ",
+      "before_sha256": "5e8cf188e64756608da1ae9d8db957b2096b833f7118752dcb56515152c48142",
+      "after_sha256": "757810f1ec23cc83b86d879497d29618f5606d345214bae6410fe2dfb5699390"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590344.equ",
+      "before_sha256": "4ec440cc6a25b57de7df1dea44f83c6e1d6182ad7fdf2b9d31e2add510ba5eb3",
+      "after_sha256": "905f999c560b88d7b94cc0df2a42cb52ee1521c5beffbf29adcaab7221736516"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590345.equ",
+      "before_sha256": "4d33f607ca30ae493d30595ef1061fc9f18c356b2b448f6e081e605ef94d9f9b",
+      "after_sha256": "33a4b7828e9a3a6a008cc256d72b7051d8ad5e53c51c81296ee3488c5ec23e5a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590346.equ",
+      "before_sha256": "d8d987883062f9fd5a5e5a8938feecf54b6f31f310eda273123cd9ec99146b0d",
+      "after_sha256": "b778065f9a63a35c592af60f258ee853e22be6a775766dbf9ccebaaf93f6264b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590348.equ",
+      "before_sha256": "e356bedd4cd95843f90cab4fe93c2bb0c9ebd57d88ceef0d4fb87b82b325f732",
+      "after_sha256": "a68e264096c6c36068e8f0ea2e2bc8dd3cb55d58969e9a5d9c030c5c00ad001f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590354.equ",
+      "before_sha256": "8dab89b74b6c244bdee85b364b04b581255fdb5070daae990d6217524659eab9",
+      "after_sha256": "78c4aefeed06da78416c253c14c972bc6ab26be4b66543fcff1745aa4369793a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590355.equ",
+      "before_sha256": "3e39b8ad3f9ee4bfe49a61f5d9973e5b42791a0d93f7e6b37e7be527a0a9ed3a",
+      "after_sha256": "3d04fc700e74e11c25864cea2ff10452bc59087d5feed58f7815c84bb7526391"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590358.equ",
+      "before_sha256": "c8a8cea39420ff13e2f1215fb8e099d464da0581f7f6bb25c9c84245a991ada3",
+      "after_sha256": "83ca461c470f0854e71abe7a83fdcd781eb6698f5cf18f33444ea2c837fbe15a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590359.equ",
+      "before_sha256": "05f668c6ad72729d9f8bf93cc0355f95ce31be41405ca669d63e49887302d955",
+      "after_sha256": "f3c673bf93e52cebb6f02071a67f4580e63accb9e9ec28cf56e63cf9919096bd"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590360.equ",
+      "before_sha256": "cac278a26fa8ac9a7996ea9802cf566b4aba03ff6cfb000687ff4ca0051b91ee",
+      "after_sha256": "1ca0b1608c2c836c80e6aa0572b3080f5d2d179717a94cdf2d55b1ed858c5df9"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590361.equ",
+      "before_sha256": "c22b2dfee973e4a709a315b1d48b3ba19bb8084a775bffc4356f29cff49bdcd5",
+      "after_sha256": "96b6fb189eb2d1d35d648a4e6447de549b36bf82e1e49b7b4d2569a25a523ae3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590362.equ",
+      "before_sha256": "5db6a3f3565cf42d45869a4bd8ff041fba742a5ab15a1e1e6e8dd47f7a1453f1",
+      "after_sha256": "fc68b7dd85095f57ead94f5f2d88c480f2c61f1df4a2586ab81eacd891237e8f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590363.equ",
+      "before_sha256": "09be43a8c549568805c4cd68c0c476218fb8fc3d2616a65c7e853135605732da",
+      "after_sha256": "15a1cfcec5202f7ea864340a7c1b6737a981c9701c4757ddbd80701a1ff8fa69"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590364.equ",
+      "before_sha256": "b20ac1819c8b5a42b6b3dfc2615045a82a49b3b8d7abfa528f3c876c4e2a1531",
+      "after_sha256": "3e10e02905d95a0beae77b7de9de989d673329fa241a806cdd575bfcae35694d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590366.equ",
+      "before_sha256": "02cd1e59492dbe377c31bac65e24563a06df9eb6fb899ed0f583fde00ef5453e",
+      "after_sha256": "647d9f080cfaba297d4b373f83c001a970435523a42a8c8cfc21ee12d6c718d8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590368.equ",
+      "before_sha256": "5f99ce632e3fb8e74befa7689f1a3d5aec974c7905fd8703e48ba9d4c2b0f0e3",
+      "after_sha256": "059f0389ac12d9265ebcc8f726df3970059f9e3a84074cf42749cbf5dc93b191"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590370.equ",
+      "before_sha256": "5621e24e15efc8f112f41650fff138763c2e16c39322cb64e4d3040d81389787",
+      "after_sha256": "48c3afbf04dbae5c50a12976369f8b66e807fd7be4978be1387f1fa0c6eedbf6"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590371.equ",
+      "before_sha256": "80752b88a643c974d939c3abbe29ad76cccafa767446084e5686b21e4ac799b0",
+      "after_sha256": "a393e2ae1b9ff529c13869f043a7a14dbb16b91f1a5fdab997465b31e019b018"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590372.equ",
+      "before_sha256": "bc14e31a26fd1ac80d5bdcf49423878bd15ce53902dbd2662091c412697d4755",
+      "after_sha256": "7606f489f26599b327c253b28e8650a7d2620c6df2c99a4e3cf3063af91caa97"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590373.equ",
+      "before_sha256": "c8144538d0418e509a97e43411c7c9687e814dd13d002cd79870acf655166b2e",
+      "after_sha256": "12973ff2f2d60027e3da2dcf4f0acf242620886ebdfac460439263a8cbdb9934"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590374.equ",
+      "before_sha256": "2ea580a0788c3a2e054dabd8d1ac3be449d5ce4176893418b4923cc4b3750d0e",
+      "after_sha256": "163d5ea9012316710f148c5d68bc29b214e00fc4886c19dbd8d361318c178e12"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590375.equ",
+      "before_sha256": "edc2542667a7a9172b0b7ce39d266a4cd2cbd7a687250201ad913e9856b4f60e",
+      "after_sha256": "3dac4ee5dc6371f8a60d7c90027993838d1a0b512b245c56541e63f050af2652"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590376.equ",
+      "before_sha256": "d35f96db84eaea8f3ecc6ad173b7decaa38126b803cb9ac2945e83f2d4030d68",
+      "after_sha256": "cbf830d65e6d127ca240d8640360be97fa448e6cf18216f9abc1c1b2b78d902f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590377.equ",
+      "before_sha256": "ca87eeace469a98a562dba6ebac5198060ddb94d1a365862098c6694dcd6a0c5",
+      "after_sha256": "95e8815d4fe13d643f494d473416f149065469eca71bb1a9b4626bee12ff7fb6"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590378.equ",
+      "before_sha256": "3c7d731c0dea4d45b2433e58216c4f0408b0506f324158cdabc5e3e6614c8a2c",
+      "after_sha256": "ff059fd3361aa8b10523f8fc69e6843492c934a41834acf8e31610e60e8b4503"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590379.equ",
+      "before_sha256": "79b139ea927b885beb4a14d828d1515722095e0d7cddabc9a4571e14e7e9806a",
+      "after_sha256": "5cc5a6fa1df2e9fc40afccc55ddc83878ab4260d4af1a0648afe791c65ebc9ac"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590380.equ",
+      "before_sha256": "fa9c32f12d8194f158f2b12d7a4aa7557dc2863eb9256875312eaea91b149e87",
+      "after_sha256": "80fff348c258e8434bc0f395fa55a97a273a63ccf4160448638e6f7e69436b5f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590381.equ",
+      "before_sha256": "542dd09ace05bf5b164a0d3c285aedcf77e4866277a79c3fc47d6a009c6eb88a",
+      "after_sha256": "53205a8472606d839cbb5be8feca11dd1f07453bd6d29e37c18304fe748c0a19"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590382.equ",
+      "before_sha256": "f15c66fb6c11276a8397f68f72791c6a57406ed4c91646bc6c7abeb42db8ca3d",
+      "after_sha256": "ba36edd9151ea837b573f2617e9bd58c6362704b676fc51b87388c372f501f87"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590383.equ",
+      "before_sha256": "9cd5ed2050832c27d5e6e50c35ceeaf304bc33a6ba2971ea441b97aecdd32acb",
+      "after_sha256": "27a0e051bcde47b782609b630e54f03ff4f9340d99b118dbe4780cb2e135b5ec"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590384.equ",
+      "before_sha256": "4d65e22fbbc4bb87a1dbce4432301176700742b3880717958583d8791f2b0747",
+      "after_sha256": "07aba0e1b2e648b5b2628abee6aab41fcb787009e7d754d2279c55215f764948"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590385.equ",
+      "before_sha256": "e3f26c21928b2c9856ff903a5ae0095651a306f24eeccc57e5879681c420842f",
+      "after_sha256": "26c9aea081a3c0de400e7cfca18b257ce9747370145d072dda559986924b726e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590386.equ",
+      "before_sha256": "7144e8e3f46bf4e0489ac05a08aae8f5900f32b9ea4a2bbe14e3e8a391b6393c",
+      "after_sha256": "6019ce7643bb47471e912caf8dc101ee15c2c13f73e361f2ece728b6883042ba"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590387.equ",
+      "before_sha256": "3cf3ce84a97671ee42f39e861fb6ba8f8e8ac01df5a61a536ad9b81946adb378",
+      "after_sha256": "e56d71147be4702dfed769cda34072457eee5ce5e790d5bef459cf690e1ad47c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590479.equ",
+      "before_sha256": "1bc5aa407b3dfda25653094677f64d039f3bb438b8d9b979ce831612e4fc926f",
+      "after_sha256": "ecd2859663e0d44fbc707cd40d0a89f1a211265a88fd3e6e89fa8561cf15ce93"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590480.equ",
+      "before_sha256": "fe8904d96cafae494ae4e37efc0c215dcaee4733f3cedabbcf54bd3c45750c14",
+      "after_sha256": "8e3beb94fc7a1e68902fa3ea8a24a5eecc4e941eac5255e98c7d6506bc37e8dc"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590481.equ",
+      "before_sha256": "3608bf5384738ff4429f8a3e2938de6e47f7988b703a54860bf05ff946a1fde5",
+      "after_sha256": "b50315abe56ae5ae88f2db69671f90ce9f902e40a51c7f7863d74276e1e69a4b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590482.equ",
+      "before_sha256": "3dfd1bcdbe009dd68943c13196818a57d707fb61ce3bc39eb2986483eec22656",
+      "after_sha256": "3a53bcd00fb4127db8e822361f1808f01faa86162db9cb59c74a1dd5a067ed33"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590483.equ",
+      "before_sha256": "ddf89e1cf44375d63516c6515bf788e3f56cb7587c993cdd9fb32b9b22a4821f",
+      "after_sha256": "02053757f4656834652de83dcca4f96ad6625a95d8a6a598e0c9ff3e7f186f4f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590484.equ",
+      "before_sha256": "883e233f949b40b4999453d79f7c5f0e4f8740bf958d0ed8dc25ad0ccce605e8",
+      "after_sha256": "c9c279176ac385f4787919d8deb7dfb70d7db52ab8ee8040137ae97a5a631c7c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590493.equ",
+      "before_sha256": "ccb2625af80513ca7a04c29714791e1c5dacbba413440840eaaeb6aa865f2465",
+      "after_sha256": "20da34836133160e604eec68a7c6cfc88eb94d230941b4e8534f4dfcdb23ea30"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590514.equ",
+      "before_sha256": "5a5f1674d042e62b9a2def87611ff8baffcf04fa2f4d7d299ecd8c326c524d78",
+      "after_sha256": "aeeee02eb3ece96a6b5cf00e10dfef7ec2cd6ac15d512063351483b16fb1278c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590528.equ",
+      "before_sha256": "6153e6e9fdc71f84a0df403ef34bd45270dde14896036061ef354a285af74485",
+      "after_sha256": "52a3cd33918be3335e349ff68cba311c596f1129d3f07eafdfd16f48de262ba1"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590529.equ",
+      "before_sha256": "eb1365881e9feebd08f829c65e12f708193101804db208cba2dc49378d5a4b06",
+      "after_sha256": "a64ca3b024f2c85fdba683b9e7c61a2f8cb185867363ad36bbb34452fa1e67a7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590530.equ",
+      "before_sha256": "44fbe3be8c5fc97e527b2c3ba0e7a238f4e322fde9fc8b7903504e6642572683",
+      "after_sha256": "0c3acfbcb3481a3d1a92ce7070bf71a9d8e8a5ee2e3824f9e5499a51fa2cb8df"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590531.equ",
+      "before_sha256": "f4999034dbef27273ca5a1e53df30e69ac2f74460eed02e454603ceb70ba36ee",
+      "after_sha256": "42e0def5387411f4cb7c1be8a1cee27410956bbb6eaa455e42c24361be2f7585"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590539.equ",
+      "before_sha256": "69ba598a7b26586c2ec7f4c2e310f048da7a6f88f5b6a671621019ec306dd324",
+      "after_sha256": "c7bb82249bea0f31a02a1501c5e985206ca048d44cef429a6f180dea297b1cc4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590540.equ",
+      "before_sha256": "62f25dbf307e00c62b709db6fa499be312e47a6132caf23f722ca6e7c287de8d",
+      "after_sha256": "acbda67f2ef6f72494e04781c38ab79d3b2a87eab13bb099b480fae57c58103c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590541.equ",
+      "before_sha256": "a97daa7098f3c27ab2b1a0a5e7439d4c8e16552a0f9064c05d0c320620cbd0ce",
+      "after_sha256": "3ce8d47bf0931c968aad92d67a562fd55fcc6966f0f298933cbdfbfc2ee93fd8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590550.equ",
+      "before_sha256": "b43944219b591b40af76695e11b10ea2b611206b85787254cd6f25acc2fbee6a",
+      "after_sha256": "9bf6f0d27d1b88f6798bac14a7d306e86d648ce0dfcaa497142aa138848db727"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590551.equ",
+      "before_sha256": "d5d73ac245503a4c5377618e95cd7ccfd509dde79af1ed0a71876162f0357d79",
+      "after_sha256": "817bdb0b25779fd1ceecdbd7ceca65bdaf2e7f79e9be9a2f6b965d5f6dccb183"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590552.equ",
+      "before_sha256": "ab1537aa5fbb00a65908ab9cb784ebce8921540ace734309b40fa8d229741c94",
+      "after_sha256": "5eb5a713addfc88a02227efa00ac06b319870813d8402127b4a37c6c803c3b88"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590553.equ",
+      "before_sha256": "ce536392918f97724e18f1395acae33261e35382ab9da5ece6abb6daf4954c2f",
+      "after_sha256": "63db74818d6f466a59e3f51cfe6b6ea978e45a3dd8f8a9ac7caedf81d5100d66"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590554.equ",
+      "before_sha256": "291a41247da6cf97e38858f5e7c9d39c78581a992c634744cddf7204108dbc2b",
+      "after_sha256": "9522daef1b6eef6d5e5307acf3ccb86e2d7b788a5e37157215f93b54cbe42e5c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590555.equ",
+      "before_sha256": "4938443cee3e900de9290975cbab81fff3878805e9d8729040786012d9c09607",
+      "after_sha256": "71422cfef8c33106718f69f7460f39d5e1e72e983db82ee11ebe783dbd394ba5"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590556.equ",
+      "before_sha256": "b360a40359546286f78bea55224bcd85f507fc1d0f09a05a57284f7f82639068",
+      "after_sha256": "ad0bc93fa2256448b6b621b64db3c4cc21330acc3fc2f833765fd496bdc769ac"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590557.equ",
+      "before_sha256": "769b889bfb3023eb3102ee7bdbf7982144bbc9ad259afa30b00ef1e0b74fbd55",
+      "after_sha256": "83212edc1cb4640d4c5477d88479505aca4d20366fc42108a27dc2c6d4e7bc95"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590562.equ",
+      "before_sha256": "1a717aa2055cdd77f791cf6f70c158861877ff19c97a5b4c38898a5fc45cef4d",
+      "after_sha256": "4c26d603757729e6e8b1a1f351e70e549dc3b47b3ff5c1f7a405e37397eaa00a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590563.equ",
+      "before_sha256": "667e3fa9177656753b31aafae1c3fb108108b5cc258e74f450c329d29515a53e",
+      "after_sha256": "08cd5add83833b356161eec18817c1bb2d8b7ecefc26c86bddbe350817cf7aa3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590564.equ",
+      "before_sha256": "ff4f3fc8d2be0bd5b0427c5631d4f62ea2b5aa7f98703683c9684e3a9d19f4d8",
+      "after_sha256": "695b3dd59ff56acdecf1ba6ebc619abe9403b43024fcf3cff78e0f98dbe3189b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590565.equ",
+      "before_sha256": "5b0ffce3877d8492ddb81a7e51f9a61a1d499c7b33673a6177d4d1ceca614334",
+      "after_sha256": "595ff59fd164cb7e7cfb677bc6ac4bf48afd2653a9028b8c112db68c1b6d9c2b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590566.equ",
+      "before_sha256": "5a8312bddc2a03d97c662f2f891608a8abb7dda2b2507eb2a82e2e5900206e2a",
+      "after_sha256": "74f4923dc27b90be912706a8d07f4c00196be6d6e29743ac753d54a5a0849c62"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590567.equ",
+      "before_sha256": "b5016afb3f5b6f26995d9b1a0066f80f4c0753970e00fb3d9cbf76c39e1ab32b",
+      "after_sha256": "d3e67881e2fd2d003942342e39f93a45f0cfe8505648fe8484c700cff27e67b3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590568.equ",
+      "before_sha256": "90ce12288c9b3ddfdb217c7fed21e5d2e915864383691c6c98bffb372effcdce",
+      "after_sha256": "7d2864aadabb943885b80b915ac8afd4a57f0bdbf213af78b9011914c4da5915"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590569.equ",
+      "before_sha256": "e300c95311418491d39b264bc43b25a9c20b654ba66c2fbe08bbeecaa1ea7209",
+      "after_sha256": "1e7f1e740a8fd56f06d5d95be4064420b67c0c9c4cea98ef6b0a9c2d6262d1be"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590570.equ",
+      "before_sha256": "1ac4554c9a53e1f74ddadaf21180e63b50b67c0e5c2eb78ad2779b48a25041df",
+      "after_sha256": "ba23c9347fa83420a6dd31ba958cef672d56530b7643f84d87bcf5a16ae5d80a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590588.equ",
+      "before_sha256": "e2cdfa4be43c12f7c080e4d3491ca5fe4a444e1305d70dfda93b9595347ac65f",
+      "after_sha256": "0423bffeb39f1a0eeac3b77c409a796dbfff1553fa78764fd6cf7e76674759f7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590597.equ",
+      "before_sha256": "c906367954875d19b3d21abb6db37c8899d07164fb623433e895ae0d993d0162",
+      "after_sha256": "e320ea82610c9a3405c2873676284ce0c08bcc7eb98ef78c7331e275d3e2822a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590598.equ",
+      "before_sha256": "84a8ec7ef4267ed29a98923274aae8f72ad481951a8525fe8a50834ab6db6cfb",
+      "after_sha256": "1828faefff395593b896749766a4868819565bd20403003a55fa79446dc3eb4c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590599.equ",
+      "before_sha256": "9bd1fa49684f35f0a294b1188f5443686499d1fee44769d6fb90b0fd84bc7696",
+      "after_sha256": "da4e08ccae729dec0ed7fe2660561b63772fc5331c9c6ab8b23a2e6b2f8aebea"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590604.equ",
+      "before_sha256": "7a19e84e0aa140aecd8215b7f7ca529adda8ba2a97db2d282d023d0f09f087ff",
+      "after_sha256": "3d4de938ea9b9da9814780fd07f218f0f51b52399f4387cdd95036ad659d430d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590605.equ",
+      "before_sha256": "18340b178d8d428d5c13f0ef0d4097b084a22031d52d214166b23febb3196ef8",
+      "after_sha256": "4253edacf0af38922150990df00401fef4bf6a8da70bcdc8a0d921ef51333fb5"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590606.equ",
+      "before_sha256": "ded132698183b56ead3866e58489d4f861c7e7818f68b51724e0b00272bc8631",
+      "after_sha256": "5c176bdb023f15b832f20e0e17ed776859404985b65e38b258cadd9812d93680"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590607.equ",
+      "before_sha256": "acb6296fea8589739856b1bcb6ecdaa459f1766c529ffda0d1bf287a7c9e63e7",
+      "after_sha256": "560be5f94fdf0b5a098c6b0098f85171938646570b82e36d9c7dab5125412195"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590608.equ",
+      "before_sha256": "f4cf176d8d1abfe11297fb6dd954178ba6e58fd7b3274be940bc773a41f676be",
+      "after_sha256": "e524aa20c1e9a98e9cc4db329c68a9b61e9cbf1d277354564f4929e9c0cf7ed8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590609.equ",
+      "before_sha256": "321fe2ea49db48ec62ec79b8e9b462f71ea66b589d2502bd9fd07874e5ad8af5",
+      "after_sha256": "5ea19712d593ddc2afaf7e32ac7b3a086274b37e1d9b0a859fdb325f650719c6"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590610.equ",
+      "before_sha256": "4811abe21fc4aa8e8925794fedf0001e9fe14250c08f9d21b93ea4819dcd6718",
+      "after_sha256": "285d3eb057df0e3901827aaaa4ca3ca43d6f9369c07ff94906faaa72e868d9ce"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590611.equ",
+      "before_sha256": "e3ba0d91ed45cb1dc51edb445ccec32d0e6b3c5fd0af208c36e0275cd812a46c",
+      "after_sha256": "b5155fd52364cc1162f8e10841faf2b959bb165af96132d7898606cafc87b7c3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590612.equ",
+      "before_sha256": "52e85536d9b3b2eca4891a270d90397a930735ed4fedbc367414247f78fd917e",
+      "after_sha256": "8e5facf42839917773993ab1d292c83ac8d244fae96fcbaaa3584b46cce04e41"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590613.equ",
+      "before_sha256": "b840bff79df230719989a329e8efe051359fe3ab37059f9cfab871655333b517",
+      "after_sha256": "00556bf0e766e342434d9e20816c85584cef7014615f2655f87511060bb43b70"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590614.equ",
+      "before_sha256": "05f1ce7e6ed89e7ba918a3cbafc425406a63a5066b002f7203c51e03b593375c",
+      "after_sha256": "53c870cfa5a50c7dae40b8d5a227701a37b9a872fe2a66fc75edbacb99d4805e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590615.equ",
+      "before_sha256": "a34b612146a2723e1b485e3e9f23e94be54147c6789b25e5a7ddb5d31e8c6b4d",
+      "after_sha256": "1bcc56ab7cf81dce5a0fd308363f6cb1ae588b441f4a3e247da46e55a00fe351"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590616.equ",
+      "before_sha256": "334f64b42bae7f7de3f4f56fcdf15c1a87358adb5a9dc7ea5bb812447b9ef966",
+      "after_sha256": "b4d42574aa1571a3c5999aa9bedc70051798bf1c732e6670a6c3ec3ba93ce8df"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590617.equ",
+      "before_sha256": "0368687fcfc736cab54aacc91ebdb6aeed7c3ee8887766ed07436967ccba9f6e",
+      "after_sha256": "f1560a4c2c9fab5026575abf4e8ed9477be883e243ceac3c2f15f16b2d026129"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590618.equ",
+      "before_sha256": "d781ac30e7d387423ff7c1f7c2daca4bfb65749d8903b1eecf752842f6e2c0a4",
+      "after_sha256": "a3eb637be5519d6802962f1bcf3c9e3c525164cff2cc9f452198dcb54da90b24"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590620.equ",
+      "before_sha256": "294862ababeed244f79bc8cf93fd01d65ec41265c5011d26ba83eb4c7b42f3de",
+      "after_sha256": "51f2e068d269b9dc800907a4afd1f0ac3d6772e7d99e6c8521424d3de100f3b7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590621.equ",
+      "before_sha256": "d403c2af18844134a08538b07129da737073ca2e0a02eb12684d0b1a4dc017e6",
+      "after_sha256": "c9c148a5fffaf528f019a89186d92be1dbb742e1526a999b68d8370bac6db589"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590622.equ",
+      "before_sha256": "dbedd446961865c43f5a129e731b828e5733d1676d1761f8003cc3839c0a811a",
+      "after_sha256": "7d4fbf9ec1534e129aef8959ce5332aca47e8113f47b3a8185549cdbe7876eef"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590627.equ",
+      "before_sha256": "08baf011f85972be4150f26b8dd0a1c67ff935466838d725f882a65228ceb9f6",
+      "after_sha256": "3d06cbfc0e50290cd2fb1485ebc787b6394615e63d6ccf75840b4952f5adc2fa"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590631.equ",
+      "before_sha256": "a6c4c5a3e815b26672d2b62099f31272a7a1820d2d32af1c22518a9b65947262",
+      "after_sha256": "44445f9e7461d7ee2d5e941cb1419dd63d3fb7ce0063d7c0278d163a7ef478af"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590633.equ",
+      "before_sha256": "b4715bf28e13ae4446be23ea3120edd3ea5453e27051cdfa5fcc34adca68e51f",
+      "after_sha256": "84008da85246b640ab498b321307eb154d19adce3a6ad501fc3c323f4a687545"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590638.equ",
+      "before_sha256": "69ed3feab80dad7c1a064007e01f33ccab23e157554a47155cd99c8e4eb61c92",
+      "after_sha256": "a4067502a4c36d7f4c6ef16bce3356fc955750384411b9ade8f5bb9fc30ea5e2"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590639.equ",
+      "before_sha256": "e72872a2704b7e1fce9780c31584ecb7105fb01d51cec24c3f6ce9f60904e605",
+      "after_sha256": "59128a90e34e8ead09c4d1e9c3a854958ac12da560696decebd53e6105ba489a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590640.equ",
+      "before_sha256": "9412008eb97ba9aa9220f03a74b3a1ddfaf8abfcb6b2684620e980a6ca0c0eec",
+      "after_sha256": "c3d80e7427418f8d5a00ecc47ac1647f5ab61e83c586f01d9257908cfcbe2300"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590641.equ",
+      "before_sha256": "baea69b3fd135b41f2a79fbb7e8805a82033077dcd26bcccecc2d06f91522be3",
+      "after_sha256": "5655d929eba3c8003d65b84d278e1218204601c637a199006e420abd182d8541"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590642.equ",
+      "before_sha256": "5183e6e64380442eeb4edba8affb78ab10ce096e3daae96ebcde9319941175e9",
+      "after_sha256": "bfaa5598400a8092ff930ef2bf5f4ade1d684631db56abb955c6e92556ad8435"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590643.equ",
+      "before_sha256": "a0aace13a08891c03fa46a94b5da79706f77703055234e96168397cd6b6b328b",
+      "after_sha256": "144193e86fbb26c8df0bf2c40d8e119920adf123d56d45cc3a2362aab4049d13"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590644.equ",
+      "before_sha256": "1aae75c2e22f1b9d23df55674273d86f5cbce6cbe2c2a71201b36e1e88806bfd",
+      "after_sha256": "233e95a75243a554e7753ca3a31a47a44e9572db0d5c9865270b20d6af3b47c7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590651.equ",
+      "before_sha256": "9b9bf902c3ee9b20e0a50ce289dc0f9afc3d7e4c1fd3dcec5b19b65995614da8",
+      "after_sha256": "86e0f804db5ace2db0e9fe0ee5b1cf482c2fe715e1461768a95bc577c186ee7e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590652.equ",
+      "before_sha256": "9e195bdf6a3234d1459193e2720bfe1074a22df2a752e82a9770c12aaabd8750",
+      "after_sha256": "64bc0cbf437f25af8f1fc80f8075c6a0bba91c83f11b32f59d0ae981e750cd5b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590660.equ",
+      "before_sha256": "ab1b5620476f7bf7bc4ff5dd287cf95fcdce0fa58d26d9338e4fa8dfca28bd23",
+      "after_sha256": "53124600c5ecb31fc0dad76f0aba9b18b46bb5e9556bb853c29b3bc9e6c908ba"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590662.equ",
+      "before_sha256": "92d4b9b5c87408bf371a13dd7c428f6b48a3e21e2c7e9cc56044197c3a411335",
+      "after_sha256": "1fc6cfc5eecd8f069954aa7f4da3f0482cb59490c4742bbfe5b2d7ec431f1363"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590664.equ",
+      "before_sha256": "371aa38c6a5fce93259ee4ccd7aa4986cf763f0d477d31bb967d656e5007f1ae",
+      "after_sha256": "ee245c15328c49b7ddc50bab5a8522f79bf8d975cd64dc56190c04544d18b338"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590684.equ",
+      "before_sha256": "9477e4e9ffb0abfe67082ef5a609327e85b2cb3b37110096e49b1fb34b6967bf",
+      "after_sha256": "0e4e941cbdbc58a6584334da7d281954ff5fe9c837a7ebc77bef180cd199728e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590685.equ",
+      "before_sha256": "0ab1596b3721ccfeb57c175846873abae10f92d0fadc20b69e5a152dbdf9d374",
+      "after_sha256": "9b367e7f14bccbf7ca7b43b52c615d2cec72e99ab71846f8736216b7b1a87580"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590688.equ",
+      "before_sha256": "f5959c25297bb0ee16adb811d1f5a6d70709954914c2a25506d5171ef949da60",
+      "after_sha256": "9b44b23f8e10c078117f6ce2ea66245ef728741db4af158bd9854e26a3d69e2f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590692.equ",
+      "before_sha256": "0a1968c2992d8f98db7fcf536245cc1b5f8ad0964936b7fbf0f0bee85315896f",
+      "after_sha256": "c7218f958fd3ff9ff88503fe5c49ea73a8b2c06a3c4b676b9579e13b78e4653b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590693.equ",
+      "before_sha256": "c478ca755e1f4dc04261bffa795fc7af8eba570f8b2a4b1e8376aa61ad95851b",
+      "after_sha256": "48924a782487507e0ce66e36e2e0a06961833a01f1cf8711b0e0179b795e7587"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590697.equ",
+      "before_sha256": "fbec516fcd9b5899d20d6c1c0174dc1dbc6fc25d5de7c042878dddd5c9f565fd",
+      "after_sha256": "3697a1af7dc6071911b5601e10343b1c0086710ec97983b8bf9f763e83d59be2"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590700.equ",
+      "before_sha256": "b083cca776d72df458a180f9e592debd0601b0332bfaab304314bdaf26cc62e0",
+      "after_sha256": "5bbb5d8333f8deca8abfa1336f755e0af96a2969274c45c545104d88fe85b7c1"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590701.equ",
+      "before_sha256": "af0af584821c96b4ba155b2dba559eb2a2d33879a6884112085f50eb697d81c0",
+      "after_sha256": "80335396bb5ad1c1ff00f557e5deaefd3cb37d81c6ddaae729823e4d3d6dab7d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590704.equ",
+      "before_sha256": "a25efac4dd39ce05fb5a1f90141098db8c6a0453945e0b08f20ebb3fbe04e043",
+      "after_sha256": "825eefe21c35945e5fc4ad53a1e1459ac2f8fddf0157a921e1a38f02dd7cbe52"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590705.equ",
+      "before_sha256": "8156832d72d7371c64de84704d2a7c2e9c11f64471dedf29161fe5929e25104e",
+      "after_sha256": "c99f05442990b3b372bce28e00d77924d675c51e1f40208a98366c27de52d59f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590707.equ",
+      "before_sha256": "96e2a3dd4a4abcffb3eb8976c723411d9c448887408c8dfdbf114347c4dd8ff3",
+      "after_sha256": "0c37410a5b1b32abba5c9a366cbec5eefa49cfd39d291ba39693b73268c85cd2"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590900.equ",
+      "before_sha256": "722c7e9783b0131d4fae89157b9bae83266b258f2731649a8b9e63892ab059c7",
+      "after_sha256": "9394dc9bf1ed31d7483bc13c77c01ad2d3b4b6712581ff5c4ac83ffa676d805e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590904.equ",
+      "before_sha256": "e1b468a180d598523647e01e932b8fc2955d8f1f97825e2c8d59c74b83a30170",
+      "after_sha256": "607d7608102a9c652aa01ab5f0a6d07ae851186691413ca938ae7e974ea50fbf"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590905.equ",
+      "before_sha256": "df3b5ed1a346060720736dd963dc4b1194f04468ebabbac3f6225fec977a31e4",
+      "after_sha256": "3111a8284c68e8e2b0f75b33a03f0f157a7a8b756151a952cdc6121862c03dbe"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590908.equ",
+      "before_sha256": "3c822c6ea5374065cbcdb4fbfade41796b092b961cc3d3c8fd776ea0851b2b9c",
+      "after_sha256": "26ac3d79c294255a65e0905641923c51c56269786dcf0b07fc039820d9fe91a7"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590909.equ",
+      "before_sha256": "29e5e2f140161aee3f81132aa7e75e2384e980d302ed0ffd7de521b47f8ffa3b",
+      "after_sha256": "6a8eb03a1764f983e46d88910b5323add118163958c8a0a44d218501aa8b1762"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590918.equ",
+      "before_sha256": "df369ad74160510e5b080cd2bf752d932cd1fa25821f6b4511d3d7ee54bd27f7",
+      "after_sha256": "65193b4da5998eb63727da8e94ce58fbedfc70feb1e8045fd2a87db8537dc960"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590919.equ",
+      "before_sha256": "6524d071a8622b8e7d8097b1253fa645bd79f2ebfecfcfc7715e3f3a4cbbddbd",
+      "after_sha256": "cc8155b445602cf6e07503ad16f1e44a6aebc22b7b53e7eb680f0f4fa6ec2273"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590920.equ",
+      "before_sha256": "122f1e7c6aff46d58f67d7c18eabf2bb02fb3b4529b7151b7efbcefd6be27f69",
+      "after_sha256": "ef3cb6a70c81acd84b087174049e297b443d36183d972d0da9ca9bef66325a2b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590921.equ",
+      "before_sha256": "e4c178c7f373bb7a2349b4816d9b57f07c8a21b9a13179bca45e1778f9623c3e",
+      "after_sha256": "efcc89ea9822eaae1ec9ad4af564ab22c256944b139d1e53b1943c067a7a84ca"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590922.equ",
+      "before_sha256": "41b14e82a0bfd602f2f7d2d24769bcc1cd564340f07a17e633e5335da89d0d37",
+      "after_sha256": "45b1d516d3349ed4b90f9b65da2bd8abb672cad7a40e9ce098bfad586c18152f"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590923.equ",
+      "before_sha256": "ec077c2cbf09ff7a2c3cafab8599793f647163642c0b6ccbc1f7635f2d72b231",
+      "after_sha256": "6960e6992ad956e545b1e9e4c12aa3d8781a809cb9b56ddef4baf5753dd2da60"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590934.equ",
+      "before_sha256": "5a016f9a1174329fc9b67dfcad9b9d5fffab17807c2eef66f6668fdda1a421bf",
+      "after_sha256": "812e52de2c1274aa2fb3107b29932d74831b4bd63d6350e0e18c1ecfbefbddd0"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590935.equ",
+      "before_sha256": "f633dd1b7488b3f9d3cca7b1a74ea073a41066fbdf2446f5aedfbca117556729",
+      "after_sha256": "12298b33e73bfe09c2fbfec858410899c26157632e6729bbd7917e84cfdf27f4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590936.equ",
+      "before_sha256": "3347fcc86a4212c1f8184f866d64739f08925cfe4ae9b61bf540f0b92067e2c0",
+      "after_sha256": "93d477869585774bd5a7e519f533185c1c9547930738d3517d1e9265b58fa961"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590937.equ",
+      "before_sha256": "8ea6f8e321f84db9af89781bf44a6906dbad7b51c1ec6bc150d1b515c2fded8c",
+      "after_sha256": "584d986accab18e0cb233cb115bd05513daf541b4f6b94929ca4347349ea4103"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590938.equ",
+      "before_sha256": "ddb9e4c3522e24fe6f4c2eccf4d818e92432a88eb8f0106c2ac17361a33b601e",
+      "after_sha256": "7c9f46c989b60d6920f6b47cf1c3442c4e143f435b0dd0192223fe48bd33c3f2"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590939.equ",
+      "before_sha256": "fcf486f9aa5eb67fd7ee8ea6dfd192a07678cba032b0e19fb51e8cceef29d82f",
+      "after_sha256": "e3d8fdd6a7e5c16d10122312b4df05d56231fd139c774826c85570e3fce74707"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590941.equ",
+      "before_sha256": "c7586584193316327336a202c5679089a5982b6191769f58aa1752f37dd62eb4",
+      "after_sha256": "10994d17bb15f8ae5304363ec445358d2a2ff71dcbc6f33c36ed3d26088b2a87"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590947.equ",
+      "before_sha256": "c711b783d3a9b9eecab89eb30894a597067372b188e3edb3ba66c501f2914921",
+      "after_sha256": "ff37df9f5f8f27ed95010acd153e0b52966e29105c93b11689ac6e85886a4416"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590948.equ",
+      "before_sha256": "c88a0474d2aaa60edb62bd3ace14802168128873888c0536cb8c1656bfa0053d",
+      "after_sha256": "65adb71e1633d6cb21984c56eb9417218d2a38accc09b0630b2a8798c3e4ebbf"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590949.equ",
+      "before_sha256": "c6290f9b1e8503e58bb1c8282fbac71a8ef834ec19910b75bcbcc767b90eb343",
+      "after_sha256": "0c714777c36bb2329e8b4180f682a4c37d9c9cab90c5f3c1fbc8d44d8c2f9bd0"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590950.equ",
+      "before_sha256": "6ab27d4e62dce87df776564940b206e70af192d735d13da232a35323ec103925",
+      "after_sha256": "de74916fc762acf7e1201a7d573e3df2443d2eb7dba100219d304a4dfdab274c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590951.equ",
+      "before_sha256": "c3ac47e1ef28644acee7d76dec512311340effa2ccf09913d13dcfe52587e062",
+      "after_sha256": "aaec125d3b20a19a6f9e352090ea59eac1495c77c76d46312c2b6d5efe8cea26"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590959.equ",
+      "before_sha256": "2cd46a6299e2a65de8fedd1e734c980a15f75b8b265e3df50f061aa9062a36cb",
+      "after_sha256": "0062f5187eec29e85ae628edde2535d88a638fed49b65ff99aad513b9ea5d3d6"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590960.equ",
+      "before_sha256": "5e1537f3a43bbb5f21ed6cc016e8a5acd8947abe3b6cf6a2a83a7539a06c7ce8",
+      "after_sha256": "57f33208d7ffb786d446758c5f3bce3280d31ee9934d6850ec3d8ed7fbf70529"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590961.equ",
+      "before_sha256": "7f2608f64a04fdea0c9694b947b4e8bdfaba6acd4d50f26f0b7b594dc209bb18",
+      "after_sha256": "6aa71c99cc1d1c690760669d4692e1f84b680fab83885dc6bb58f00810e2ec89"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590962.equ",
+      "before_sha256": "151ede58ea7eeeff2ba8ac74a8a1995c1c8d179d2dacde120fea19c88a3e0e70",
+      "after_sha256": "e18dc09e0b2fb6025335b93ce7bee986414d3e1846f85836fa974fcf5bb064c4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590986.equ",
+      "before_sha256": "79411fc23c51d9ce2ab1b93053c434b5aa9d18142962a25a9e2d479670378dfb",
+      "after_sha256": "61b812349f9cfffe9f5622b41bb862d7e7df061d1f9471f8f4f4124a2b8e0e27"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590987.equ",
+      "before_sha256": "71c927764a9ae9c9557dacf6b1bfeca936ce7e5eb50721e0bc68fcaf771c03cc",
+      "after_sha256": "2a32364b674f5274110539dc57495264beb2407a9ffd247f94009d6fbbcc8fcf"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590988.equ",
+      "before_sha256": "220e472564e2a33407246aee925fca56b644e4bfc02620bfcc160465a01049c3",
+      "after_sha256": "ac1165fcfccccda467e69173d94ae2f2f7a96bfa1bf9cf95159edd9fdb912d49"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590989.equ",
+      "before_sha256": "c2a7d630040d5695af3a8dcf056c6928ce5e62116869286fcde6bea65861b0b7",
+      "after_sha256": "8ca4f4c55d17a8bff29f3c1443adad3d7bc10a51ce88b8b35832a2d51780a162"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590990.equ",
+      "before_sha256": "84f7ce9ea15c3030994b6d0397ae92503469b31ee4a7659c64ee88c365cd3181",
+      "after_sha256": "99f3625077d4032e07c4e541450181385125d7cc06478dbfc3563c853684b250"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590991.equ",
+      "before_sha256": "148dc2232a9084f2208b91ee4efcbb693123b727a89ab92be8892a0970c410eb",
+      "after_sha256": "5d6eeca9083e723f9b87f889e75ac9dab8795bdb6f3602dac233868ffd0ebcb4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590992.equ",
+      "before_sha256": "51cef5ba1835ea17734d8fe7fed1d24917ee3422652734feea1aa34314636332",
+      "after_sha256": "7ec1de7b8040502439733b4ca274459e96a4dbbe5117029d831d8deb9a59ce7b"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590996.equ",
+      "before_sha256": "60d55f16998499d3c6045027f504a3e137ca322e7996a65c04ea3588fb013bd1",
+      "after_sha256": "28ceaac407a4735ae43e52e7a74cb04f3f9a7039c91b0b8301383edcaab7ab43"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590997.equ",
+      "before_sha256": "7ad016e0c24653d32583b4e1603cbcbbe2c87cbb7b66d5babe001747fea4b1e9",
+      "after_sha256": "52dc9e0d5467fec0dda338fe5dbaff05894865649ddafb17b965faa4c4ec9576"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101590998.equ",
+      "before_sha256": "79c4b340cc9335f7095c802fa5ac9b6c3e40a5f55503e1abd226014534a6eaf5",
+      "after_sha256": "c9af2e15cfee5f23b7c10d4f15305b0ed224ad755106893a7f17dea1e50b9f32"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591014.equ",
+      "before_sha256": "a667806318f1ca788960667bf2e2a6186acc1ae9955d763bc74662fe0a9eb272",
+      "after_sha256": "190c29486642d0c6b85c79cfbab7005b484fab2b2c14c88014d940640da3893d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591016.equ",
+      "before_sha256": "1ef9c9e1e713871ec66e44ea0edb4c973b8fed751d62cda50a51152cb14a20bf",
+      "after_sha256": "0d305d391e03048e18a513677b99d195c414fb9a5a2f1b109ef768dbc77acf69"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591017.equ",
+      "before_sha256": "6f330a276e253f4580703cdaccf46d254c96b8d2f0ebbae0dee3997a67c0f032",
+      "after_sha256": "59451926a685f96f5628eea57c967287118073b985abe2a162bec5d2bf8a8f86"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591018.equ",
+      "before_sha256": "66b636da43a0357f44bff666ec2659428c514d063dfbeea51f23c7094f0a8a0f",
+      "after_sha256": "666a546f9a3c175a88c39490cd8b2cab309aa84c51ce96ba7d8c172e9550d576"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591023.equ",
+      "before_sha256": "616bd6660efafdbf827ec6d69bf7b1f6a018fc04708accf836a7a15343521213",
+      "after_sha256": "49acf1346d4d1bc21d3a3859385cb0bcaf92b537e411876b09e1edcc39fd16c3"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591024.equ",
+      "before_sha256": "4565fb113d71a9eead82bca5bb8a2729ba5abd9b739a0c2a55be8470b8508714",
+      "after_sha256": "66bbfa19713b9ac3862ca4498f9f248d1bf5eb2780ff072d4a35a4935e3e6d0a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591025.equ",
+      "before_sha256": "2439cd165b0b3ab9325a5b0236956d05feb438b1581aa179b0957256af20fe5e",
+      "after_sha256": "b93a50948017106839d35fa169e401d411da4818caaaaeede6a30488ca7dc98c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591029.equ",
+      "before_sha256": "bbe2bf689749fb46b7e619fbdd93795c79bcfbb484802dbbcf02bf8b0c6bff99",
+      "after_sha256": "488dc6b165c2a733e3a032b09fa65c3652beb1e78f8c171d6eea8cebfaac7264"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591039.equ",
+      "before_sha256": "b31bcb3d04c0498e93f851fae5c408f2fa11a34c49bf75ac909be4f559186f5d",
+      "after_sha256": "9fff1bb94ec754d160c7d7c5243bc519a5eb3a144e77eee7dcb76640fca7f16e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591043.equ",
+      "before_sha256": "04257a48d592423157d13c467a84e2c7a14867f8e28210ab0863deaf94402c8d",
+      "after_sha256": "18741ac4503f845fd6e35c0f742532d88bd820c28088524edf5d3a3fcd8922fa"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591047.equ",
+      "before_sha256": "372f90d6da9818c24c84812ef7b620e2808638d8bd91e2afb55dadcdcf7a032c",
+      "after_sha256": "fefef3dd7bd0cbe3026b6c0d6bba8d987d401c7d20cbf65ae3e0e96391d45efe"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591056.equ",
+      "before_sha256": "251c2c5ee7e1ff65a882a6a36c3cebf395081bff720cadbc94aa9ecb556e4feb",
+      "after_sha256": "9e2a3646f3c7e724b1bd95e0906d22780a208794d56cddde782cd402bf6ce5ed"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591061.equ",
+      "before_sha256": "7c9e97c640048cbd058724a667c536adc383aecdb5ba88e9a18eabe7b5b285e6",
+      "after_sha256": "1590260e2a84a3a4f4d33b4fdde6b365b139bff54ffd17fdda2d0f979d4148aa"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591065.equ",
+      "before_sha256": "a08527da9ef53c093e2178cb74d7d0d88bbd0166a069648aba7b6710407d7a13",
+      "after_sha256": "056c8aa4983b30a8efd19df417b909a646b5866401e1df187fea668ff4e5a16c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591066.equ",
+      "before_sha256": "55a43624b521bbb8fd22da59f22a7dbdff959690b16a8ba1c17d185636f1e598",
+      "after_sha256": "c06fa5ed33e77d2c51d646e662eb81556501b1e536de7e667bef1f1c100829d8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591067.equ",
+      "before_sha256": "07b0b100fefdd850dcecdb9935e782b2c7a9dde7c942a47fe861151ffdf9e02b",
+      "after_sha256": "de4c859629cdc4a24c67651452f740e96f3a1699114df6c9e1a6528f29cb70c4"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591070.equ",
+      "before_sha256": "ad96615dbf9c5e0973c63ea57ff3f6acafb9a4e3370d381d7d38930551c0842c",
+      "after_sha256": "34085973b13e47081fac6ccbb4dfb8b0bd6ac277104718a8cbce47027ece0ab0"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/101591071.equ",
+      "before_sha256": "4130507d5b0e3b1e8a0046399905f69d2cd4275d6461b98057dd01e00cdd5bcc",
+      "after_sha256": "8046a1195a6bc6bc23db02c740ffe18a0a30332f9647a306b6b13b0a91d73117"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/chn_401590114.equ",
+      "before_sha256": "c50f007e119e19b0558e4a7657d5bd78bdbd21d0076832e52ed64e263c80fd25",
+      "after_sha256": "6ce459fc84c09a351002d6ee5f5aa409f6d27577ca2ef9c3c43bb7aa508a828d"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/chn_401590115.equ",
+      "before_sha256": "c47071c1f089c572979361366d484e53abfabac9c90c138b85586b04add694a0",
+      "after_sha256": "33842da599a05a5ef132c3844d68b1e6dcc6337396e678c2bfcd1c994404f926"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/chn_401590116.equ",
+      "before_sha256": "434c2075faa85e37486c17332fcfae990ca298af13ebdcd3b3513ee6ba2f61ed",
+      "after_sha256": "08b458128bbcd167f201a3ebe276e180d30c780e75b914e1a0aad0d64126091c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/chn_401590117.equ",
+      "before_sha256": "abad6cb7bae19355b6dd57fd89ab60bad8d014180092f1386b6730e29c294923",
+      "after_sha256": "a13508daa23abd8088132ab3517b6825beaf9130dc9d961ed9946fcc57077b4e"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/chn_401590124.equ",
+      "before_sha256": "90fa256e2f680cf17a88d524a888dc242f0eaad29d2a8d23737b3826837c5c01",
+      "after_sha256": "63ff5ecbaf5f1d8204763710c595898f49595270ff6d4cf549c8af41f78d58ee"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590006.equ",
+      "before_sha256": "5dc0c0432a7f05173dd657462fe47d81356e919e5541e8d7e8eadaa08e56c768",
+      "after_sha256": "8fff75bd12c5151df4bc96611796b811319204baca6e61bada59497adcbf82ff"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590008.equ",
+      "before_sha256": "1988d1c680fd2e85d169674cf20588ecbc44ec3a1b45c1476f9fca3d2ad8657c",
+      "after_sha256": "69178d749c9c423c5081aa0cb5ff6b9c9603474e2042a0f5ff822526047a1a22"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590009.equ",
+      "before_sha256": "7eedb353e93531d90fb603a24091c6987dde30a35b04cbd1779a8df8dbb917ae",
+      "after_sha256": "4bba6502403b924bf09de701486556f4414c876c7c3d7762d83e160eb4c83695"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590010.equ",
+      "before_sha256": "26a516bbe22f6d64f3e36f9b8cacc9822390e12c693df7606bb8b3bdf7c67f9d",
+      "after_sha256": "e4abf29af39c36ed5129de86d531325b99ca5cf48422583abe277bd00479df7a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590011.equ",
+      "before_sha256": "38f99819218964f012b32bfe704d671acc3d8dadd0655cb44b152134c9bc8b7e",
+      "after_sha256": "dab66307ec1562203c68243ba6bba1247446816734a61e6d7635c3f0cfe98c46"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590025.equ",
+      "before_sha256": "ee6056e7e0f4a56affb4e75e87f391e7851f38546efbd4a9e316365f3b9d7e2f",
+      "after_sha256": "51103f0e94273867d8d41abe27b30cd3ac830d49c4c420f9a4961327bb142624"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590054.equ",
+      "before_sha256": "5f04010b0a160762fa6b880e11395aebd67c35271cc6a3946c212b0327368809",
+      "after_sha256": "433c0db9c4977b9e0bac505f061fa84f51efbdc3495c57a25b7dc45cd87f94e8"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590055.equ",
+      "before_sha256": "fd624ac60890529876b768589245b4040b1e0bd6e6e95332d5a997b449586e4e",
+      "after_sha256": "779dcf3921f73d63eb836c61421dcfcbb2b2f6451828527956db2b23e918c763"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590092.equ",
+      "before_sha256": "bdd77d7ce715f90cf13665793c41482767917fde58b715e1a1ed1495d2eb1048",
+      "after_sha256": "e1b3c9d35587207fff057ca172a217cb2e3d056b8317f16964dd302d153b1280"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590153.equ",
+      "before_sha256": "91a60da84020a63441b95c6fb8aa137eb1c7e84e667c61869c03e920dca4167e",
+      "after_sha256": "2ba23b8bca3854a74558517d00e8fa88caa17747ed4e5a27d604d8bf4c92569c"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590154.equ",
+      "before_sha256": "dd81984c66eb108983d040b16c42fd1840452c2b434227608935aa2b54bee0b1",
+      "after_sha256": "5a8b273d646fb9a46bf3926530c28ba24b0fcd2bb4b24235aa1fc04670dc4406"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590162.equ",
+      "before_sha256": "f815cf094abdcd3a410417079aae1ba84dcbec439c110ce57a0e2817c4cff328",
+      "after_sha256": "21ebe61781f1af7dfcb3cd367e0bbab2539f153577341e0841d4b7efc5e16626"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590385.equ",
+      "before_sha256": "94641ccf47a2c061daad99f85b87030a852fb4361fb17597df03d691a96f741a",
+      "after_sha256": "76f7ac1d25eaddf3c274ec0112aa6a7ab0d50a0f7b1e038e24008db2c84f508a"
+    },
+    {
+      "path": "equipment/character/swordman/avatar/aura/501590503.equ",
+      "before_sha256": "7cdaa4fa7a6d759424483a10435e712e813b26ed7c3d2397c4ac9428199e4738",
+      "after_sha256": "6afe94dd6f5ced9744836465e090e8dd57b24920749a6d0aa65e8be3a7aa6b14"
+    },
+    {
+      "path": "equipment/character/fighter/avatar/aura/502590002.equ",
+      "before_sha256": "22d9f04b75811285aca013941978816e53e6fdc61d763f764fa51a9b41a11f2f",
+      "after_sha256": "31b65861524904c32db622c14afc924efb047473636011c7903504f06c3b0784"
+    },
+    {
+      "path": "etc/cerashopfilter.dat",
+      "before_sha256": "6f74d3e0a54cf726b9e469ea63526bfcf5267d993ab011e38aa16937478d4095",
+      "after_sha256": "fd1bf7e4f613108f9e8cfd344493260323873344b0b5e170a4d12d88eb04c1de"
+    }
+  ]
+}

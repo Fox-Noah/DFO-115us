@@ -1,0 +1,105 @@
+#PVF_File
+[name]
+	肉食主义
+[explain]
+	    拿出肉块大口吃掉， 提升士气。\n\n    增加[跳斩]、 基本攻击和转职后技能的攻击力， 并在地下城增益持续期间每秒恢复5%的最大生命值。
+[basic explain]
+	    拿出肉块大口吃掉， 提升士气。 增加[跳斩]、 基本攻击和转职后技能的攻击力， 并在地下城增益持续期间每秒恢复5%的最大生命值。
+[caption]
+	    拿出肉块大口吃掉， 提升士气。 
+[purchase cost]
+	1
+[/purchase cost]
+[executable states]
+	[stand]
+	[dash]
+[/executable states]
+[required level]
+	1
+[required level range]
+	10
+[buff skill]
+[type]
+	[active]
+[skill class]
+	1
+[maximum level]
+	10
+[growtype maximum level]
+	0	0	0	0	5	0
+[skill fitness growtype]
+	4
+[/skill fitness growtype]
+[durability decrease rate]
+	0
+[consume item]
+[/consume item]
+[icon]
+	Character/Knight/Effect/SkillIcon.img
+	254
+[command]
+RAW	0501000000
+RAW	0725EA3703
+RAW	0501000000
+RAW	0725EA3703
+RAW	057D000000
+[/command]
+[disable preset]
+[skill command advantage]
+	150	250
+[dungeon]
+[consume MP]
+	0	0
+[maintain MP]
+	1.0	16.2
+[casting time]
+	500	500
+[cool time]
+	40000	40000
+[increase skill damage auto start off]
+[increase except skill damage]
+	1	1	2	6	4	9	5
+[/increase except skill damage]
+[buff icon sort priority]
+	1000
+[dungeon]
+[static data]
+[/static data]
+[level info]
+	3	0	300	5000	0	340	5000	0	380	5000	0	420	5000	0	460	5000	0	500	5000	0	540	5000	0	580	5000	0	620	5000	0	660	5000
+[/level info]
+[/dungeon]
+[pvp]
+[cool time]
+	40000	40000
+[static data]
+[/static data]
+[level info]
+	3	20000	200	1	20000	210	1	20000	220	1	20000	230	1	20000	240	1	20000	250	1	20000	260	1	20000	270	1	20000	280	1	20000	290	1
+[/level info]
+[/pvp]
+[skill option tooltip]
+[option group]
+[type]
+	default
+[tooltip data]
+	1	99
+	持续时间 : <quorum>秒\n基本攻击力和技能攻击力增加率 : <decimal1>%%\n每秒生命值恢复量增加 : <decimal1>%%
+	level
+	0	0.001
+	level
+	1	0.1
+	level
+	2	0.001
+[/tooltip data]
+[/option group]
+[/skill option tooltip]
+[buff tooltip]
+	me
+	1
+[/buff tooltip]
+[skill damage tool data]
+[is hide in tool]
+	4	0
+[/is hide in tool]
+[/skill damage tool data]
