@@ -1,0 +1,16 @@
+{
+  "before_archive_sha256": "f26802379faf9b9ad6cde7f52ff6fc109518dbb7efcfd17b3af9b2a68296c0fc",
+  "after_archive_sha256": "2cb2abca446ce82135e1c36a6c2bf8801eb6e9488300f5cd10c61d3294cab53d",
+  "entries": [
+    {
+      "path": "etc/(r)cerashop.etc",
+      "before_sha256": "d792b7cd15d331eb08e009f653d946474aa23bb6afcb04a0876183edf4db8d33",
+      "after_sha256": "3ffd7ff6fb9dd495d59248b0862acc85974ec990ebc617247252ecde0bdd359b"
+    },
+    {
+      "path": "etc/cerashopfilter.dat",
+      "before_sha256": "31390e8a47a50d45b05b3b7e6072a55d4d9f712b1a8c492752441bf1f9e669cb",
+      "after_sha256": "ff7497c9934e24dda9f03f90cdcff0e6ca025595c43e20e56a9f999d4dfacb34"
+    }
+  ]
+}
