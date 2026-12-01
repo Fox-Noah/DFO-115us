@@ -652,7 +652,7 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 			// 兜底：旧槽位模板若仍在背包/衣柜里，按实际所在容器重建来源，
 			// 避免"加一件新装扮把老装扮从预设里挤掉"。整页清空（没有任何
 			// 有效来源）时不复活旧条目，保留玩家的清空操作。
-			keepExistingPresetSources(current.State, rec, items, sources, kinds)
+			keepExistingPresetSources(current.State, rec, items, sources, kinds, save.Cleared)
 			rec.Payload = encoded
 			rec.Items = items
 			rec.Sources = sources
@@ -707,17 +707,26 @@ func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]u
 // 清空，尊重他的选择。补的时候不信任旧记录里的来源槽号（玩家可能把那件
 // 装扮从身上脱进衣柜），而是按模板号在 Worn / 装扮栏里现找，找到哪就在
 // 哪个容器，确保应用预设时拿得到原件。
+//
+// ★ cleared 是玩家**明确移除**的槽（2064 该组有效标志=1、来源槽=0xFFFFFFFF）。
+// 客户端重建预设页时没回填来源的槽则是有效标志=0。两者在载荷里都表现为
+// "来源=0xFFFFFFFF"，但语义完全相反：前者必须保持空，后者才允许兜底补回。
+// 之前不区分，玩家从预设里移除腰带后保存，腰带又被旧记录复活。
 func keepExistingPresetSources(state json.RawMessage, old avatarPresetRecord,
-	items, sources, kinds []uint32) {
+	items, sources, kinds []uint32, cleared []bool) {
 	if len(old.Items) == 0 || len(items) == 0 {
 		return
 	}
 	hasNew := false
-	for _, source := range sources {
-		if source != 0xFFFFFFFF {
-			hasNew = true
-			break
+	for j, source := range sources {
+		if source == 0xFFFFFFFF {
+			continue
 		}
+		if j < len(cleared) && cleared[j] {
+			continue
+		}
+		hasNew = true
+		break
 	}
 	if !hasNew {
 		return
@@ -736,6 +745,9 @@ func keepExistingPresetSources(state json.RawMessage, old avatarPresetRecord,
 	for slot, template := range old.Items {
 		if slot >= len(items) || template == 0 || items[slot] != 0 {
 			continue
+		}
+		if slot < len(cleared) && cleared[slot] {
+			continue // 玩家主动移除：保持空，不能用旧记录复活
 		}
 		for _, container := range containers {
 			for _, row := range container.rows {

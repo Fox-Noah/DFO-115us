@@ -249,9 +249,15 @@ func avatarPresetListWithItemsOnPage(pages byte, names map[string]string, items,
 // 预设窗口里 12 个格对象（步长 0x38）的字段 +0x40/+0x48 与 +0x49/+0x51
 // 写进载荷，所以 9B 组必须按 [u8][u32][u32] 拆：
 //
-//	group[0]          固定 1（对象有效）
+//	group[0]          有效标志：1=槽位对象存在，0=客户端重建页时没回填来源
 //	group[1:5]        sourceKind —— 0=预设格里的穿戴装扮，1=衣柜里的装扮
 //	group[5:9]        sourceSlot —— sourceKind 对应容器里的槽号（0xFFFFFFFF=空）
+//
+// ★ group[0] 与 sourceSlot 必须一起看，否则无法区分两种"空"：
+//   - group[0]=1, sourceSlot=0xFFFFFFFF：玩家**主动移除**了该槽的装扮（188
+//     字节正文里是 `01 00000000 ffffffff`），保存时必须尊重，不能从旧记录复活；
+//   - group[0]=0, sourceSlot=0xFFFFFFFF：客户端重建预设页时清空了来源字段，
+//     服务端兜底可以按旧记录把没动的槽补回来（追加新装扮时保住老装扮）。
 //
 // 之前把 sourceKind 当目标页号、把 sourceSlot 一律当衣柜槽，导致点"保存预设"
 // 时把衣柜里未穿戴的装扮写进预设，而预设格里真正选的穿戴装扮丢失。
@@ -267,6 +273,7 @@ type AvatarPresetSave struct {
 	Payload    []byte   // 230B，原样
 	Sources    []uint32 // 下标 0..11 = 预设格，值 = 来源容器槽号；0xFFFFFFFF=空
 	SourceKind []uint32 // 下标 0..11：AvatarPresetSourceWorn / AvatarPresetSourceCloset
+	Cleared    []bool   // 下标 0..11：载荷明确标记该槽已被玩家移除，兜底不得复活
 }
 
 func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
@@ -277,6 +284,7 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 	}
 	out.Sources = make([]uint32, OfficialAvatarPresetRecordsPerPage)
 	out.SourceKind = make([]uint32, OfficialAvatarPresetRecordsPerPage)
+	out.Cleared = make([]bool, OfficialAvatarPresetRecordsPerPage)
 	for j := range out.Sources {
 		out.Sources[j] = 0xFFFFFFFF
 		out.SourceKind[j] = AvatarPresetSourceCloset
@@ -291,6 +299,11 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 		sourceKind := binary.LittleEndian.Uint32(group[1:5])
 		sourceSlot := binary.LittleEndian.Uint32(group[5:9])
 		if sourceSlot == 0xFFFFFFFF {
+			// 有效标志=1 说明槽位对象确实在界面上被清空过（玩家主动移除），
+			// 有效标志=0 才是客户端重建页时没回填来源。两者不能混为一谈。
+			if group[0] != 0 {
+				out.Cleared[j] = true
+			}
 			continue
 		}
 		out.Sources[j] = sourceSlot
