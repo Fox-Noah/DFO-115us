@@ -46,17 +46,20 @@ struct SelectionState {
 } selection;
 std::uint64_t generation{};
 unsigned refreshSequence{}, rebuildSequence{};
-unsigned auraLookupLog{};
+unsigned auraLookupLog{}, auraJobLog{};
+std::uintptr_t imageBase{};
 thread_local bool forwardingComboHover{};
 
 constexpr unsigned AuraMenu = 32; // Reserved "avatar rare" COS name.
 constexpr unsigned SharedAuraCatalogKey = 0;
 constexpr unsigned AuraSlot = 9;
 constexpr unsigned AuraPreviewIndex = 10;
-// The avatar page keys its catalog by job (0..15). Aura rows are mirrored into
-// every one of those keys so each job owns a complete aura page and the native
-// purchase path finds the item with the same key it uses for the character.
-constexpr unsigned AuraJobKeyCount = 16;
+// The avatar page keys its catalog by job. Aura rows are mirrored into every
+// key below so each job owns a complete aura page and the native purchase path
+// finds the item with the same key it uses for the character. The range covers
+// both numbering schemes: job ids (Swordman 0 .. Archer 16) and the COS job
+// group order (0..14).
+constexpr unsigned AuraJobKeyCount = 24;
 using AddCatalogProduct = char(__fastcall*)(void*, unsigned, const void*);
 using CatalogKeyDispatch = int(__fastcall*)(unsigned, unsigned);
 CatalogKeyDispatch nativeCatalogKey{};
@@ -106,11 +109,38 @@ int __fastcall AvatarPart(unsigned id) {
     return nativeAvatarPart(id);
 }
 
+// The character's own job id, or -1 when no actor is loaded yet.
+int CurrentJobId() {
+    auto* actor = api.actor();
+    if (!actor) return -1;
+    using CurrentJob = unsigned(__fastcall*)(void*);
+    const auto* vtable = cashshop::Read<const unsigned char*>(actor, 0);
+    if (!vtable) return -1;
+    return static_cast<int>(cashshop::Read<CurrentJob>(vtable, 0x12e0)(actor));
+}
+
 int __fastcall AvatarJob(unsigned id) {
-    const auto* caller = _ReturnAddress();
-    if (caller == auraJobReturns[0] || caller == auraJobReturns[1]) {
-        const auto* aura = FindAura(id);
-        if (aura && aura->needsNativeRange) return 0; // Swordman group.
+    const auto* aura = FindAura(id);
+    if (aura) {
+        const auto* caller = _ReturnAddress();
+        if (!aura->needsNativeRange || (caller != auraJobReturns[0] && caller != auraJobReturns[1])) {
+            // Aura scripts are all [usable job] [all] / [minimum level] 1, but
+            // the client's own avatar table still files them under Swordman.
+            // Answering with the playing character's job makes the purchase
+            // "required job or level" check and the avatar index agree.
+            const auto job = CurrentJobId();
+            if (job >= 0 && job <= 16) {
+                if (auraJobLog < 8) {
+                    char detail[96]{};
+                    sprintf_s(detail, "aura_job seq=%u caller=%llx job=%d", ++auraJobLog,
+                        static_cast<unsigned long long>(reinterpret_cast<std::uintptr_t>(caller) - imageBase),
+                        job);
+                    Tooltip90Log("cashshop_aura", detail);
+                }
+                return job;
+            }
+        }
+        if (aura->needsNativeRange) return 0; // Swordman group.
     }
     return nativeAvatarJob(id);
 }
@@ -315,6 +345,7 @@ char __fastcall Rebuild(void* manager) {
     ++generation;
     selection.ready = false;
     auraLookupLog = 0;
+    auraJobLog = 0;
     const auto sequence = ++rebuildSequence;
     const bool log = sequence <= 8;
     const auto started = Stamp();
@@ -479,6 +510,7 @@ bool InstallCashshop(HMODULE executable) {
     if (pe->Signature != IMAGE_NT_SIGNATURE || pe->FileHeader.Machine != IMAGE_FILE_MACHINE_AMD64 ||
         pe->OptionalHeader.Magic != IMAGE_NT_OPTIONAL_HDR64_MAGIC) return Failed("failed: PE64 image");
     const auto image = reinterpret_cast<std::uintptr_t>(executable);
+    imageBase = image;
     for (const auto& guard : cashshop::Guards) {
         const auto* target = reinterpret_cast<const void*>(image + guard.rva);
         if (guard.rva + guard.size > pe->OptionalHeader.SizeOfImage || !Readable(target, guard.size) ||
@@ -549,6 +581,6 @@ bool InstallCashshop(HMODULE executable) {
         return HookFailed("hook enable; own hooks removed", result);
     }
     Tooltip90Log("cashshop_install",
-        "ready revision8: package job filter and per-job aura catalogs");
+        "ready revision9: per-job aura catalogs and job-agnostic aura requirement");
     return true;
 }
