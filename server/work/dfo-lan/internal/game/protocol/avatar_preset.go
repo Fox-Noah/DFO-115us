@@ -106,10 +106,24 @@ func AvatarPresetListWithItems(pages byte, names map[string]string, items map[st
 // 会把客户端切回预设1，随后 cmd1585 ACK 把新名字落到预设1，表现就是"改预设2却
 // 看到预设1被改名，重选角色后预设1又没变"。
 func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items map[string][]uint32, current byte) ([]byte, error) {
+	return avatarPresetListWithItemsOnPage(pages, names, items, current, false)
+}
+
+// AvatarPresetListWithItemsNoSelection 构造一帧“没有任何选中页”的 noti1585。
+//
+// 改名 ACK 的 UI 刷新依赖当前页属性 0x0F 发生变化：noti1585 连续两帧都带同一
+// 个 current 时，属性 setter 认为值没变，不会把新页名刷到可见文本控件上，表现
+// 就是“改名后要切到别的页再切回来”。先发一帧 current=0（客户端页对象数组里
+// 找不到 0，属性被置 0），再发正常 current，就能强制触发一次真实的页变更。
+func AvatarPresetListWithItemsNoSelection(pages byte, names map[string]string, items map[string][]uint32) ([]byte, error) {
+	return avatarPresetListWithItemsOnPage(pages, names, items, 0, true)
+}
+
+func avatarPresetListWithItemsOnPage(pages byte, names map[string]string, items map[string][]uint32, current byte, allowNoSelection bool) ([]byte, error) {
 	if pages == 0 || pages > MaxAvatarPresetPages {
 		return nil, fmt.Errorf("invalid avatar preset pages %d", pages)
 	}
-	if current == 0 || current > pages {
+	if current > pages || (current == 0 && !allowNoSelection) {
 		current = 1
 	}
 	pageBytes := make([][]byte, 0, pages)

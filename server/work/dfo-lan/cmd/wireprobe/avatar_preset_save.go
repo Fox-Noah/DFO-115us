@@ -36,8 +36,8 @@ const avatarPresetSaveModel = "avatar-preset-save-v1"
 type avatarPresetRecord struct {
 	Payload    string   `json:"payload"` // base64 原始 230B
 	Name       string   `json:"name,omitempty"`
-	Items      []uint32 `json:"items,omitempty"` // 0..11 槽位的装扮模板，0=空
-	Sources    []uint32 `json:"sources,omitempty"` // 0..11 槽的来源槽号，0xFFFFFFFF=空
+	Items      []uint32 `json:"items,omitempty"`       // 0..11 槽位的装扮模板，0=空
+	Sources    []uint32 `json:"sources,omitempty"`     // 0..11 槽的来源槽号，0xFFFFFFFF=空
 	SourceKind []uint32 `json:"source_kind,omitempty"` // 0=穿戴槽，1=衣柜槽；老档缺省按衣柜处理
 }
 
@@ -134,11 +134,12 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 		return dispatchClose
 	}
 	// 改名 ACK handler（0x143358c90）只把新名字写进它按页号匹配到的页对象，
-	// 并刷新 UI 属性 0xf（当前页），并不会重绘当前显示的名字文本；表现就是
-	// "改名后要切到别的预设页再切回来才看到新名字"。ACK 之后再补发一帧
-	// noti1585：该 handler 会整表重建并按当前页刷新所有控件，是唯一能让
-	// 名字立即显示的路径。只对改名补发，保存/应用不补，避免重置选中态。
+	// 并刷新 UI 属性 0xf（当前页）；noti1585 也会写同一个属性。连续几帧 current
+	// 相同时 setter 认为没变化，不触发页名文本重绘——表现就是"改名后要切页再
+	// 切回来才看到"。ACK 后先发一帧 current=0 强制把属性清掉，再发正常 current，
+	// 形成一次真实的页切换，让新名字立刻显示。只对改名这样做。
 	if id == 1585 {
+		client.invalidateAvatarPresetListSelection()
 		client.refreshAvatarPresetList(page)
 	}
 	// 应用预设（1586 非删除）的换装帧：ACK 之后立刻下发，让角色模型跟着换。
@@ -183,6 +184,16 @@ func avatarPresetCommandPage(id uint16, p []byte) byte {
 
 // refreshAvatarPresetList 把当前角色存档里的预设页立即重发给客户端。
 func (client *gameConnection) refreshAvatarPresetList(current byte) {
+	client.sendAvatarPresetList(current, false)
+}
+
+// invalidateAvatarPresetListSelection 发一帧 current=0 的 noti1585，仅用于强制
+// 客户端把当前页属性从真实页号改成 0，给紧接着的正常帧制造一次属性变化。
+func (client *gameConnection) invalidateAvatarPresetListSelection() {
+	client.sendAvatarPresetList(0, true)
+}
+
+func (client *gameConnection) sendAvatarPresetList(current byte, allowNoSelection bool) {
 	if client == nil || client.worldState == nil || client.worldState.role.ID == 0 {
 		return
 	}
@@ -203,7 +214,13 @@ func (client *gameConnection) refreshAvatarPresetList(current byte) {
 			}
 		}
 	}
-	list, err := protocol.AvatarPresetListWithItemsOnPage(pages, names, items, current)
+	var list []byte
+	var err error
+	if allowNoSelection {
+		list, err = protocol.AvatarPresetListWithItemsNoSelection(pages, names, items)
+	} else {
+		list, err = protocol.AvatarPresetListWithItemsOnPage(pages, names, items, current)
+	}
 	if err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_list_build_error", "error": err.Error()})
 		return
@@ -265,11 +282,12 @@ func (client *gameConnection) commitAvatarPreset(id uint16, p, raw []byte) ([]by
 // applyAvatarPreset 把一页装扮预设"穿到身上"，并生成换装回包。
 //
 // ★ 为什么必须服务端换装（2026-12-01 反汇编 DFO.exe 钉死）：
-//   cmd1586 回包 handler 0x143359170 成功后只调用 0x1458dbc30(..., 0x10, index)，
-//   后者 0x1458a4330 仅把预设记录写进本地 UI 对象、刷新装扮栏窗口，**不发任何
-//   C→S 装备移动包、也不重建 actor**。所以客户端表现就是"提示已穿戴、模型没换"，
-//   只有重选角色重新进场拿到新的 noti2 才更新。真正的模型换装与 CMD1102 衣柜换装
-//   同一条最后一公里：服务端改 bag.Worn + 下发 noti13/14/2（见 avatar_closet_change.go）。
+//
+//	cmd1586 回包 handler 0x143359170 成功后只调用 0x1458dbc30(..., 0x10, index)，
+//	后者 0x1458a4330 仅把预设记录写进本地 UI 对象、刷新装扮栏窗口，**不发任何
+//	C→S 装备移动包、也不重建 actor**。所以客户端表现就是"提示已穿戴、模型没换"，
+//	只有重选角色重新进场拿到新的 noti2 才更新。真正的模型换装与 CMD1102 衣柜换装
+//	同一条最后一公里：服务端改 bag.Worn + 下发 noti13/14/2（见 avatar_closet_change.go）。
 //
 // 存档口径：items 下标 0..11 是穿戴槽，值是模板号（0=空）。装扮实例优先从装扮栏
 // （space 1）取完整行（保留染色/徽章/耐久），没有则用当前 Worn 里同槽同模板的行；
@@ -337,41 +355,86 @@ func (client *gameConnection) applyAvatarPreset(page uint16, raw []byte) []outbo
 	return packets
 }
 
-// wearAvatarPresetItems 把预设里选的 12 槽装扮写回 Worn。返回新 state 与实际替换槽数。
+// wearAvatarPresetItems 把预设里选的 12 槽装扮"搬"回 Worn，返回新 state 与实际替换槽数。
 //
-// ★ 保存时记录了来源容器：0=预设格里的穿戴装扮（Worn），1=衣柜未穿戴装扮
-// （Special[1]）。应用时按同一容器、同一槽号取原件行，保留 avatar_options
-// 染色/徽章、耐久、CloneSource；拿模板号造新行就是"又复制一套新的穿上"。
-// 老存档没有 source_kind 时按衣柜处理，保持旧行为。
+// ★ 这不是复制外观：保存时记录了来源槽/容器，应用时找到的必须是玩家背包里那一行
+// 原物（保留 avatar_options 染色/徽章、耐久、CloneSource），并从原容器里移走。
+// 之前只把行 append 进 Worn、没有从 Special[1] 删除，客户端于是同时持有
+// "背包里的原件"和"穿戴栏里的新件"——表现就是脱下来的头部 A 再穿预设后
+// 变出第二件，反复穿戴背包越来越多。现在按 CMD19 的语义做整槽置换：
+//   - 来源在装扮栏(Special[1])：删该行，原槽优先接收换下来的旧穿戴件；
+//   - 来源已在 Worn：只在 Worn 内移动；目标槽旧件进装扮栏空槽；
+//   - 预设未覆盖到的旧穿戴装扮一律回收到装扮栏空槽，绝不凭空销毁；
+//   - 装扮栏满时宁可把旧件留在 Worn，也不删除玩家资产。
 func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.RawMessage, int, error) {
 	bag, err := inventory.ReadBag(state)
 	if err != nil {
 		return nil, 0, err
 	}
-	bar := bag.Special[protocol.AvatarContainerID]
-	findBySlot := func(rows []inventory.BagEquipment, slot uint16, template uint32) (inventory.BagEquipment, bool) {
-		for _, row := range rows {
-			if row.Slot == slot && row.Template == template && row.Template != 0 {
-				return row, true
-			}
-		}
-		return inventory.BagEquipment{}, false
+	const anySlot uint16 = 0xFFFF
+	barRows := append([]inventory.BagEquipment(nil), bag.Special[protocol.AvatarContainerID]...)
+	wornRows := append([]inventory.BagEquipment(nil), bag.Worn...)
+	barUsed := make([]bool, len(barRows))
+	wornUsed := make([]bool, len(wornRows))
+	occupiedBar := make(map[uint16]bool, len(barRows))
+	for _, row := range barRows {
+		occupiedBar[row.Slot] = true
 	}
-	findByTemplate := func(rows []inventory.BagEquipment, template uint32) (inventory.BagEquipment, bool) {
-		for _, row := range rows {
-			if row.Template == template && row.Template != 0 {
-				return row, true
+	barAdds := make([]inventory.BagEquipment, 0, protocol.AvatarClosetSlotsPerSet)
+	capacity := protocol.AvatarInventorySlots(bag.AvatarExpansion)
+
+	addToBar := func(row inventory.BagEquipment, preferred uint16) bool {
+		if row.Template == 0 {
+			return false
+		}
+		slot := anySlot
+		if preferred < capacity && !occupiedBar[preferred] {
+			slot = preferred
+		} else {
+			for s := uint16(0); s < capacity; s++ {
+				if !occupiedBar[s] {
+					slot = s
+					break
+				}
 			}
 		}
-		return inventory.BagEquipment{}, false
+		if slot == anySlot {
+			return false
+		}
+		row.Slot = slot
+		row.Group = 0 // Special[1] 里的行一律是未穿戴组
+		occupiedBar[slot] = true
+		barAdds = append(barAdds, row)
+		return true
+	}
+	findRow := func(rows []inventory.BagEquipment, used []bool, slot uint16, template uint32) (int, bool) {
+		if template == 0 {
+			return 0, false
+		}
+		for i, row := range rows {
+			if used[i] || row.Template != template {
+				continue
+			}
+			if slot == anySlot || row.Slot == slot {
+				return i, true
+			}
+		}
+		return 0, false
+	}
+	// 目标槽原有的穿戴件回收到装扮栏；preferred 是来源行刚腾空的栏槽。
+	recycleWornSlot := func(slot uint16, preferred uint16) {
+		for i, row := range wornRows {
+			if wornUsed[i] || row.Slot != slot || row.Slot >= uint16(protocol.AvatarClosetSlotsPerSet) {
+				continue
+			}
+			wornUsed[i] = true
+			if !addToBar(row, preferred) {
+				wornUsed[i] = false // 栏满：保持穿戴，绝不丢件
+			}
+		}
 	}
 
-	next := make([]inventory.BagEquipment, 0, len(bag.Worn))
-	for _, row := range bag.Worn {
-		if row.Slot >= uint16(protocol.AvatarClosetSlotsPerSet) {
-			next = append(next, row) // 武器/首饰/宠物等原样保留
-		}
-	}
+	nextWorn := make([]inventory.BagEquipment, 0, len(wornRows))
 	changed := 0
 	for slot, template := range rec.Items {
 		if slot >= int(protocol.AvatarClosetSlotsPerSet) || template == 0 {
@@ -382,34 +445,90 @@ func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.
 		if slot < len(rec.SourceKind) {
 			kind = rec.SourceKind[slot]
 		}
-		primary := bar
-		if kind == protocol.AvatarPresetSourceWorn {
-			primary = bag.Worn
-		}
-		var row inventory.BagEquipment
-		found := false
+		srcSlot := anySlot
 		if slot < len(rec.Sources) && rec.Sources[slot] != 0xFFFFFFFF && rec.Sources[slot] <= 0xFFFF {
-			row, found = findBySlot(primary, uint16(rec.Sources[slot]), template)
-			if !found {
-				row, found = findBySlot(bar, uint16(rec.Sources[slot]), template)
+			srcSlot = uint16(rec.Sources[slot])
+		}
+
+		var row inventory.BagEquipment
+		index := 0
+		fromBar := false
+		found := false
+		// 先按保存时的容器/槽号找原件；脱下来之后槽号可能变了，再按模板兜底。
+		if srcSlot != anySlot {
+			if kind == protocol.AvatarPresetSourceWorn {
+				if index, found = findRow(wornRows, wornUsed, srcSlot, template); !found {
+					if index, found = findRow(barRows, barUsed, srcSlot, template); found {
+						fromBar = true
+					}
+				}
+			} else {
+				if index, found = findRow(barRows, barUsed, srcSlot, template); found {
+					fromBar = true
+				} else {
+					index, found = findRow(wornRows, wornUsed, srcSlot, template)
+				}
 			}
 		}
 		if !found && kind == protocol.AvatarPresetSourceWorn {
-			row, found = findByTemplate(bag.Worn, template)
+			index, found = findRow(wornRows, wornUsed, anySlot, template)
 		}
 		if !found {
-			row, found = findByTemplate(bar, template)
+			if index, found = findRow(barRows, barUsed, anySlot, template); found {
+				fromBar = true
+			}
 		}
 		if !found {
 			continue // 原件已经不在：不造假件
 		}
+
+		preferred := anySlot
+		if fromBar {
+			preferred = barRows[index].Slot
+			barUsed[index] = true
+			delete(occupiedBar, preferred)
+			row = barRows[index]
+		} else {
+			wornUsed[index] = true
+			row = wornRows[index]
+		}
+		recycleWornSlot(s, preferred)
 		row.Slot = s
-		// 原件可能是衣柜 Group 0（未穿戴），穿到身上必须是 Group 1。
-		row.Group = 1
-		next = append(next, row)
+		// 装扮栏里的行是 Group 0；穿到身上时普通时装必须改成外观组 1。
+		// 克隆外观带 CloneSource，仍留在底层组 0，避免破坏Clone共存语义。
+		if row.CloneSource != nil {
+			row.Group = 0
+		} else {
+			row.Group = 1
+		}
+		nextWorn = append(nextWorn, row)
 		changed++
 	}
-	bag.Worn = next
+
+	// 没被预设选中的旧穿戴件回收到装扮栏；非装扮槽（武器/首饰/宠物等）原样保留。
+	for i, row := range wornRows {
+		if wornUsed[i] {
+			continue
+		}
+		if row.Slot < uint16(protocol.AvatarClosetSlotsPerSet) && row.Template != 0 {
+			if addToBar(row, anySlot) {
+				continue
+			}
+		}
+		nextWorn = append(nextWorn, row)
+	}
+	nextBar := make([]inventory.BagEquipment, 0, len(barRows)+len(barAdds))
+	for i, row := range barRows {
+		if !barUsed[i] {
+			nextBar = append(nextBar, row)
+		}
+	}
+	nextBar = append(nextBar, barAdds...)
+	bag.Worn = nextWorn
+	if bag.Special == nil {
+		bag.Special = map[byte][]inventory.BagEquipment{}
+	}
+	bag.Special[protocol.AvatarContainerID] = nextBar
 	state, err = inventory.SaveBag(state, bag)
 	return state, changed, err
 }
@@ -419,7 +538,14 @@ func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.
 func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([]outboundPacket, error) {
 	role := client.worldState.role
 	role.State = state
-	out := make([]outboundPacket, 0, 6)
+	out := make([]outboundPacket, 0, 7)
+	// 先把应用预设后的装扮栏整体快照推下去：被预设取走的原件必须从栏里消失，
+	// 换下来的旧穿戴件要出现在栏里。少这一帧，客户端会同时保留原件和穿戴副本，
+	// 表现就是"穿预设凭空多了一件"。走 avatarBarRestorePayload 而不是裸
+	// Special[1]，避免把已寄存进衣柜的行重新塞回背包。
+	if bar, e := avatarBarRestorePayload(state); e == nil && len(bar) > 0 {
+		out = append(out, outboundPacket{"avatar_preset_avatar_bar_restored", 0, 13, bar})
+	}
 	if worn, e := inventory.WornPayload(state); e == nil && len(worn) > 0 {
 		out = append(out, outboundPacket{"avatar_preset_worn_restored", 0, 13, worn})
 	}
