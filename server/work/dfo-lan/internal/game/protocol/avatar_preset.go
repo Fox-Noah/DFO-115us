@@ -298,12 +298,21 @@ func DecodeAvatarPresetSave(p []byte) (AvatarPresetSave, error) {
 		group := p[14+9*j : 14+9*(j+1)]
 		sourceKind := binary.LittleEndian.Uint32(group[1:5])
 		sourceSlot := binary.LittleEndian.Uint32(group[5:9])
-		if sourceSlot == 0xFFFFFFFF {
-			// 有效标志=1 说明槽位对象确实在界面上被清空过（玩家主动移除），
-			// 有效标志=0 才是客户端重建页时没回填来源。两者不能混为一谈。
-			if group[0] != 0 {
+		if group[0] == 0 {
+			// 有效标志=0：这个槽位对象已失效。客户端"撤下装扮"时只清标志，
+			// kind/sourceSlot 可能还残留着原装扮的位置（实机 00 01000000
+			// 12000000）。若继续采信残留来源，服务端会把刚撤下的装扮又
+			// 从装扮栏取出来存回预设 —— 表现就是"撤下腰带保存后腰带还在"。
+			// 残留来源按明确移除处理；完全没有来源的槽则是客户端重建页
+			// 时没回填，留给服务端兜底从旧记录补回。
+			if sourceSlot != 0xFFFFFFFF {
 				out.Cleared[j] = true
 			}
+			continue
+		}
+		if sourceSlot == 0xFFFFFFFF {
+			// 有效标志=1 且来源槽为空，是界面上明确清空的槽（玩家主动移除）。
+			out.Cleared[j] = true
 			continue
 		}
 		out.Sources[j] = sourceSlot
