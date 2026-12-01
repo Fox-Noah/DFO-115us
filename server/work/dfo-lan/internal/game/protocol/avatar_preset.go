@@ -82,20 +82,21 @@ func AvatarPresetListNamed(pages byte, names map[string]string) ([]byte, error) 
 // ★ 记录 50B 的字段偏移由 noti1585 handler 0x14335a230 逐字段读包钉死
 // （读原语 0x146ea0ba0=u32 / 0x146ea1920=u16 / 0x146ea09f0=u8）：
 //
-//	[0:4]   u32 槽位对象 ID / 模板号（官方帧 = 槽序号 0..11，空装扮）
-//	[4:8]   u32 装扮模板号（官方全 0）
-//	[8:10]  u16
-//	[10:12] u16
-//	[12:16] u32
-//	[16:46] 30B
-//	[46:48] u16
-//	[48]    u8
+//	[0]      u8   槽序号 0..11（官方帧 00..0B，handler 0x14335a498 读进 esi，
+//	              0x14335a52e 写进槽位对象 +0x1c 参与排序/查找，**绝不能被模板号覆盖**）
+//	[1:5]    u32  装扮模板号 → 槽位对象 +0x20 → 预览函数 0x1410c5744 读它取外观
+//	[5:9]    u32  → 槽位对象 +0x24（官方 0 时 handler 自动填槽序号）
+//	[9:11]   u16
+//	[11:13]  u16
+//	[13:17]  u32  → 槽位对象 +0x30
+//	[17:47]  30B
+//	[47:49]  u16  → 槽位对象 +0x4e
+//	[49]     u8   → 槽位对象 +0x50
 //
-// handler 把整条记录的前 16B 原样写进槽位对象 +0x20（movups xmm6），预览
-// 函数 0x1410c5630 从槽位对象 +0x20 读 u32 当模板号 ⇒ 预览读的是记录 [0:4]。
-// 官方空帧 [0:4]=槽序号 0..11（非 0 但客户端当空预设，因为真模板号字段另有
-// 其位），真装扮时服务端必须把模板号写进 [0:4] 客户端才会显示对应外观。
-// ⚠ 写 [0:4] 会改变官方金标准帧；金标准只在 items=nil 时空档保持不变。
+// handler 把记录 [1:17] 原样 movups 到槽位对象 +0x20；预览函数 0x1410c5630
+// 在 0x1410c5744 读 [rbx+0x20] 作为模板号（>0 才传给外观构造器）。
+// ⚠ 曾误把模板号写进 [0:4]，覆盖了槽序号，客户端按乱掉的 +0x1c 找不到槽位对象，
+// 结果就是"所有预设装扮都看不到"。槽序号 [0] 必须恒等于 j。
 func AvatarPresetListWithItems(pages byte, names map[string]string, items map[string][]uint32) ([]byte, error) {
 	return AvatarPresetListWithItemsOnPage(pages, names, items, 1)
 }
@@ -128,16 +129,16 @@ func AvatarPresetListWithItemsOnPage(pages byte, names map[string]string, items 
 		saved := items[pageNo]
 		for j := byte(0); j < OfficialAvatarPresetRecordsPerPage; j++ {
 			record := make([]byte, avatarPresetRecordSize)
-			// 官方空帧每条记录 [0:4] = 槽序号 0..11，其余全 0；原样保留，
-			// 保证 items=nil 的金标准逐字节不变。
-			binary.LittleEndian.PutUint32(record[0:4], uint32(j))
+			// [0] 是槽序号，官方帧 00..0B，客户端 handler 用它做槽位对象排序键，
+			// 有装扮时也**必须保留**，不能拿模板号覆盖。
+			record[0] = j
 			if int(j) < len(saved) && saved[j] != 0 {
-				// 真装扮：noti1585 handler 0x14335a230 把记录前 16B 原样写进
-				// 槽位对象 +0x20，预览函数 0x1410c5630 从 +0x20 读 u32 当模板号。
-				// 有装扮时把模板号写满前两个 u32，覆盖客户端可能读的任一分支；
-				// 空槽仍保留官方槽序号，不会误显示成装扮。
-				binary.LittleEndian.PutUint32(record[0:4], saved[j])
-				binary.LittleEndian.PutUint32(record[4:8], saved[j])
+				// 模板号写 [1:5]：handler 把记录 [1:17] movups 到槽位对象 +0x20，
+				// 预览函数 0x1410c5744 从 +0x20 读 u32 当模板号。
+				// 同时写 [5:9] 与 [13:17]，覆盖 handler 里另外两个 u32 分支。
+				binary.LittleEndian.PutUint32(record[1:5], saved[j])
+				binary.LittleEndian.PutUint32(record[5:9], saved[j])
+				binary.LittleEndian.PutUint32(record[13:17], saved[j])
 			}
 			page = append(page, record...)
 		}

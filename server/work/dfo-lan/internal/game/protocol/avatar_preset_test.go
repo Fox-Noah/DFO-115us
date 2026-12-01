@@ -90,10 +90,10 @@ func TestAvatarPresetListPages(t *testing.T) {
 	}
 }
 
-// TestAvatarPresetListRecordTemplateOffset 锁死装扮模板号在 50B 记录里的位置。
-// noti1585 handler 0x14335a230 把整条记录 memcpy 到槽位对象 +0x20，预览函数
-// 0x1410c5630 从 +0x20 读模板号 ⇒ 必须在记录 [2:6]（槽号在 [1]）。
-// 之前错写 [1:5] 导致预览永远读到 0，显示成当前穿戴外观。
+// TestAvatarPresetListRecordTemplateOffset 锁死 50B 记录里槽序号与模板号的位置。
+// 反汇编 0x14335a230：记录 [0] 由 ReadU8 读进 esi 写入槽位对象 +0x1c（排序键），
+// 记录 [1:17] 由四次读包movups 到 +0x20；预览 0x1410c5744 从 +0x20 读模板号。
+// 曾经把模板号写进 [0:4] 覆盖槽序号，导致所有预设装扮都看不到。
 func TestAvatarPresetListRecordTemplateOffset(t *testing.T) {
 	const tmpl = uint32(101552333)
 	items := map[string][]uint32{"1": {tmpl}}
@@ -103,11 +103,22 @@ func TestAvatarPresetListRecordTemplateOffset(t *testing.T) {
 	}
 	base := 2 + 1 + 4 + len(AvatarPresetPageName) + 1 // 帧头 + 页状态/名/条目数
 	rec := body[base : base+avatarPresetRecordSize]
-	if got := binary.LittleEndian.Uint32(rec[0:4]); got != tmpl {
-		t.Fatalf("record[0:4] template = %d, want %d", got, tmpl)
+	if rec[0] != 0 {
+		t.Fatalf("record[0] slot index = %d, want 0", rec[0])
 	}
-	if got := binary.LittleEndian.Uint32(rec[4:8]); got != tmpl {
-		t.Fatalf("record[4:8] template = %d, want %d", got, tmpl)
+	if got := binary.LittleEndian.Uint32(rec[1:5]); got != tmpl {
+		t.Fatalf("record[1:5] template = %d, want %d", got, tmpl)
+	}
+	if got := binary.LittleEndian.Uint32(rec[5:9]); got != tmpl {
+		t.Fatalf("record[5:9] template = %d, want %d", got, tmpl)
+	}
+	if got := binary.LittleEndian.Uint32(rec[13:17]); got != tmpl {
+		t.Fatalf("record[13:17] template = %d, want %d", got, tmpl)
+	}
+	// 第 2 条记录槽序号必须还是 1，不能被模板号污染。
+	rec2 := body[base+avatarPresetRecordSize : base+2*avatarPresetRecordSize]
+	if rec2[0] != 1 {
+		t.Fatalf("record[0] slot index = %d, want 1", rec2[0])
 	}
 }
 
