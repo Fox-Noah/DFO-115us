@@ -128,7 +128,15 @@ func (client *gameConnection) dispatchAvatarPreset(requestData *clientRequest) d
 	// 消费掉（改名 cmd1585 的 ACK 也是 1585），不会走列表 handler。
 	// 即时列表必须保留用户正在编辑的页；固定回第 1 页会让改名 ACK 落到预设1。
 	page := avatarPresetCommandPage(id, requestData.plaintext)
-	client.refreshAvatarPresetList(page)
+	// ★ noti1585 的 current 字段既决定当前页签，也是客户端"当前穿戴预设"的
+	// 标记。保存（2064）只改编辑内容，不能把穿戴标记改成正在编辑的页，否则
+	// 玩家只点了保存，界面却显示他穿戴了那一页（身上其实没换）。改名/穿戴/
+	// 换位仍按命令页回显，保证 ACK 的页对象匹配与改名即时刷新不受影响。
+	listCurrent := page
+	if id == 2064 && client.worldState != nil && client.worldState.role.ID != 0 {
+		listCurrent = client.avatarPresetWornPage(client.worldState.role.State)
+	}
+	client.refreshAvatarPresetList(listCurrent)
 	if err := client.output.send(1, id, ack); err != nil {
 		client.event(map[string]any{"kind": "avatar_preset_ack_error", "id": id, "error": err.Error()})
 		return dispatchClose
@@ -177,6 +185,20 @@ func avatarPresetCommandPage(id uint16, p []byte) byte {
 	case 1587:
 		if src, _, err := protocol.DecodeAvatarPresetExchange(p); err == nil {
 			return src
+		}
+	}
+	return 1
+}
+
+// avatarPresetWornPage 读当前实际穿戴的预设页。穿戴预设时由 applyAvatarPreset
+// 落库到 avatar_preset_selected；没穿戴过（或老档）回 1，与登录帧一致。
+func (client *gameConnection) avatarPresetWornPage(state json.RawMessage) byte {
+	selected, err := readAvatarPresetSelected(state)
+	if err == nil {
+		for _, page := range selected {
+			if page > 0 {
+				return page
+			}
 		}
 	}
 	return 1
@@ -327,6 +349,9 @@ func (client *gameConnection) applyAvatarPreset(page uint16, raw []byte) []outbo
 			if e != nil {
 				return nil, nil, e
 			}
+			// 这个表只记录"当前穿戴的预设页"，不能累积每次穿戴的页号，
+			// 否则 avatarPresetWornPage 从 map 里取到的是先前穿过的旧页。
+			selected = map[string]byte{}
 			selected[pageKey] = byte(page)
 			state, e = writeAvatarPresetSelected(state, selected)
 			if e != nil {
@@ -648,11 +673,11 @@ func (client *gameConnection) persistAvatarPresetRecord(save protocol.AvatarPres
 			items, sources, kinds := presetItemsFromSources(current.State, save.Sources, save.SourceKind)
 			rec := records[pageKey]
 			// 客户端重建预设页时会清空槽位对象的来源字段，2064 载荷常常只带
-			// 本次新增的那一格。新 DLL 会按记录回填来源，这里再加一道服务端
-			// 兜底：旧槽位模板若仍在背包/衣柜里，按实际所在容器重建来源，
-			// 避免"加一件新装扮把老装扮从预设里挤掉"。整页清空（没有任何
-			// 有效来源）时不复活旧条目，保留玩家的清空操作。
-			keepExistingPresetSources(current.State, rec, items, sources, kinds, save.Cleared)
+			// 本次新增的那一格；反过来穿戴别的预设后，槽位对象又会残留 Worn
+			// 来源。两者都会让老槽位存进错误的装扮。以旧记录的模板为准统一
+			// 重建来源（模板是装扮身份，来源槽会随穿戴而失效）。整页清空时
+			// 不复活旧条目，保留玩家的清空操作。
+			reconcilePresetSources(current.State, rec, items, sources, kinds, save.Cleared)
 			rec.Payload = encoded
 			rec.Items = items
 			rec.Sources = sources
@@ -701,32 +726,30 @@ func presetItemsFromSources(state json.RawMessage, sources, kinds []uint32) ([]u
 	return items, kept, keptKind
 }
 
-// keepExistingPresetSources 把本次 2064 载荷里缺掉的旧槽位补回来。
+// reconcilePresetSources 把 2064 载荷与旧记录对齐：历史槽以旧记录的模板为准。
 //
-// 只补"载荷里至少还有一件新装扮"的情况：整页都是 0xFFFFFFFF 说明玩家主动
-// 清空，尊重他的选择。补的时候不信任旧记录里的来源槽号（玩家可能把那件
-// 装扮从身上脱进衣柜），而是按模板号在 Worn / 装扮栏里现找，找到哪就在
-// 哪个容器，确保应用预设时拿得到原件。
+// ★ 模板是装扮的身份，来源槽会随穿戴而失效。穿戴预设1后切到预设3追加一件：
 //
-// ★ cleared 是玩家**明确移除**的槽（2064 该组有效标志=1、来源槽=0xFFFFFFFF）。
-// 客户端重建预设页时没回填来源的槽则是有效标志=0。两者在载荷里都表现为
-// "来源=0xFFFFFFFF"，但语义完全相反：前者必须保持空，后者才允许兜底补回。
-// 之前不区分，玩家从预设里移除腰带后保存，腰带又被旧记录复活。
-func keepExistingPresetSources(state json.RawMessage, old avatarPresetRecord,
+//	预设3老槽位对象里还残留着预设1穿戴时的来源（kind=0 + Worn 槽号），
+//	CMD2064 把这些残留原样发出，若照单全收，服务端就会从身上取出预设1的
+//	装扮写进预设3 —— 表现就是"加一件新部件，其他历史部件全变成预设1的"。
+//	反过来，重建预设页时客户端会清空来源字段，载荷里老槽位又是空的。
+//	两种情况都要按旧记录模板在 Worn / 装扮栏里现找原件，重建来源。
+//
+// cleared 是玩家明确移除的槽（有效标志清掉且来源槽空），必须保持空；
+// 整页清空（没有任何未移除的有效槽）时不复活旧条目，尊重玩家操作。
+// 旧记录该槽为空则是玩家新增，直接采信载荷来源。
+func reconcilePresetSources(state json.RawMessage, old avatarPresetRecord,
 	items, sources, kinds []uint32, cleared []bool) {
 	if len(old.Items) == 0 || len(items) == 0 {
 		return
 	}
 	hasNew := false
-	for j, source := range sources {
-		if source == 0xFFFFFFFF {
-			continue
+	for j, item := range items {
+		if item != 0 && !(j < len(cleared) && cleared[j]) {
+			hasNew = true
+			break
 		}
-		if j < len(cleared) && cleared[j] {
-			continue
-		}
-		hasNew = true
-		break
 	}
 	if !hasNew {
 		return
@@ -742,27 +765,40 @@ func keepExistingPresetSources(state json.RawMessage, old avatarPresetRecord,
 		{bag.Special[protocol.AvatarContainerID], protocol.AvatarPresetSourceCloset},
 		{bag.Worn, protocol.AvatarPresetSourceWorn},
 	}
-	for slot, template := range old.Items {
-		if slot >= len(items) || template == 0 || items[slot] != 0 {
+	findTemplate := func(template uint32) (uint32, uint32, bool) {
+		for _, container := range containers {
+			for _, row := range container.rows {
+				if row.Template == template {
+					return container.kind, uint32(row.Slot), true
+				}
+			}
+		}
+		return 0, 0, false
+	}
+	for slot, oldTemplate := range old.Items {
+		if slot >= len(items) || oldTemplate == 0 {
 			continue
 		}
 		if slot < len(cleared) && cleared[slot] {
 			continue // 玩家主动移除：保持空，不能用旧记录复活
 		}
-		for _, container := range containers {
-			for _, row := range container.rows {
-				if row.Template != template {
-					continue
-				}
-				items[slot] = template
-				sources[slot] = uint32(row.Slot)
-				kinds[slot] = container.kind
-				break
-			}
-			if items[slot] != 0 {
-				break
-			}
+		need := items[slot] == 0
+		// 载荷模板与旧记录不符且来源是穿戴槽：几乎一定是切页残留（玩家
+		// 从衣柜替换装扮时来源是 kind=1，不会被这里纠正）。
+		if !need && items[slot] != oldTemplate && slot < len(kinds) &&
+			kinds[slot] == protocol.AvatarPresetSourceWorn {
+			need = true
 		}
+		if !need {
+			continue
+		}
+		kind, source, ok := findTemplate(oldTemplate)
+		if !ok {
+			continue
+		}
+		items[slot] = oldTemplate
+		sources[slot] = source
+		kinds[slot] = kind
 	}
 }
 
