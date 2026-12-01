@@ -46,7 +46,7 @@ struct SelectionState {
 } selection;
 std::uint64_t generation{};
 unsigned refreshSequence{}, rebuildSequence{};
-unsigned auraLookupLog{}, auraJobLog{};
+unsigned auraLookupLog{};
 std::uintptr_t imageBase{};
 thread_local bool forwardingComboHover{};
 
@@ -71,6 +71,7 @@ PreviewSlotMap previewIndexToSlot{}, previewSlotToIndex{};
 unsigned(__fastcall* productSku)(const void*){};
 const void* auraCatalogReturn{};
 PreviewSlotMap nativeAvatarPart{}, nativeAvatarJob{};
+int(__fastcall* nativeTemplateAllowed)(unsigned){};
 const void* auraPartReturn{};
 const void* auraJobReturns[2]{};
 
@@ -109,40 +110,23 @@ int __fastcall AvatarPart(unsigned id) {
     return nativeAvatarPart(id);
 }
 
-// The character's own job id, or -1 when no actor is loaded yet.
-int CurrentJobId() {
-    auto* actor = api.actor();
-    if (!actor) return -1;
-    using CurrentJob = unsigned(__fastcall*)(void*);
-    const auto* vtable = cashshop::Read<const unsigned char*>(actor, 0);
-    if (!vtable) return -1;
-    return static_cast<int>(cashshop::Read<CurrentJob>(vtable, 0x12e0)(actor));
-}
-
 int __fastcall AvatarJob(unsigned id) {
-    const auto* aura = FindAura(id);
-    if (aura) {
-        const auto* caller = _ReturnAddress();
-        if (!aura->needsNativeRange || (caller != auraJobReturns[0] && caller != auraJobReturns[1])) {
-            // Aura scripts are all [usable job] [all] / [minimum level] 1, but
-            // the client's own avatar table still files them under Swordman.
-            // Answering with the playing character's job makes the purchase
-            // "required job or level" check and the avatar index agree.
-            const auto job = CurrentJobId();
-            if (job >= 0 && job <= 16) {
-                if (auraJobLog < 8) {
-                    char detail[96]{};
-                    sprintf_s(detail, "aura_job seq=%u caller=%llx job=%d", ++auraJobLog,
-                        static_cast<unsigned long long>(reinterpret_cast<std::uintptr_t>(caller) - imageBase),
-                        job);
-                    Tooltip90Log("cashshop_aura", detail);
-                }
-                return job;
-            }
-        }
-        if (aura->needsNativeRange) return 0; // Swordman group.
+    const auto* caller = _ReturnAddress();
+    if (caller == auraJobReturns[0] || caller == auraJobReturns[1]) {
+        const auto* aura = FindAura(id);
+        if (aura && aura->needsNativeRange) return 0; // Swordman group.
     }
     return nativeAvatarJob(id);
+}
+
+// 0x882360 answers "may this character buy this template". It resolves the
+// template against the shop's avatar category table, where the older aura
+// scripts are filed under Swordman; that is what rejects every other job with
+// "不符合该商品要求的职业或等级". Aura scripts are [usable job] [all] and
+// [minimum level] 1, so the answer is always yes.
+int __fastcall TemplateAllowed(unsigned templateId) {
+    if (FindAura(templateId)) return 1;
+    return nativeTemplateAllowed(templateId);
 }
 
 char __fastcall AddAuraCatalogProduct(void* manager, unsigned menu, const void* product) {
@@ -345,7 +329,6 @@ char __fastcall Rebuild(void* manager) {
     ++generation;
     selection.ready = false;
     auraLookupLog = 0;
-    auraJobLog = 0;
     const auto sequence = ++rebuildSequence;
     const bool log = sequence <= 8;
     const auto started = Stamp();
@@ -535,19 +518,20 @@ bool InstallCashshop(HMODULE executable) {
         At<void*>(image, 0x8a33d0), At<void*>(image, 0x8a1c60), At<void*>(image, 0x876430),
         At<void*>(image, 0x875910), At<void*>(image, 0x774e50), At<void*>(image, 0x774dc0),
         At<void*>(image, 0x46ffe20), At<void*>(image, 0x46ffd20), At<void*>(image, 0x880360),
-        At<void*>(image, 0x8803f0)};
+        At<void*>(image, 0x8803f0), At<void*>(image, 0x882360)};
     void* hooks[]{reinterpret_cast<void*>(&Populate), reinterpret_cast<void*>(&PageCount),
         reinterpret_cast<void*>(&Refresh), reinterpret_cast<void*>(&Event), reinterpret_cast<void*>(&Rebuild),
         reinterpret_cast<void*>(&AddAuraCatalogProduct), reinterpret_cast<void*>(&PreviewIndexToSlot),
         reinterpret_cast<void*>(&PreviewSlotToIndex), reinterpret_cast<void*>(&AvatarPart),
         reinterpret_cast<void*>(&AvatarJob), reinterpret_cast<void*>(&FindCatalog),
-        reinterpret_cast<void*>(&CatalogKey)};
+        reinterpret_cast<void*>(&CatalogKey), reinterpret_cast<void*>(&TemplateAllowed)};
     void** originals[]{reinterpret_cast<void**>(&runtime.populate), reinterpret_cast<void**>(&runtime.pageCount),
         reinterpret_cast<void**>(&runtime.refresh), reinterpret_cast<void**>(&api.event),
         reinterpret_cast<void**>(&api.rebuild), reinterpret_cast<void**>(&addCatalogProduct),
         reinterpret_cast<void**>(&previewIndexToSlot), reinterpret_cast<void**>(&previewSlotToIndex),
         reinterpret_cast<void**>(&nativeAvatarPart), reinterpret_cast<void**>(&nativeAvatarJob),
-        reinterpret_cast<void**>(&findCatalog), reinterpret_cast<void**>(&nativeCatalogKey)};
+        reinterpret_cast<void**>(&findCatalog), reinterpret_cast<void**>(&nativeCatalogKey),
+        reinterpret_cast<void**>(&nativeTemplateAllowed)};
     std::size_t created{};
     MH_STATUS result = MH_OK;
     for (; created < std::size(targets); ++created) {
@@ -581,6 +565,6 @@ bool InstallCashshop(HMODULE executable) {
         return HookFailed("hook enable; own hooks removed", result);
     }
     Tooltip90Log("cashshop_install",
-        "ready revision9: per-job aura catalogs and job-agnostic aura requirement");
+        "ready revision10: per-job aura catalogs and aura purchase allowance");
     return true;
 }
