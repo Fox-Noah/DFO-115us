@@ -58,8 +58,9 @@ type lanPeer struct {
 	// safe to call from another player's goroutine.
 	send func(kind byte, id uint16, payload []byte) error
 	// 邮件提醒由收件连接自身读取存储并发送，避免跨协程操作角色状态。
-	mailChanged       chan struct{}
-	partyDungeonInbox chan partyDungeonMessage
+	mailChanged           chan struct{}
+	tradeInventoryChanged chan *lanPeer
+	partyDungeonInbox     chan partyDungeonMessage
 }
 
 // visible reports whether two actors share a scene. Both directions have to

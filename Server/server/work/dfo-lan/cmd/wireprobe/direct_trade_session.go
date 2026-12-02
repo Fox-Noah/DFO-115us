@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"dfolan/internal/database"
+	"dfolan/internal/game/protocol"
 	"dfolan/internal/inventory"
 	"encoding/json"
 	"fmt"
@@ -19,9 +20,66 @@ type directTradeSession struct {
 	key                        string
 	accepted, settling, closed bool
 	revision                   uint64
+	locked                     [2]bool
 	confirmed                  [2]bool
 	offers                     [2]inventory.DirectTradeOffer
+	offerSlots                 [2]map[uint16]protocol.MailSendItem
 	inventoryHashes            [2][sha256.Size]byte
+}
+
+// setOfferSlot records the original bag position behind a trade window slot.
+// Trade window slots are assigned by the server; they are not bag positions.
+func (s *directTradeSession) setOfferSlot(character int64, slot uint16, item protocol.MailSendItem, fingerprint [sha256.Size]byte, withdraw bool) (uint16, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	i := s.participant(character)
+	if i < 0 || !s.accepted || s.closed || s.settling || s.locked[i] {
+		return 0, fmt.Errorf("当前交易无法变更报价")
+	}
+	if s.offerSlots[i] == nil {
+		s.offerSlots[i] = make(map[uint16]protocol.MailSendItem)
+	}
+	slots := s.offerSlots[i]
+	if s.offers[i].Fingerprints == nil {
+		s.offers[i].Fingerprints = make(map[protocol.MailSendItem][sha256.Size]byte)
+	}
+	if withdraw {
+		if existing, exists := slots[slot]; !exists || existing.Template != item.Template || existing.Amount != item.Amount {
+			return 0, fmt.Errorf("交易栏位置没有物品")
+		}
+		delete(s.offers[i].Fingerprints, slots[slot])
+		delete(slots, slot)
+	} else {
+		for slot = 0; slot < 8; slot++ {
+			if _, exists := slots[slot]; !exists {
+				break
+			}
+		}
+		if slot == 8 {
+			return 0, fmt.Errorf("交易栏已满")
+		}
+		for _, existing := range slots {
+			if existing.List == item.List && existing.Slot == item.Slot {
+				return 0, fmt.Errorf("背包位置已登记到交易栏")
+			}
+		}
+		slots[slot] = item
+		s.offers[i].Fingerprints[item] = fingerprint
+	}
+	order := make([]uint16, 0, len(slots))
+	for pos := range slots {
+		order = append(order, pos)
+	}
+	slices.Sort(order)
+	items := make([]protocol.MailSendItem, 0, len(order))
+	for _, pos := range order {
+		items = append(items, slots[pos])
+	}
+	s.offers[i].Items = items
+	s.revision++
+	s.locked = [2]bool{}
+	s.confirmed = [2]bool{}
+	return slot, nil
 }
 
 func (s *directTradeSession) accept(character int64) (uint64, error) {
@@ -39,7 +97,7 @@ func (s *directTradeSession) changeOffer(character int64, offer inventory.Direct
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	i := s.participant(character)
-	if i < 0 || !s.accepted || s.closed || s.settling {
+	if i < 0 || !s.accepted || s.closed || s.settling || s.locked[i] {
 		return s.revision, fmt.Errorf("当前交易无法变更报价")
 	}
 	if s.offers[i].Gold == offer.Gold && slices.Equal(s.offers[i].Items, offer.Items) {
@@ -48,17 +106,23 @@ func (s *directTradeSession) changeOffer(character int64, offer inventory.Direct
 	offer.Items = slices.Clone(offer.Items)
 	s.offers[i] = offer
 	s.revision++
+	s.locked = [2]bool{}
 	s.confirmed = [2]bool{}
 	return s.revision, nil
 }
 
-func (s *directTradeSession) unconfirm(character int64) bool {
+func (s *directTradeSession) setLocked(character int64, locked bool) bool {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if s.participant(character) < 0 || s.closed || s.settling {
+	i := s.participant(character)
+	if i < 0 || !s.accepted || s.closed || s.settling {
 		return false
 	}
-	s.confirmed = [2]bool{}
+	if s.locked[i] != locked {
+		s.locked[i] = locked
+		s.confirmed = [2]bool{}
+		s.revision++
+	}
 	return true
 }
 
@@ -94,7 +158,7 @@ func (s *directTradeSession) confirm(ctx context.Context, character int64, revis
 ) ([2]database.Character, bool, error) {
 	s.mu.Lock()
 	i := s.participant(character)
-	if i < 0 || !s.accepted || s.closed || s.settling || revision != s.revision {
+	if i < 0 || !s.accepted || s.closed || s.settling || revision != s.revision || !s.locked[0] || !s.locked[1] {
 		s.mu.Unlock()
 		return [2]database.Character{}, false, fmt.Errorf("交易报价已改变或交易已结束")
 	}

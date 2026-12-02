@@ -1,6 +1,7 @@
 package inventory
 
 import (
+	"crypto/sha256"
 	"dfolan/internal/catalog"
 	"dfolan/internal/game/protocol"
 	"encoding/json"
@@ -10,8 +11,14 @@ import (
 
 // DirectTradeOffer contains the inventory positions accepted by both parties.
 type DirectTradeOffer struct {
-	Gold  uint32
-	Items []protocol.MailSendItem
+	Gold         uint32
+	Items        []protocol.MailSendItem
+	Fingerprints map[protocol.MailSendItem][sha256.Size]byte
+}
+
+func DirectTradeAssetFingerprint(asset MailItem) ([sha256.Size]byte, error) {
+	data, err := json.Marshal(asset)
+	return sha256.Sum256(data), err
 }
 
 // ExchangeDirectTrade moves complete instances using the existing transfer
@@ -41,6 +48,12 @@ func ExchangeDirectTrade(states [2]json.RawMessage, offers [2]DirectTradeOffer, 
 			bags[i], asset, err = bags[i].TakeMailItem(c, equipment, item)
 			if err != nil {
 				return next, err
+			}
+			if expected, exists := offer.Fingerprints[item]; exists {
+				actual, fingerprintErr := DirectTradeAssetFingerprint(asset)
+				if fingerprintErr != nil || actual != expected {
+					return next, fmt.Errorf("已登记的交易物品发生变化")
+				}
 			}
 			outgoing[i] = append(outgoing[i], asset)
 		}

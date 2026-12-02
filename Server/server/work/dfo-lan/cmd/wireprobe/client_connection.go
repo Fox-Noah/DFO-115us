@@ -44,7 +44,7 @@ type gameConnection struct {
 	event                func(map[string]any)
 	bodySamples          map[uint16]int
 	bootstrapped         bool
-	buffEnhancementState    buffEnhancementSession
+	buffEnhancementState buffEnhancementSession
 	channelNotice        []byte
 	comboState           comboSkillSession
 	connection           *connectionSession
@@ -54,20 +54,21 @@ type gameConnection struct {
 	keys                 []byte
 	// loginEventFloodSent 选角前的登录事件洪流（next79 §13/§15，
 	// ispins_wiring.go sendLoginFloodOnce）每连接只发一次。
-	loginEventFloodSent bool
-	legionState         legionSession
-	mailAlarmRole       int64
-	mailChanges         chan struct{}
-	mailDeliveryID      int64
-	output              *connectionOutput
-	peer                string
-	purchaseSession     *shopPilotSession
-	selectedAddition    []byte
-	selectedBasic       []byte
-	selectedCharacterID int64
-	skillState          skillSession
-	sortState           sortSession
-	worldState          *worldSession
+	loginEventFloodSent   bool
+	legionState           legionSession
+	mailAlarmRole         int64
+	mailChanges           chan struct{}
+	tradeInventoryChanges chan *lanPeer
+	mailDeliveryID        int64
+	output                *connectionOutput
+	peer                  string
+	purchaseSession       *shopPilotSession
+	selectedAddition      []byte
+	selectedBasic         []byte
+	selectedCharacterID   int64
+	skillState            skillSession
+	sortState             sortSession
+	worldState            *worldSession
 }
 
 type gameGateway struct {
@@ -196,6 +197,7 @@ func (gateway *gameGateway) handleClient(c net.Conn, channel uint32) {
 	defer client.connection.close()
 	client.frames = clientFrames(c, client.connection.done)
 	client.mailChanges = client.connection.mailChanges
+	client.tradeInventoryChanges = make(chan *lanPeer, 1)
 	if client.onlineGM != nil {
 		client.gmCalls = make(chan onlineGMCall)
 		remove := client.onlineGM.add(client)
@@ -416,6 +418,14 @@ func (client *gameConnection) serve() {
 			select {
 			case client.mailChanges <- struct{}{}:
 			default:
+			}
+			continue
+		case peer := <-client.tradeInventoryChanges:
+			if client.worldState != nil && client.worldState.peer == peer {
+				if err := client.refreshTradeInventory(); err != nil {
+					client.event(map[string]any{"kind": "direct_trade_refresh_error", "error": err.Error()})
+					return
+				}
 			}
 			continue
 		case <-client.mailChanges:

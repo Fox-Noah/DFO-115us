@@ -48,13 +48,17 @@ func TestDirectTradeSessionRequiresBothConfirmationsOfSameRevision(t *testing.T)
 		_, applied, err := s.confirm(ctx, actor, version, state, f.Storage(), exchange)
 		return applied, err
 	}
-	if applied, err := confirm(a, rev); applied || err != nil {
-		t.Fatalf("single confirmation applied=%t, err=%v", applied, err)
+	if applied, err := confirm(a, rev); applied || err == nil {
+		t.Fatalf("confirmation before lock applied=%t, err=%v", applied, err)
 	}
 	next, err := s.changeOffer(b, inventory.DirectTradeOffer{Gold: 10})
 	if err != nil || next == rev {
 		t.Fatalf("offer revision=%d, err=%v", next, err)
 	}
+	if !s.setLocked(a, true) || !s.setLocked(b, true) {
+		t.Fatal("could not lock both offers")
+	}
+	next = s.currentRevision()
 	if applied, err := confirm(b, rev); applied || err == nil {
 		t.Fatal("accepted stale offer revision")
 	}

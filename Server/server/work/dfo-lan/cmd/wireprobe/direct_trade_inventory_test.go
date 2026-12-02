@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"dfolan/internal/catalog"
 	"dfolan/internal/catalog/pvf"
 	"dfolan/internal/database"
@@ -51,6 +52,17 @@ func TestDirectTradeExchangeFreesBothOfferSlotsBeforePlacement(t *testing.T) {
 			t.Fatalf("party %d did not receive peer's item: %+v", i, row)
 		}
 	}
+	item := offers[0].Items[0]
+	quoted := inventory.BagItem{Slot: item.Slot, Template: item.Template, Amount: item.Amount, ExpireTime: 123}
+	fingerprint, err := inventory.DirectTradeAssetFingerprint(inventory.MailItem{Stack: &quoted})
+	if err != nil {
+		t.Fatal(err)
+	}
+	offers[0].Fingerprints = map[protocol.MailSendItem][sha256.Size]byte{item: fingerprint}
+	if _, err := inventory.ExchangeDirectTrade(initial, offers, c, rules, nil); err == nil {
+		t.Fatal("accepted a replacement instance with the same slot, template and amount")
+	}
+	offers[0].Fingerprints = nil
 	offers[1].Items[0].Amount++
 	if _, err := inventory.ExchangeDirectTrade(initial, offers, c, rules, nil); err == nil {
 		t.Fatal("accepted an offer exceeding the locked inventory amount")
@@ -97,7 +109,7 @@ func TestDirectTradeAnswerAndNoticeWireForms(t *testing.T) {
 		t.Fatalf("party C11 answer: mode=%d err=%v", mode, err)
 	}
 	ack := protocol.DirectTradeAnswerAck(7, 1)
-	if want := []byte{1, 7, 0, 1, 0, 0, 0, 0}; !slices.Equal(ack, want) {
+	if want := []byte{1, 7, 0, 1, 0, 0, 0, 0, 0}; !slices.Equal(ack, want) {
 		t.Fatalf("C11 ACK layout: got %x want %x", ack, want)
 	}
 
@@ -107,8 +119,8 @@ func TestDirectTradeAnswerAndNoticeWireForms(t *testing.T) {
 		binary.LittleEndian.Uint16(cancel[5:]) != 0 {
 		t.Fatalf("N16 layout: %x", cancel)
 	}
-	finish := protocol.DirectTradeFinishNotice(11, 22)
-	if want := []byte{1, 0, 11, 0, 22, 0}; !bytes.Equal(finish, want) {
+	finish := protocol.DirectTradeFinishNotice()
+	if want := []byte{0, 0}; !bytes.Equal(finish, want) {
 		t.Fatalf("N18 layout: got %x want %x", finish, want)
 	}
 }
@@ -218,8 +230,8 @@ func TestDirectTradeHubTracksBothSides(t *testing.T) {
 	if rev, err := session.accept(22); err != nil || rev != 1 {
 		t.Fatalf("accept: rev=%d err=%v", rev, err)
 	}
-	if !session.unconfirm(11) {
-		t.Fatal("unconfirm while open must succeed")
+	if !session.setLocked(11, true) || !session.setLocked(11, false) {
+		t.Fatal("locking and unlocking while open must succeed")
 	}
 	hub.remove(session)
 	if hub.session(11) != nil || hub.session(22) != nil {

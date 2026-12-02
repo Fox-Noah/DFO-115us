@@ -127,3 +127,7 @@ C10 的交易邀请路径位于 0x145AFC5AE。它发送 u16 目标 actor、u8 �
 新网关 `bin/wireprobe-pvf.directtrade7.exe`（SHA `97e3928a…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK；`go test ./cmd/wireprobe -run TestDirectTrade`、`go build ./...` 通过。
 
 **仍未解决**：邀请者不再弹应答窗，但它的交易窗是否能打开需实机确认。若仍不开窗，下一步不再猜 N7/N17，需要客户端侧断点取证：`0x145afc740`（开窗判定，看两槽与 `[rbx+8]`）和 `0x1452e8690`（N17 reader，看包内 actor 与本地 actor）。
+
+## 交易栏的 C19
+
+放入与撤回走现有 C19 移动格式，不走 C23。客户端 `0x145afb1c2` 以真实背包列表和槽位为来源，写物品编号与数量，再以列表 4 为目的地。目的槽位写 0，因此不能把请求中的目的槽位直接当作最终交易栏位置。撤回的 `0x145afbcda` 则把列表 4 和交易栏槽位写为来源。现有 `DecodeItemMove` 可复用，交易方向须在普通背包移动前分流。N15 的实例行首两个字节是对方交易栏槽位，模板编号 -1 走清格路径。待核对本地 ACK19 如何产生交易栏槽位，以及实例行的条件扩展。

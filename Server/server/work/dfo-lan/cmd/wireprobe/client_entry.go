@@ -301,7 +301,7 @@ func (client *gameConnection) dispatchCharacterEntry(requestData *clientRequest)
 			// Publish this actor before the area list is serialized, so the list already
 			// carries the other players standing in the same place.
 			if client.hub != nil && len(basic) > 0 {
-				client.worldState.peer = &lanPeer{roleID: role.ID, actorID: role.WireID, channel: client.channel, info: basic, addition: addition, send: client.output.send, mailChanged: client.mailChanges, partyDungeonInbox: client.partyDungeonInbox}
+				client.worldState.peer = &lanPeer{roleID: role.ID, actorID: role.WireID, channel: client.channel, info: basic, addition: addition, send: client.output.send, mailChanged: client.mailChanges, tradeInventoryChanged: client.tradeInventoryChanges, partyDungeonInbox: client.partyDungeonInbox}
 				client.hub.add(client.worldState.peer)
 				client.worldState.enterArea()
 			}

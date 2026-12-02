@@ -6,14 +6,23 @@ import (
 )
 
 const (
+	DirectTradeContainer  byte   = 4 // C19 trade placement and withdrawal
 	CmdDirectTradeInvite  uint16 = 10
 	CmdDirectTradeAnswer  uint16 = 11
 	CmdDirectTradeState   uint16 = 24
 	NotiDirectTradeInvite uint16 = 7
+	NotiDirectTradeAccept uint16 = 8
 	NotiDirectTradeCancel uint16 = 16
 	NotiDirectTradeState  uint16 = 17
 	NotiDirectTradeFinish uint16 = 18
 )
+
+// IsDirectTradeMove distinguishes trade escrow from ordinary C19 inventory
+// movement. Native senders at 0x145afb1c2 and 0x145afbcda use list 4
+// as the destination and source respectively.
+func IsDirectTradeMove(r ItemMoveRequest) bool {
+	return r.SourceList == DirectTradeContainer || r.DestinationList == DirectTradeContainer
+}
 
 // DecodeDirectTradeState decodes the one-byte C24 written by the native
 // senders at 0x145afada1, 0x145afbac7, 0x145afbb61 and 0x1467b9d28.
@@ -76,6 +85,14 @@ func DirectTradeInviteNotice(actor uint16, header, peerData, displayData uint32)
 	return binary.LittleEndian.AppendUint32(body, displayData)
 }
 
+// DirectTradeAcceptedNotice is N8 mode 1. The client sets the trade partner
+// before processing any N17 state updates.
+func DirectTradeAcceptedNotice(actor uint16, responseData uint32) []byte {
+	p := append(add16(nil, actor), 1)
+	p = add32(add32(p, 0), 0)
+	return add32(append(p, 0), responseData)
+}
+
 // DecodeDirectTradeAnswer reads the shared C11 sender at 0x145f1715d:
 // u16 actor, u8 mode, u32 response data and an optional trailing reserved byte.
 // mode 1 is the trade accept sent by the invited player, 0xc is the reject;
@@ -102,18 +119,19 @@ func DecodeDirectTradeAnswer(payload []byte) (actor uint16, mode byte, answer ui
 	return actor, mode, answer, nil
 }
 
-// DirectTradeCancelNotice mirrors the N16 reader at 0x1452c6600: two u16,
-// one u8 reason and one trailing u16.
-// DirectTradeAnswerAck is the C11 success reply: the native party ACK11 at
-// 0x1452942b0 reads one success byte, u16 actor, u8 mode and u32 result.
-// A bare {1} leaves the client's C11 handler waiting for fields that never
-// arrive, so trade replies use the same layout as the ordinary party reply.
+// DirectTradeAnswerAck encodes the C11 success reply. The trade branch at
+// 0x145293aa5 reads one more byte than the shared actor/mode/u32 fields.
 func DirectTradeAnswerAck(actor uint16, mode byte) []byte {
 	p := append([]byte{1}, add16(nil, actor)...)
 	p = append(p, mode)
-	return add32(p, 0)
+	p = add32(p, 0)
+	if mode == 1 {
+		p = append(p, 0)
+	}
+	return p
 }
 
+// DirectTradeCancelNotice mirrors the N16 reader at 0x1452c6600.
 func DirectTradeCancelNotice(first, second uint16, reason byte) []byte {
 	body := binary.LittleEndian.AppendUint16(nil, first)
 	body = binary.LittleEndian.AppendUint16(body, second)
@@ -121,11 +139,8 @@ func DirectTradeCancelNotice(first, second uint16, reason byte) []byte {
 	return binary.LittleEndian.AppendUint16(body, 0)
 }
 
-// DirectTradeFinishNotice mirrors the N18 reader at 0x1452d08c0: a leading
-// u16 count followed by one record of two u16 fields. Native field meanings
-// are still unresolved, so the caller passes the two observed actor values.
-func DirectTradeFinishNotice(first, second uint16) []byte {
-	body := binary.LittleEndian.AppendUint16(nil, 1)
-	body = binary.LittleEndian.AppendUint16(body, first)
-	return binary.LittleEndian.AppendUint16(body, second)
+// DirectTradeFinishNotice closes the window with zero client-side item
+// moves. The N18 reader jumps to its completion branch for a zero count.
+func DirectTradeFinishNotice() []byte {
+	return []byte{0, 0}
 }
