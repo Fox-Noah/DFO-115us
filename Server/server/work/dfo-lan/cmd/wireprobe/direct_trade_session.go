@@ -7,10 +7,13 @@ import (
 	"dfolan/internal/game/protocol"
 	"dfolan/internal/inventory"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"sync"
 )
+
+var errDirectTradeSettlement = errors.New("交易结算失败")
 
 // directTradeSession owns one invitation and a revision shared by both offers.
 // The actor routing layer establishes the two participants before creating it.
@@ -192,6 +195,9 @@ func (s *directTradeSession) confirm(ctx context.Context, character int64, revis
 	s.mu.Lock()
 	s.settling, s.closed = false, true
 	s.mu.Unlock()
+	if err != nil {
+		return roles, false, fmt.Errorf("%w: %w", errDirectTradeSettlement, err)
+	}
 	return roles, applied, err
 }
 

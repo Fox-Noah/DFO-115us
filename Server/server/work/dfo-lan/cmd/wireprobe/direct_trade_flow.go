@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"sync"
 	"time"
@@ -357,6 +358,10 @@ func (client *gameConnection) directTradeConfirm(session *directTradeSession, st
 		})
 	if err != nil {
 		client.event(map[string]any{"kind": "direct_trade_refused", "state": state, "error": err.Error()})
+		if errors.Is(err, errDirectTradeSettlement) {
+			client.directTrades.remove(session)
+			client.directTradeCancelNotices(w.peer, peer)
+		}
 		return false
 	}
 	if !applied {
