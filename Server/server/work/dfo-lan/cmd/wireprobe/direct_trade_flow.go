@@ -195,6 +195,21 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 	}
 	w := client.worldState
 	if client.directTrades.peekInviteByTarget(w.role.ID) == nil {
+		// 双向 N7 让邀请方也拿到对端 actor，但它同时弹出自己的应答窗并
+		// 回一包 mode-1 C11（实机 0100017023010000）。会话已注册说明它是
+		// 刚发出邀请的人：必须回原生 C11 ACK，否则客户端一直停在等 ACK
+		// 的状态，N17 两个槽写满也不会打开交易窗。
+		// 绝不能让这包落到组队链被拒绝（party_request_refused）。
+		if session := client.directTrades.session(w.role.ID); session != nil {
+			actor, mode, _, ackErr := protocol.DecodeDirectTradeAnswer(payload)
+			if ackErr == nil {
+				ackResult := client.directTradeAnswerAck(actor, mode)
+				// 邀请方第一次收到 N17 早于它自己的 C11/ACK，客户端在等待
+				// ACK 时可能没有消费。ACK 之后补一次广播，让两侧重新判定开窗。
+				client.directTradeStateNotices(w.peer, client.tradePeer(session, w.role.ID), 1)
+				return ackResult
+			}
+		}
 		return dispatchNext
 	}
 	actor, mode, _, err := protocol.DecodeDirectTradeAnswer(payload)
@@ -238,8 +253,10 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 	// 只有两个槽都为 1 才会真正打开交易窗。邀请者在本地没有"我点了同意"
 	// 这一步，必须收到 actor=自己的 N17；被邀请者点同意时已置本地 1，
 	// 再收 actor=邀请者的 N17 才补齐对方 1。
+	// C11 ACK 必须先于 N17：客户端状态机在等 ACK 时会忽略先到的通知。
+	ackResult := client.directTradeAnswerAck(actor, mode)
 	client.directTradeStateNotices(invite.from, invite.target, 1)
-	return client.directTradeAnswerAck(actor, mode)
+	return ackResult
 }
 
 func (client *gameConnection) directTradeState(payload []byte) dispatchAction {

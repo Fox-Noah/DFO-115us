@@ -98,3 +98,18 @@ C10 的交易邀请路径位于 0x145AFC5AE。它发送 u16 目标 actor、u8 �
 修正：`directTradeInviteNotices` 把 N7 mode1 同时发给双方——被邀请者收 `actor=邀请者`，邀请者收 `actor=被邀请者`，第三、四个 u32 分别是对应一侧的 `actor/角色ID`。新增单测 `TestDirectTradeInviteNoticesSetPeerActorOnBothClients` 锁住两侧 actor 方向。
 
 新网关 `bin/wireprobe-pvf.directtrade5.exe`（SHA `5ee74984…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK；`go test ./cmd/wireprobe -run TestDirectTrade`、`go build ./...` 通过。待用户重启后实机验收。
+
+## 00:35 实机第五轮：邀请者的 C11 被组队链吞掉，卡在等 ACK
+
+`directtrade5` 复测（16:34Z 会话）：双方都弹出应答窗，被邀请方点同意后弹物品窗，邀请方仍无窗。帧序列：
+
+- `16:34:31.175 .2 C10 010001702301000000000000`（交易邀请）
+- `16:34:33.183 .3 C11 020001f3c4000000`（交易接受）
+- `16:34:34.307 .2 C11 0100017023010000`（**邀请方也回了 mode-1 C11**）
+- 同刻 `party_request_refused unsupported party reply shape/mode` —— 这包被交回组队链丢弃。
+
+根因：`directTradeAnswer` 用 `peekInviteByTarget(本角色)` 决定 C11 是否属于交易。邀请方不是 target，于是 mode-1 C11 落到 `dispatchNext`，被组队拒绝，邀请方客户端一直收不到 ACK；`0x145afc740` 的两槽虽已写满，状态机仍停在等 ACK，不开窗。此外服务端原本先发 N17 再回 ACK，客户端在等 ACK 时不会消费先到的通知。
+
+修正：`directTradeAnswer` 对"本角色已在交易会话中、但没有待处理邀请"的 mode-1 C11 回原生 C11 ACK（`01 + u16 actor + u8 mode + u32 0`），并在 ACK 后按会话 peer 重新广播一次 N17；被邀请方接受分支也改成 ACK 先于 N17。这样两侧都在 ACK 之后收到完整状态通知。
+
+新网关 `bin/wireprobe-pvf.directtrade6.exe`（SHA `aafc4cc2…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK；`go test ./cmd/wireprobe -run TestDirectTrade`、`go build ./...` 通过。物品登记上行包仍未定位，放物品问题需复测后再按帧查。
