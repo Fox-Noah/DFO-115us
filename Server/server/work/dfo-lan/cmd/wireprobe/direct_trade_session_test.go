@@ -65,7 +65,20 @@ func TestDirectTradeSessionRequiresBothConfirmationsOfSameRevision(t *testing.T)
 	if applied, err := confirm(b, next); applied || err != nil {
 		t.Fatalf("stale first confirmation counted: applied=%t, err=%v", applied, err)
 	}
-	if applied, err := confirm(a, next); !applied || err != nil {
+	if !s.setLocked(a, false) {
+		t.Fatal("could not unlock")
+	}
+	if applied, err := confirm(b, s.currentRevision()); applied || err == nil {
+		t.Fatal("accepted confirmation after a participant unlocked")
+	}
+	if !s.setLocked(a, true) {
+		t.Fatal("could not lock again")
+	}
+	next = s.currentRevision()
+	if applied, err := confirm(a, next); applied || err != nil {
+		t.Fatalf("reused confirmation from before unlock: applied=%t, err=%v", applied, err)
+	}
+	if applied, err := confirm(b, next); !applied || err != nil {
 		t.Fatalf("both current confirmations: applied=%t, err=%v", applied, err)
 	}
 	if applied, err := confirm(a, next); applied || err == nil || appliedCount != 1 {
