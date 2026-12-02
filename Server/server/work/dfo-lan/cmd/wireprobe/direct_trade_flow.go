@@ -82,6 +82,32 @@ func (h *directTradeHub) dropInvite(actor uint16) {
 	}
 }
 
+func (h *directTradeHub) leave(peer *lanPeer) {
+	if h == nil || peer == nil {
+		return
+	}
+	h.mu.Lock()
+	for actor, invite := range h.invites {
+		if invite.target == peer || invite.from == peer {
+			delete(h.invites, actor)
+		}
+	}
+	session := h.sessions[peer.roleID]
+	h.mu.Unlock()
+	if session == nil {
+		return
+	}
+	i := session.participant(peer.roleID)
+	if i < 0 || session.peers[i] != peer || !session.cancel(peer.roleID) {
+		return
+	}
+	h.remove(session)
+	other := session.peers[1-i]
+	if other != nil && other.send != nil {
+		_ = other.send(0, protocol.NotiDirectTradeCancel, protocol.DirectTradeCancelNotice(peer.actorID, other.actorID, 1))
+	}
+}
+
 // peekInviteByTarget is the non-consuming form used by the C11 dispatcher.
 // C10/C11 share opcodes with ordinary party invitations, so a C11 must only
 // be claimed as a trade answer when this role actually has a live invite.
@@ -249,7 +275,8 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, err)
 	}
 	session := &directTradeSession{
-		key: fmt.Sprintf("direct-trade:%d:%d:%d", time.Now().UnixNano(), first.ID, second.ID),
+		key:   fmt.Sprintf("direct-trade:%d:%d:%d", time.Now().UnixNano(), first.ID, second.ID),
+		peers: [2]*lanPeer{invite.from, invite.target},
 		parties: [2]database.DirectTradeParty{
 			{AccountID: first.AccountID, CharacterID: first.ID, ConfigVersion: first.ConfigVersion},
 			{AccountID: second.AccountID, CharacterID: second.ID, ConfigVersion: second.ConfigVersion},

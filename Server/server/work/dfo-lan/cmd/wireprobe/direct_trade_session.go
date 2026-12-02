@@ -20,6 +20,7 @@ var errDirectTradeSettlement = errors.New("交易结算失败")
 type directTradeSession struct {
 	mu                         sync.Mutex
 	parties                    [2]database.DirectTradeParty
+	peers                      [2]*lanPeer
 	key                        string
 	accepted, settling, closed bool
 	revision                   uint64

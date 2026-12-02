@@ -86,8 +86,9 @@ type peerPush struct {
 }
 
 type lanHub struct {
-	mu    sync.Mutex
-	peers map[*lanPeer]struct{}
+	mu     sync.Mutex
+	peers  map[*lanPeer]struct{}
+	trades *directTradeHub
 }
 
 func newLanHub() *lanHub {
@@ -210,6 +211,9 @@ func (h *lanHub) publish(p *lanPeer, channel uint32, town, area uint32, x, y uin
 	}
 	joined := h.sharedLocked(p)
 	h.mu.Unlock()
+	if moved {
+		h.trades.leave(p)
+	}
 	h.flush(pushes)
 	return joined
 }
@@ -290,6 +294,7 @@ func (h *lanHub) retire(p *lanPeer, keepActors ...uint16) {
 		})
 	}
 	h.mu.Unlock()
+	h.trades.leave(p)
 	h.flush(pushes)
 }
 
@@ -308,6 +313,7 @@ func (h *lanHub) depart(p *lanPeer) {
 	delete(h.peers, p)
 	pushes := h.leaveLocked(leaving, p.actorID)
 	h.mu.Unlock()
+	h.trades.leave(p)
 	h.flush(pushes)
 }
 

@@ -1687,6 +1687,7 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 		}
 	}
 	hub := newLanHub()
+	hub.trades = newDirectTradeHub()
 	var partyHub *party.Hub
 	var partyUDP *partyudp.Relay
 	if startup.AccountAuth {
@@ -1851,7 +1852,7 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 		gameHost:              gameHost,
 		gameStore:             gameStore,
 		hub:                   hub,
-		directTrades:          newDirectTradeHub(),
+		directTrades:          hub.trades,
 		partyHub:              partyHub,
 		partyUDP:              partyUDP,
 		itemService:           itemService,
