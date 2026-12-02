@@ -107,6 +107,40 @@ static bool __fastcall hookedIndex(const wchar_t* prefix,const wchar_t* name) {
     if(quest && result)probeNativeAnimations();
     return result;
 }
+using NativeWideCopy = int (*)(wchar_t*,size_t,const wchar_t*);
+static NativeWideCopy originalWideCopy;
+static const unsigned char* peerTextCopyReturn;
+
+static int copyPeerText(wchar_t* destination,size_t capacity,const wchar_t* source) {
+    if(_ReturnAddress()!=peerTextCopyReturn || capacity!=13 || !destination)
+        return originalWideCopy(destination,capacity,source);
+    // This network field is read fully before the copy. Clip only its
+    // local representation so the next fields retain their wire offsets.
+    size_t count=0;
+    while(source && count<capacity-1 && source[count])++count;
+    if(count && source[count-1]>=0xd800 && source[count-1]<=0xdbff)--count;
+    if(count)std::wmemcpy(destination,source,count);
+    destination[count]=0;
+    return 0;
+}
+
+static void installPeerTextCopy(unsigned char* image) {
+    const unsigned char prologue[]={0x40,0x53,0x48,0x83,0xec,0x20,0x33,0xdb,0x48,0x85,0xc9,0x74,0x0d};
+    const unsigned char call[]={0xe8,0x32,0x59,0x83,0x00,0x4c,0x8b,0xc0,0x49,0x8b,0xd6,0x48,0x8b,0xce,0xe8,0xa8,0xe9,0x45,0x02,0x48,0x8b,0xcd};
+    auto target=image+0x8ab9d74;
+    if(std::memcmp(target,prologue,sizeof(prologue)) || std::memcmp(image+0x665b3b9,call,sizeof(call))){
+        logLine("peer_text_copy=guard_mismatch");return;
+    }
+    peerTextCopyReturn=image+0x665b3cc;
+    if(MH_CreateHook(target,reinterpret_cast<void*>(&copyPeerText),reinterpret_cast<void**>(&originalWideCopy))!=MH_OK){
+        logLine("peer_text_copy=create_failed");return;
+    }
+    if(MH_EnableHook(target)!=MH_OK){
+        MH_RemoveHook(target);logLine("peer_text_copy=enable_failed");return;
+    }
+    logLine("peer_text_copy=installed");
+}
+
 static bool installHook() {
     auto image=reinterpret_cast<unsigned char*>(GetModuleHandleW(nullptr));
     wchar_t host[MAX_PATH];GetModuleFileNameW(nullptr,host,MAX_PATH);
@@ -116,11 +150,13 @@ static bool installHook() {
     if(dos->e_magic!=IMAGE_DOS_SIGNATURE || pe->Signature!=IMAGE_NT_SIGNATURE || pe->FileHeader.Machine!=IMAGE_FILE_MACHINE_AMD64 ||
        pe->FileHeader.TimeDateStamp!=0x6a969118 ||
        (pe->OptionalHeader.SizeOfImage!=0x10486000 && pe->OptionalHeader.SizeOfImage!=0x0f89f000)){logLine("hook_guard=unsupported_image");return false;}
+    if(MH_Initialize()!=MH_OK){logLine("hook_install=initialization_failed");return false;}
+    installPeerTextCopy(image);
     const unsigned char prologue[]={0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x74,0x24,0x10,0x57,0x48,0x83,0xec,0x20};
     const unsigned char caller[]={0x48,0x8d,0x0d,0xd4,0xe1,0xee,0x04,0xe8,0xb7,0x9a,0x46,0x01,0x48,0x8b,0xd0,0x48,0x8d,0x0d,0xe5,0x51,0x0d,0x06,0xe8,0xa8,0xb8,0xc5,0x01};
     hookTarget=image+0x767e5d0;
     if(std::memcmp(hookTarget,prologue,sizeof(prologue)) || std::memcmp(image+0x5a22d0d,caller,sizeof(caller))){logLine("hook_guard=changed_target_or_caller");hookTarget=nullptr;return false;}
-    if(MH_Initialize()!=MH_OK || MH_CreateHook(hookTarget,reinterpret_cast<void*>(&hookedIndex),reinterpret_cast<void**>(&originalIndex))!=MH_OK || MH_EnableHook(hookTarget)!=MH_OK){logLine("hook_install=failed");hookTarget=nullptr;return false;}
+    if(MH_CreateHook(hookTarget,reinterpret_cast<void*>(&hookedIndex),reinterpret_cast<void**>(&originalIndex))!=MH_OK || MH_EnableHook(hookTarget)!=MH_OK){logLine("hook_install=failed");hookTarget=nullptr;return false;}
     const unsigned char readPrologue[]={0x48,0x8b,0xc4,0x56,0x57,0x41,0x56,0x48,0x81,0xec,0x90,0,0,0};
     readTarget=image+0x7095020;
     if(std::memcmp(readTarget,readPrologue,sizeof(readPrologue)) || MH_CreateHook(readTarget,reinterpret_cast<void*>(&hookedRead),reinterpret_cast<void**>(&originalRead))!=MH_OK || MH_EnableHook(readTarget)!=MH_OK){readTarget=nullptr;logLine("index_file_observer=unavailable");}

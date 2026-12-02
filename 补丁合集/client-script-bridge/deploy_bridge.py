@@ -53,6 +53,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=['check', 'update'])
     parser.add_argument('--expect-module-sha256')
+    parser.add_argument('--candidate', type=Path, default=BUILT)
     args = parser.parse_args()
     offset, name = directinput_layout(EXE)
     if name != b'DNFUI.dll\0\0\0':
@@ -75,8 +76,8 @@ def main():
                               source_build_sha256=sha(BUILT) if BUILT.exists() else None,
                               api=prior.get('api') if prior else 'legacy', client_started_by_ai=False), indent=2))
         return
-    exports(BUILT, native=True)
-    candidate = sha(BUILT)
+    exports(args.candidate, native=True)
+    candidate = sha(args.candidate)
     if not args.expect_module_sha256 or candidate != args.expect_module_sha256.lower():
         raise RuntimeError('Exact candidate hash required; no write.')
     if old == candidate:
@@ -96,7 +97,7 @@ def main():
     staged = ROOT/'.DNFLua-update.dll'
     if staged.exists():
         raise RuntimeError('Staging slot occupied; no installed write.')
-    shutil.copyfile(BUILT, staged)
+    shutil.copyfile(args.candidate, staged)
     if sha(staged) != candidate:
         raise RuntimeError('Staging readback failed; no installed write.')
     stopped()
