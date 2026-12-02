@@ -72,3 +72,17 @@ C10 的交易邀请路径位于 0x145AFC5AE。它发送 u16 目标 actor、u8 �
 - C11 成功回执由裸 `{1}` 改为原生 ACK11 形状 `01 + u16 actor + u8 mode + u32 0`（`DirectTradeAnswerAck`）；原裸 `{1}` 少于处理器读取字段。
 
 新网关 `bin/wireprobe-pvf.directtrade3.exe`（SHA `73673d93…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK。定向测试 `TestDirectTrade` 通过、`go build ./...` 通过。仍需用户重启服务/客户端后实机验收：组队邀请→接受恢复；交易邀请→接受应打开交易窗口并同步状态。物品登记包仍未接通，未改动。
+
+## 00:10 实机第三轮：只有被邀请方弹窗 / 关窗后客户端卡死
+
+用户复测（16:07Z 会话）：`.2` 发 C10 mode1 邀请（`010001702301…`），`.3` 回 C11 mode1 接受（`020001f3c4000000`）；只有 `.3` 出现交易窗，`.2` 无反应；`.3` 无法放物品，关窗后只剩心跳、无法重选角色/点击。
+
+反查 N17 reader `0x1452e8690` → `0x145afc740`：
+
+- 处理器把 packet 的 `u16 actor` 与**收包者自己的 actor**（`0x146e920a0` 读取、经 XOR 常量解码的本地 actor）比较：相等写本地槽 `[state+0xc]`，不等写对方槽 `[state+0x10]`。
+- 只有两槽都为 1 才进入开窗分支（`0x145afc80b` 起）：找到对方对象 → `[state+0x68]=0` → 投递 UI 消息 `0x984`；否则投递带 `-1` 参数的提示。
+- 被邀请者点同意时本地槽已由点击置 1，旧实现只给它发 `actor=邀请者` 的 N17（对方槽=1）所以窗口能开；邀请者没有任何本地点击，旧实现也只收到 `actor=被邀请者` 的 N17（对方槽=1，本地槽仍 0），所以永远不开窗。
+
+修正：`directTradeStateNotices` 改为**把两个 actor 各发一包给双方**，双方都同时写满本地槽和对方槽；`directTradeAnswer` 后仍用 `invite.from/target` 作为两侧收件人。C24 的 `state=0` 也广播 N17，关窗 `2/5` 广播 N16 并移除会话。新增单测 `TestDirectTradeStateNoticesSetBothClientSlots` 锁住 actor 语义。
+
+新网关 `bin/wireprobe-pvf.directtrade4.exe`（SHA `99f04f3e…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK。**物品登记包仍未找到**：本轮日志在交易接受后没有 C24，也没有任何带物品行的上行帧；放物品/关窗卡死的残余问题需在新网关复测后再按帧定位，不在本轮猜测。

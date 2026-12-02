@@ -210,6 +210,11 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, err)
 	}
 	h.register(session)
+	// N17 的 u16 是**状态变化方**的 actor：客户端拿它和自己的 actor 比较，
+	// 相等写本地状态槽（[state+0xc]），不等写对方状态槽（[state+0x10]）。
+	// 只有两个槽都为 1 才会真正打开交易窗。邀请者在本地没有"我点了同意"
+	// 这一步，必须收到 actor=自己的 N17；被邀请者点同意时已置本地 1，
+	// 再收 actor=邀请者的 N17 才补齐对方 1。
 	client.directTradeStateNotices(invite.from, invite.target, 1)
 	return client.directTradeAnswerAck(actor, mode)
 }
@@ -232,6 +237,7 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 	switch state {
 	case 0:
 		session.unconfirm(w.role.ID)
+		client.directTradeStateNotices(w.peer, peer, 0)
 	case 2, 5:
 		session.cancel(w.role.ID)
 		client.directTrades.remove(session)
@@ -336,12 +342,36 @@ func (client *gameConnection) directTradeFinish(peer *lanPeer, localState json.R
 	}
 }
 
-func (client *gameConnection) directTradeStateNotices(self, peer *lanPeer, state byte) {
-	if self != nil {
-		_ = self.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(selfActor(peer), state))
+// directTradeStateNotices broadcasts a state change to both sides. The native
+// N17 reader (0x1452e8690) compares the packet actor with the recipient's own
+// actor: equal writes the LOCAL slot ([state+0xc]), different writes the REMOTE
+// slot ([state+0x10]). The window only opens when both slots are 1
+// (0x145afc740). The invited side gets local=1 from clicking accept, but the
+// inviting side has no local click — it needs its own actor echoed back.
+// Sending only one actor (the old behaviour) left the inviter with just the
+// remote slot and therefore no window. Emit one packet per actor so every
+// recipient ends up with both slots set, regardless of prior local clicks.
+func (client *gameConnection) directTradeStateNotices(origin, other *lanPeer, state byte) {
+	actors := make([]uint16, 0, 2)
+	if origin != nil {
+		actors = append(actors, origin.actorID)
 	}
-	if peer != nil {
-		_ = peer.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(selfActor(self), state))
+	if other != nil && (origin == nil || other.actorID != origin.actorID) {
+		actors = append(actors, other.actorID)
+	}
+	sides := []struct {
+		name string
+		peer *lanPeer
+	}{{"origin", origin}, {"other", other}}
+	for _, side := range sides {
+		if side.peer == nil {
+			continue
+		}
+		for _, actor := range actors {
+			if err := side.peer.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(actor, state)); err != nil {
+				client.event(map[string]any{"kind": "direct_trade_state_notice_error", "side": side.name, "error": err.Error()})
+			}
+		}
 	}
 }
 

@@ -128,6 +128,37 @@ func TestDirectTradeC24StateOnly(t *testing.T) {
 	}
 }
 
+func TestDirectTradeStateNoticesSetBothClientSlots(t *testing.T) {
+	// 客户端 N17 reader 用 packet actor 与自身 actor 比较：相等写本地槽，
+	// 不等写对方槽；两槽都为 1 才开窗。因此双方都要收到两包（各自 actor）。
+	var firstPackets, secondPackets [][]byte
+	first := &lanPeer{roleID: 11, actorID: 1, send: func(kind byte, id uint16, payload []byte) error {
+		if kind != 0 || id != protocol.NotiDirectTradeState {
+			t.Fatalf("origin notice kind=%d id=%d", kind, id)
+		}
+		firstPackets = append(firstPackets, append([]byte(nil), payload...))
+		return nil
+	}}
+	second := &lanPeer{roleID: 22, actorID: 2, send: func(kind byte, id uint16, payload []byte) error {
+		if kind != 0 || id != protocol.NotiDirectTradeState {
+			t.Fatalf("peer notice kind=%d id=%d", kind, id)
+		}
+		secondPackets = append(secondPackets, append([]byte(nil), payload...))
+		return nil
+	}}
+	client := &gameConnection{}
+	client.directTradeStateNotices(first, second, 1)
+	want := [][]byte{
+		protocol.DirectTradeStateNotice(1, 1),
+		protocol.DirectTradeStateNotice(2, 1),
+	}
+	if len(firstPackets) != 2 || len(secondPackets) != 2 ||
+		!slices.Equal(firstPackets[0], want[0]) || !slices.Equal(firstPackets[1], want[1]) ||
+		!slices.Equal(secondPackets[0], want[0]) || !slices.Equal(secondPackets[1], want[1]) {
+		t.Fatalf("N17 must set local and remote slots on both sides: first=%x second=%x want=%x", firstPackets, secondPackets, want)
+	}
+}
+
 func TestDirectTradeHubTracksBothSides(t *testing.T) {
 	session := &directTradeSession{key: "direct-trade:hub-test", parties: [2]database.DirectTradeParty{
 		{AccountID: 1, CharacterID: 11, ConfigVersion: "a"},
