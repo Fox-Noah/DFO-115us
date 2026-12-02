@@ -88,9 +88,17 @@ func TestDirectTradeAnswerAndNoticeWireForms(t *testing.T) {
 	if _, _, _, err := protocol.DecodeDirectTradeAnswer(answer[:6]); err == nil {
 		t.Fatal("short C11 accepted")
 	}
-	// 实机应答：被邀请方 actor=2、mode=0 接受、data=0、尾部保留 0。
-	if _, mode, data, err := protocol.DecodeDirectTradeAnswer([]byte{2, 0, 0, 0, 0, 0, 0, 0}); err != nil || mode != 0 || data != 0 {
-		t.Fatalf("native C11 answer: mode=%d data=%d err=%v", mode, data, err)
+	// 实机交易接受：mode=1、u32=0xc4f3 是客户端回传数据，不能当拒绝标志。
+	if _, mode, data, err := protocol.DecodeDirectTradeAnswer([]byte{2, 0, 1, 0xf3, 0xc4, 0, 0, 0}); err != nil || mode != 1 || data != 0xc4f3 {
+		t.Fatalf("native trade C11 answer: mode=%d data=%x err=%v", mode, data, err)
+	}
+	// 同格式的 mode0 是普通组队应答，必须由 dispatchDirectTrade 交回组队链。
+	if _, mode, _, err := protocol.DecodeDirectTradeAnswer([]byte{2, 0, 0, 0, 0, 0, 0, 0}); err != nil || mode != 0 {
+		t.Fatalf("party C11 answer: mode=%d err=%v", mode, err)
+	}
+	ack := protocol.DirectTradeAnswerAck(7, 1)
+	if want := []byte{1, 7, 0, 1, 0, 0, 0, 0}; !slices.Equal(ack, want) {
+		t.Fatalf("C11 ACK layout: got %x want %x", ack, want)
 	}
 
 	cancel := protocol.DirectTradeCancelNotice(11, 22, 1)
@@ -129,6 +137,15 @@ func TestDirectTradeHubTracksBothSides(t *testing.T) {
 	first := &lanPeer{roleID: 11, actorID: 1}
 	second := &lanPeer{roleID: 22, actorID: 2}
 	hub.invites[1] = &directTradeInvite{from: first, target: second, expires: time.Now().Add(time.Minute)}
+	if got := hub.peekInviteByTarget(11); got != nil {
+		t.Fatal("inviting role must not claim the pending trade invite")
+	}
+	if got := hub.peekInviteByTarget(22); got == nil {
+		t.Fatal("invited role must keep its pending trade invite visible for C11 routing")
+	}
+	if len(hub.invites) != 1 {
+		t.Fatal("peek must not consume the invite")
+	}
 	if got := hub.takeInviteByTarget(11); got != nil || hub.invites[1] == nil {
 		t.Fatal("invite must not be taken by the inviting role")
 	}

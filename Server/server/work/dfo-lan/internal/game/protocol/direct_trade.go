@@ -77,10 +77,11 @@ func DirectTradeInviteNotice(actor uint16, header, peerData, displayData uint32)
 }
 
 // DecodeDirectTradeAnswer reads the shared C11 sender at 0x145f1715d:
-// u16 actor, u8 mode, u32 answer data and an optional trailing reserved byte.
-// 实机 115 的应答由被邀请方发出，u16 是**应答者自己的** actor；mode 0 是
-// 接受、0xc 是拒绝（0x14530f8b5/0x14530f8e3 两处 N7 分支）。这里只做
-// 线格式解码，语义由持有邀请的服务端会话判定。
+// u16 actor, u8 mode, u32 response data and an optional trailing reserved byte.
+// mode 1 is the trade accept sent by the invited player, 0xc is the reject;
+// mode 0 is the ordinary party reply and never enters this decoder's caller.
+// The u32 is client-supplied response data (实机接受帧 020001f3c4000000 里是
+// 0xc4f3，不是 0/1)，只包含确认意图的 mode 字节，不能拿 u32 判定接受/拒绝。
 func DecodeDirectTradeAnswer(payload []byte) (actor uint16, mode byte, answer uint32, err error) {
 	// 实机 115：C11 应答是 8 字节，末尾还有一个保留 0；0x145f1715d 的
 	// 原生字段只写到第 7 字节。
@@ -103,6 +104,16 @@ func DecodeDirectTradeAnswer(payload []byte) (actor uint16, mode byte, answer ui
 
 // DirectTradeCancelNotice mirrors the N16 reader at 0x1452c6600: two u16,
 // one u8 reason and one trailing u16.
+// DirectTradeAnswerAck is the C11 success reply: the native party ACK11 at
+// 0x1452942b0 reads one success byte, u16 actor, u8 mode and u32 result.
+// A bare {1} leaves the client's C11 handler waiting for fields that never
+// arrive, so trade replies use the same layout as the ordinary party reply.
+func DirectTradeAnswerAck(actor uint16, mode byte) []byte {
+	p := append([]byte{1}, add16(nil, actor)...)
+	p = append(p, mode)
+	return add32(p, 0)
+}
+
 func DirectTradeCancelNotice(first, second uint16, reason byte) []byte {
 	body := binary.LittleEndian.AppendUint16(nil, first)
 	body = binary.LittleEndian.AppendUint16(body, second)

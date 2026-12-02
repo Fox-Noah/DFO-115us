@@ -75,8 +75,27 @@ func (h *directTradeHub) dropInvite(actor uint16) {
 	}
 }
 
-// takeInviteByTarget looks up the pending invitation from the responder's
-// point of view. 实机 C11 的 u16 是应答者自己的 actor，不是邀请者 actor。
+// peekInviteByTarget is the non-consuming form used by the C11 dispatcher.
+// C10/C11 share opcodes with ordinary party invitations, so a C11 must only
+// be claimed as a trade answer when this role actually has a live invite.
+// Every other C11 goes to partyAccept untouched.
+func (h *directTradeHub) peekInviteByTarget(roleID int64) *directTradeInvite {
+	if h == nil {
+		return nil
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	for _, invite := range h.invites {
+		if invite.target.roleID == roleID && !time.Now().After(invite.expires) {
+			return invite
+		}
+	}
+	return nil
+}
+
+// takeInviteByTarget consumes the pending invitation from the responder's
+// role, never from the u16 in C11 (实机该 u16 与组队应答共用同一发送器，
+// 不能当邀请者身份用).
 func (h *directTradeHub) takeInviteByTarget(roleID int64) *directTradeInvite {
 	if h == nil {
 		return nil
@@ -145,24 +164,30 @@ func (client *gameConnection) directTradeInvite(payload []byte) dispatchAction {
 }
 
 func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
-	_, mode, answer, err := protocol.DecodeDirectTradeAnswer(payload)
-	if err != nil {
-		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, err)
-	}
-	if mode != 0 && mode != 1 && mode != 0x0c {
+	// C11 mode0 is the ordinary party reply (DecodePartyPeerReply115 要求
+	// p[2]==0, 7/8B)。同一段线上格式既属于组队也属于交易，只能靠 mode 加
+	// 本角色是否真有交易邀请来分流，绝不能把 mode0 一律当交易拒绝。
+	if len(payload) < 3 || (payload[2] != 1 && payload[2] != 0x0c) {
 		return dispatchNext
 	}
 	w := client.worldState
+	if client.directTrades.peekInviteByTarget(w.role.ID) == nil {
+		return dispatchNext
+	}
+	actor, mode, _, err := protocol.DecodeDirectTradeAnswer(payload)
+	if err != nil {
+		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, err)
+	}
 	h := client.directTrades
 	invite := h.takeInviteByTarget(w.role.ID)
 	if invite == nil {
-		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, fmt.Errorf("交易邀请已失效或不属于该角色"))
+		return dispatchNext
 	}
-	// 0x14530f8b5 的接受分支写 mode=0，0x14530f8e3 的拒绝分支写 mode=0xc。
-	// 旧版 mode=1 一并按接受处理，answer 非 0 也视为拒绝。
-	if mode == 0x0c || answer != 0 {
+	// 实机接受帧 020001f3c4000000：mode=1、u32=0xc4f3（客户端回传数据，
+	// 不是布尔值）。mode 0xc 才是 N7 拒绝分支写的值；u32 不参与判定。
+	if mode == 0x0c {
 		client.directTradeCancelNotices(invite.from, invite.target)
-		return client.directTradeAck(protocol.CmdDirectTradeAnswer)
+		return client.directTradeAnswerAck(actor, mode)
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
@@ -186,22 +211,22 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 	}
 	h.register(session)
 	client.directTradeStateNotices(invite.from, invite.target, 1)
-	return client.directTradeAck(protocol.CmdDirectTradeAnswer)
+	return client.directTradeAnswerAck(actor, mode)
 }
 
 func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
+	if len(payload) == 0 || payload[0] > 5 {
+		return dispatchNext
+	}
 	state, err := protocol.DecodeDirectTradeState(payload)
 	if err != nil {
-		return client.directTradeRefuse(protocol.CmdDirectTradeState, err)
+		return dispatchNext
 	}
 	w := client.worldState
 	session := client.directTrades.session(w.role.ID)
 	if session == nil {
-		// Closing a window that was never in a trade is a local client action.
-		if state == 0 || state == 2 || state == 5 {
-			return dispatchNext
-		}
-		return client.directTradeRefuse(protocol.CmdDirectTradeState, fmt.Errorf("当前没有进行中的面对面交易"))
+		// 没有会话时 C24 只是本地关窗/未触发交易，交回通用链，不再自行拒绝。
+		return dispatchNext
 	}
 	peer := client.tradePeer(session, w.role.ID)
 	switch state {
@@ -344,6 +369,15 @@ func (client *gameConnection) directTradeCancelNotices(self, peer *lanPeer) {
 func (client *gameConnection) directTradeAck(id uint16) dispatchAction {
 	if err := client.output.send(1, id, []byte{1}); err != nil {
 		client.event(map[string]any{"kind": "direct_trade_ack_error", "id": id, "error": err.Error()})
+		return dispatchClose
+	}
+	return dispatchHandled
+}
+
+func (client *gameConnection) directTradeAnswerAck(actor uint16, mode byte) dispatchAction {
+	body := protocol.DirectTradeAnswerAck(actor, mode)
+	if err := client.output.send(1, protocol.CmdDirectTradeAnswer, body); err != nil {
+		client.event(map[string]any{"kind": "direct_trade_ack_error", "id": protocol.CmdDirectTradeAnswer, "error": err.Error()})
 		return dispatchClose
 	}
 	return dispatchHandled

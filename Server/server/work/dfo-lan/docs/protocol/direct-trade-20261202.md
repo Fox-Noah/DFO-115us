@@ -51,3 +51,24 @@ C10 的交易邀请路径位于 0x145AFC5AE。它发送 u16 目标 actor、u8 �
 修正：`DecodeDirectTradeInvite` 接受 11/12/16 字节（实机 12B 为准，尾部保留字节全 0）；`DecodeDirectTradeAnswer` 接受 7/8 字节，mode 0 接受、`0xc` 拒绝（来自 N7 分支 `0x14530f8b5/0x14530f8e3`），`answer!=0` 也按拒绝；邀请查找改为按**被邀请方角色 ID** 遍历，不再按报文里的 actor 反查邀请者。N7 mode1 载荷保持 `u16 inviter actor + u8 1 + u32 请求号 + u32 peerData + u32 0`。
 
 修正版网关 `bin/wireprobe-pvf.directtrade2.exe`（SHA `74198ec5…`），两份配置已切换，`dfolauncher check` Paths OK。用户需重启客户端/服务后复测。
+
+## 23:58 实机第二轮：接受无反应 + 组队应答被吞的根因
+
+用户复测 `events.jsonl`（15:53Z 会话）给出两组 C11：
+
+| 时刻 | 发送方 | 明文 | 真实语义 |
+|---|---|---|---|
+| 15:53:56 | 被邀请方 | `020001f3c4000000` | **交易接受**：u16=2、mode=**1**、u32=0xc4f3（客户端回传数据，不是布尔） |
+| 15:54:01 | 被邀请方 | `0200000000000000` | **组队接受**：mode=0，与 `DecodePartyPeerReply115` 的 7/8B mode0 完全同形 |
+
+23:49 的修正把 mode=0 的组队应答误判成交易接受，又把 `answer!=0` 当拒绝：交易接受帧被当拒绝发 N16，组队接受帧被 `交易邀请已失效` 拒绝且再也到不了 `partyAccept`。这是「同意交易没反应 + 邀请组队/同意组队都没反应」的同一根因。
+
+修正：
+
+- C11 先按 mode 分流：只有 `mode=1`（接受）或 `mode=0xc`（拒绝）才可能是交易；`mode=0` 一律 `dispatchNext` 交回普通组队链。
+- 即便 mode=1/0xc，也必须先由本角色查到未过期的交易邀请（`peekInviteByTarget`，只读）才消费；没有邀请就 `dispatchNext`，绝不抢组队 C11。
+- 删除 `answer != 0` 判定；u32 只做记录，接受与否只看 mode。客户端 N7 拒绝分支写 `0xc`。
+- C24 无会话时不再自行 ACK/拒绝，直接 `dispatchNext`，避免吞掉可能的同号请求。
+- C11 成功回执由裸 `{1}` 改为原生 ACK11 形状 `01 + u16 actor + u8 mode + u32 0`（`DirectTradeAnswerAck`）；原裸 `{1}` 少于处理器读取字段。
+
+新网关 `bin/wireprobe-pvf.directtrade3.exe`（SHA `73673d93…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK。定向测试 `TestDirectTrade` 通过、`go build ./...` 通过。仍需用户重启服务/客户端后实机验收：组队邀请→接受恢复；交易邀请→接受应打开交易窗口并同步状态。物品登记包仍未接通，未改动。
