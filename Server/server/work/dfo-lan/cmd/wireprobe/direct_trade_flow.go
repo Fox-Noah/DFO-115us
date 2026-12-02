@@ -315,7 +315,9 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 		}
 		if state == 5 && peer != nil && session.bothLocked() {
 			for _, recipient := range []*lanPeer{w.peer, peer} {
-				if err := recipient.send(0, protocol.NotiDirectTradeReveal, nil); err != nil {
+				// A non-nil empty body sends a header-only packet.
+				// preparePackets skips nil bodies entirely.
+				if err := recipient.send(0, protocol.NotiDirectTradeReveal, []byte{}); err != nil {
 					client.event(map[string]any{"kind": "direct_trade_reveal_error", "error": err.Error()})
 					return dispatchClose
 				}
