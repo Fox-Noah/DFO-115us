@@ -48,7 +48,7 @@ func (client *gameConnection) preparePartyDungeonSettlement(body []byte) (*dunge
 		}
 		pending.SharedEntities = next.entities
 		event.next = next
-		plan, err = partyDungeonEntryPackets(client.hub, next, client.partyLease.Actor, plan, true)
+		plan, err = client.partyDungeonEntryPackets(next, plan, true)
 		if err != nil {
 			return nil, nil, nil, err
 		}
@@ -114,7 +114,7 @@ func (client *gameConnection) processPendingPartySettlement() error {
 	}
 	if pending != nil && event.next != nil {
 		pending.SharedEntities = event.next.entities
-		plan, err = partyDungeonEntryPackets(client.hub, event.next, client.partyLease.Actor, plan, false)
+		plan, err = client.partyDungeonEntryPackets(event.next, plan, false)
 		if err != nil {
 			return err
 		}

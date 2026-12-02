@@ -565,7 +565,7 @@ func wearAvatarPresetItems(state json.RawMessage, rec avatarPresetRecord) (json.
 // avatarPresetApplyPackets 生成应用预设后的回包：穿戴快照 + 装备槽位 + mode0 外观。
 // 与 CMD19/CMD1102 换装同口径（client_dispatch_inventory.go / avatar_closet_change.go）。
 func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([]outboundPacket, error) {
-	role := client.worldState.role
+	role := client.worldState.networkRole()
 	role.State = state
 	out := make([]outboundPacket, 0, 7)
 	// 先把应用预设后的装扮栏整体快照推下去：被预设取走的原件必须从栏里消失，
@@ -593,15 +593,13 @@ func (client *gameConnection) avatarPresetApplyPackets(state json.RawMessage) ([
 	// 调用，mode0 只写模型索引。两包口径：先省略变化的装扮槽卸载旧实例，
 	// 再按新存档重建 —— 单包全量快照遇到已存在的 ClearAvatar 实例会先挂旧
 	// 图层再写新外观，技能动画因此双重错位。用 networkRole 与进场 actor 同源。
-	detailRole := client.worldState.networkRole()
-	detailRole.State = state
 	if slots := wornAvatarSlots(state, nil); len(slots) > 0 {
-		if reset, addition, ok, e := client.characters.AvatarReattachPackets(detailRole, slots); ok && e == nil {
+		if reset, addition, ok, e := client.characters.AvatarReattachPackets(role, slots); ok && e == nil {
 			out = append(out,
 				outboundPacket{"avatar_preset_appearance_reset", 0, 2, reset},
 				outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
 		} else if e == nil {
-			if addition, e := client.characters.EntryAddition(detailRole); e == nil && len(addition) > 0 {
+			if addition, e := client.characters.EntryAddition(role); e == nil && len(addition) > 0 {
 				out = append(out, outboundPacket{"avatar_preset_appearance_detail", 0, 2, addition})
 			}
 		}

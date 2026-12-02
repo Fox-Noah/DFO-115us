@@ -111,7 +111,7 @@ func (s *equipmentSession) handle(service *workflow.WearService, w *worldSession
 			(r.SourceSlot == 24 && r.DestinationSlot == 12)) {
 		plan := []outboundPacket{{"equipment_weapon_swap_committed", 1, 19, protocol.ItemMoveSuccess(r, 1)}}
 		if shouldSendEquipmentAppearanceRebuild(w.activeDungeon != nil, r) && w.characters != nil {
-			probe, err := w.characters.AppearanceProbe(saved, [2]byte{})
+			probe, err := w.characters.AppearanceProbe(w.networkRoleFor(saved), [2]byte{})
 			if err != nil {
 				return nil, err
 			}
@@ -220,7 +220,7 @@ func (s *equipmentSession) handle(service *workflow.WearService, w *worldSession
 	// change. It follows this handler's id13/id14 rows so the rebuild sees
 	// fresh item objects. Bag-to-bag moves change no visible slot and skip it.
 	if shouldSendEquipmentAppearanceRebuild(w.activeDungeon != nil, r) && w.characters != nil {
-		probe, e := w.characters.AppearanceProbe(saved, [2]byte{})
+		probe, e := w.characters.AppearanceProbe(w.networkRoleFor(saved), [2]byte{})
 		if e != nil {
 			return nil, e
 		}
@@ -300,7 +300,7 @@ func dungeonCloneEquipmentRefresh(w *worldSession, r protocol.ItemMoveRequest) (
 	if w == nil || w.activeDungeon == nil || w.characters == nil || !moveTouchesWorn(r) {
 		return nil, false, nil
 	}
-	reset, full, enabled, err := w.characters.CloneReattachPackets(w.role)
+	reset, full, enabled, err := w.characters.CloneReattachPackets(w.networkRole())
 	if err != nil || !enabled {
 		return nil, false, err
 	}

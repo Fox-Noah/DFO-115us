@@ -56,7 +56,7 @@ func (w *worldSession) claimIspinsRewards(s *workflow.LegionRewardService, p wor
 		case "ispins_settlement_character_info":
 			packets[i].Payload, err = w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext)
 		case "ispins_settlement_character_detail":
-			packets[i].Payload, err = w.characters.EntryAddition(w.role)
+			packets[i].Payload, err = w.characters.EntryAddition(w.networkRole())
 		}
 		if err != nil {
 			return err

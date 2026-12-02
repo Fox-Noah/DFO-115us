@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/binary"
 	"fmt"
 	"time"
 
@@ -25,8 +26,6 @@ type partyDungeonPeer struct {
 	// peer 保留活连接指针：进图时读 hub 里的最新 mode0/模式1 档案。
 	// 之前在这里冻结 basic/addition 字节，CMD15 之后换的装扮在整场副本里都看不到。
 	peer *lanPeer
-	// basic/addition 仅作旧数据兼容，正常路径不再使用。
-	basic, addition []byte
 }
 
 type partyDungeonRun struct {
@@ -257,13 +256,7 @@ func (client *gameConnection) refreshedPartyDungeonSelection(s *partyDungeonSele
 // Match dfo115-server's selection handshake: announce the leader seat and
 // the recipient's UDP endpoint before opening the selection screen.
 func (client *gameConnection) partySelectionHost(s *partyDungeonSelection) outboundPacket {
-	slot := byte(0)
-	for i, actor := range s.group.Seats {
-		if actor == s.group.Leader {
-			slot = byte(i)
-			break
-		}
-	}
+	slot := partyLeaderSeat(s.group)
 	body := protocol.PartyUdpHost115(slot)
 	if client.partyUDP != nil {
 		if ip, port, ok := client.partyUDP.PeerEndpoint(client.partyLease, s.group.Leader); ok {
@@ -341,12 +334,7 @@ func (client *gameConnection) preparePartyDungeon(body []byte) (*dungeon.Session
 		return sess, plan, nil, nil
 	}
 	req.Party = 65535
-	// 副本场景重建后客户端不再持有城镇选图那一条 op26；这里按真实队长座位/端点
-	// 备好，dungeonEntryPlanImpl 会紧跟 N2 写进进图帧列。
-	host := client.partySelectionHost(selection)
-	w.entryUdpHost = &host
 	sess, plan, err := w.prepareDungeonEntry(req)
-	w.entryUdpHost = nil
 	if err != nil {
 		return nil, nil, nil, err
 	}
@@ -358,26 +346,31 @@ func (client *gameConnection) preparePartyDungeon(body []byte) (*dungeon.Session
 	}
 	run := &partyDungeonRun{selection: selection, request: req, maze: sess.Maze, seed: w.lastDungeonEntrySeed, entities: dungeon.NewSharedEntities(sess), basisLevel: w.level}
 	sess.SharedEntities = run.entities
-	plan, err = partyDungeonEntryPackets(client.hub, run, client.partyLease.Actor, plan, true)
+	plan, err = client.partyDungeonEntryPackets(run, plan, true)
 	return sess, plan, run, err
 }
 
-func partyDungeonEntryPackets(hub *lanHub, run *partyDungeonRun, self uint16, plan []outboundPacket, leader bool) ([]outboundPacket, error) {
+func (client *gameConnection) partyDungeonEntryPackets(run *partyDungeonRun, plan []outboundPacket, leader bool) ([]outboundPacket, error) {
+	self := client.partyLease.Actor
 	presence := make([]outboundPacket, 0, 12)
 	for _, actor := range run.selection.group.Seats {
 		if actor == 0 || actor == self {
 			continue
 		}
 		peer := run.selection.peers[actor]
-		info, addition := hub.presenceOf(peer.peer)
-		if len(info) == 0 {
-			info, addition = peer.basic, peer.addition
+		info, addition := client.hub.presenceOf(peer.peer)
+		if !validPartyDungeonProfile(info, 0, actor) {
+			return nil, fmt.Errorf("party member %d has no valid basic profile", actor)
 		}
 		presence = append(presence, outboundPacket{"party_dungeon_peer_basic", 0, 2, info})
-		if len(addition) != 0 {
+		if validPartyDungeonProfile(addition, 1, actor) {
 			presence = append(presence, outboundPacket{"party_dungeon_peer_addition", 0, 2, addition})
 		}
 	}
+	// NOTI26 dispatches the host-seat event immediately. Register the other
+	// actors first so the follower already has the host's profile.
+	presence = append(presence, outboundPacket{"party_dungeon_udp_host", 0, protocol.NotiUdpHost,
+		protocol.PartyUdpHost115(partyLeaderSeat(run.selection.group))})
 	for _, actor := range run.selection.group.Seats {
 		if actor == 0 {
 			continue
@@ -390,7 +383,7 @@ func partyDungeonEntryPackets(hub *lanHub, run *partyDungeonRun, self uint16, pl
 	}
 	result := make([]outboundPacket, 0, len(plan)+len(presence))
 	for _, packet := range plan {
-		if packet.Name == "solo_party_initialized" || (!leader && packet.Kind == 1 && packet.ID == 16) {
+		if packet.Name == "solo_party_initialized" || (packet.Kind == 0 && packet.ID == protocol.NotiUdpHost) || (!leader && packet.Kind == 1 && packet.ID == 16) {
 			continue
 		}
 		if packet.Kind == 0 && packet.ID == 28 {
@@ -403,6 +396,25 @@ func partyDungeonEntryPackets(hub *lanHub, run *partyDungeonRun, self uint16, pl
 		return nil, fmt.Errorf("party dungeon entry has no dungeon information frame")
 	}
 	return result, nil
+}
+
+func partyLeaderSeat(group party.Party) byte {
+	for seat, actor := range group.Seats {
+		if actor == group.Leader {
+			return byte(seat)
+		}
+	}
+	return 0
+}
+
+func validPartyDungeonProfile(body []byte, mode byte, actor uint16) bool {
+	// NOTI2 has a shared five-byte prefix, then 160 (basic) or 250 (addition) fixed bytes.
+	offset := 165
+	if mode == 1 {
+		offset = 255
+	}
+	return len(body) >= offset+2 && body[0] == mode &&
+		binary.LittleEndian.Uint16(body[1:]) == 1 && binary.LittleEndian.Uint16(body[offset:]) == actor
 }
 
 func (client *gameConnection) receivePartyDungeon(message partyDungeonMessage) error {
@@ -494,16 +506,13 @@ func (client *gameConnection) receivePartyDungeon(message partyDungeonMessage) e
 	if run.basisLevel > 0 {
 		w.level = run.basisLevel
 	}
-	host := client.partySelectionHost(run.selection)
-	w.entryUdpHost = &host
 	sess, plan, err := w.prepareDungeonEntry(run.request)
-	w.entryUdpHost = nil
 	w.level = ownLevel
 	w.partyEntry = nil
 	if err != nil {
 		return err
 	}
-	plan, err = partyDungeonEntryPackets(client.hub, run, client.partyLease.Actor, plan, false)
+	plan, err = client.partyDungeonEntryPackets(run, plan, false)
 	if err != nil {
 		return err
 	}

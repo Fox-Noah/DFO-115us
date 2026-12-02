@@ -308,7 +308,7 @@ func (w *worldSession) azureCreateParty(p []byte) (bool, []outboundPacket, error
 	if err != nil {
 		return true, nil, err
 	}
-	detail, err := w.characters.EntryAddition(w.role)
+	detail, err := w.characters.EntryAddition(w.networkRole())
 	if err != nil {
 		return true, nil, err
 	}

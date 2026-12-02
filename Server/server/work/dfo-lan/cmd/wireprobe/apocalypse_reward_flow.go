@@ -366,7 +366,7 @@ func (w *worldSession) apocalypseTerminalReward(id uint16, name string) (apocaly
 		if info, e := w.characters.EntryBasicProbe(w.networkRole(), w.characters.ChannelContext); e == nil {
 			plan = append(plan, outboundPacket{"apocalypse_settlement_character_info", 0, 2, info})
 		}
-		if detail, e := w.characters.EntryAddition(w.role); e == nil {
+		if detail, e := w.characters.EntryAddition(w.networkRole()); e == nil {
 			plan = append(plan, outboundPacket{"apocalypse_settlement_character_detail", 0, 2, detail})
 		}
 	}

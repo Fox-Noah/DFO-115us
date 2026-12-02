@@ -114,11 +114,11 @@ func knightShieldUpdates(w *worldSession, saved database.Character, repaint bool
 // actor with mode0 during a dungeon previously stopped CMD45 room transitions.
 // Town uses both halves, with the window rebind strictly after them.
 func knightShieldRepaint(w *worldSession, saved database.Character, plan []outboundPacket) ([]outboundPacket, error) {
-	appearance, e := w.characters.AppearanceProbe(saved, [2]byte{})
+	appearance, e := w.characters.AppearanceProbe(w.networkRoleFor(saved), [2]byte{})
 	if e != nil {
 		return nil, e
 	}
-	basic, e := w.characters.EntryBasicProbe(saved, [2]byte{})
+	basic, e := w.characters.EntryBasicProbe(w.networkRoleFor(saved), [2]byte{})
 	if e != nil {
 		return nil, e
 	}

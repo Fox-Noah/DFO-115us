@@ -38,10 +38,6 @@ type worldSession struct {
 	// partyCardResult 是组队结算时暂存的批次：等全员牌位冻结后统一替换 N35 发出。
 	partyCardResult         *partyPendingCardResult
 	partyEntry              *partyDungeonRun
-	// entryUdpHost 是本次进图要写在 NOTI26 里的「主机座位 + 真实 UDP 端点」帧。
-	// 由 gameConnection 在组队进图前按当前队伍租户算好；单人进图为 nil，
-	// dungeonEntryPlanImpl 会写座位 0 的官服默认帧。只消费一次，避免泄漏到后续单人进图。
-	entryUdpHost            *outboundPacket
 	lastDungeonEntrySeed    uint32
 	classExperience         bool
 	advancementCommandReset advancementCommandReset
@@ -74,13 +70,13 @@ type worldSession struct {
 	// azure 是蔚蓝号（Azure Main，channelType 102）的会话状态。
 	// 它不像 moonConfig 那样需要注入对象才生效 ——
 	// 分派直接按 w.channelType == azureMainChannelType 门控（见 azure_main_flow.go）。
-	azure                        azureMainState
-	characters                   *character.Service
-	pilotDeath                   *odysseyDeath
-	service                      *world.Service
-	store                        *database.Store
-	account                      int64
-	serverID                     uint32
+	azure      azureMainState
+	characters *character.Service
+	pilotDeath *odysseyDeath
+	service    *world.Service
+	store      *database.Store
+	account    int64
+	serverID   uint32
 	// actorServerID 是上线时分配给本连接的全局唯一 actor id。存档里的 WireID
 	// 只是账号内占位值，角色重载后必须从这里恢复，否则组队时两个角色会共用
 	// 同一个 N2 ActorServerID，客户端把不同玩家的外观写到同一个 actor 上。
@@ -373,7 +369,11 @@ func (w *worldSession) networkRole() character.Character {
 	if w == nil {
 		return character.Character{}
 	}
-	role := w.role
+	return w.networkRoleFor(w.role)
+}
+
+// networkRoleFor uses newly committed state with the same actor identity as networkRole.
+func (w *worldSession) networkRoleFor(role character.Character) character.Character {
 	if w.actorServerID != 0 && w.actorServerID != 65535 {
 		role.WireID = w.actorServerID
 	}

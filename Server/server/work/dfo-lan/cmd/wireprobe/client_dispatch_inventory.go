@@ -474,9 +474,10 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 			if additionErr != nil {
 				client.event(map[string]any{"kind": "equipment_avatar_addition_error", "error": additionErr.Error()})
 			} else {
-				plan = append(plan,
-					outboundPacket{"equipment_avatar_detached", 0, 2, reset},
-					outboundPacket{"equipment_avatar_addition_refreshed", 0, 2, addition})
+				if len(reset) > 0 {
+					plan = append(plan, outboundPacket{"equipment_avatar_detached", 0, 2, reset})
+				}
+				plan = append(plan, outboundPacket{"equipment_avatar_addition_refreshed", 0, 2, addition})
 				if len(restore) > 0 {
 					plan = append(plan, outboundPacket{"equipment_nonavatar_worn_restored", 0, 14, restore})
 				}
@@ -527,7 +528,7 @@ func (client *gameConnection) dispatchEquipmentSkillsAndMoves(requestData *clien
 		// peer.info 一直停在进场快照 ⇒ 别人要等重选角色/切城才看得到新装扮。
 		// 城镇里换装成功后刷新 hub 档案并广播给同场景所有玩家；副本内沿用
 		// shouldSendEquipmentAppearanceRebuild 的门禁不动，避免卡房间推进。
-		if decodeErr == nil && moveTouchesWorn(r) && client.worldState != nil &&
+		if decodeErr == nil && (moveTouchesWorn(r) || moveNeedsCreatureActorAppearance(r)) && client.worldState != nil &&
 			client.worldState.activeDungeon == nil {
 			client.worldState.publishAppearanceToScene(client.event)
 		}

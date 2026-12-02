@@ -25,3 +25,12 @@ func TestNetworkRoleKeepsStoredIDWithoutAllocation(t *testing.T) {
 		t.Fatalf("network role WireID = %d, want stored 9", got)
 	}
 }
+
+func TestNetworkRoleForUsesCommittedAppearanceAndLiveID(t *testing.T) {
+	w := &worldSession{actorServerID: 4242, role: database.Character{ID: 7, WireID: 7}}
+	saved := database.Character{ID: 7, WireID: 9, Name: "Updated"}
+	got := w.networkRoleFor(saved)
+	if got.WireID != 4242 || got.Name != "Updated" || saved.WireID != 9 {
+		t.Fatalf("committed role projection: %+v", got)
+	}
+}

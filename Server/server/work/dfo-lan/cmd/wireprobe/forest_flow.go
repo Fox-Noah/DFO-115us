@@ -89,7 +89,7 @@ func (w *worldSession) forestStandbyPartyHandle(id uint16, p []byte) (bool, []ou
 	if err != nil {
 		return fail(err)
 	}
-	detail, err := w.characters.EntryAddition(w.role)
+	detail, err := w.characters.EntryAddition(w.networkRole())
 	if err != nil {
 		return fail(err)
 	}
@@ -715,7 +715,7 @@ func (w *worldSession) completeForestStage() ([]outboundPacket, error) {
 		if e != nil {
 			return nil, e
 		}
-		detailInfo, e := w.characters.EntryAddition(w.role)
+		detailInfo, e := w.characters.EntryAddition(w.networkRole())
 		if e != nil {
 			return nil, e
 		}

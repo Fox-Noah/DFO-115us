@@ -163,7 +163,7 @@ func (w *worldSession) ispinsStandbyPartyHandle(id uint16, p []byte) (bool, []ou
 	if err != nil {
 		return fail(err)
 	}
-	detail, err := w.characters.EntryAddition(w.role)
+	detail, err := w.characters.EntryAddition(w.networkRole())
 	if err != nil {
 		return fail(err)
 	}
@@ -430,7 +430,7 @@ func (w *worldSession) enterIspinsStage(p []byte) ([]outboundPacket, []map[strin
 		if err == nil {
 			plan = append(plan, outboundPacket{"dungeon_actor_appearance_sent", 0, 2, visual})
 		}
-		addition, err := w.characters.EntryAddition(w.role)
+		addition, err := w.characters.EntryAddition(w.networkRole())
 		if err == nil {
 			plan = append(plan, outboundPacket{"dungeon_actor_addition_sent", 0, 2, addition})
 		}
@@ -749,7 +749,7 @@ func (w *worldSession) completeIspinsStage() ([]outboundPacket, error) {
 		if err != nil {
 			return nil, err
 		}
-		detailInfo, err := w.characters.EntryAddition(w.role)
+		detailInfo, err := w.characters.EntryAddition(w.networkRole())
 		if err != nil {
 			return nil, err
 		}

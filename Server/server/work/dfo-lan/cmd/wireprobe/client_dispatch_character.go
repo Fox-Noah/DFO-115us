@@ -620,7 +620,7 @@ func (client *gameConnection) dispatchRoster(requestData *clientRequest) dispatc
 			} else if userInfoMode == 1 {
 				payload = client.selectedAddition
 				if client.worldState != nil && client.worldState.role.ID == client.selectedCharacterID {
-					payload, err = client.characters.EntryAddition(client.worldState.role)
+					payload, err = client.characters.EntryAddition(client.worldState.networkRole())
 				}
 			} else {
 				if client.boostCatalog != nil {

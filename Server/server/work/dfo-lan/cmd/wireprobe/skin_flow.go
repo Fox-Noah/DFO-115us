@@ -274,7 +274,7 @@ func (w *worldSession) syncSkin(plaintext []byte, event func(map[string]any)) ([
 	// model: slot 12 carries the skin template as both placeholder (the town
 	// model lookup) and model, and falls back to the worn weapon's own template
 	// when the stored skin is zero - which is what unapply needs.
-	probe, e := w.characters.AppearanceProbe(saved, [2]byte{})
+	probe, e := w.characters.AppearanceProbe(w.networkRoleFor(saved), [2]byte{})
 	if e != nil {
 		return nil, e
 	}

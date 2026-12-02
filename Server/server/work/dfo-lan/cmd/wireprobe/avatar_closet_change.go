@@ -511,7 +511,7 @@ func (client *gameConnection) avatarClosetChangePackets(role database.Character,
 		out = append(out, src...)
 	}
 	if client.characters != nil {
-		if probe, e := client.characters.AppearanceProbe(role, [2]byte{}); e == nil {
+		if probe, e := client.characters.AppearanceProbe(client.worldState.networkRoleFor(role), [2]byte{}); e == nil {
 			out = append(out, outboundPacket{"equipment_appearance_refreshed", 0, 2, probe})
 		}
 	}

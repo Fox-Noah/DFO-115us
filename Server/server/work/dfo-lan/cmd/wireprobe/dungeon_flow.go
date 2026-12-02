@@ -140,7 +140,7 @@ func (w *worldSession) townDungeonSelectionEntry() ([]outboundPacket, error) {
 	if err != nil {
 		return nil, err
 	}
-	state, err := protocol.UserState(w.role.WireID, protocol.UserStateDungeon)
+	state, err := protocol.UserState(w.networkRole().WireID, protocol.UserStateDungeon)
 	if err != nil {
 		return nil, err
 	}
@@ -440,17 +440,7 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 			}
 		}
 	}
-	// op26 UDP_HOST：官服**每次进本**都在 N2 之后补一条（双人队四次进本实录全有）。
-	// 本仓此前只在城镇选图时发，副本场景重建后客户端手里没有「谁是 host」，guest
-	// 侧一直等 host 的 stage1，表现为进本后十几秒才恢复响应、动作/特效各走各的。
-	// 组队帧由 preparePartyDungeon / receivePartyDungeon 按真实队长座位与端点算好；
-	// 单人进本写座位 0 的官服默认帧。
-	if w.entryUdpHost != nil {
-		plan = append(plan, *w.entryUdpHost)
-		w.entryUdpHost = nil
-	} else {
-		plan = append(plan, outboundPacket{"dungeon_udp_host_sent", 0, protocol.NotiUdpHost, protocol.PartyUdpHost115(0)})
-	}
+	plan = append(plan, outboundPacket{"dungeon_udp_host_sent", 0, protocol.NotiUdpHost, protocol.PartyUdpHost115(0)})
 	// 黑鸦已在大厅建立原生小队，入图不能用普通队伍通知覆盖模式和开场状态。
 	if w.partyEntry == nil && w.soloPartyBootstrap && !(w.channelType == 73 && w.blackPurgatory.created) && w.bakal == nil {
 		party, e := protocol.SoloPartyInfo(w.role.WireID)
@@ -470,7 +460,7 @@ func (w *worldSession) dungeonEntryPlanImpl(ctx context.Context, ackName string,
 		// oathDirectEntryPackets ends with the selection; all earlier packets
 		// are worn refreshes and must precede the Clone cover reconstruction.
 		plan = append(plan, direct[:len(direct)-1]...)
-		reset, full, enabled, err := w.characters.CloneReattachPackets(w.role)
+		reset, full, enabled, err := w.characters.CloneReattachPackets(w.networkRole())
 		if err != nil {
 			return nil, err
 		}
@@ -939,7 +929,7 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 			return nil, fmt.Errorf("unsupported loading option")
 		}
 	}
-	state, e := protocol.UserState(w.role.WireID, protocol.UserStateDungeon)
+	state, e := protocol.UserState(w.networkRole().WireID, protocol.UserStateDungeon)
 	if e != nil {
 		return nil, e
 	}
@@ -957,7 +947,7 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 	plan = append(plan, outboundPacket{"dungeon_loading_complete", 0, 30, protocol.DungeonLoaded()})
 	// 队伍 ready 必须覆盖每个成员：只写本人一行，另一侧会停在加载屏等满 12 秒；
 	// 单人进图仍写本人一行，与官服单人样本同形。
-	readyActors := []uint16{w.role.WireID}
+	readyActors := []uint16{w.networkRole().WireID}
 	if run := w.currentPartyCombat(); run != nil && run.selection != nil {
 		readyActors = readyActors[:0]
 		for _, actor := range run.selection.group.Seats {
@@ -966,7 +956,7 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 			}
 		}
 		if len(readyActors) == 0 {
-			readyActors = append(readyActors, w.role.WireID)
+			readyActors = append(readyActors, w.networkRole().WireID)
 		}
 	}
 	plan = append(plan, outboundPacket{"dungeon_party_ready", 0, 1330, dungeonPartyReadyBody(readyActors)})
@@ -1064,7 +1054,7 @@ func (w *worldSession) finishDungeonLoading(p []byte) (plan []outboundPacket, e 
 				plan = append(plan, outboundPacket{"dungeon_worn_visuals_restored", 0, 14, wornUpdate})
 			}
 		}
-		reset, full, enabled, err := w.characters.CloneReattachPackets(w.role)
+		reset, full, enabled, err := w.characters.CloneReattachPackets(w.networkRole())
 		if err != nil {
 			return nil, err
 		}
@@ -1369,7 +1359,7 @@ func (w *worldSession) leaveDungeon() ([]outboundPacket, error) {
 	if e != nil {
 		return nil, e
 	}
-	state, e := protocol.UserState(w.role.WireID, protocol.UserStateTown)
+	state, e := protocol.UserState(w.networkRole().WireID, protocol.UserStateTown)
 	if e != nil {
 		return nil, e
 	}
@@ -1402,7 +1392,7 @@ func (w *worldSession) leaveDungeon() ([]outboundPacket, error) {
 		}
 		// 本局内新写入了扩展装备槽解锁位：趁回城这次机会重建装备栏行对象，把 addition 接在 appearance 之后——与登录/进副本的帧序一致，玩家不必重登就能看到解锁。
 		if w.slotUnlockDirty {
-			if addition, addErr := w.characters.EntryAddition(w.role); addErr == nil {
+			if addition, addErr := w.characters.EntryAddition(w.networkRole()); addErr == nil {
 				plan = append(plan, outboundPacket{"town_actor_addition_restored", 0, 2, addition})
 				w.slotUnlockDirty = false
 			} else {
@@ -1416,7 +1406,7 @@ func (w *worldSession) leaveDungeon() ([]outboundPacket, error) {
 		// Return reconstructs the actor just as entry/loading does. Reapply
 		// the owned source table and existing verified Clone row layouts,
 		// restoring non-avatar slots after both absolute mode1 packets.
-		reset, full, enabled, cloneErr := w.characters.CloneReattachPackets(w.role)
+		reset, full, enabled, cloneErr := w.characters.CloneReattachPackets(w.networkRole())
 		if cloneErr != nil {
 			return nil, cloneErr
 		}

@@ -349,7 +349,7 @@ func (w *worldSession) moonEnterPackets(floor bool) ([]outboundPacket, error) {
 	if e != nil {
 		return nil, e
 	}
-	more, e := w.characters.EntryAddition(w.role)
+	more, e := w.characters.EntryAddition(w.networkRole())
 	if e != nil {
 		return nil, e
 	}
@@ -591,7 +591,7 @@ func (w *worldSession) moonHandle(id uint16, p []byte, now time.Time, event func
 		if e != nil {
 			return fail(e)
 		}
-		detail, e := w.characters.EntryAddition(w.role)
+		detail, e := w.characters.EntryAddition(w.networkRole())
 		if e != nil {
 			return fail(e)
 		}
@@ -1257,7 +1257,7 @@ func (w *worldSession) moonLeaveFrames(success bool) ([]outboundPacket, error) {
 	if e != nil {
 		return nil, e
 	}
-	more, e := w.characters.EntryAddition(w.role)
+	more, e := w.characters.EntryAddition(w.networkRole())
 	if e != nil {
 		return nil, e
 	}
