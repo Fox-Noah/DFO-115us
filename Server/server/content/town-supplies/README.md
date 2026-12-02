@@ -16,3 +16,5 @@ python -X utf8 -B Server/server/content/pet-overhaul/apply.py apply 任务区/�
 以生成的 `paths.txt` 显式同步 PVF。改名卡入宠物用品栏、名字与消耗事务由服务端维护。
 
 2026-11-05已补全两种调整箱的原生CMD81服务端事务：正式源为 `internal/game/protocol/equipment_quality.go`、`internal/workflow/equipment_quality.go` 及 `cmd/wireprobe/equipment_quality_flow.go`。黄金箱按原STK限制不能用于称号，以原生100%种子更新品级，保留附魔等其他实例数据；通用CMD44不消耗调整箱。通过 `Server/server/Build-Server.ps1 -UpdatePVFDefault` 正式构建部署，不需重新生成本模块PVF。[本批记录](../../../../知识区/维护记录/道具宠物觉醒与预览修复_20261105/调查与实施.md)。
+
+商城商品 3000179 由现役 PVF 定价，50 点券发放 3 张宠物改名卡（模板 25）。商城通过原有扣款与发货事务写入宠物消耗品栏，界面沿 NOTI13 刷新。

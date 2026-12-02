@@ -272,3 +272,51 @@ func TestShopPilotOpenAll(t *testing.T) {
 		t.Fatalf("expected 17154 enabled products under DFO_SHOP_OPEN_ALL=1, got %d", len(products))
 	}
 }
+
+func TestCreatureRenameCardPurchase(t *testing.T) {
+	const sku = 3000179
+	const itemPath = "stackable/cash/creature/rename_card.stk"
+	config := syntheticCatalog(t, "[creature]")
+	entry := &config.Entries[0]
+	entry.Section = "[creature]"
+	entry.IndexPath, entry.Item.Path = itemPath, itemPath
+	entry.Row[0].Value = sku
+	entry.Row[1].Value = int32(inventory.CreatureRenameCard)
+	entry.Row[2].Value, entry.Row[5].Value = 3, 50
+	for _, release := range []bool{false, true} {
+		t.Run(fmt.Sprintf("release=%t", release), func(t *testing.T) {
+			p, err := NewPilot(config, config.Source.Checksum, release)
+			if err != nil {
+				t.Fatal(err)
+			}
+			ledger := &packLedger{state: json.RawMessage(`{"level":55}`)}
+			_, applied, err := p.Purchase(context.Background(), ledger, 1, 1, "creature-rename-0001", []protocol.CeraCartItem{{Product: sku, Quantity: 1}})
+			if err != nil || !applied {
+				t.Fatalf("purchase applied=%t: %v", applied, err)
+			}
+			bag, err := inventory.ReadBag(ledger.state)
+			if err != nil || len(bag.PetItems) != 1 || len(bag.Items) != 0 || len(bag.Special[7]) != 0 {
+				t.Fatalf("rename card should be a pet consumable: %+v, %v", bag, err)
+			}
+			row := bag.PetItems[0]
+			if row.Template != inventory.CreatureRenameCard || row.Amount != 3 || ledger.order.Lines[0].UnitPrice != 50 {
+				t.Fatalf("wrong delivery or price: %+v, %+v", row, ledger.order.Lines)
+			}
+			if _, creature := p.DeliverySpaces(CashReceipt{Deliveries: []CashDelivery{{Product: sku, Template: inventory.CreatureRenameCard, Amount: 3}}}); !creature {
+				t.Fatal("purchase response must refresh the pet inventory")
+			}
+		})
+	}
+}
+
+func TestCreatureRenameCardNativeCatalog(t *testing.T) {
+	p := nativePilot(t, true)
+	products, err := p.ProductSnapshot()
+	if err != nil {
+		t.Fatal(err)
+	}
+	product := products[3000179]
+	if !product.Enabled || product.Template != inventory.CreatureRenameCard || product.Units != 3 || product.Cera != 50 {
+		t.Fatalf("current PVF rename card product: %+v", product)
+	}
+}

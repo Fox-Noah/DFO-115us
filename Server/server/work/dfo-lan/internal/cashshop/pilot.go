@@ -46,9 +46,10 @@ type OrdinaryProduct struct {
 	ImportError string               `json:"import_error,omitempty"`
 }
 type deliveryType struct {
-	Kind  string
-	Slots [2]uint16
-	Limit uint32
+	Kind              string
+	Slots             [2]uint16
+	Limit             uint32
+	CreatureEquipment bool
 }
 
 // boxStackableType answers the item's [stackable type] value when present.
@@ -141,9 +142,10 @@ func ordinaryHandler(item catalog.ScriptRecord, release bool) (deliveryType, err
 		if t.Type == 3 && t.Text == "[equipment type]" {
 			if i+1 < len(item.Cells) && item.Cells[i+1].Text == "[creature]" {
 				return deliveryType{
-					Kind:  "[creature]",
-					Slots: [2]uint16{0, 139},
-					Limit: 1,
+					Kind:              "[creature]",
+					CreatureEquipment: true,
+					Slots:             [2]uint16{0, 139},
+					Limit:             1,
 				}, nil
 			}
 		}
@@ -195,6 +197,11 @@ func ordinaryHandler(item catalog.ScriptRecord, release bool) (deliveryType, err
 		h.Kind = "[etc]"
 	}
 	switch h.Kind {
+	case "[creature]":
+		if item.Path != "stackable/cash/creature/rename_card.stk" && item.Path != "stackable/cash/creature/(r)rename_card.stk" {
+			return h, fmt.Errorf("unimplemented creature consumable %s", item.Path)
+		}
+		h.Slots = [2]uint16{inventory.PetConsumableFirst, inventory.PetConsumableLast}
 	case "[material]":
 		h.Slots = [2]uint16{121, 176}
 	// [dye] 来自 [avatar dye] 段的染色剂脚本（3000819..3000888）。
@@ -445,9 +452,10 @@ func (p *Pilot) resolveDeliveryType(template uint32) (deliveryType, error) {
 				// (Special[7]); route them by their source path, not their kind.
 				if strings.Contains(info.Path, "equipment/creature/") || strings.Contains(info.Path, "/creature/") {
 					return deliveryType{
-						Kind:  "[creature]",
-						Slots: [2]uint16{0, 139},
-						Limit: 1,
+						Kind:              "[creature]",
+						CreatureEquipment: true,
+						Slots:             [2]uint16{0, 139},
+						Limit:             1,
 					}, nil
 				}
 				return deliveryType{
@@ -465,7 +473,9 @@ func (p *Pilot) resolveDeliveryType(template uint32) (deliveryType, error) {
 				kind = "[etc]"
 			}
 			slots := [2]uint16{65, 120}
-			if strings.Contains(strings.ToLower(kind), "material") {
+			if inventory.IsPetConsumable(kind) {
+				slots = [2]uint16{inventory.PetConsumableFirst, inventory.PetConsumableLast}
+			} else if strings.Contains(strings.ToLower(kind), "material") {
 				slots = [2]uint16{121, 176}
 			}
 			return deliveryType{
@@ -801,7 +811,7 @@ func (p *Pilot) deliverSelectedAmount(raw json.RawMessage, template, amount uint
 		}
 		return inventory.SaveBag(raw, b)
 	}
-	if h.Kind == "[creature]" {
+	if h.CreatureEquipment {
 		b, e := inventory.ReadBag(raw)
 		if e != nil {
 			return nil, e

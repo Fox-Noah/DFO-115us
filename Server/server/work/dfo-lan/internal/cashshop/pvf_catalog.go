@@ -3,6 +3,7 @@ package cashshop
 import (
 	"dfolan/internal/catalog"
 	"dfolan/internal/catalog/pvf"
+	"dfolan/internal/inventory"
 	"fmt"
 	"math"
 	"os"
@@ -491,19 +492,24 @@ func (c PilotConfig) classifyWithPolicies(v OrdinaryProduct, skipImmediate bool)
 			return fail("premium contract requires account activation")
 		}
 		if !c.Release {
+			// Template 25 is consumed by the existing pet rename handler.
+			stackKind, _ := boxStackableType(v.Item)
+			creatureDelivery := v.Section == "[creature]" && (isCreatureEgg(v) ||
+				(uint32(r[1].Value) == inventory.CreatureRenameCard &&
+					strings.HasPrefix(v.IndexPath, "stackable/") && stackKind == "[creature]"))
 			switch v.Section {
 			case "[item mod or ext]":
 				return fail("expansion requires capacity state, upgrade prerequisites and refresh handler")
 			case "[item period or contract]":
 				return fail("contract family requires effect, renewal and expiry handlers")
 			case "[creature]":
-				if !isCreatureEgg(v) {
+				if !creatureDelivery {
 					return fail("creature requires dedicated index, inventory and hatch handlers")
 				}
 
 			}
 			if v.Section != "[item]" && v.Section != "[item etc]" && v.Section != "[item second]" && v.Section != "[item event]" && v.Section != "[package related]" && v.Section != "[avatar dye]" {
-				if v.Section != "[creature]" || !isCreatureEgg(v) {
+				if !creatureDelivery {
 					return fail("unimplemented shop family")
 				}
 			}
