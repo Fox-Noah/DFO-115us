@@ -229,21 +229,6 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 	}
 	w := client.worldState
 	if client.directTrades.peekInviteByTarget(w.role.ID) == nil {
-		// 双向 N7 让邀请方也拿到对端 actor，但它同时弹出自己的应答窗并
-		// 回一包 mode-1 C11（实机 0100017023010000）。会话已注册说明它是
-		// 刚发出邀请的人：必须回原生 C11 ACK，否则客户端一直停在等 ACK
-		// 的状态，N17 两个槽写满也不会打开交易窗。
-		// 绝不能让这包落到组队链被拒绝（party_request_refused）。
-		if session := client.directTrades.session(w.role.ID); session != nil {
-			actor, mode, _, ackErr := protocol.DecodeDirectTradeAnswer(payload)
-			if ackErr == nil {
-				ackResult := client.directTradeAnswerAck(actor, mode)
-				// 邀请方第一次收到 N17 早于它自己的 C11/ACK，客户端在等待
-				// ACK 时可能没有消费。ACK 之后补一次广播，让两侧重新判定开窗。
-				client.directTradeStateNotices(w.peer, client.tradePeer(session, w.role.ID), 1)
-				return ackResult
-			}
-		}
 		return dispatchNext
 	}
 	actor, mode, responseData, err := protocol.DecodeDirectTradeAnswer(payload)
@@ -288,12 +273,8 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 	if !h.register(session) {
 		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, fmt.Errorf("交易双方已有进行中的会话"))
 	}
-	// N17 的 u16 是**状态变化方**的 actor：客户端拿它和自己的 actor 比较，
-	// 相等写本地状态槽（[state+0xc]），不等写对方状态槽（[state+0x10]）。
-	// 只有两个槽都为 1 才会真正打开交易窗。邀请者在本地没有"我点了同意"
-	// 这一步，必须收到 actor=自己的 N17；被邀请者点同意时已置本地 1，
-	// 再收 actor=邀请者的 N17 才补齐对方 1。
-	// C11 ACK 必须先于 N17：客户端状态机在等 ACK 时会忽略先到的通知。
+	// ACK11 and N8 initialize the trade windows. N17 state 1 is a
+	// player lock and must only be sent after that player requests it.
 	ackResult := client.directTradeAnswerAck(actor, mode)
 	if ackResult == dispatchClose {
 		h.remove(session)
@@ -306,7 +287,6 @@ func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
 		client.directTradeCancelNotices(invite.from, invite.target)
 		return dispatchHandled
 	}
-	client.directTradeStateNotices(invite.from, invite.target, 1)
 	return ackResult
 }
 
@@ -450,39 +430,6 @@ func (client *gameConnection) refreshTradeInventory() error {
 		return err
 	}
 	return client.sendPlan([]outboundPacket{packet}, client.logWorldResponseBody)
-}
-
-// directTradeStateNotices broadcasts a state change to both sides. The native
-// N17 reader (0x1452e8690) compares the packet actor with the recipient's own
-// actor: equal writes the LOCAL slot ([state+0xc]), different writes the REMOTE
-// slot ([state+0x10]). The window only opens when both slots are 1
-// (0x145afc740). The invited side gets local=1 from clicking accept, but the
-// inviting side has no local click — it needs its own actor echoed back.
-// Sending only one actor (the old behaviour) left the inviter with just the
-// remote slot and therefore no window. Emit one packet per actor so every
-// recipient ends up with both slots set, regardless of prior local clicks.
-func (client *gameConnection) directTradeStateNotices(origin, other *lanPeer, state byte) {
-	actors := make([]uint16, 0, 2)
-	if origin != nil {
-		actors = append(actors, origin.actorID)
-	}
-	if other != nil && (origin == nil || other.actorID != origin.actorID) {
-		actors = append(actors, other.actorID)
-	}
-	sides := []struct {
-		name string
-		peer *lanPeer
-	}{{"origin", origin}, {"other", other}}
-	for _, side := range sides {
-		if side.peer == nil {
-			continue
-		}
-		for _, actor := range actors {
-			if err := side.peer.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(actor, state)); err != nil {
-				client.event(map[string]any{"kind": "direct_trade_state_notice_error", "side": side.name, "error": err.Error()})
-			}
-		}
-	}
 }
 
 func selfActor(peer *lanPeer) uint16 {
