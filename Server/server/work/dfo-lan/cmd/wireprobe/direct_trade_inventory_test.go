@@ -128,14 +128,11 @@ func TestDirectTradeC24StateOnly(t *testing.T) {
 	}
 }
 
-func TestDirectTradeInviteNoticesSetPeerActorOnBothClients(t *testing.T) {
-	// N7 mode1 is the only notice whose reader writes the peer actor into the
-	// client trade state; N17 cannot open a window without it.
+func TestDirectTradeInviteNoticeGoesToInviteeOnly(t *testing.T) {
+	// N7 mode 1 shows the "someone invited you" answer window. Sending it to
+	// the inviter makes the inviter pop that window too, which is wrong.
 	var firstPackets, secondPackets [][]byte
 	first := &lanPeer{roleID: 11, actorID: 1, send: func(kind byte, id uint16, payload []byte) error {
-		if kind != 0 || id != protocol.NotiDirectTradeInvite {
-			t.Fatalf("inviter notice kind=%d id=%d", kind, id)
-		}
 		firstPackets = append(firstPackets, append([]byte(nil), payload...))
 		return nil
 	}}
@@ -148,11 +145,11 @@ func TestDirectTradeInviteNoticesSetPeerActorOnBothClients(t *testing.T) {
 	}}
 	client := &gameConnection{}
 	client.directTradeInviteNotices(first, second, 0x1234)
-	if len(firstPackets) != 1 || len(secondPackets) != 1 {
-		t.Fatalf("both sides need an N7 invite notice: inviter=%d invitee=%d", len(firstPackets), len(secondPackets))
+	if len(firstPackets) != 0 {
+		t.Fatalf("inviter must not receive N7 mode1, got %d packet(s)", len(firstPackets))
 	}
-	if want := protocol.DirectTradeInviteNotice(2, 0x1234, 22, 0); !slices.Equal(firstPackets[0], want) {
-		t.Fatalf("inviter peer actor: got %x want %x", firstPackets[0], want)
+	if len(secondPackets) != 1 {
+		t.Fatalf("invitee needs exactly one N7 invite notice, got %d", len(secondPackets))
 	}
 	if want := protocol.DirectTradeInviteNotice(1, 0x1234, 11, 0); !slices.Equal(secondPackets[0], want) {
 		t.Fatalf("invitee peer actor: got %x want %x", secondPackets[0], want)

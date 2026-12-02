@@ -159,30 +159,19 @@ func (client *gameConnection) directTradeInvite(payload []byte) dispatchAction {
 	return client.directTradeAck(protocol.CmdDirectTradeInvite)
 }
 
-// directTradeInviteNotices sends the mode-1 N7 invitation to BOTH clients.
-// The native invite reader (0x14530ff50 / 0x145292ff0) is the only place that
-// writes the peer actor into the client's trade state at [state+8] via
-// 0x145afc710. The window-open check (0x145afc740) later looks up that actor
-// before it can show the trade window, even when both N17 slots are 1.
-// Sending the notice only to the invitee left the inviter's peer actor at
-// 0xffff, which is why the acceptor saw a window and the inviter saw nothing.
+// directTradeInviteNotices sends the mode-1 N7 invitation to the INVITEE only.
+// N7 mode 1 is the "someone invited you" UI: the native readers at 0x14530ff50
+// and 0x145292ff0 both show the answer window and write the peer actor via
+// 0x145afc710. Sending it to the inviter as well made the inviter pop its own
+// answer window, which is wrong (实机 2026-12-03 00:44 用户明确反馈).
+// The inviter's own trade state is handled by the C11 ACK + N17 path instead.
 func (client *gameConnection) directTradeInviteNotices(from, target *lanPeer, requestData uint32) {
-	sides := []struct {
-		name string
-		self *lanPeer
-		peer *lanPeer
-	}{
-		{"invitee", target, from},
-		{"inviter", from, target},
+	if from == nil || target == nil {
+		return
 	}
-	for _, side := range sides {
-		if side.self == nil || side.peer == nil {
-			continue
-		}
-		notice := protocol.DirectTradeInviteNotice(side.peer.actorID, requestData, uint32(side.peer.roleID), 0)
-		if err := side.self.send(0, protocol.NotiDirectTradeInvite, notice); err != nil {
-			client.event(map[string]any{"kind": "direct_trade_invite_notice_error", "side": side.name, "error": err.Error()})
-		}
+	notice := protocol.DirectTradeInviteNotice(from.actorID, requestData, uint32(from.roleID), 0)
+	if err := target.send(0, protocol.NotiDirectTradeInvite, notice); err != nil {
+		client.event(map[string]any{"kind": "direct_trade_invite_notice_error", "error": err.Error()})
 	}
 }
 

@@ -113,3 +113,17 @@ C10 的交易邀请路径位于 0x145AFC5AE。它发送 u16 目标 actor、u8 �
 修正：`directTradeAnswer` 对"本角色已在交易会话中、但没有待处理邀请"的 mode-1 C11 回原生 C11 ACK（`01 + u16 actor + u8 mode + u32 0`），并在 ACK 后按会话 peer 重新广播一次 N17；被邀请方接受分支也改成 ACK 先于 N17。这样两侧都在 ACK 之后收到完整状态通知。
 
 新网关 `bin/wireprobe-pvf.directtrade6.exe`（SHA `aafc4cc2…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK；`go test ./cmd/wireprobe -run TestDirectTrade`、`go build ./...` 通过。物品登记上行包仍未定位，放物品问题需复测后再按帧查。
+
+## 00:44 实机第六轮：撤回双向 N7 —— mode1 就是应答窗，不能发给邀请者
+
+`directtrade6` 复测：邀请者依然弹出应答窗，交易窗仍未开。确认上一轮"给邀请者补 N7 mode1 初始化对端 actor"的方向错误：
+
+- `0x1453101d9`：`cmp al,1; jne 0x145310579`，只有 mode==1 才进入写入 `0x145afc710` 的分支；mode 0/4 都在别处直接返回。
+- `0x145293aa5`：`cmp byte [rsp+0x50],1; jne 0x145294818`，第二个 reader 同样只有 mode==1 才执行 setter，随后 `0x14668e7b0(r9b=1)` 发出客户端应答。
+- 也就是说 N7 mode1 = "有人邀请你交易"的完整 UI 流程：弹应答窗 + 写对端 actor + 回 C11。没有"只写 actor 不弹窗"的 mode 可用。
+
+修正：`directTradeInviteNotices` 恢复为**只发给被邀请者**；测试改为 `TestDirectTradeInviteNoticeGoesToInviteeOnly`，断言邀请者收不到 N7。C11 ACK 先于 N17、邀请方 C11 回 ACK 两条修正保留。
+
+新网关 `bin/wireprobe-pvf.directtrade7.exe`（SHA `97e3928a…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK；`go test ./cmd/wireprobe -run TestDirectTrade`、`go build ./...` 通过。
+
+**仍未解决**：邀请者不再弹应答窗，但它的交易窗是否能打开需实机确认。若仍不开窗，下一步不再猜 N7/N17，需要客户端侧断点取证：`0x145afc740`（开窗判定，看两槽与 `[rbx+8]`）和 `0x1452e8690`（N17 reader，看包内 actor 与本地 actor）。
