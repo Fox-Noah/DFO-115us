@@ -31,6 +31,8 @@ type Catalogs struct {
 	selected                     map[string]bool
 	prepared                     map[string]bool
 	SourceChecksum               string
+	derivedCacheDir              string
+	startupItemIndexIdentity     string
 	ItemShops                    *catalog.ItemShops
 	Boxes                        *inventory.BoxCatalog
 	CashShop                     *cashshop.Pilot
@@ -393,6 +395,7 @@ func PrepareCatalogs(inputs CatalogInputs, adapters CatalogAdapters) (*Catalogs,
 
 	defer source.Close()
 	result.SourceChecksum = source.Snapshot().Checksum
+	result.derivedCacheDir = source.cacheDir
 	// 编年史组注册表（NOTI2309）是登录推送，不属于可选直读域：无条件从同一
 	// 归档读取。缺失或解析失败显式记日志并保持空集——空集时入场帧整体跳过，
 	// 不回落 JSON。
@@ -510,6 +513,9 @@ func PrepareCatalogs(inputs CatalogInputs, adapters CatalogAdapters) (*Catalogs,
 			return &result, e
 		}
 		result.Items = &direct
+		if result.derivedCacheDir != "" && result.derivedCacheDir != "-" && (selected["loot"] || selected["boxes"] || selected["selection-boxes"] || selected["lottery"]) {
+			result.startupItemIndexIdentity = itemIndexIdentity(direct)
+		}
 		log.Printf("PVF item index prepared: %d templates source=%s", len(direct.Items), direct.Source.Checksum)
 		if selected["items"] {
 			result.MaxLevelReward, e = source.MaxLevelReward(direct)

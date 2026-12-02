@@ -41,7 +41,17 @@ func preparePVFBoxes(c *Catalogs, s *Source, selected map[string]bool, i Catalog
 	if err != nil {
 		return err
 	}
-	direct, err := s.Boxes(*c.Items, p)
+	direct, err := cachedProjection(s, "boxes", struct {
+		Index  string
+		Policy inventory.BoxSourcePolicy
+	}{c.startupItemIndexIdentity, p}, func() (*inventory.BoxCatalog, error) {
+		return s.Boxes(*c.Items, p)
+	}, func(boxes *inventory.BoxCatalog) (*inventory.BoxCatalog, error) {
+		if boxes == nil || boxes.Source != s.Snapshot().Checksum {
+			return nil, fmt.Errorf("boxes cache source mismatch")
+		}
+		return inventory.NewBoxCatalog(*boxes)
+	})
 	if err != nil {
 		return err
 	}
@@ -350,7 +360,21 @@ func preparePVFLottery(c *Catalogs, s *Source, selected map[string]bool, i Catal
 	if c.Items == nil {
 		return fmt.Errorf("native lotteries require native item index")
 	}
-	direct, scope, err := s.DiscoverLottery(*c.Items)
+	type lotteryProjection struct {
+		Tables catalog.LotteryTables
+		Scope  catalog.LotteryScope
+	}
+	projected, err := cachedProjection(s, "lottery", c.startupItemIndexIdentity, func() (lotteryProjection, error) {
+		tables, scope, err := s.DiscoverLottery(*c.Items)
+		return lotteryProjection{Tables: tables, Scope: scope}, err
+	}, func(p lotteryProjection) (lotteryProjection, error) {
+		checksum := s.Snapshot().Checksum
+		if p.Tables.Items.SourcePVFSHA256 != checksum || p.Tables.Equipment.SourcePVFSHA256 != checksum {
+			return p, fmt.Errorf("lottery cache source mismatch")
+		}
+		return p, nil
+	})
+	direct, scope := projected.Tables, projected.Scope
 	if err != nil {
 		return err
 	}
@@ -416,7 +440,17 @@ func preparePVFSelectionBoxes(c *Catalogs, s *Source, selected map[string]bool, 
 	if err != nil {
 		return err
 	}
-	direct, err := s.SelectionBoxes(*c.Items, policy)
+	direct, err := cachedProjection(s, "selection-boxes", struct {
+		Index  string
+		Policy catalog.SelectionBoxPolicy
+	}{c.startupItemIndexIdentity, policy}, func() (*catalog.SelectionBoxes, error) {
+		return s.SelectionBoxes(*c.Items, policy)
+	}, func(boxes *catalog.SelectionBoxes) (*catalog.SelectionBoxes, error) {
+		if boxes == nil || boxes.Source.Checksum != s.Snapshot().Checksum {
+			return nil, fmt.Errorf("selection boxes cache source mismatch")
+		}
+		return catalog.NewSelectionBoxes(*boxes)
+	})
 	if err != nil {
 		return err
 	}

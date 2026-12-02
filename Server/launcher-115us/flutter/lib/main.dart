@@ -11,6 +11,7 @@ import 'news_body.dart';
 import 'diagnostics_panel.dart';
 import 'account_security_panel.dart';
 import 'launcher_account_field.dart';
+import 'mod_settings_panel.dart';
 export 'launcher_controller.dart';
 
 void main() {
@@ -295,11 +296,8 @@ class _PreviewHomeState extends State<PreviewHome> {
               ),
             ),
             const SizedBox(width: 12),
-            _pageSwitch(),
-            if (gmPage) ...[
-              const SizedBox(width: 10),
-              _gmTopTargets(),
-            ],
+            if (model.gmAvailable) _pageSwitch(),
+            if (gmPage) ...[const SizedBox(width: 10), _gmTopTargets()],
           ],
         ),
       ),
@@ -325,11 +323,7 @@ class _PreviewHomeState extends State<PreviewHome> {
               ),
             _icon(Icons.settings_outlined, '设置', _settings, key: 'settings'),
             const SizedBox(width: 10),
-            _icon(
-              Icons.remove_rounded,
-              '最小化',
-              () => windowAction('minimize'),
-            ),
+            _icon(Icons.remove_rounded, '最小化', () => windowAction('minimize')),
             const SizedBox(width: 10),
             _icon(
               Icons.crop_square_rounded,
@@ -831,9 +825,9 @@ class _PreviewHomeState extends State<PreviewHome> {
             model.launcherVersion.isEmpty
                 ? ''
                 : RegExp(r'^v?[0-9]+(?:\.[0-9]+)*')
-                        .firstMatch(model.launcherVersion)
-                        ?.group(0) ??
-                    model.launcherVersion,
+                          .firstMatch(model.launcherVersion)
+                          ?.group(0) ??
+                      model.launcherVersion,
             style: const TextStyle(
               fontSize: 9,
               color: Color(0xffa59bb4),
@@ -881,8 +875,8 @@ class _PreviewHomeState extends State<PreviewHome> {
           Text(
             submitting
                 ? (model.progress > 0 && model.progress < 1
-                    ? '启动服务 ${(model.progress * 100).round()}%'
-                    : '正在进入…')
+                      ? '启动服务 ${(model.progress * 100).round()}%'
+                      : '正在进入…')
                 : registering
                 ? '创建账号'
                 : '开始游戏',
@@ -1095,7 +1089,8 @@ class _PreviewHomeState extends State<PreviewHome> {
           .map(
             (row) => RefDropdownItem<String>(
               value: row['id']?.toString() ?? '',
-              label: '${row['username'] ?? row['name'] ?? ''} #${row['id'] ?? ''}',
+              label:
+                  '${row['username'] ?? row['name'] ?? ''} #${row['id'] ?? ''}',
             ),
           )
           .toList(),
@@ -1114,47 +1109,61 @@ class _PreviewHomeState extends State<PreviewHome> {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _switchSegment('启动器', !gmPage, Icons.rocket_launch_outlined, () => _setPage(false)),
-        _switchSegment('GM工作台', gmPage, Icons.tune_rounded, () => _setPage(true)),
+        _switchSegment(
+          '启动器',
+          !gmPage,
+          Icons.rocket_launch_outlined,
+          () => _setPage(false),
+        ),
+        _switchSegment(
+          'GM工作台',
+          gmPage,
+          Icons.tune_rounded,
+          () => _setPage(true),
+        ),
       ],
     ),
   );
 
-  Widget _switchSegment(String label, bool active, IconData icon, VoidCallback action) =>
-      Material(
-        color: Colors.transparent,
-        child: InkWell(
-          key: Key('page-switch-$label'),
-          onTap: action,
+  Widget _switchSegment(
+    String label,
+    bool active,
+    IconData icon,
+    VoidCallback action,
+  ) => Material(
+    color: Colors.transparent,
+    child: InkWell(
+      key: Key('page-switch-$label'),
+      onTap: action,
+      borderRadius: BorderRadius.circular(14),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+        decoration: BoxDecoration(
+          color: active ? const Color(0x55b7a9dd) : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-            decoration: BoxDecoration(
-              color: active ? const Color(0x55b7a9dd) : Colors.transparent,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 12, color: active ? gold : muted),
-                const SizedBox(width: 5),
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: active ? gold : muted,
-                    fontWeight: active ? FontWeight.w600 : FontWeight.normal,
-                  ),
-                ),
-              ],
-            ),
-          ),
         ),
-      );
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 12, color: active ? gold : muted),
+            const SizedBox(width: 5),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 10,
+                color: active ? gold : muted,
+                fontWeight: active ? FontWeight.w600 : FontWeight.normal,
+              ),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 
   void _setPage(bool next) {
-    if (gmPage == next) return;
+    if (gmPage == next || (next && !model.gmAvailable)) return;
     setState(() => gmPage = next);
   }
 
@@ -1485,136 +1494,81 @@ class _PreviewHomeState extends State<PreviewHome> {
 
   Future<void> _settings() => showDialog<void>(
     context: context,
-    builder: (context) => Dialog(
-      backgroundColor: Colors.transparent,
-      child: AnimatedBuilder(
-        animation: model,
-        builder: (context, _) => Glass(
-          solid: model.reducedEffects,
-          color: const Color(0xe5221f30),
-          child: SizedBox(
-            width: 460,
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(28),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    builder: (context) {
+      var showMods = false;
+      return StatefulBuilder(
+        builder: (context, setDialogState) => Dialog(
+          backgroundColor: Colors.transparent,
+          child: AnimatedBuilder(
+            animation: model,
+            builder: (context, _) => Glass(
+              solid: model.reducedEffects,
+              color: const Color(0xe5221f30),
+              child: SizedBox(
+                width: 650,
+                height: 560,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Row(
-                      children: [
-                        const Expanded(
-                          child: Text(
-                            '登录器设置',
-                            style: TextStyle(fontSize: 20, color: gold),
+                    SizedBox(
+                      width: 160,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 26, 14, 12),
+                        child: ListTileTheme(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Column(
+                            children: [
+                              ListTile(
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                                hoverColor: const Color(0x14ffffff),
+                                selectedTileColor: const Color(0x1fb7a9dd),
+                                leading: const Icon(
+                                  Icons.tune_rounded,
+                                  size: 18,
+                                ),
+                                title: const Text('常规'),
+                                selected: !showMods,
+                                onTap: () =>
+                                    setDialogState(() => showMods = false),
+                              ),
+                              const SizedBox(height: 4),
+                              ListTile(
+                                key: const Key('mod-settings-nav'),
+                                contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                ),
+                                hoverColor: const Color(0x14ffffff),
+                                selectedTileColor: const Color(0x1fb7a9dd),
+                                leading: const Icon(
+                                  Icons.extension_outlined,
+                                  size: 18,
+                                ),
+                                title: const Text('模组管理'),
+                                selected: showMods,
+                                onTap: () =>
+                                    setDialogState(() => showMods = true),
+                              ),
+                            ],
                           ),
                         ),
-                        _icon(
-                          Icons.close_rounded,
-                          '关闭设置',
-                          () => Navigator.pop(context),
+                      ),
+                    ),
+                    const VerticalDivider(width: 1, color: Color(0x22ffffff)),
+                    Expanded(
+                      child: ListTileTheme(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-                    const Text(
-                      '服务连接',
-                      style: TextStyle(color: gold, fontSize: 12),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      '所有玩家通过同一登录页连接服务，地址可按部署环境配置。',
-                      style: TextStyle(fontSize: 11, color: muted, height: 1.7),
-                    ),
-                    const SizedBox(height: 16),
-                    SwitchListTile(
-                      key: const Key('reduced-effects'),
-                      contentPadding: EdgeInsets.zero,
-                      title: const Text(
-                        '低特效模式',
-                        style: TextStyle(fontSize: 13),
-                      ),
-                      subtitle: const Text(
-                        '关闭背景模糊，保留清晰界面',
-                        style: TextStyle(fontSize: 11, color: muted),
-                      ),
-                      value: model.reducedEffects,
-                      onChanged: model.busy || !model.connected
-                          ? null
-                          : (v) => model.preferences(effects: v),
-                      activeThumbColor: gold,
-                    ),
-                    const Divider(height: 34, color: Color(0x22ffffff)),
-                    ListTile(
-                      key: const Key('diagnostics-settings'),
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(
-                        Icons.monitor_heart_outlined,
-                        color: violet,
-                      ),
-                      title: const Text(
-                        '增强诊断日志',
-                        style: TextStyle(fontSize: 13),
-                      ),
-                      subtitle: Text(
-                        model.diagnosticsEnabled
-                            ? '已开启 · 标记问题与导出片段'
-                            : '自动关联游戏，收集问题前后记录',
-                        style: const TextStyle(fontSize: 11, color: muted),
-                      ),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                      onTap: () {
-                        Navigator.pop(context);
-                        _diagnostics();
-                      },
-                    ),
-                    const Divider(height: 26, color: Color(0x22ffffff)),
-                    const Text(
-                      '本机游戏配置',
-                      style: TextStyle(color: gold, fontSize: 12),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      '遇到“频道配置过大”等问题时，可备份并重置游戏配置。操作前会说明影响并再次确认。',
-                      style: TextStyle(fontSize: 11, color: muted, height: 1.7),
-                    ),
-                    const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        key: const Key('reset-game-config'),
-                        onPressed: model.busy || !model.connected
-                            ? null
-                            : _resetGameConfiguration,
-                        child: Text(
-                          model.resettingConfiguration
-                              ? '正在备份并重置…'
-                              : '重置本机游戏配置',
-                        ),
-                      ),
-                    ),
-                    const Divider(height: 26, color: Color(0x22ffffff)),
-                    const Text(
-                      '客户端与安全',
-                      style: TextStyle(color: gold, fontSize: 12),
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      '设置和账号密码只保存在本机。可以检查客户端文件与服务状态。',
-                      style: TextStyle(fontSize: 11, color: muted, height: 1.7),
-                    ),
-                    const SizedBox(height: 16),
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        key: const Key('settings-check-environment'),
-                        onPressed: model.busy || !model.connected
-                            ? null
-                            : () {
-                                Navigator.pop(context);
-                                _checkEnvironment();
-                              },
-                        child: const Text('检查连接环境'),
+                        child: showMods
+                            ? ModSettingsPanel(
+                                client: model.client,
+                                onClose: () => Navigator.pop(context),
+                              )
+                            : _generalSettings(context),
                       ),
                     ),
                   ],
@@ -1623,6 +1577,108 @@ class _PreviewHomeState extends State<PreviewHome> {
             ),
           ),
         ),
+      );
+    },
+  );
+
+  Widget _generalSettings(BuildContext context) => SingleChildScrollView(
+    child: Padding(
+      padding: const EdgeInsets.all(28),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  '登录器设置',
+                  style: TextStyle(fontSize: 20, color: gold),
+                ),
+              ),
+              _icon(Icons.close_rounded, '关闭设置', () => Navigator.pop(context)),
+            ],
+          ),
+          const SizedBox(height: 24),
+          const Text('服务连接', style: TextStyle(color: gold, fontSize: 12)),
+          const SizedBox(height: 8),
+          const Text(
+            '所有玩家通过同一登录页连接服务，地址可按部署环境配置。',
+            style: TextStyle(fontSize: 11, color: muted, height: 1.7),
+          ),
+          const SizedBox(height: 16),
+          SwitchListTile(
+            key: const Key('reduced-effects'),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+            title: const Text('低特效模式', style: TextStyle(fontSize: 13)),
+            subtitle: const Text(
+              '关闭背景模糊，保留清晰界面',
+              style: TextStyle(fontSize: 11, color: muted),
+            ),
+            value: model.reducedEffects,
+            onChanged: model.busy || !model.connected
+                ? null
+                : (v) => model.preferences(effects: v),
+            activeThumbColor: gold,
+          ),
+          const Divider(height: 34, color: Color(0x22ffffff)),
+          ListTile(
+            key: const Key('diagnostics-settings'),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+            leading: const Icon(Icons.monitor_heart_outlined, color: violet),
+            title: const Text('增强诊断日志', style: TextStyle(fontSize: 13)),
+            subtitle: Text(
+              model.diagnosticsEnabled ? '已开启 · 标记问题与导出片段' : '自动关联游戏，收集问题前后记录',
+              style: const TextStyle(fontSize: 11, color: muted),
+            ),
+            trailing: const Icon(Icons.chevron_right_rounded),
+            onTap: () {
+              Navigator.pop(context);
+              _diagnostics();
+            },
+          ),
+          const Divider(height: 26, color: Color(0x22ffffff)),
+          const Text('本机游戏配置', style: TextStyle(color: gold, fontSize: 12)),
+          const SizedBox(height: 8),
+          const Text(
+            '遇到“频道配置过大”等问题时，可备份并重置游戏配置。操作前会说明影响并再次确认。',
+            style: TextStyle(fontSize: 11, color: muted, height: 1.7),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              key: const Key('reset-game-config'),
+              onPressed: model.busy || !model.connected
+                  ? null
+                  : _resetGameConfiguration,
+              child: Text(
+                model.resettingConfiguration ? '正在备份并重置…' : '重置本机游戏配置',
+              ),
+            ),
+          ),
+          const Divider(height: 26, color: Color(0x22ffffff)),
+          const Text('客户端与安全', style: TextStyle(color: gold, fontSize: 12)),
+          const SizedBox(height: 8),
+          const Text(
+            '设置和账号密码只保存在本机。可以检查客户端文件与服务状态。',
+            style: TextStyle(fontSize: 11, color: muted, height: 1.7),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton(
+              key: const Key('settings-check-environment'),
+              onPressed: model.busy || !model.connected
+                  ? null
+                  : () {
+                      Navigator.pop(context);
+                      _checkEnvironment();
+                    },
+              child: const Text('检查连接环境'),
+            ),
+          ),
+        ],
       ),
     ),
   );

@@ -541,7 +541,11 @@ func (s *server) auth(next http.HandlerFunc) http.HandlerFunc {
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Referrer-Policy", "no-referrer")
 
-		if s.edition != nil && s.edition.kind == "local" && r.Method != http.MethodGet {
+		if s.edition != nil && r.URL.Path == "/api/gm/backup" {
+			next(w, r)
+			return
+		}
+		if s.edition != nil && s.edition.kind == "local" && r.Method == http.MethodPost {
 			if _, e := os.Stat(s.edition.config.SQLitePath + ".admin-guard"); e == nil {
 				d, e := localgm.Read(s.edition.config.SQLitePath)
 				if e != nil {
@@ -566,7 +570,7 @@ func (s *server) auth(next http.HandlerFunc) http.HandlerFunc {
 		}
 		if s.edition != nil && r.Method != http.MethodGet {
 			// Only implemented, audited mutation endpoints are exposed by the two editions.
-			if r.URL.Path != "/api/grant" && r.URL.Path != "/api/gm/level" && r.URL.Path != "/api/gm/backup" && r.URL.Path != "/api/gm/command" {
+			if r.URL.Path != "/api/grant" && r.URL.Path != "/api/gm/level" && r.URL.Path != "/api/gm/command" {
 				writeErr(w, 404, "此版本未开放该操作")
 				return
 			}
@@ -580,11 +584,9 @@ func (s *server) auth(next http.HandlerFunc) http.HandlerFunc {
 				return
 			}
 			defer release()
-			if r.URL.Path != "/api/gm/backup" {
-				if _, err := s.edition.backup(ctx); err != nil {
-					writeErr(w, 500, "自动备份失败，已取消修改：%v", err)
-					return
-				}
+			if _, err := s.edition.backup(ctx); err != nil {
+				writeErr(w, 500, "自动备份失败，已取消修改：%v", err)
+				return
 			}
 		}
 		next(w, r)

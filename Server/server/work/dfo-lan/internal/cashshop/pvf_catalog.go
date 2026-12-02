@@ -519,8 +519,13 @@ func (c PilotConfig) classifyWithPolicies(v OrdinaryProduct, skipImmediate bool)
 		if !c.Release {
 			alt = append(alt, 10)
 		}
+		// The unlimited owl has the same amount in the Cera and alternate
+		// price cells. Sell its native Cera offer through the existing ledger.
+		owlCeraOffer := r[0].Value == 3000128 && r[1].Value == 2660234 &&
+			v.IndexPath == "stackable/cash/owl_new_unlimited.stk" &&
+			ceraPrice > 0 && r[6].Value == int32(ceraPrice)
 		for _, i := range alt {
-			if r[i].Value != 0 {
+			if r[i].Value != 0 && !(i == 6 && owlCeraOffer) {
 				return fail("alternate currency or special price policy")
 			}
 		}

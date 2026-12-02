@@ -7,6 +7,7 @@ class FakeCoreClient extends CoreClient {
 
   final bool host;
   final methods = <String>[];
+  bool modHost = false, modChinese = false;
 
   @override
   Future<Map<String, dynamic>> call(
@@ -34,6 +35,27 @@ class FakeCoreClient extends CoreClient {
         },
       });
     }
+    if (method == 'gmStart') return {'ready': true};
+    if (method == 'gm') {
+      if (args?['path'] == '/api/gm/status') {
+        return {'result': {'online': false, 'write_ready': true}};
+      }
+      if (args?['path'] == '/api/overview') {
+        return {'result': {'accounts': <Map<String, dynamic>>[]}};
+      }
+    }
+    if (method == 'setModSwitch') {
+      if (args!['mod'] == 'host') {
+        modHost = args['enabled'] == true;
+        if (!modHost) modChinese = false;
+      } else {
+        modChinese = args['enabled'] == true;
+        if (modChinese) modHost = true;
+      }
+    }
+    if (method == 'modSettings' || method == 'setModSwitch') {
+      return {'hostEnabled': modHost, 'chineseEnabled': modChinese};
+    }
     return <String, dynamic>{};
   }
 
@@ -53,7 +75,7 @@ void main() {
     await tester.pumpWidget(LauncherPreview(controller: host));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('gm-tool')), findsOneWidget);
+    expect(find.byKey(const Key('page-switch-GM工作台')), findsOneWidget);
     expect(find.byKey(const Key('primary')), findsOneWidget);
     expect(
       find.descendant(
@@ -64,28 +86,11 @@ void main() {
     );
     expect(find.text('账号注册'), findsOneWidget);
     expect(find.text('修改密码'), findsOneWidget);
-    final gmFlex = tester.widget<Expanded>(
-      find
-          .ancestor(
-            of: find.byKey(const Key('gm-tool')),
-            matching: find.byType(Expanded),
-          )
-          .first,
-    );
-    final gameFlex = tester.widget<Expanded>(
-      find
-          .ancestor(
-            of: find.byKey(const Key('primary')),
-            matching: find.byType(Expanded),
-          )
-          .first,
-    );
-    expect(gmFlex.flex, 2);
-    expect(gameFlex.flex, 3);
-    expect(
-      tester.getCenter(find.byKey(const Key('gm-tool'))).dx,
-      lessThan(tester.getCenter(find.byKey(const Key('primary'))).dx),
-    );
+    await tester.tap(find.byKey(const Key('page-switch-GM工作台')));
+    await tester.pumpAndSettle();
+    expect(hostClient.methods, contains('gmStart'));
+    expect(hostClient.methods, isNot(contains('startService')));
+    expect(find.text('启动服务'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     host.dispose();
@@ -95,7 +100,7 @@ void main() {
     await tester.pumpWidget(LauncherPreview(controller: guest));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const Key('gm-tool')), findsNothing);
+    expect(find.byKey(const Key('page-switch-GM工作台')), findsNothing);
     expect(find.byKey(const Key('primary')), findsOneWidget);
     expect(find.text('账号注册'), findsOneWidget);
     expect(find.text('修改密码'), findsOneWidget);
@@ -108,6 +113,36 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
     guest.dispose();
+  });
+
+  testWidgets('客机设置侧栏的模组开关同步框架依赖', (tester) async {
+    tester.view.physicalSize = const Size(1000, 620);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final client = FakeCoreClient(host: false);
+    final model = LauncherController(client: client);
+    await tester.pumpWidget(LauncherPreview(controller: model));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('mod-settings-nav')));
+    await tester.pumpAndSettle();
+    final framework = find.byKey(const Key('mod-host'));
+    final chinese = find.byKey(const Key('mod-chinese'));
+    expect(tester.widget<SwitchListTile>(chinese).value, isFalse);
+    await tester.tap(chinese);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(framework).value, isTrue);
+    expect(tester.widget<SwitchListTile>(chinese).value, isTrue);
+    await tester.tap(framework);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(framework).value, isFalse);
+    expect(tester.widget<SwitchListTile>(chinese).value, isFalse);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    model.dispose();
   });
 
   test('登录和注册都经过唯一账号 API', () async {

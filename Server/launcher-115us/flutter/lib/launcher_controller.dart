@@ -425,7 +425,7 @@ class LauncherController extends ChangeNotifier {
     notifyListeners();
     _gmTimer?.cancel();
     _gmTimer = Timer(const Duration(minutes: 4), () {
-      _finishGM(StateError('GM 数据准备超时，请点左下角「重启服务」后重试。'));
+      _finishGM(StateError('GM 数据准备超时，请重新连接 GM。'));
     });
     client
         .call('gmStart')
@@ -479,13 +479,18 @@ class LauncherController extends ChangeNotifier {
 
   /// 复用「开始游戏」的开服链：只把服务端拉起来，不登录、不启动客户端。
   /// 阶段与百分比由核心的 monitorReadiness 持续上报到 phase / message / progress。
-  Future<bool> startService({bool restart = false}) async {
+  Future<bool> startService({bool restart = false}) =>
+      _changeService(restart ? 'restartService' : 'startService');
+
+  Future<bool> stopService() => _changeService('stopService');
+
+  Future<bool> _changeService(String method) async {
     if (serviceStarting) return false;
     serviceStarting = true;
     gmError = '';
     notifyListeners();
     try {
-      await client.call(restart ? 'restartService' : 'startService');
+      await client.call(method);
       return true;
     } on AccountFailure catch (error) {
       gmError = error.message;

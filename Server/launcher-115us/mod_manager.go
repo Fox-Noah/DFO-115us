@@ -68,6 +68,49 @@ func readModSelection(clientDir string) (modSelection, error) {
 	return parseModSelection(b)
 }
 
+// Flutter uses the same validation and persistence as the native mod manager.
+func (c *coreServer) modSettings(method string, args map[string]any) (map[string]any, error) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	clientDir := c.p.clientDir
+	if clientDir == "" {
+		return nil, fmt.Errorf("未找到客户端目录")
+	}
+
+	selection := modSelection{}
+	var err error
+	if method != "resetModSettings" {
+		selection, err = readModSelection(clientDir)
+		if err != nil {
+			return nil, err
+		}
+	}
+	if method == "setModSwitch" {
+		enabled, ok := args["enabled"].(bool)
+		if !ok {
+			return nil, fmt.Errorf("模组开关缺少有效状态")
+		}
+		switch args["mod"] {
+		case "host":
+			if selection.host != enabled {
+				selection.toggleHost()
+			}
+		case "chinese":
+			if selection.chinese != enabled {
+				selection.toggleChinese()
+			}
+		default:
+			return nil, fmt.Errorf("未知模组")
+		}
+	}
+	if method != "modSettings" {
+		if err := saveModSelection(clientDir, selection); err != nil {
+			return nil, err
+		}
+	}
+	return map[string]any{"hostEnabled": selection.host, "chineseEnabled": selection.chinese}, nil
+}
+
 func parseModSelection(b []byte) (modSelection, error) {
 	if err := validateModJSONKeys(b); err != nil {
 		return modSelection{}, fmt.Errorf("模组设置格式无效，请重置为全部关闭")

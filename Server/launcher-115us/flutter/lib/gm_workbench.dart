@@ -364,7 +364,9 @@ class GMWorkbenchState extends State<GMWorkbench> {
     // 服务端就绪后自动接 GM：不需要玩家再点一次「连接」。
     _lastServiceReady = model.serviceReady;
     model.addListener(_onModelChanged);
-    unawaited(_start());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_start());
+    });
   }
 
   /// 只在「服务端由未就绪变为就绪」的那一次自动连接，
@@ -397,14 +399,6 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Future<void> _start() async {
     if (!model.gmAvailable) {
       if (mounted) setState(() => status = 'GM 只在主机（开服方）可用；客机请让主机操作。');
-      return;
-    }
-    // GM 依赖运行中的游戏服务端（在线桥）。服务没起来就别拉后台，
-    // 否则会先跑一个维护模式的 GM，还会和开服抢存档租约。
-    if (!model.serviceReady) {
-      if (mounted) {
-        setState(() => status = '游戏服务未启动：点左下角「启动服务」，服务就绪后 GM 会自动连接。');
-      }
       return;
     }
     await _connectGM();
@@ -1043,27 +1037,20 @@ class GMWorkbenchState extends State<GMWorkbench> {
         ),
         const Divider(color: gmBorder, height: 1),
         const SizedBox(height: 12),
-        model.gmReady
-            ? gmButton('重启服务', () async {
-                if (model.gmStarting || model.serviceStarting) return;
-                // GM 后台可以跨服务重启继续用：在线桥是每次写操作现读描述符的，
-                // 所以重启只动服务端，不重复准备一分钟的物品目录。
-                if (!await model.restartService()) {
-                  _notify(model.gmError.isEmpty ? '重启服务未完成。' : model.gmError);
-                  return;
-                }
-                await _connectGM();
-              })
-            : gmButton('启动服务', () async {
-                if (model.gmStarting || model.serviceStarting) return;
-                if (!await model.startService()) {
-                  _notify(model.gmError.isEmpty ? '服务未启动。' : model.gmError);
-                  return;
-                }
-                await _connectGM();
-              }),
+        gmButton(model.serviceReady ? '停止服务' : '启动服务', () async {
+          if (busy || model.gmStarting || model.serviceStarting) return;
+          final wasReady = model.serviceReady;
+          if (wasReady && !await _confirm('停止游戏服务会断开联机玩家。确认停止并进入 GM 维护模式？')) return;
+          final ok = wasReady ? await model.stopService() : await model.startService();
+          if (!ok) {
+            _notify(model.gmError);
+            return;
+          }
+          await _connectGM();
+        }),
         const SizedBox(height: 8),
-        gmButton('刷新数据', _snapshot),
+        gmButton(model.gmReady ? '刷新数据' : '连接 GM',
+            model.gmReady ? _snapshot : _connectGM),
         const SizedBox(height: 10),
         const Text(
           '账号 / 角色选择会记在本机，下次打开自动恢复。',

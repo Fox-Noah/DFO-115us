@@ -69,13 +69,17 @@ func (b Bag) TakeMailItem(c catalog.LootCatalog, equipment *EquipmentCatalog, r 
 		if !ok || definition.Kind != "stackable" {
 			return fail(ErrMailUntradeable)
 		}
+		script, err := c.ItemScript(row.Template)
+		if err != nil {
+			return fail(err)
+		}
 		free := false
-		for j, t := range definition.Script.Cells {
+		for j, t := range script.Cells {
 			if t.Type != 3 {
 				continue
 			}
-			if t.Text == "[attach type]" && j+1 < len(definition.Script.Cells) {
-				free = definition.Script.Cells[j+1].Text == "[free]"
+			if t.Text == "[attach type]" && j+1 < len(script.Cells) {
+				free = script.Cells[j+1].Text == "[free]"
 			}
 			switch t.Text {
 			case "[cannot trade]", "[cannot send mail]", "[impossible contents]":
@@ -103,7 +107,7 @@ func (b Bag) TakeMailItem(c catalog.LootCatalog, equipment *EquipmentCatalog, r 
 		if row.Template != r.Template || r.Amount != 1 || equipment == nil {
 			return fail(ErrMailUntradeable)
 		}
-		definition, err := equipment.Definition(row.Template)
+		definition, err := equipment.ResolvedDefinition(row.Template)
 		if err != nil {
 			return fail(err)
 		}

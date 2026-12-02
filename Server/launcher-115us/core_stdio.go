@@ -43,29 +43,29 @@ type coreServer struct {
 	app  *app
 	role lanRole
 
-	mu             sync.Mutex
-	writeMu        sync.Mutex
-	prefs          launcherPreferences
-	initialized    bool
-	canLogin       bool
+	mu          sync.Mutex
+	writeMu     sync.Mutex
+	prefs       launcherPreferences
+	initialized bool
+	canLogin    bool
 	// serviceReady 独立反映游戏服务端是否在线，不受 canLogin（登录表单 / 客户端已启动）影响。
 	// GM 工作台只认这个标志：手动拉起的服务也要识别，服务没起就不许拉 GM 后台。
 	serviceReady bool
 	// serviceProbeAt / serviceOnlineCache 给外部启动场景用的节流探测，避免每 400ms 跑一次 netstat。
-	serviceProbeAt    time.Time
+	serviceProbeAt     time.Time
 	serviceOnlineCache bool
-	phase             string
-	message           string
-	progress          int // 服务启动真实进度百分比（来自 app.progTarget 里程碑），0 表示未在启动
-	clientActive      bool
-	clientPID      uint32
-	clientSession  string
-	clientStarted  time.Time
-	sessionLedgers []map[string]any
-	incidentID     string
-	observations   []map[string]any
-	stop           chan struct{}
-	gm             gmHost
+	phase              string
+	message            string
+	progress           int // 服务启动真实进度百分比（来自 app.progTarget 里程碑），0 表示未在启动
+	clientActive       bool
+	clientPID          uint32
+	clientSession      string
+	clientStarted      time.Time
+	sessionLedgers     []map[string]any
+	incidentID         string
+	observations       []map[string]any
+	stop               chan struct{}
+	gm                 gmHost
 }
 
 func runCoreStdio() {
@@ -107,6 +107,8 @@ func (c *coreServer) dispatch(req coreRequest) {
 	case "health":
 		// PurpleMagic reports a healthy update transaction after relaunch. 115US
 		// has no automatic client transaction, so this is an idempotent no-op.
+	case "modSettings", "setModSwitch", "resetModSettings":
+		result, err = c.modSettings(req.Method, args)
 	case "preferences":
 		err = c.savePreferences(args)
 	case "savedPassword":
@@ -127,6 +129,8 @@ func (c *coreServer) dispatch(req coreRequest) {
 		result, err = c.startService(false)
 	case "restartService":
 		result, err = c.startService(true)
+	case "stopService":
+		err = c.stopService()
 	case "changePassword":
 		result, err = c.changePassword(args)
 	case "bindingCode":
@@ -152,7 +156,7 @@ func (c *coreServer) dispatch(req coreRequest) {
 		err = fmt.Errorf("未知登录器操作：%s", req.Method)
 	}
 	if err != nil {
-		if !strings.HasPrefix(req.Method, "gm") && req.Method != "openGMTool" {
+		if !strings.HasPrefix(req.Method, "gm") && req.Method != "openGMTool" && req.Method != "modSettings" && req.Method != "setModSwitch" && req.Method != "resetModSettings" {
 			c.setStatus("error", err.Error(), false)
 		}
 		c.respond(req, false, err.Error(), nil)
@@ -525,20 +529,8 @@ func (c *coreServer) startService(restart bool) (map[string]any, error) {
 		return nil, errors.New("启动器核心未就绪。")
 	}
 	if restart {
-		c.app.mu.Lock()
-		clientRunning := len(clientProcesses(c.app.p.clientDir)) > 0
-		c.app.mu.Unlock()
-		if clientRunning {
-			return nil, errors.New("请先关闭游戏客户端，再重启服务。")
-		}
-		c.setStatusWithProgress("checking", "正在停止服务…", false, 0)
-		c.mu.Lock()
-		c.canLogin = false
-		c.serviceReady = false
-		c.mu.Unlock()
-		c.publishState()
-		if err := shutdown(c.app.p, c.app.cfg, c.app.lg, c.app.pr()); err != nil {
-			return nil, fmt.Errorf("停止服务失败：%w", err)
+		if err := c.stopService(); err != nil {
+			return nil, err
 		}
 	}
 	// 只认真实网关。canLogin / lanLogin.ready 都可能只是登录表单残留，
@@ -562,6 +554,30 @@ func (c *coreServer) startService(restart bool) (map[string]any, error) {
 	c.mu.Unlock()
 	c.publishState()
 	return map[string]any{"ready": true, "restarted": restart}, nil
+}
+
+func (c *coreServer) stopService() error {
+	c.mu.Lock()
+	role := c.role
+	c.mu.Unlock()
+	if role != lanRoleHost || c.app == nil {
+		return errors.New("只有主机可以停止服务。")
+	}
+	if len(clientProcesses(c.app.p.clientDir)) > 0 {
+		return errors.New("请先关闭游戏客户端，再停止服务。")
+	}
+	c.setStatusWithProgress("checking", "正在停止服务…", false, 0)
+	if err := shutdown(c.app.p, c.app.cfg, c.app.lg, c.app.pr()); err != nil {
+		return fmt.Errorf("停止服务失败：%w", err)
+	}
+	c.mu.Lock()
+	c.canLogin = false
+	c.serviceReady = false
+	c.serviceOnlineCache = false
+	c.serviceProbeAt = time.Now()
+	c.mu.Unlock()
+	c.setStatusWithProgress("idle", "游戏服务已停止", false, 0)
+	return nil
 }
 
 func (c *coreServer) observeClient(session string, pid uint32) {

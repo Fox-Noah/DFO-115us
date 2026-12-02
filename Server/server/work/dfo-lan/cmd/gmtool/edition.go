@@ -5,6 +5,7 @@ import (
 	"dfolan/internal/catalog"
 	"dfolan/internal/character"
 	"dfolan/internal/database"
+	"dfolan/internal/launcher"
 	"dfolan/internal/localgm"
 	"dfolan/internal/toolcmd/setlevel"
 	"encoding/json"
@@ -219,8 +220,15 @@ func (s *server) registerEditionRoutes(mux *http.ServeMux) {
 }
 
 func (s *server) handleEditionStatus(w http.ResponseWriter, r *http.Request) {
-	_, err := os.Stat(s.edition.config.SQLitePath + ".admin-guard")
-	writeJSON(w, map[string]any{"edition": s.edition.kind, "label": s.edition.label(), "database": s.edition.config.SQLitePath, "online": s.edition.kind == "local" && onlineReady(s.edition.config.SQLitePath), "write_ready": os.IsNotExist(err) || (s.edition.kind == "local" && onlineReady(s.edition.config.SQLitePath)), "backup_directory": s.edition.backups, "level_max": len(s.edition.progression.Thresholds) + 1, "version": "1.2.0", "note": "单机在线支持发物品、金币/点券和等级；其他修改需停服。每次修改前自动备份。等级与累计经验同步，不赠送技能点或完成任务。"})
+	db := s.edition.config.SQLitePath
+	online := s.edition.kind == "local" && onlineReady(db)
+	if s.edition.kind == "local" && !online {
+		_, _, _ = launcher.ClearStaleAdminLease(launcher.StorageConfig{
+			Driver: database.DriverSQLite, SQLitePath: db,
+		}, nil)
+	}
+	_, err := os.Stat(db + ".admin-guard")
+	writeJSON(w, map[string]any{"edition": s.edition.kind, "label": s.edition.label(), "database": db, "online": online, "write_ready": os.IsNotExist(err) || online, "backup_directory": s.edition.backups, "level_max": len(s.edition.progression.Thresholds) + 1, "version": "1.2.0", "note": "在线支持发物品、邮件、金币/点券、等级、技能点和VP点数。维护操作请先停止游戏服务。每次修改前自动备份。"})
 }
 
 func (s *server) handleEditionBackup(w http.ResponseWriter, r *http.Request) {

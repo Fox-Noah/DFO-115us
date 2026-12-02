@@ -8,7 +8,6 @@ import (
 	"dfolan/internal/game/protocol"
 	"dfolan/internal/inventory"
 	"dfolan/internal/mail"
-	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -72,10 +71,9 @@ func mailRemaining(m database.MailMessage, now time.Time) uint32 {
 }
 
 // 正文编号同时作为附件组编号；金币先列出，原生组构造器由首行建立金币槽。
-func mailboxSnapshot(messages []database.MailMessage) ([]outboundPacket, error) {
+func mailboxViews(messages []database.MailMessage) ([]protocol.MailAttachmentView, []protocol.MailTextView) {
 	var attachments []protocol.MailAttachmentView
 	var letters []protocol.MailTextView
-	var total uint16
 	now := time.Now()
 	for _, m := range messages {
 		if m.Deleted || (m.Status != 3 && !m.ExpiresAt.After(now)) {
@@ -87,7 +85,6 @@ func mailboxSnapshot(messages []database.MailMessage) ([]outboundPacket, error) 
 			log.Printf("mail %d skipped: %v", m.ID, err)
 			continue
 		}
-		total++
 		appendAttachment := func(v protocol.MailAttachmentView, assetID int64) {
 			if _, err := protocol.MailboxList([]protocol.MailAttachmentView{v}, nil, 0); err != nil {
 				log.Printf("mail %d asset %d skipped: %v", m.ID, assetID, err)
@@ -130,7 +127,12 @@ func mailboxSnapshot(messages []database.MailMessage) ([]outboundPacket, error) 
 		}
 		letters = append(letters, letter)
 	}
-	body, err := protocol.MailboxList(attachments, letters, total)
+	return attachments, letters
+}
+
+func mailboxSnapshot(messages []database.MailMessage) ([]outboundPacket, error) {
+	attachments, letters := mailboxViews(messages)
+	body, err := protocol.MailboxList(attachments, letters, uint16(len(letters)))
 	if err != nil {
 		return nil, err
 	}
@@ -257,6 +259,18 @@ func (w *worldSession) handleMailbox(ctx context.Context, selected int64, id uin
 	return nil, 0, fmt.Errorf("邮件命令无效")
 }
 
+func mailSendPreview(sender, text string, assets []database.MailAsset) (outboundPacket, error) {
+	items, letters := mailboxViews([]database.MailMessage{{
+		ID: 1, SenderName: sender, Text: text, Status: 1, Assets: assets,
+		ExpiresAt: time.Now().Add(time.Hour),
+	}})
+	if len(items) != len(assets) || len(letters) != 1 {
+		return outboundPacket{}, fmt.Errorf("发信预览含不可编码正文或附件")
+	}
+	body, err := protocol.MailboxList(items, letters, 1)
+	return outboundPacket{"mailbox_send_preview", 0, 97, body}, err
+}
+
 func (w *worldSession) sendMail(ctx context.Context, id uint16, p, keys []byte, key string) ([]outboundPacket, int64, error) {
 	r, err := protocol.DecodeMailSend(id, p)
 	if err != nil {
@@ -306,12 +320,9 @@ func (w *worldSession) sendMail(ctx context.Context, id uint16, p, keys []byte, 
 				return nil, nil, err
 			}
 			// 提交前验证收件列表和背包都能编码；真实编号由存储事务分配。
-			preview, err := mailboxSnapshot([]database.MailMessage{{ID: 1, SenderName: current.Name, Text: r.Text, Status: 1, Assets: assets, ExpiresAt: time.Now().Add(15 * 24 * time.Hour)}})
-			if err == nil && (len(preview) != 1 || len(preview[0].Payload) < 4 || int(preview[0].Payload[0]) != len(assets) || binary.LittleEndian.Uint16(preview[0].Payload[2:4]) != 1) {
-				err = fmt.Errorf("发信预览含不可编码附件")
-			}
+			preview, err := mailSendPreview(current.Name, r.Text, assets)
 			if err == nil {
-				_, err = preparePackets(keys, append(preview, update, outboundPacket{"mailbox_sent", 1, id, []byte{1}}))
+				_, err = preparePackets(keys, []outboundPacket{preview, update, {"mailbox_sent", 1, id, []byte{1}}})
 			}
 			return state, assets, err
 		})

@@ -68,13 +68,20 @@ func itemIndexIdentity(index catalog.ItemIndex) string {
 // Restore validates serialized state and reconstructs private lookup tables
 // or independent source views. Never serialize live handles/global activation.
 func cachedProjection[T any](s *Source, domain string, inputs any, load func() (T, error), restore func(T) (T, error)) (T, error) {
-	if s.archive == nil || s.cacheDir == "" || s.cacheDir == "-" {
+	if s.archive == nil {
+		return load()
+	}
+	return cachedProjectionFor(s, s.Snapshot().Checksum, domain, inputs, load, restore)
+}
+
+func cachedProjectionFor[T any](s *Source, checksum, domain string, inputs any, load func() (T, error), restore func(T) (T, error)) (T, error) {
+	if checksum == "" || s.cacheDir == "" || s.cacheDir == "-" {
 		return load()
 	}
 	parser, err := derivedParserIdentity()
 	var key [32]byte
 	if err == nil {
-		key, err = projectionKey(parser, s.Snapshot().Checksum, domain, inputs)
+		key, err = projectionKey(parser, checksum, domain, inputs)
 	}
 	if err != nil {
 		log.Printf("PVF %s cache unavailable: %v", domain, err)
@@ -137,7 +144,7 @@ func (s *Source) pruneDerivedCaches() {
 	}
 	s.protectCache(s.archive.MetadataCacheFile())
 	families := []derivedcache.Family{{Prefix: "archive-meta-", Magic: "PVFMET01"}, {Prefix: "joint-items-", Magic: derivedCacheMagic}}
-	for _, domain := range []string{"equipment", "loot", "dungeons", "season", "roster", "terminal", "warps"} {
+	for _, domain := range []string{"equipment", "loot", "dungeons", "season", "roster", "terminal", "warps", "boxes", "selection-boxes", "lottery", "apocalypse-flip"} {
 		families = append(families, derivedcache.Family{Prefix: "projection-" + domain + "-", Magic: projectionFormat.Magic})
 	}
 	result, err := derivedcache.Prune(s.cacheDir, families, s.cacheFiles, derivedcache.Retention{MaxBytes: 1 << 30, KeepPerFamily: 3, Grace: 24 * time.Hour}, time.Now())

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/sha256"
 	"dfolan/internal/character"
 	"dfolan/internal/database"
 	"dfolan/internal/game/protocol"
@@ -79,6 +80,8 @@ func (g *onlineGMRegistry) execute(ctx context.Context, req localgm.Request) loc
 }
 
 type onlineGMRequest struct {
+	localgm.ItemGrant
+	Revision  string               `json:"revision,omitempty"`
 	Account   int64                `json:"account"`
 	Character int64                `json:"character"`
 	GrantID   string               `json:"grant_id"`
@@ -158,8 +161,8 @@ func (c *gameConnection) applyOnlineGM(ctx context.Context, request localgm.Requ
 			return fail(fmt.Errorf("等级无效"))
 		}
 	case "/api/gm/command":
-		if req.Action != "gold_set" && req.Action != "cera_set" && req.Action != "sp_set" && req.Action != "vp_points_set" {
-			return fail(fmt.Errorf("在线模式仅开放发物品、金币/点券、等级、技能点和VP点数；其他修改请退出游戏后使用"))
+		if req.Action != "gold_set" && req.Action != "cera_set" && req.Action != "sp_set" && req.Action != "vp_points_set" && req.Action != "item_grant" && req.Action != "mail_send" {
+			return fail(fmt.Errorf("此操作需要停止游戏服务后在维护模式执行"))
 		}
 		if req.Action == "sp_set" && (req.Value > 65535 || req.Secondary > 65535) {
 			return fail(fmt.Errorf("技能点超出客户端范围"))
@@ -207,9 +210,13 @@ func (c *gameConnection) applyOnlineGM(ctx context.Context, request localgm.Requ
 	projection := c.characters
 	skillsRefresh := req.Action == "sp_set" || req.Action == "vp_points_set"
 	var plan []outboundPacket
-	result, e := c.gameStore.ApplyGrantTx(ctx, grant, func(_ *database.Tx, role database.Character) (json.RawMessage, json.RawMessage, error) {
+	result, e := c.gameStore.ApplyGrantTx(ctx, grant, func(tx *database.Tx, role database.Character) (json.RawMessage, json.RawMessage, error) {
 		role.WireID = c.worldState.role.WireID
 		raw := role.State
+		if req.Revision != "" && req.Revision != fmt.Sprintf("%x", sha256.Sum256(raw)) {
+			return nil, nil, fmt.Errorf("角色存档已改变，请刷新后重试")
+		}
+		var mailID int64
 		var e error
 		switch request.Path {
 		case "/api/grant":
@@ -232,6 +239,23 @@ func (c *gameConnection) applyOnlineGM(ctx context.Context, request localgm.Requ
 			raw, _, e = setlevel.ApplyLevel(role, byte(req.Level), threshold)
 		case "/api/gm/command":
 			switch req.Action {
+			case "item_grant", "mail_send":
+				item := req.ItemGrant
+				var assets []database.MailAsset
+				if req.Action == "mail_send" {
+					item.Mail = true
+					if req.Value > 0 {
+						assets = append(assets, database.MailAsset{Gold: req.Value})
+					}
+				}
+				if req.Action == "item_grant" || item.Template != 0 {
+					var items []database.MailAsset
+					raw, items, e = localgm.GrantItem(&awarder, raw, item)
+					assets = append(assets, items...)
+				}
+				if e == nil && item.Mail {
+					mailID, e = tx.GMSystemMail(ctx, item.Message, assets)
+				}
 			case "gold_set":
 				var bag inventory.Bag
 				bag, e = inventory.ReadBag(raw)
@@ -256,7 +280,7 @@ func (c *gameConnection) applyOnlineGM(ctx context.Context, request localgm.Requ
 		if _, e = preparePackets(c.keys, plan); e != nil {
 			return nil, nil, e
 		}
-		receipt, _ := json.Marshal(map[string]any{"request": request, "online": true})
+		receipt, _ := json.Marshal(map[string]any{"request": request, "online": true, "mail_id": mailID})
 		return raw, receipt, nil
 	})
 	if e != nil {
@@ -296,6 +320,9 @@ func (c *gameConnection) applyOnlineGM(ctx context.Context, request localgm.Requ
 	}
 	if e != nil {
 		return localgm.Failure(500, fmt.Errorf("修改已保存，客户端刷新失败；以相同操作编号重试或重登：%w", e))
+	}
+	if req.Action == "mail_send" || (req.Action == "item_grant" && req.Mail) {
+		c.hub.notifyMailbox(req.Character)
 	}
 	c.event(map[string]any{"kind": "online_gm_applied", "character_id": req.Character, "grant_id": req.GrantID, "applied": result.Applied})
 	return localgm.JSON(200, map[string]any{"ok": true, "applied": result.Applied, "grant_id": req.GrantID, "receipt": result.Receipt, "online": true, "client_refreshed": true, "backup": backup})

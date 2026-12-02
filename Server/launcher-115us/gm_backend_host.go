@@ -120,14 +120,6 @@ func (c *coreServer) gmStart() (map[string]any, error) {
 	c.gm.mu.Unlock()
 	// 上次异常退出可能留下未被当前核心记下的后台，启动前先按镜像路径清掉。
 	c.stopStaleGMBackends()
-	// 服务没起就绝不拉 GM 后台：那会拿不到在线桥，8 秒后 log.Fatal，
-	// 前端只看到「正在启动 GM」→「后台尚未就绪」。先开服，再连 GM。
-	c.mu.Lock()
-	serviceReady := c.serviceReady
-	c.mu.Unlock()
-	if !serviceReady {
-		return nil, errors.New("游戏服务未启动：请先点左下角「启动服务」，服务就绪后 GM 会自动连接。")
-	}
 	c.gm.mu.Lock()
 	// 上一轮可能失败或被判定失联：先清掉残留进程和地址，避免复用到死连接。
 	// generation 让仍在启动中的旧 goroutine 自动作废，不能晚到复活后台。
@@ -312,7 +304,9 @@ func (c *coreServer) gmBoot(backend string, args []string, gen uint64) {
 	endpoint := readyURL[:hash]
 	token := matched[1]
 	progress("正在连接 GM 后台…")
-	status, err := gmHTTP(context.Background(), endpoint, token, http.MethodGet, "/api/gm/status", nil, nil)
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	status, err := gmHTTP(ctx, endpoint, token, http.MethodGet, "/api/gm/status", nil, nil)
 	if err != nil {
 		fail(err.Error())
 		return

@@ -141,6 +141,8 @@ internal static partial class Program
                 case "inline-all-localized-test": return InlineAllLocalizedTest();
                 case "repair-name-table": return RepairNameTable(args);
                 case "prepare-weapon-restore": return PrepareWeaponRestore(args);
+                case "equipment-attach-audit": return EquipmentAttachAudit();
+                case "equipment-attach-rewrite": return EquipmentAttachRewrite(args);
                 case "inject-int": return InjectInt(args[1], args.Length > 2 ? args[2] : Path.Combine(OutputRoot, "inject-int"));
                 case "inject-cells": return InjectCells(args);
                 case "inject-numeric-cells": return InjectCells(args, true);
@@ -3689,6 +3691,8 @@ internal static partial class Program
         Console.WriteLine("  repair-name-table <patch-log> <reference-pvf> <raw-scope-manifest> <current-pvf-sha256> <reference-pvf-sha256> <reference-name-sha256> <outdir> [existing-candidate-sha256]");
         Console.WriteLine("  prepare-weapon-restore <patch-log> <raw-manifest> <current-pvf-sha256> <patch-log-sha256> <keep-sections.txt> <workdir> [--plan]");
         Console.WriteLine("      修复空 UTF-8 名称池缺失 zlib 帧；保持所有条目及直接汉化 token 不变，逐项验证补丁日志与 raw 迁入范围");
+        Console.WriteLine("  equipment-attach-audit  Aggregate binding fields in EQU scripts and the equipment index");
+        Console.WriteLine("  equipment-attach-rewrite <expected-source-sha256> <temporary-directory> --check|--write");
         Console.WriteLine("  inject-int <manifest> [outdir]  注入式字段改写：只改/插目标 token 的字节，其余 token 逐字节保留（不重编译整条条目）");
         Console.WriteLine("      清单行 6 列 TSV：archivePath<TAB>set|setn|insert<TAB>anchorTag<TAB>occurrence<TAB>tagText<TAB>value");
         Console.WriteLine("      set=把第 N 个 anchorTag 之后的 int 原地改写；insert=在 anchorTag 的值 token 后插入 (tagText,int) 一对");

@@ -320,3 +320,41 @@ func TestCreatureRenameCardNativeCatalog(t *testing.T) {
 		t.Fatalf("current PVF rename card product: %+v", product)
 	}
 }
+
+func TestUnlimitedOwlPurchase(t *testing.T) {
+	const sku, template = 3000128, 2660234
+	const itemPath = "stackable/cash/owl_new_unlimited.stk"
+	config := syntheticCatalog(t, "[unlimited waste]")
+	entry := &config.Entries[0]
+	entry.IndexPath, entry.Item.Path = itemPath, itemPath
+	entry.Row[0].Value, entry.Row[1].Value, entry.Row[2].Value = sku, template, 1
+	entry.Row[5].Value, entry.Row[6].Value = 90, 90
+	p, err := NewPilot(config, config.Source.Checksum, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ledger := &packLedger{state: json.RawMessage(`{}`)}
+	_, applied, err := p.Purchase(context.Background(), ledger, 1, 1, "unlimited-owl-0001", []protocol.CeraCartItem{{Product: sku, Quantity: 1}})
+	if err != nil || !applied {
+		t.Fatalf("purchase applied=%t: %v", applied, err)
+	}
+	bag, err := inventory.ReadBag(ledger.state)
+	if err != nil || len(bag.Items) != 1 {
+		t.Fatalf("ordinary inventory: %+v, %v", bag.Items, err)
+	}
+	item := bag.Items[0]
+	if item.Template != template || item.Amount != 1 || item.Slot != 65 || ledger.order.Lines[0].UnitPrice != 90 {
+		t.Fatalf("wrong delivery or Cera price: %+v, %+v", item, ledger.order.Lines)
+	}
+
+	config.Release = true
+	entry.Row[6].Value = 45
+	if _, _, err := config.classify(*entry); err == nil {
+		t.Fatal("accepted a different alternate price")
+	}
+	entry.Row[6].Value = 90
+	entry.Row[0].Value++
+	if _, _, err := config.classify(*entry); err == nil {
+		t.Fatal("accepted unrelated SKU's alternate price")
+	}
+}
