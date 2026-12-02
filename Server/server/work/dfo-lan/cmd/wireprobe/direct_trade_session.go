@@ -54,12 +54,15 @@ func (s *directTradeSession) setOfferSlot(character int64, slot uint16, item pro
 		delete(s.offers[i].Fingerprints, slots[slot])
 		delete(slots, slot)
 	} else {
-		for slot = 1; slot < 8; slot++ {
+		// The client draws nine item cells, looking up each at index + 3
+		// in both trade containers (0x14671113c).
+		const firstItemSlot, endItemSlot = 3, 12
+		for slot = firstItemSlot; slot < endItemSlot; slot++ {
 			if _, exists := slots[slot]; !exists {
 				break
 			}
 		}
-		if slot == 8 {
+		if slot == endItemSlot {
 			return 0, fmt.Errorf("交易栏已满")
 		}
 		for _, existing := range slots {
