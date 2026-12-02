@@ -401,19 +401,18 @@ func (client *gameConnection) directTradeConfirm(session *directTradeSession, st
 }
 
 func (client *gameConnection) tradePeer(session *directTradeSession, character int64) *lanPeer {
-	other := session.parties[0].CharacterID
-	if other == character {
-		other = session.parties[1].CharacterID
+	i := session.participant(character)
+	self := client.worldState.peer
+	if i < 0 || session.peers[i] != self || session.peers[1-i] == nil {
+		return nil
 	}
-	if other == client.worldState.peer.roleID {
-		return client.worldState.peer
-	}
+	other := session.peers[1-i]
 	client.hub.mu.Lock()
 	defer client.hub.mu.Unlock()
-	for peer := range client.hub.peers {
-		if peer.roleID == other && visible(client.worldState.peer, peer) {
-			return peer
-		}
+	_, selfOnline := client.hub.peers[self]
+	_, otherOnline := client.hub.peers[other]
+	if selfOnline && otherOnline && visible(self, other) {
+		return other
 	}
 	return nil
 }
