@@ -32,7 +32,8 @@ extern "C" __declspec(dllexport) HRESULT WINAPI DirectInput8Create(HINSTANCE ins
 }
 static wchar_t logPath[MAX_PATH];
 static PVOID handler;
-static volatile LONG busy, headerBusy, records;
+static volatile LONG busy, headerBusy, nativeRecords, cppRecords;
+static constexpr LONG nativeRecordLimit=256, cppRecordLimit=32;
 static bool synthetic;
 static DWORD64 imageBase;
 
@@ -143,7 +144,18 @@ static void cppDetails(Buffer* b,const EXCEPTION_RECORD* e) {
 static LONG CALLBACK recordFault(EXCEPTION_POINTERS* p) {
     if(!p || !p->ExceptionRecord || !p->ContextRecord || (p->ExceptionRecord->ExceptionCode!=EXCEPTION_ACCESS_VIOLATION && p->ExceptionRecord->ExceptionCode!=EXCEPTION_ILLEGAL_INSTRUCTION && p->ExceptionRecord->ExceptionCode!=EXCEPTION_INT_DIVIDE_BY_ZERO && p->ExceptionRecord->ExceptionCode!=cppExceptionCode))return EXCEPTION_CONTINUE_SEARCH;
     if(InterlockedCompareExchange(&busy,1,0))return EXCEPTION_CONTINUE_SEARCH;
-    LONG serial=InterlockedIncrement(&records); if(serial>256){if(serial==257)header("capture_limit_reached");InterlockedExchange(&busy,0);return EXCEPTION_CONTINUE_SEARCH;}
+    const bool cpp=p->ExceptionRecord->ExceptionCode==cppExceptionCode;
+    volatile LONG* count=cpp?&cppRecords:&nativeRecords;
+    const LONG limit=cpp?cppRecordLimit:nativeRecordLimit;
+    if(*count>=limit){
+        if(*count==limit){
+            InterlockedIncrement(count);
+            header(cpp?"cpp_capture_limit_reached":"native_capture_limit_reached");
+        }
+        InterlockedExchange(&busy,0);
+        return EXCEPTION_CONTINUE_SEARCH;
+    }
+    InterlockedIncrement(count);
     // The faulting thread may have only a small reserved stack. The existing
     // busy guard owns these scratch buffers; do not reserve 96 KiB on that stack.
     static Buffer b; b.size=0;
@@ -184,7 +196,7 @@ static bool cppDispatchSelfTest() {
     catch(...) { return false; }
 }
 static bool install(const wchar_t* path,bool test) {
-    copyText(logPath,path);synthetic=test;records=0;auto image=(BYTE*)GetModuleHandleW(nullptr);imageBase=(DWORD64)image;
+    copyText(logPath,path);synthetic=test;nativeRecords=0;cppRecords=0;auto image=(BYTE*)GetModuleHandleW(nullptr);imageBase=(DWORD64)image;
     handler=AddVectoredExceptionHandler(1,recordFault);if(handler)header("logger_installed");return handler!=nullptr;
 }
 extern "C" __declspec(dllexport) BOOL WINAPI DiagnosticSelfTest(const wchar_t* path) {
@@ -207,7 +219,13 @@ extern "C" __declspec(dllexport) BOOL WINAPI DiagnosticSelfTest(const wchar_t* p
     EXCEPTION_POINTERS invalidPointers{&invalidRecord,&invalidContext};
     bool invalidPreserved=recordFault(&invalidPointers)==EXCEPTION_CONTINUE_SEARCH;
     header("synthetic_invalid_cpp_metadata_preserved");
-    bool ok=cppPreserved && invalidPreserved && records==4 && busy==0;RemoveVectoredExceptionHandler(handler);handler=nullptr;return ok;
+    bool countsCorrect=nativeRecords==2 && cppRecords==2;
+    cppRecords=cppRecordLimit;
+    bool limitPreserved=recordFault(&invalidPointers)==EXCEPTION_CONTINUE_SEARCH;
+    __try { RaiseException(EXCEPTION_ACCESS_VIOLATION,0,2,args); }
+    __except(EXCEPTION_EXECUTE_HANDLER) { header("synthetic_native_after_cpp_limit_preserved"); }
+    bool ok=cppPreserved && invalidPreserved && countsCorrect && limitPreserved &&
+        nativeRecords==3 && cppRecords==cppRecordLimit+1 && busy==0;RemoveVectoredExceptionHandler(handler);handler=nullptr;return ok;
 }
 static bool productionPath(wchar_t* host) {
     GetModuleFileNameW(nullptr,host,MAX_PATH);

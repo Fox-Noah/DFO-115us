@@ -1,9 +1,14 @@
-﻿param([string]$OutputDir)
+param([string]$OutputDir)
 $ErrorActionPreference='Stop'
 $taskRoot=$PSScriptRoot
 $taskBuild=if($OutputDir){[IO.Path]::GetFullPath($OutputDir)}else{Join-Path $taskRoot 'build'}
 New-Item -ItemType Directory -Path $taskBuild -Force | Out-Null
 $taskVcvars='D:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars64.bat'
+if (-not (Test-Path -LiteralPath $taskVcvars)) {
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    $taskVcvars = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -find 'VC\Auxiliary\Build\vcvars64.bat' | Select-Object -First 1
+    if (-not $taskVcvars) { throw 'Visual Studio C++ build tools not found' }
+}
 $taskCommands=@(
     '@echo off',
     ('call "'+$taskVcvars+'" >nul'),

@@ -34,6 +34,11 @@ def sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def receipt_matches_exe(receipt):
+    path = receipt.get('exe')
+    return isinstance(path, str) and bool(path) and (ROOT / path).resolve() == EXE
+
+
 def stopped():
     command = ("$p=Get-CimInstance Win32_Process -Filter \"Name='DFO.exe'\" | "
                "Where-Object {!$_.ExecutablePath -or $_.ExecutablePath -eq '" + str(EXE).replace("'", "''") + "'}; if($p){exit 7}")
@@ -61,12 +66,12 @@ def owned_frontend(offset):
         raise RuntimeError('DNFUI frontend or logger ownership receipt is absent; no write.')
     frontend = json.loads(FRONTEND_RECEIPT.read_text(encoding='utf-8'))
     logger = json.loads(RECEIPT.read_text(encoding='utf-8'))
-    if (frontend.get('state') != 'applied' or frontend.get('exe') != str(EXE) or
+    if (frontend.get('state') != 'applied' or not receipt_matches_exe(frontend) or
             frontend.get('offset') != offset or frontend.get('before_hex') != INSTALLED.hex() or
             frontend.get('after_hex') != FRONTEND.hex() or not FRONTEND_MODULE.exists() or
             sha(FRONTEND_MODULE) != frontend.get('module_sha256')):
         raise RuntimeError('DNFUI frontend differs from its tooltip90 receipt; no write.')
-    if (logger.get('state') != 'installed' or logger.get('exe') != str(EXE) or
+    if (logger.get('state') != 'installed' or not receipt_matches_exe(logger) or
             logger.get('offset') != offset or logger.get('original_hex') not in tuple(x.hex() for x in ORIGINAL_SPANS) or
             logger.get('installed_hex') != INSTALLED.hex() or not MODULE.exists() or
             sha(MODULE) != logger.get('module_sha256') or
@@ -121,7 +126,7 @@ def update_module(offset, current, current_sha, candidate, expected_module_sha):
     """Update only our DLL and dependency receipts; keep the frontend and EXE."""
     prior = json.loads(RECEIPT.read_text(encoding='utf-8'))
     old_sha = sha(MODULE)
-    if (prior.get('state') != 'installed' or prior.get('exe') != str(EXE) or
+    if (prior.get('state') != 'installed' or not receipt_matches_exe(prior) or
             prior.get('offset') != offset or prior.get('installed_hex') != INSTALLED.hex() or
             old_sha != prior.get('module_sha256') or current not in (INSTALLED, FRONTEND)):
         raise RuntimeError('Update requires a currently owned logger; no write.')
@@ -200,7 +205,7 @@ def main():
         raise RuntimeError('Current EXE hash must match --expect-exe-sha256; no write.')
     prior = json.loads(RECEIPT.read_text(encoding='utf-8')) if RECEIPT.exists() else None
     if args.mode == 'revert':
-        if (not prior or prior.get('exe') != str(EXE) or prior.get('offset') != offset or
+        if (not prior or not receipt_matches_exe(prior) or prior.get('offset') != offset or
                 prior.get('original_hex') not in tuple(x.hex() for x in ORIGINAL_SPANS) or
                 before != INSTALLED or sha(MODULE) != prior['module_sha256']):
             raise RuntimeError('Installed logger changed; no restoration.')
@@ -221,7 +226,7 @@ def main():
             raise RuntimeError('Legacy logger identity mismatch; no write.')
     if MODULE.exists() and (not prior or sha(MODULE) != prior['module_sha256']):
         raise RuntimeError('Existing DNFLog.dll is not owned by this installer; preserved.')
-    if before == INSTALLED and (not prior or prior.get('exe') != str(EXE) or
+    if before == INSTALLED and (not prior or not receipt_matches_exe(prior) or
             prior.get('offset') != offset or
             prior.get('original_hex') not in tuple(x.hex() for x in ORIGINAL_SPANS)):
         raise RuntimeError('Installed import differs from its logger receipt; no write.')
