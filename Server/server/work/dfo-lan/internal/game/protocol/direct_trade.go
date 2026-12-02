@@ -48,7 +48,10 @@ type DirectTradeInvite struct {
 
 func DecodeDirectTradeInvite(payload []byte) (DirectTradeInvite, error) {
 	var request DirectTradeInvite
-	if (len(payload) != 11 && len(payload) != 16) || payload[2] != 1 {
+	// 实机 115：C10 交易邀请是 12 字节（u16 actor + u8 1 + u32 请求号 +
+	// u32 0 + u8 0）。反汇编的 0x145afc5ae 只写到 11 字节，客户端还会在
+	// 包尾补一个保留 0；老版本 11 字节和带更长尾部的 16 字节一并容忍。
+	if (len(payload) < 11 || len(payload) > 16) || payload[2] != 1 {
 		return request, fmt.Errorf("交易邀请请求格式无效")
 	}
 	request.Actor = binary.LittleEndian.Uint16(payload)
@@ -74,13 +77,20 @@ func DirectTradeInviteNotice(actor uint16, header, peerData, displayData uint32)
 }
 
 // DecodeDirectTradeAnswer reads the shared C11 sender at 0x145f1715d:
-// u16 inviter actor, u8 mode, u32 answer data. Mode 1 is the trade invite
-// response; mode 0 belongs to ordinary party/roster answers and is left to
-// the existing handlers. No accept/reject value is asserted here: the u32 is
-// returned verbatim so the caller can apply the server's own policy.
+// u16 actor, u8 mode, u32 answer data and an optional trailing reserved byte.
+// 实机 115 的应答由被邀请方发出，u16 是**应答者自己的** actor；mode 0 是
+// 接受、0xc 是拒绝（0x14530f8b5/0x14530f8e3 两处 N7 分支）。这里只做
+// 线格式解码，语义由持有邀请的服务端会话判定。
 func DecodeDirectTradeAnswer(payload []byte) (actor uint16, mode byte, answer uint32, err error) {
-	if len(payload) != 7 {
+	// 实机 115：C11 应答是 8 字节，末尾还有一个保留 0；0x145f1715d 的
+	// 原生字段只写到第 7 字节。
+	if len(payload) != 7 && len(payload) != 8 {
 		return 0, 0, 0, fmt.Errorf("交易应答请求长度无效")
+	}
+	for _, b := range payload[7:] {
+		if b != 0 {
+			return 0, 0, 0, fmt.Errorf("交易应答保留字段无效")
+		}
 	}
 	actor = binary.LittleEndian.Uint16(payload)
 	mode = payload[2]

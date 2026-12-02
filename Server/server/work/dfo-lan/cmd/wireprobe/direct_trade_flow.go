@@ -75,18 +75,25 @@ func (h *directTradeHub) dropInvite(actor uint16) {
 	}
 }
 
-func (h *directTradeHub) takeInvite(actor uint16) *directTradeInvite {
+// takeInviteByTarget looks up the pending invitation from the responder's
+// point of view. 实机 C11 的 u16 是应答者自己的 actor，不是邀请者 actor。
+func (h *directTradeHub) takeInviteByTarget(roleID int64) *directTradeInvite {
 	if h == nil {
 		return nil
 	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	invite := h.invites[actor]
-	if invite != nil && time.Now().After(invite.expires) {
+	for actor, invite := range h.invites {
+		if invite.target.roleID != roleID {
+			continue
+		}
 		delete(h.invites, actor)
-		return nil
+		if time.Now().After(invite.expires) {
+			return nil
+		}
+		return invite
 	}
-	return invite
+	return nil
 }
 
 // dispatchDirectTrade is placed before the ordinary party handlers because
@@ -138,20 +145,22 @@ func (client *gameConnection) directTradeInvite(payload []byte) dispatchAction {
 }
 
 func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {
-	actor, mode, answer, err := protocol.DecodeDirectTradeAnswer(payload)
+	_, mode, answer, err := protocol.DecodeDirectTradeAnswer(payload)
 	if err != nil {
 		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, err)
 	}
-	if mode != 1 {
+	if mode != 0 && mode != 1 && mode != 0x0c {
 		return dispatchNext
 	}
 	w := client.worldState
 	h := client.directTrades
-	invite := h.takeInvite(actor)
-	if invite == nil || invite.target.roleID != w.role.ID {
+	invite := h.takeInviteByTarget(w.role.ID)
+	if invite == nil {
 		return client.directTradeRefuse(protocol.CmdDirectTradeAnswer, fmt.Errorf("交易邀请已失效或不属于该角色"))
 	}
-	if answer != 0 {
+	// 0x14530f8b5 的接受分支写 mode=0，0x14530f8e3 的拒绝分支写 mode=0xc。
+	// 旧版 mode=1 一并按接受处理，answer 非 0 也视为拒绝。
+	if mode == 0x0c || answer != 0 {
 		client.directTradeCancelNotices(invite.from, invite.target)
 		return client.directTradeAck(protocol.CmdDirectTradeAnswer)
 	}

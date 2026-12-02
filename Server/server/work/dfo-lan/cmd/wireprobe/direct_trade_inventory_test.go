@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"slices"
 	"testing"
+	"time"
 )
 
 func TestDirectTradeExchangeFreesBothOfferSlotsBeforePlacement(t *testing.T) {
@@ -57,8 +58,9 @@ func TestDirectTradeExchangeFreesBothOfferSlotsBeforePlacement(t *testing.T) {
 }
 
 func TestDirectTradeInviteModeUsesSeparateNativeLayout(t *testing.T) {
-	request := []byte{7, 0, 1, 0x34, 0x12, 0, 0, 0, 0, 0, 0}
-	for _, p := range [][]byte{request, append(append([]byte(nil), request...), make([]byte, 5)...)} {
+	// 实机 115 C10 mode1 是 12 字节：u16 actor + u8 1 + u32 请求号 + u32 0 + u8 0。
+	request := []byte{7, 0, 1, 0x34, 0x12, 0, 0, 0, 0, 0, 0, 0}
+	for _, p := range [][]byte{request, request[:11], append(append([]byte(nil), request...), make([]byte, 4)...)} {
 		v, err := protocol.DecodeDirectTradeInvite(p)
 		if err != nil || v.Actor != 7 || v.RequestData != 0x1234 {
 			t.Fatalf("trade invite %v, err=%v", v, err)
@@ -77,15 +79,18 @@ func TestDirectTradeInviteModeUsesSeparateNativeLayout(t *testing.T) {
 func TestDirectTradeAnswerAndNoticeWireForms(t *testing.T) {
 	answer := append(binary.LittleEndian.AppendUint16(nil, 7), 1)
 	answer = binary.LittleEndian.AppendUint32(answer, 0x2a)
-	actor, mode, data, err := protocol.DecodeDirectTradeAnswer(answer)
-	if err != nil || actor != 7 || mode != 1 || data != 0x2a {
-		t.Fatalf("C11 decode actor=%d mode=%d data=%d err=%v", actor, mode, data, err)
+	for _, p := range [][]byte{answer, append(append([]byte(nil), answer...), 0)} {
+		actor, mode, data, err := protocol.DecodeDirectTradeAnswer(p)
+		if err != nil || actor != 7 || mode != 1 || data != 0x2a {
+			t.Fatalf("C11 decode actor=%d mode=%d data=%d err=%v", actor, mode, data, err)
+		}
 	}
 	if _, _, _, err := protocol.DecodeDirectTradeAnswer(answer[:6]); err == nil {
 		t.Fatal("short C11 accepted")
 	}
-	if _, mode, _, err := protocol.DecodeDirectTradeAnswer([]byte{1, 0, 0, 0, 0, 0, 0}); err != nil || mode != 0 {
-		t.Fatalf("ordinary party mode0 must decode but not enter trade: mode=%d err=%v", mode, err)
+	// 实机应答：被邀请方 actor=2、mode=0 接受、data=0、尾部保留 0。
+	if _, mode, data, err := protocol.DecodeDirectTradeAnswer([]byte{2, 0, 0, 0, 0, 0, 0, 0}); err != nil || mode != 0 || data != 0 {
+		t.Fatalf("native C11 answer: mode=%d data=%d err=%v", mode, data, err)
 	}
 
 	cancel := protocol.DirectTradeCancelNotice(11, 22, 1)
@@ -121,6 +126,15 @@ func TestDirectTradeHubTracksBothSides(t *testing.T) {
 		{AccountID: 2, CharacterID: 22, ConfigVersion: "b"},
 	}}
 	hub := newDirectTradeHub()
+	first := &lanPeer{roleID: 11, actorID: 1}
+	second := &lanPeer{roleID: 22, actorID: 2}
+	hub.invites[1] = &directTradeInvite{from: first, target: second, expires: time.Now().Add(time.Minute)}
+	if got := hub.takeInviteByTarget(11); got != nil || hub.invites[1] == nil {
+		t.Fatal("invite must not be taken by the inviting role")
+	}
+	if got := hub.takeInviteByTarget(22); got == nil || hub.invites[1] != nil {
+		t.Fatal("invite must be taken by the invited role")
+	}
 	hub.register(session)
 	if hub.session(11) != session || hub.session(22) != session || hub.session(33) != nil {
 		t.Fatal("session must resolve under both character IDs only")
