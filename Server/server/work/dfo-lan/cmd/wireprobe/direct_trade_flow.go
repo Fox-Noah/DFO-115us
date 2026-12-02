@@ -155,12 +155,35 @@ func (client *gameConnection) directTradeInvite(payload []byte) dispatchAction {
 		from: w.peer, target: target, requestData: invite.RequestData, expires: time.Now().Add(60 * time.Second),
 	}
 	h.mu.Unlock()
-	if err := target.send(0, protocol.NotiDirectTradeInvite,
-		protocol.DirectTradeInviteNotice(w.peer.actorID, invite.RequestData, uint32(w.role.ID), 0)); err != nil {
-		client.event(map[string]any{"kind": "direct_trade_invite_notice_error", "error": err.Error()})
-		return dispatchClose
-	}
+	client.directTradeInviteNotices(w.peer, target, invite.RequestData)
 	return client.directTradeAck(protocol.CmdDirectTradeInvite)
+}
+
+// directTradeInviteNotices sends the mode-1 N7 invitation to BOTH clients.
+// The native invite reader (0x14530ff50 / 0x145292ff0) is the only place that
+// writes the peer actor into the client's trade state at [state+8] via
+// 0x145afc710. The window-open check (0x145afc740) later looks up that actor
+// before it can show the trade window, even when both N17 slots are 1.
+// Sending the notice only to the invitee left the inviter's peer actor at
+// 0xffff, which is why the acceptor saw a window and the inviter saw nothing.
+func (client *gameConnection) directTradeInviteNotices(from, target *lanPeer, requestData uint32) {
+	sides := []struct {
+		name string
+		self *lanPeer
+		peer *lanPeer
+	}{
+		{"invitee", target, from},
+		{"inviter", from, target},
+	}
+	for _, side := range sides {
+		if side.self == nil || side.peer == nil {
+			continue
+		}
+		notice := protocol.DirectTradeInviteNotice(side.peer.actorID, requestData, uint32(side.peer.roleID), 0)
+		if err := side.self.send(0, protocol.NotiDirectTradeInvite, notice); err != nil {
+			client.event(map[string]any{"kind": "direct_trade_invite_notice_error", "side": side.name, "error": err.Error()})
+		}
+	}
 }
 
 func (client *gameConnection) directTradeAnswer(payload []byte) dispatchAction {

@@ -86,3 +86,15 @@ C10 的交易邀请路径位于 0x145AFC5AE。它发送 u16 目标 actor、u8 �
 修正：`directTradeStateNotices` 改为**把两个 actor 各发一包给双方**，双方都同时写满本地槽和对方槽；`directTradeAnswer` 后仍用 `invite.from/target` 作为两侧收件人。C24 的 `state=0` 也广播 N17，关窗 `2/5` 广播 N16 并移除会话。新增单测 `TestDirectTradeStateNoticesSetBothClientSlots` 锁住 actor 语义。
 
 新网关 `bin/wireprobe-pvf.directtrade4.exe`（SHA `99f04f3e…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK。**物品登记包仍未找到**：本轮日志在交易接受后没有 C24，也没有任何带物品行的上行帧；放物品/关窗卡死的残余问题需在新网关复测后再按帧定位，不在本轮猜测。
+
+## 00:20 实机第四轮：双 N17 后邀请者仍不开窗 —— 缺 N7 初始化对端 actor
+
+`directtrade4` 复测（16:19Z 会话）仍只有被邀请方弹窗。继续反汇编确认开窗前的隐含前置条件：
+
+- `0x145afc740` 在两槽都为 1 后，还会读 `[state+8]` 当**对端 actor**，调用 `0x145f0bfa0` 在玩家表里查对象；查不到就直接跳过开窗。
+- 全代码里只有 `0x145afc710`（`mov [state+8], dx`）能写这个字段，调用者只有两个 `N7 mode1` 邀请通知 reader：`0x14530ff50` 与 `0x145292ff0`。N17 reader 完全不写它。
+- 旧服务端只在发邀请时把 N7 发给被邀请者；邀请者自己的交易状态里对端 actor 一直是初始 `0xffff`，所以哪怕 N17 把两个槽都写满，开窗查找依然失败。
+
+修正：`directTradeInviteNotices` 把 N7 mode1 同时发给双方——被邀请者收 `actor=邀请者`，邀请者收 `actor=被邀请者`，第三、四个 u32 分别是对应一侧的 `actor/角色ID`。新增单测 `TestDirectTradeInviteNoticesSetPeerActorOnBothClients` 锁住两侧 actor 方向。
+
+新网关 `bin/wireprobe-pvf.directtrade5.exe`（SHA `5ee74984…`），两份配置已切换，`dfolauncher check --repair-profile configs/pvf-default.fixed.local.json` Paths OK；`go test ./cmd/wireprobe -run TestDirectTrade`、`go build ./...` 通过。待用户重启后实机验收。

@@ -128,6 +128,37 @@ func TestDirectTradeC24StateOnly(t *testing.T) {
 	}
 }
 
+func TestDirectTradeInviteNoticesSetPeerActorOnBothClients(t *testing.T) {
+	// N7 mode1 is the only notice whose reader writes the peer actor into the
+	// client trade state; N17 cannot open a window without it.
+	var firstPackets, secondPackets [][]byte
+	first := &lanPeer{roleID: 11, actorID: 1, send: func(kind byte, id uint16, payload []byte) error {
+		if kind != 0 || id != protocol.NotiDirectTradeInvite {
+			t.Fatalf("inviter notice kind=%d id=%d", kind, id)
+		}
+		firstPackets = append(firstPackets, append([]byte(nil), payload...))
+		return nil
+	}}
+	second := &lanPeer{roleID: 22, actorID: 2, send: func(kind byte, id uint16, payload []byte) error {
+		if kind != 0 || id != protocol.NotiDirectTradeInvite {
+			t.Fatalf("invitee notice kind=%d id=%d", kind, id)
+		}
+		secondPackets = append(secondPackets, append([]byte(nil), payload...))
+		return nil
+	}}
+	client := &gameConnection{}
+	client.directTradeInviteNotices(first, second, 0x1234)
+	if len(firstPackets) != 1 || len(secondPackets) != 1 {
+		t.Fatalf("both sides need an N7 invite notice: inviter=%d invitee=%d", len(firstPackets), len(secondPackets))
+	}
+	if want := protocol.DirectTradeInviteNotice(2, 0x1234, 22, 0); !slices.Equal(firstPackets[0], want) {
+		t.Fatalf("inviter peer actor: got %x want %x", firstPackets[0], want)
+	}
+	if want := protocol.DirectTradeInviteNotice(1, 0x1234, 11, 0); !slices.Equal(secondPackets[0], want) {
+		t.Fatalf("invitee peer actor: got %x want %x", secondPackets[0], want)
+	}
+}
+
 func TestDirectTradeStateNoticesSetBothClientSlots(t *testing.T) {
 	// 客户端 N17 reader 用 packet actor 与自身 actor 比较：相等写本地槽，
 	// 不等写对方槽；两槽都为 1 才开窗。因此双方都要收到两包（各自 actor）。
