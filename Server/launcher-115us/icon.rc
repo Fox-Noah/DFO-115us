@@ -1,4 +1,0 @@
-// Icon resource for DNF_Start.exe. The numeric id 1 is what Explorer and the
-// shell pick up as the application icon; do not switch to a named id.
-// DFO.ico is refreshed from ..\DFO.ico by build.cmd on every build.
-1 ICON "DFO.ico"
