@@ -6,32 +6,12 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 
 import 'launcher_controller.dart';
+import 'gm/gm_palette.dart';
+import 'gm/presentation/fashion_studio_page.dart';
+import 'gm/presentation/gm_page_header.dart';
+import 'gm/presentation/gm_sidebar.dart';
 
-const gmInk = Color(0xffe8eaee);
-const gmMuted = Color(0xff8b93a1);
-const gmGold = Color(0xff3574f0);
-const gmViolet = Color(0xff6fc3ff);
-const gmGreen = Color(0xff5fbf77);
-const gmDanger = Color(0xffef6a6a);
-const gmBg = Color(0xff0b0d10);
-const gmPanelColor = Color(0xff14171c);
-const gmSurface = Color(0xff101318);
-const gmBorder = Color(0xff23262d);
-
-// 工作台通用控件高度；顶栏控件也固定 30px。
-const gmControlHeight = 30.0;
-// 仅搜索输入框使用更高高度，其他控件保持不变。
-const gmSearchHeight = 40.0;
-
-// 与 GmTool90Lite 的原生 select / .fdrop-menu 保持一致
-const gmSelectBg = Color(0xff12151a);
-const gmSelectBorder = Color(0xff2a2f38);
-const gmMenuBg = Color(0xff12161c);
-const gmMenuBorder = Color(0xff2c3440);
-const gmMenuText = Color(0xffc6ccd4);
-const gmMenuHover = Color(0xff1a2029);
-const gmMenuSelected = Color(0xff1b2433);
-const gmCaret = Color(0xff7f8894);
+export 'gm/gm_palette.dart';
 
 class RefDropdownItem<T> {
   const RefDropdownItem({required this.value, required this.label});
@@ -148,7 +128,10 @@ class _RefDropdownState<T> extends State<RefDropdown<T>> {
                           widget.onChanged?.call(item.value);
                         },
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 5,
+                          ),
                           decoration: BoxDecoration(
                             color: selected
                                 ? gmMenuSelected
@@ -180,8 +163,12 @@ class _RefDropdownState<T> extends State<RefDropdown<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final selectedItems = widget.items.where((e) => e.value == widget.value).toList();
-    final label = selectedItems.isEmpty ? widget.hint : selectedItems.first.label;
+    final selectedItems = widget.items
+        .where((e) => e.value == widget.value)
+        .toList();
+    final label = selectedItems.isEmpty
+        ? widget.hint
+        : selectedItems.first.label;
     return GestureDetector(
       onTap: _open,
       child: Container(
@@ -216,7 +203,11 @@ class _RefDropdownState<T> extends State<RefDropdown<T>> {
 }
 
 class GMWorkbench extends StatefulWidget {
-  const GMWorkbench({super.key, required this.controller, this.onTargetsChanged});
+  const GMWorkbench({
+    super.key,
+    required this.controller,
+    this.onTargetsChanged,
+  });
   final LauncherController controller;
   final VoidCallback? onTargetsChanged;
 
@@ -225,19 +216,50 @@ class GMWorkbench extends StatefulWidget {
 }
 
 class GMWorkbenchState extends State<GMWorkbench> {
-  // 与网页版 GM 的 data-gm-tab 顺序一致；左侧导航布局保持不变。
-  static const _pages = [
-    '角色属性', '背包装备', '装备发放', '物品发放', '时装搭配',
-    'VP技能', '宠物发放', '晶体仓库', '任务管理', '副本难度', '数据库',
+  static final _pages = gmNavigationItems.map((item) => item.label).toList();
+  static const _pageHints = [
+    '账号、角色与游戏资产',
+    '查看所有容器，编辑数量与装备打造',
+    '按部位、等级与品质查找装备',
+    '查找消耗品、材料和其他物品',
+    '时装工作室 · 试衣间 · 时装图鉴',
+    '管理 115 级技能进化与强化',
+    '按类型查找并邮寄宠物',
+    '调整账号共享的晶体与材料',
+    '查询任务进度，管理已接受任务',
+    '全服副本规则与实时执行',
+    '账号数据维护与清空',
   ];
 
   // 与参考工作台的筛选下拉保持同序，params 直接用中文部位名。
   static const _slotFilters = [
-    '全部部位', '武器', '上衣', '头肩', '下装', '鞋', '腰带', '项链',
-    '手镯', '戒指', '辅助装备', '魔法石', '耳环', '称号', '其它装备',
+    '全部部位',
+    '武器',
+    '上衣',
+    '头肩',
+    '下装',
+    '鞋',
+    '腰带',
+    '项链',
+    '手镯',
+    '戒指',
+    '辅助装备',
+    '魔法石',
+    '耳环',
+    '称号',
+    '其它装备',
   ];
   static const _rarityFilters = [
-    '全部品级', '普通', '高级', '稀有', '神器', '史诗', '勇者', '传说', '神话', '太初',
+    '全部品级',
+    '普通',
+    '高级',
+    '稀有',
+    '神器',
+    '史诗',
+    '勇者',
+    '传说',
+    '神话',
+    '太初',
   ];
   static const _questStatusFilters = ['全部', '进行中', '可提交', '已完成', '尚未接受'];
 
@@ -278,11 +300,25 @@ class GMWorkbenchState extends State<GMWorkbench> {
 
   // 时装工作室 / 试衣间 / 时装图鉴（与网页版 GM 同名同序）
   static const avatarParts = [
-    ('hair', '头部'), ('hat', '帽子'), ('face', '脸部'), ('breast', '胸部'),
-    ('coat', '上衣'), ('waist', '腰带'), ('pants', '下装'), ('shoes', '鞋子'),
-    ('skin', '皮肤'), ('weapon', '武器装扮'), ('aurora', '光环'),
+    ('hair', '头部'),
+    ('hat', '帽子'),
+    ('face', '脸部'),
+    ('breast', '胸部'),
+    ('coat', '上衣'),
+    ('waist', '腰带'),
+    ('pants', '下装'),
+    ('shoes', '鞋子'),
+    ('skin', '皮肤'),
+    ('weapon', '武器装扮'),
+    ('aurora', '光环'),
   ];
-  static const avatarBackgrounds = [gmPanelColor, Color(0xff08090b), Color(0xffd8dbe2), Color(0xffb6a895), Color(0xff17243a)];
+  static const avatarBackgrounds = [
+    gmPanelColor,
+    Color(0xff08090b),
+    Color(0xffd8dbe2),
+    Color(0xffb6a895),
+    Color(0xff17243a),
+  ];
   String avatarPart = 'hair';
   String avatarMode = 'single';
   String previewJob = '';
@@ -385,11 +421,36 @@ class GMWorkbenchState extends State<GMWorkbench> {
     model.removeListener(_onModelChanged);
     appearanceTimer?.cancel();
     for (final controller in <TextEditingController>[
-      reason, search, catalogSearch, questSearch, mailText, level, gold, cera,
-      coin, sp, spAlt, vpPoints, vpPointsAlt, editCount, editUpgrade, editAmplify, editAmpValue,
-      editForge, grantCount, catalogId, grantUpgrade, grantAmplify,
-      grantAmpValue, grantForge, catalogMinLevel, catalogMaxLevel,
-      materialCount, mailGold, avatarQuery, shareCodeInput,
+      reason,
+      search,
+      catalogSearch,
+      questSearch,
+      mailText,
+      level,
+      gold,
+      cera,
+      coin,
+      sp,
+      spAlt,
+      vpPoints,
+      vpPointsAlt,
+      editCount,
+      editUpgrade,
+      editAmplify,
+      editAmpValue,
+      editForge,
+      grantCount,
+      catalogId,
+      grantUpgrade,
+      grantAmplify,
+      grantAmpValue,
+      grantForge,
+      catalogMinLevel,
+      catalogMaxLevel,
+      materialCount,
+      mailGold,
+      avatarQuery,
+      shareCodeInput,
     ]) {
       controller.dispose();
     }
@@ -408,6 +469,7 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Future<void> _connectGM() async {
     if (model.gmReady) {
       await _loadAccounts();
+      if (page == 4) _avatarReload();
       return;
     }
     if (mounted) setState(() => status = '正在准备 GM 数据，首次读取物品目录约一分钟…');
@@ -415,16 +477,22 @@ class GMWorkbenchState extends State<GMWorkbench> {
       await model.ensureGMService();
     } catch (error) {
       if (mounted) {
-        setState(() => status = error.toString().replaceFirst('Bad state: ', ''));
+        setState(
+          () => status = error.toString().replaceFirst('Bad state: ', ''),
+        );
       }
       return;
     }
     if (!mounted) return;
     if (!model.gmReady) {
-      setState(() => status = model.gmError.isEmpty ? 'GM 数据未就绪，请稍后重试。' : model.gmError);
+      setState(
+        () =>
+            status = model.gmError.isEmpty ? 'GM 数据未就绪，请稍后重试。' : model.gmError,
+      );
       return;
     }
     await _loadAccounts();
+    if (page == 4) _avatarReload();
   }
 
   Future<Map<String, dynamic>> _api(
@@ -432,8 +500,7 @@ class GMWorkbenchState extends State<GMWorkbench> {
     String method = 'GET',
     Map<String, dynamic>? query,
     Map<String, dynamic>? body,
-  }) =>
-      model.gmApi(path, method: method, query: query, body: body);
+  }) => model.gmApi(path, method: method, query: query, body: body);
 
   Future<void> _run(Future<void> Function() action) async {
     if (busy) return;
@@ -492,6 +559,8 @@ class GMWorkbenchState extends State<GMWorkbench> {
       accountId = id;
       roleId = null;
       characters = rows;
+      appearance = null;
+      appearanceElapsed = 0;
       final cera = data['cera'] ?? 0;
       balances = '账号点券：$cera';
       target = rows.isEmpty ? '该账号暂无角色' : '已选择账号 #$id';
@@ -510,6 +579,8 @@ class GMWorkbenchState extends State<GMWorkbench> {
       target = '${row['name'] ?? '角色'} · Lv.${row['level'] ?? 0}';
       inventory = const [];
       selectedItem = null;
+      appearance = null;
+      appearanceElapsed = 0;
     });
     _targetsChanged();
     final data = await _api('/api/character', query: {'id': roleId});
@@ -518,14 +589,15 @@ class GMWorkbenchState extends State<GMWorkbench> {
       balances = '金币：${character['gold'] ?? 0}\n点券：${data['cera'] ?? 0}';
     });
     await _snapshotCore();
+    if (page == 4) await _refreshAppearance();
   }
 
   Future<void> _snapshotCore() async {
     if (roleId == null || accountId == null) return;
-    final data = await _api('/api/gm/snapshot', query: {
-      'account': accountId,
-      'character': roleId,
-    });
+    final data = await _api(
+      '/api/gm/snapshot',
+      query: {'account': accountId, 'character': roleId},
+    );
     final rows = (data['items'] as List? ?? [])
         .whereType<Map>()
         .map((e) => Map<String, dynamic>.from(e))
@@ -577,10 +649,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
     if (revision.isNotEmpty) 'revision': revision,
   };
 
-  Future<void> _command(String action, Map<String, dynamic> values, String description) async {
+  Future<void> _command(
+    String action,
+    Map<String, dynamic> values,
+    String description,
+  ) async {
     if (accountId == null || roleId == null) throw StateError('请先选择账号和角色。');
     if (!await _confirm(description)) return;
-    final body = _baseBody()..addAll(values)..['action'] = action;
+    final body = _baseBody()
+      ..addAll(values)
+      ..['action'] = action;
     await _api('/api/gm/command', method: 'POST', body: body);
     _notify('操作已保存。');
     await _snapshot();
@@ -589,11 +667,15 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Future<void> _setLevel() async {
     if (accountId == null || roleId == null) throw StateError('请先选择账号和角色。');
     final value = int.tryParse(level.text) ?? 0;
-    if (value < 2 || value > levelMax) throw StateError('目标等级需要在 2–$levelMax 之间。');
+    if (value < 2 || value > levelMax) {
+      throw StateError('目标等级需要在 2–$levelMax 之间。');
+    }
     if (!await _confirm('将角色等级设为 $value（不赠送技能点）？')) return;
-    await _api('/api/gm/level', method: 'POST', body: {
-      ..._baseBody(), 'level': value,
-    });
+    await _api(
+      '/api/gm/level',
+      method: 'POST',
+      body: {..._baseBody(), 'level': value},
+    );
     _notify('等级已设为 $value。');
     await _snapshot();
   }
@@ -669,7 +751,8 @@ class GMWorkbenchState extends State<GMWorkbench> {
           .map((e) => Map<String, dynamic>.from(e))
           .toList();
       selectedCatalog = null;
-      catalogPageInfo = '第 ${catalogOffset ~/ 100 + 1} 页 · ${data['count'] ?? catalog.length} 条';
+      catalogPageInfo =
+          '第 ${catalogOffset ~/ 100 + 1} 页 · ${data['count'] ?? catalog.length} 条';
     });
     await _loadItemArt(catalog);
   });
@@ -684,7 +767,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
     }
     if (ids.isEmpty) return;
     try {
-      final data = await _api('/api/icon', query: {'ids': ids.take(120).join(',')});
+      final data = await _api(
+        '/api/icon',
+        query: {'ids': ids.take(120).join(',')},
+      );
       final fetched = (data['icons'] as Map?) ?? const {};
       final next = <int, Uint8List>{};
       final rarity = <int, int>{};
@@ -714,8 +800,14 @@ class GMWorkbenchState extends State<GMWorkbench> {
     final id = (row['id'] as num?)?.toInt() ?? 0;
     final bytes = itemArt[id];
     if (bytes != null) {
-      return Image.memory(bytes, width: size, height: size, fit: BoxFit.contain,
-          errorBuilder: (_, _, _) => Icon(Icons.auto_awesome_outlined, color: gmViolet, size: size));
+      return Image.memory(
+        bytes,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (_, _, _) =>
+            Icon(Icons.auto_awesome_outlined, color: gmViolet, size: size),
+      );
     }
     return Icon(Icons.auto_awesome_outlined, color: gmViolet, size: size);
   }
@@ -723,8 +815,14 @@ class GMWorkbenchState extends State<GMWorkbench> {
   /// ClientArt.Rarity 的客户端品级色，参考工作台按此给物品名上色。
   Color _itemNameColor(Map<String, dynamic> row) {
     const palette = [
-      Color(0xffe5edf5), Color(0xff68d5ed), Color(0xffb982ff), Color(0xfff873ed),
-      Color(0xffffc247), Color(0xffff7373), Color(0xffff8338), Color(0xfff4be68),
+      Color(0xffe5edf5),
+      Color(0xff68d5ed),
+      Color(0xffb982ff),
+      Color(0xfff873ed),
+      Color(0xffffc247),
+      Color(0xffff7373),
+      Color(0xffff8338),
+      Color(0xfff4be68),
       Color(0xff68dcc5),
     ];
     final id = (row['id'] as num?)?.toInt() ?? 0;
@@ -751,12 +849,19 @@ class GMWorkbenchState extends State<GMWorkbench> {
         'refine': int.tryParse(grantForge.text) ?? 0,
       };
     }
-    await _command('item_grant', values, '发放物品 #$id ×$count → $grantDestination');
+    await _command(
+      'item_grant',
+      values,
+      '发放物品 #$id ×$count → $grantDestination',
+    );
   }
 
   Future<void> _loadVP() => _run(() async {
     if (roleId == null) throw StateError('请先选择角色。');
-    final data = await _api('/api/gm/vp', query: {'account': accountId, 'character': roleId});
+    final data = await _api(
+      '/api/gm/vp',
+      query: {'account': accountId, 'character': roleId},
+    );
     final allocation = data['allocation'];
     final rawIntensions = allocation is Map ? allocation['intensions'] : null;
     final rawOptions = allocation is Map ? allocation['options'] : null;
@@ -767,7 +872,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
       vpPoints.text = '${data['points'] ?? data['remaining'] ?? 0}';
       vpPointsAlt.text = '${data['points_alt'] ?? 0}';
     });
-    _notify(data['unlocked'] == true ? 'VP 已解锁，剩余 ${data['remaining'] ?? 0} 点。' : '角色尚未解锁 VP。');
+    _notify(
+      data['unlocked'] == true
+          ? 'VP 已解锁，剩余 ${data['remaining'] ?? 0} 点。'
+          : '角色尚未解锁 VP。',
+    );
   });
 
   List<Map<String, dynamic>> _emptyVPRows(int count) => List.generate(
@@ -792,12 +901,13 @@ class GMWorkbenchState extends State<GMWorkbench> {
     });
   }
 
-  Map<String, dynamic> _vpPayload(Map<String, dynamic> row) => <String, dynamic>{
-    'ID': row['id'] ?? 0,
-    'Choice': row['choice'] ?? 3,
-    'Status': 1,
-    'Empty': 0,
-  };
+  Map<String, dynamic> _vpPayload(Map<String, dynamic> row) =>
+      <String, dynamic>{
+        'ID': row['id'] ?? 0,
+        'Choice': row['choice'] ?? 3,
+        'Status': 1,
+        'Empty': 0,
+      };
 
   List<RefDropdownItem<String>> _vpMenuItems(String kind) {
     final candidates = vpView['candidates'];
@@ -811,17 +921,21 @@ class GMWorkbenchState extends State<GMWorkbench> {
       if (candidate is! Map) continue;
       final id = candidate['id'];
       if (id is! num) continue;
-      final name = '${candidate['name'] ?? candidate['path'] ?? '技能 ${id.toInt()}'}';
+      final name =
+          '${candidate['name'] ?? candidate['path'] ?? '技能 ${id.toInt()}'}';
       final variants = candidate[kind];
       if (variants is! List) continue;
       for (final choice in variants) {
         if (choice is! num) continue;
         final key = '${id.toInt()}:${choice.toInt()}';
         if (!seen.add(key)) continue;
-        items.add(RefDropdownItem<String>(
-          value: key,
-          label: '$name · ${kind == 'enhance' ? '强化' : '进化'} ${choice.toInt()}',
-        ));
+        items.add(
+          RefDropdownItem<String>(
+            value: key,
+            label:
+                '$name · ${kind == 'enhance' ? '强化' : '进化'} ${choice.toInt()}',
+          ),
+        );
       }
     }
     return items;
@@ -829,7 +943,8 @@ class GMWorkbenchState extends State<GMWorkbench> {
 
   Future<void> _saveVP() async {
     if (vpView['unlocked'] != true) throw StateError('角色尚未解锁 VP。');
-    final preset = (vpView['allocation'] is Map ? vpView['allocation']['preset'] : 0) ?? 0;
+    final preset =
+        (vpView['allocation'] is Map ? vpView['allocation']['preset'] : 0) ?? 0;
     await _command('vp_set', {
       'vp': {
         'preset': preset is num ? preset.toInt() : 0,
@@ -871,7 +986,9 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Future<void> _loadQuests() => _run(() async {
     if (roleId == null) throw StateError('请先选择角色。');
     final query = <String, dynamic>{
-      'account': accountId, 'character': roleId, 'q': questSearch.text.trim(),
+      'account': accountId,
+      'character': roleId,
+      'q': questSearch.text.trim(),
     };
     if (questStatus == '进行中') query['status'] = 'accepted';
     if (questStatus == '可提交') query['status'] = 'ready';
@@ -882,7 +999,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
         .whereType<Map>()
         .map((e) => Map<String, dynamic>.from(e))
         .toList();
-    final visibleIds = rows.map((row) => (row['id'] as num?)?.toInt()).whereType<int>().toSet();
+    final visibleIds = rows
+        .map((row) => (row['id'] as num?)?.toInt())
+        .whereType<int>()
+        .toSet();
     setState(() {
       quests = rows;
       selectedQuestIds.removeWhere((id) => !visibleIds.contains(id));
@@ -899,11 +1019,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
 
   Future<void> _loadMail() => _run(() async {
     if (roleId == null) throw StateError('请先选择角色。');
-    final data = await _api('/api/gm/mailbox', query: {'account': accountId, 'character': roleId});
-    setState(() => mail = (data['mail'] as List? ?? [])
-        .whereType<Map>()
-        .map((e) => Map<String, dynamic>.from(e))
-        .toList());
+    final data = await _api(
+      '/api/gm/mailbox',
+      query: {'account': accountId, 'character': roleId},
+    );
+    setState(
+      () => mail = (data['mail'] as List? ?? [])
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList(),
+    );
   });
 
   Future<void> _sendMail() async {
@@ -927,11 +1052,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
 
   Future<void> _loadMaterials() => _run(() async {
     if (roleId == null) throw StateError('请先选择角色。');
-    final data = await _api('/api/gm/materials', query: {'account': accountId, 'character': roleId});
-    setState(() => materials = (data['materials'] as List? ?? [])
-        .whereType<Map>()
-        .map((e) => Map<String, dynamic>.from(e))
-        .toList());
+    final data = await _api(
+      '/api/gm/materials',
+      query: {'account': accountId, 'character': roleId},
+    );
+    setState(
+      () => materials = (data['materials'] as List? ?? [])
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList(),
+    );
   });
 
   Future<void> _setMaterial() async {
@@ -939,7 +1069,8 @@ class GMWorkbenchState extends State<GMWorkbench> {
     if (row == null) throw StateError('请先选择材料。');
     final value = int.tryParse(materialCount.text) ?? 0;
     await _command('material_set', {
-      'template': row['template'], 'value': value,
+      'template': row['template'],
+      'value': value,
     }, '将 ${row['name'] ?? row['template']} 设为 $value？');
     await _loadMaterials();
   }
@@ -951,7 +1082,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
   });
 
   Future<void> _backup() => _run(() async {
-    final data = await _api('/api/gm/backup', method: 'POST', body: <String, dynamic>{});
+    final data = await _api(
+      '/api/gm/backup',
+      method: 'POST',
+      body: <String, dynamic>{},
+    );
     setState(() => output = _pretty(data));
   });
 
@@ -969,11 +1104,18 @@ class GMWorkbenchState extends State<GMWorkbench> {
     var rows = inventory;
     final query = search.text.trim().toLowerCase();
     if (containerFilter != '全部容器') {
-      rows = rows.where((row) => _containerLabel(row['container']) == containerFilter).toList();
+      rows = rows
+          .where((row) => _containerLabel(row['container']) == containerFilter)
+          .toList();
     }
     if (query.isNotEmpty) {
-      rows = rows.where((row) =>
-          '${row['name'] ?? ''} ${row['template'] ?? ''}'.toLowerCase().contains(query)).toList();
+      rows = rows
+          .where(
+            (row) => '${row['name'] ?? ''} ${row['template'] ?? ''}'
+                .toLowerCase()
+                .contains(query),
+          )
+          .toList();
     }
     return rows;
   }
@@ -991,151 +1133,61 @@ class GMWorkbenchState extends State<GMWorkbench> {
   @override
   Widget build(BuildContext context) => Container(
     color: gmBg,
-    child: Padding(
-      padding: const EdgeInsets.only(top: 78),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(width: 196, child: _sidebar()),
-          Expanded(
-            child: Column(
-              children: [
-                _pageHead(),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
-                    child: _pageBody(),
-                  ),
-                ),
-                _statusBar(),
-              ],
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
-
-  Widget _sidebar() => Container(
-    decoration: const BoxDecoration(
-      color: Color(0xff0e1116),
-      border: Border(right: BorderSide(color: gmBorder)),
-    ),
-    padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
-    child: Column(
+    child: Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Padding(
-          padding: EdgeInsets.fromLTRB(12, 0, 0, 8),
-          child: Text('功能菜单', style: TextStyle(color: Color(0xff6b7480), fontSize: 11, letterSpacing: 1.2)),
+        GMSidebar(
+          selectedIndex: page,
+          serviceReady: model.serviceReady,
+          gmReady: model.gmReady,
+          busy: busy || model.gmStarting || model.serviceStarting,
+          onSelect: (index) {
+            setState(() => page = index);
+            if (index == 4) {
+              _avatarReload();
+              if (roleId != null) unawaited(_refreshAppearance());
+            }
+          },
+          onToggleService: () => unawaited(_toggleService()),
+          onConnectOrRefresh: () =>
+              unawaited(model.gmReady ? _snapshot() : _connectGM()),
         ),
         Expanded(
-          child: ListView.builder(
-            itemCount: _pages.length,
-            itemBuilder: (context, index) => _navButton(index),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              GMPageHeader(
+                title: _pages[page],
+                subtitle: '${_pageHints[page]} · $target',
+              ),
+              Expanded(
+                child: page == 4
+                    ? _avatarPage()
+                    : SingleChildScrollView(
+                        padding: const EdgeInsets.fromLTRB(22, 0, 22, 20),
+                        child: _pageBody(),
+                      ),
+              ),
+              _statusBar(),
+            ],
           ),
-        ),
-        const Divider(color: gmBorder, height: 1),
-        const SizedBox(height: 12),
-        gmButton(model.serviceReady ? '停止服务' : '启动服务', () async {
-          if (busy || model.gmStarting || model.serviceStarting) return;
-          final wasReady = model.serviceReady;
-          if (wasReady && !await _confirm('停止游戏服务会断开联机玩家。确认停止并进入 GM 维护模式？')) return;
-          final ok = wasReady ? await model.stopService() : await model.startService();
-          if (!ok) {
-            _notify(model.gmError);
-            return;
-          }
-          await _connectGM();
-        }),
-        const SizedBox(height: 8),
-        gmButton(model.gmReady ? '刷新数据' : '连接 GM',
-            model.gmReady ? _snapshot : _connectGM),
-        const SizedBox(height: 10),
-        const Text(
-          '账号 / 角色选择会记在本机，下次打开自动恢复。',
-          style: TextStyle(color: Color(0xff5f6873), fontSize: 11, height: 1.5),
         ),
       ],
     ),
   );
 
-  Widget _navButton(int index) {
-    final active = page == index;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 2),
-      child: OutlinedButton(
-        key: Key('gm-nav-$index'),
-        style: OutlinedButton.styleFrom(
-          backgroundColor: active ? const Color(0xff1b2433) : Colors.transparent,
-          foregroundColor: active ? gmInk : const Color(0xffa3acb8),
-          side: BorderSide(color: active ? const Color(0xff2b3a52) : Colors.transparent),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-          alignment: Alignment.centerLeft,
-        ),
-        onPressed: () {
-          setState(() => page = index);
-          if (index == 4 && roleId != null) {
-            unawaited(_loadAvatarCatalog());
-            unawaited(_refreshAppearance());
-          }
-        },
-        child: Row(
-          children: [
-            Container(
-              width: 6,
-              height: 6,
-              decoration: BoxDecoration(
-                color: active ? gmGold : const Color(0xff3a4250),
-                borderRadius: BorderRadius.circular(2),
-                boxShadow: active ? [BoxShadow(color: gmGold.withValues(alpha: 0.18), blurRadius: 0, spreadRadius: 3)] : null,
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                _pages[index],
-                style: TextStyle(fontSize: 14, fontWeight: active ? FontWeight.w600 : FontWeight.normal),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _pageHead() {
-    const hints = [
-      '账号、角色与游戏资产',
-      '查看所有容器，编辑数量与装备打造',
-      '按部位、等级与品质查找装备',
-      '查找消耗品、材料和其他物品',
-      '时装工作室 · 试衣间 · 时装图鉴',
-      '管理 115 级技能进化与强化',
-      '按类型查找并邮寄宠物',
-      '调整账号共享的晶体与材料',
-      '查询任务进度，管理已接受任务',
-      '全服副本规则与实时执行',
-      '账号数据维护与清空',
-    ];
-    return Container(
-      padding: const EdgeInsets.fromLTRB(22, 14, 22, 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(_pages[page], style: const TextStyle(color: gmInk, fontSize: 20, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 2),
-              Text('${hints[page]} · $target', style: const TextStyle(color: gmMuted, fontSize: 12)),
-            ],
-          ),
-        ],
-      ),
-    );
+  Future<void> _toggleService() async {
+    if (busy || model.gmStarting || model.serviceStarting) return;
+    final wasReady = model.serviceReady;
+    if (wasReady && !await _confirm('停止游戏服务会断开联机玩家。确认停止并进入 GM 维护模式？')) return;
+    final ok = wasReady
+        ? await model.stopService()
+        : await model.startService();
+    if (!ok) {
+      _notify(model.gmError);
+      return;
+    }
+    await _connectGM();
   }
 
   Widget _pageBody() => switch (page) {
@@ -1155,11 +1207,15 @@ class GMWorkbenchState extends State<GMWorkbench> {
   // ---------------- 时装搭配：工作室 / 试衣间 / 时装图鉴 ----------------
 
   Future<void> _loadAvatarCatalog() => _run(() async {
-    if (roleId == null) throw StateError('请先选择角色。');
-    final data = await _api('/api/avatar/catalog', query: {
-      'avatar_part': avatarPart, 'page': avatarPage, 'q': avatarQuery.text.trim(),
-      'preview_job': previewJob,
-    });
+    final data = await _api(
+      '/api/avatar/catalog',
+      query: {
+        'avatar_part': avatarPart,
+        'page': avatarPage,
+        'q': avatarQuery.text.trim(),
+        'preview_job': previewJob,
+      },
+    );
     setState(() {
       avatarRows = (data['items'] as List? ?? [])
           .whereType<Map>()
@@ -1171,10 +1227,14 @@ class GMWorkbenchState extends State<GMWorkbench> {
   });
 
   Future<void> _loadAvatarSets() => _run(() async {
-    if (roleId == null) throw StateError('请先选择角色。');
-    final data = await _api('/api/avatar/sets', query: {
-      'page': avatarPage, 'q': avatarQuery.text.trim(), 'preview_job': previewJob,
-    });
+    final data = await _api(
+      '/api/avatar/sets',
+      query: {
+        'page': avatarPage,
+        'q': avatarQuery.text.trim(),
+        'preview_job': previewJob,
+      },
+    );
     setState(() {
       avatarSets = (data['sets'] as List? ?? [])
           .whereType<Map>()
@@ -1182,9 +1242,9 @@ class GMWorkbenchState extends State<GMWorkbench> {
           .toList();
       avatarTotal = (data['total'] as num?)?.toInt() ?? 0;
     });
-    await _loadItemArt(avatarSets.map((s) => {
-      'id': (s['icon'] as num?)?.toInt() ?? 0,
-    }).toList());
+    await _loadItemArt(
+      avatarSets.map((s) => {'id': (s['icon'] as num?)?.toInt() ?? 0}).toList(),
+    );
   });
 
   void _avatarReload() {
@@ -1198,13 +1258,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Future<void> _refreshAppearance() async {
     if (roleId == null) return;
     try {
-      final data = await _api('/api/appearance/preview', query: {
-        'account': accountId,
-        'character': roleId,
-        'job': previewJob,
-        'action': 'rest',
-        'items': tryOn.map((e) => e['id']).join(','),
-      });
+      final data = await _api(
+        '/api/appearance/preview',
+        query: {
+          'account': accountId,
+          'character': roleId,
+          'job': previewJob,
+          'action': 'rest',
+          'items': tryOn.map((e) => e['id']).join(','),
+        },
+      );
       if (!mounted) return;
       setState(() {
         appearance = data;
@@ -1212,7 +1275,12 @@ class GMWorkbenchState extends State<GMWorkbench> {
       });
       _startAppearanceTimer();
     } catch (error) {
-      if (mounted) setState(() => status = '预览暂不可用：${error.toString().replaceFirst('Bad state: ', '')}');
+      if (mounted) {
+        setState(
+          () => status =
+              '预览暂不可用：${error.toString().replaceFirst('Bad state: ', '')}',
+        );
+      }
     }
   }
 
@@ -1229,7 +1297,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
     final frames = (layer['frames'] as List?) ?? const [];
     if (frames.isEmpty) return null;
     final start = (layer['start_ms'] as num?)?.toInt() ?? 0;
-    final cycle = ((layer['cycle_ms'] as num?)?.toInt() ?? 1000).clamp(1, 600000);
+    final cycle = ((layer['cycle_ms'] as num?)?.toInt() ?? 1000).clamp(
+      1,
+      600000,
+    );
     var at = (appearanceElapsed - start) % cycle;
     if (at < 0) at += cycle;
     for (final raw in frames) {
@@ -1258,18 +1329,26 @@ class GMWorkbenchState extends State<GMWorkbench> {
     final id = (item['id'] as num?)?.toInt() ?? 0;
     final part = (item['part'] as String?) ?? '';
     setState(() {
-      final existing = tryOn.where((e) => (e['id'] as num?)?.toInt() == id).toList();
+      final existing = tryOn
+          .where((e) => (e['id'] as num?)?.toInt() == id)
+          .toList();
       if (existing.isNotEmpty) {
         tryOn = tryOn.where((e) => (e['id'] as num?)?.toInt() != id).toList();
       } else {
-        tryOn = [...tryOn.where((e) => (e['part'] as String?) != part), Map<String, dynamic>.from(item)];
+        tryOn = [
+          ...tryOn.where((e) => (e['part'] as String?) != part),
+          Map<String, dynamic>.from(item),
+        ];
       }
     });
     unawaited(_refreshAppearance());
   }
 
   Future<void> _avatarShareMake() => _run(() async {
-    final data = await _api('/api/avatar/share', query: {'ids': tryOn.map((e) => e['id']).join(',')});
+    final data = await _api(
+      '/api/avatar/share',
+      query: {'ids': tryOn.map((e) => e['id']).join(',')},
+    );
     setState(() {
       avatarShareCode = (data['code'] as String?) ?? '';
       shareCodeInput.text = avatarShareCode;
@@ -1280,7 +1359,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
     final code = shareCodeInput.text.trim();
     if (code.isEmpty) throw StateError('请先填入搭配分享码。');
     final data = await _api('/api/avatar/share/apply', query: {'code': code});
-    final items = (data['items'] as List? ?? []).whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
+    final items = (data['items'] as List? ?? [])
+        .whereType<Map>()
+        .map((e) => Map<String, dynamic>.from(e))
+        .toList();
     setState(() => tryOn = items);
     await _refreshAppearance();
   });
@@ -1300,7 +1382,12 @@ class GMWorkbenchState extends State<GMWorkbench> {
       if (!await file.exists()) throw StateError('还没有保存过搭配草稿。');
       final raw = jsonDecode(await file.readAsString());
       if (raw is! List) throw StateError('搭配草稿格式无效。');
-      setState(() => tryOn = raw.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList());
+      setState(
+        () => tryOn = raw
+            .whereType<Map>()
+            .map((e) => Map<String, dynamic>.from(e))
+            .toList(),
+      );
       await _refreshAppearance();
     } catch (error) {
       if (mounted) setState(() => status = '草稿载入失败：$error');
@@ -1308,111 +1395,106 @@ class GMWorkbenchState extends State<GMWorkbench> {
   }
 
   Future<void> _avatarSendMail() async {
-    if (roleId == null || tryOn.isEmpty) throw StateError('请先选择角色并试穿至少一件时装。');
+    if (roleId == null) {
+      _notify('请先选择邮件接收角色。');
+      return;
+    }
+    if (tryOn.isEmpty) {
+      _notify('请先试穿至少一件时装。');
+      return;
+    }
     for (final item in tryOn) {
       final id = (item['id'] as num?)?.toInt() ?? 0;
       if (id < 2) continue;
       await _command('item_grant', {
-        'template': id, 'amount': 1, 'mail': true, 'message': 'GM时装搭配',
+        'template': id,
+        'amount': 1,
+        'mail': true,
+        'message': 'GM时装搭配',
       }, '邮件发送时装 #$id');
     }
   }
 
   Widget _avatarPage() {
-    if (roleId == null) return _gmEmpty('请先在顶部选择账号和角色。');
-    final studio = _avatarStudio();
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _gmCard(
-        title: '时装工作室',
-        desc: '试衣间逐层合成客户端贴图；图鉴的单件与套装都来自当前 DFO 客户端 PVF。',
-        actions: [
-          gmButton('专注预览', () async {
-            setState(() => avatarFocus = !avatarFocus);
-          }),
-          gmButton('载入草稿', _avatarDraftLoad),
-          gmButton('保存草稿', _avatarDraftSave),
-          gmButton('重置', () async {
-            setState(() {
-              tryOn = const [];
-              appearance = null;
-              avatarShareCode = '';
-              appearancePng.clear();
-            });
-            await _refreshAppearance();
-          }),
-        ],
-        children: [const SizedBox(height: 0)],
+    return FashionStudioPage(
+      parts: avatarParts,
+      part: avatarPart,
+      mode: avatarMode,
+      page: avatarPage,
+      total: avatarTotal,
+      rows: avatarRows,
+      sets: avatarSets,
+      tryOn: tryOn,
+      appearance: appearance,
+      hasCharacter: roleId != null,
+      focusCatalog: avatarFocus,
+      playing: appearancePlaying,
+      zoom: avatarZoom,
+      background: avatarBackground,
+      backgrounds: avatarBackgrounds,
+      query: avatarQuery,
+      shareCode: shareCodeInput,
+      onPartChanged: (value) {
+        setState(() {
+          avatarPart = value;
+          avatarPage = 1;
+        });
+        _avatarReload();
+      },
+      onModeChanged: () {
+        setState(() {
+          avatarMode = avatarMode == 'single' ? 'sets' : 'single';
+          avatarPage = 1;
+        });
+        _avatarReload();
+      },
+      onSearch: () {
+        setState(() => avatarPage = 1);
+        _avatarReload();
+      },
+      onResetSearch: () {
+        avatarQuery.clear();
+        setState(() => avatarPage = 1);
+        _avatarReload();
+      },
+      onPageChanged: (value) {
+        setState(() => avatarPage = value);
+        _avatarReload();
+      },
+      onToggleFocus: () => setState(() => avatarFocus = !avatarFocus),
+      onTogglePlaying: () =>
+          setState(() => appearancePlaying = !appearancePlaying),
+      onZoomChanged: (value) => setState(() => avatarZoom = value),
+      onBackgroundChanged: () => setState(
+        () => avatarBackground =
+            (avatarBackground + 1) % avatarBackgrounds.length,
       ),
-      Expanded(
-        child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          if (!avatarFocus) SizedBox(width: 320, child: studio),
-          const SizedBox(width: 12),
-          Expanded(child: _avatarCatalog()),
-        ]),
+      onToggleTryOn: _toggleTryOn,
+      onApplySet: (items) async {
+        setState(() => tryOn = items.map(Map<String, dynamic>.from).toList());
+        await _refreshAppearance();
+      },
+      onLoadDraft: _avatarDraftLoad,
+      onSaveDraft: _avatarDraftSave,
+      onReset: () async {
+        setState(() {
+          tryOn = const [];
+          appearance = null;
+          avatarShareCode = '';
+          appearancePng.clear();
+        });
+        await _refreshAppearance();
+      },
+      onMakeShare: _avatarShareMake,
+      onApplyShare: _avatarShareApply,
+      onSendMail: _avatarSendMail,
+      itemArtBuilder: _itemArtWidget,
+      previewBuilder: (res) => SizedBox(
+        width: ((res['width'] as num?)?.toInt() ?? 100).toDouble(),
+        height: ((res['height'] as num?)?.toInt() ?? 100).toDouble(),
+        child: Stack(children: _avatarLayers(res)),
       ),
-    ]);
-  }
-
-  Widget _avatarStudio() {
-    final res = appearance;
-    return Container(
-      margin: const EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: gmPanelColor, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(10)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Expanded(child: Text('试衣间 ${tryOn.length} / ${avatarParts.length}', style: const TextStyle(color: gmInk, fontSize: 15, fontWeight: FontWeight.w600))),
-        ]),
-        const SizedBox(height: 4),
-        const Text('点击右侧时装试穿，同部位自动替换', style: TextStyle(color: gmMuted, fontSize: 12)),
-        const SizedBox(height: 10),
-        Expanded(
-          child: Container(
-            decoration: BoxDecoration(color: avatarBackgrounds[avatarBackground], border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
-            alignment: Alignment.center,
-            child: res == null
-                ? const Text('正在合成…', style: TextStyle(color: gmMuted))
-                : Transform.scale(
-                    scale: avatarZoom,
-                    child: SizedBox(
-                      width: ((res['width'] as num?)?.toInt() ?? 100).toDouble(),
-                      height: ((res['height'] as num?)?.toInt() ?? 100).toDouble(),
-                      child: Stack(children: _avatarLayers(res)),
-                    ),
-                  ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        SizedBox(
-          height: 92,
-          child: ListView(children: [
-            for (final item in tryOn)
-              ListTile(
-                dense: true,
-                leading: _itemArtWidget(item, size: 20),
-                title: Text('${item['name'] ?? ''} #${item['id'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 12), overflow: TextOverflow.ellipsis),
-                trailing: IconButton(icon: const Icon(Icons.close, color: gmMuted, size: 16), onPressed: () => _toggleTryOn(item)),
-              ),
-          ]),
-        ),
-        Wrap(spacing: 4, runSpacing: 4, children: [
-          gmButton(appearancePlaying ? '暂停' : '播放', () async {
-            setState(() => appearancePlaying = !appearancePlaying);
-          }),
-          gmButton('缩小', () async => setState(() => avatarZoom = (avatarZoom - 0.25).clamp(0.5, 4))),
-          gmButton('适应', () async => setState(() => avatarZoom = 1)),
-          gmButton('放大', () async => setState(() => avatarZoom = (avatarZoom + 0.25).clamp(0.5, 4))),
-          gmButton('背景', () async => setState(() => avatarBackground = (avatarBackground + 1) % avatarBackgrounds.length)),
-        ]),
-        const SizedBox(height: 10),
-        TextField(controller: shareCodeInput, style: const TextStyle(color: gmInk, fontSize: 12), decoration: const InputDecoration(hintText: '搭配分享码', isDense: true)),
-        const SizedBox(height: 6),
-        Wrap(spacing: 4, runSpacing: 4, children: [
-          gmButton('生成', _avatarShareMake),
-          gmButton('载入搭配', _avatarShareApply),
-          gmButton('邮件发送搭配（${tryOn.length} 件）', _avatarSendMail),
-        ]),
-      ]),
+      buttonBuilder: (label, action) => gmButton(label, action),
     );
   }
 
@@ -1420,7 +1502,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
     final layers = (res['layers'] as List? ?? []).whereType<Map>().toList();
     final originX = (res['origin_x'] as num?)?.toInt() ?? 0;
     final originY = (res['origin_y'] as num?)?.toInt() ?? 0;
-    layers.sort((a, b) => ((a['z'] as num?)?.toInt() ?? 0).compareTo((b['z'] as num?)?.toInt() ?? 0));
+    layers.sort(
+      (a, b) => ((a['z'] as num?)?.toInt() ?? 0).compareTo(
+        (b['z'] as num?)?.toInt() ?? 0,
+      ),
+    );
     final out = <Widget>[];
     for (final layer in layers) {
       final frame = _avatarFrame(Map<String, dynamic>.from(layer));
@@ -1429,136 +1515,36 @@ class GMWorkbenchState extends State<GMWorkbench> {
       if (png.isEmpty) continue;
       final bytes = _avatarPng(png);
       if (bytes == null) continue;
-      out.add(Positioned(
-        left: (originX + ((frame['x'] as num?)?.toInt() ?? 0)).toDouble(),
-        top: (originY + ((frame['y'] as num?)?.toInt() ?? 0)).toDouble(),
-        width: (frame['w'] as num?)?.toDouble() ?? 0,
-        height: (frame['h'] as num?)?.toDouble() ?? 0,
-        child: Image.memory(bytes, fit: BoxFit.contain, gaplessPlayback: true),
-      ));
+      out.add(
+        Positioned(
+          left: (originX + ((frame['x'] as num?)?.toInt() ?? 0)).toDouble(),
+          top: (originY + ((frame['y'] as num?)?.toInt() ?? 0)).toDouble(),
+          width: (frame['w'] as num?)?.toDouble() ?? 0,
+          height: (frame['h'] as num?)?.toDouble() ?? 0,
+          child: Image.memory(
+            bytes,
+            fit: BoxFit.contain,
+            gaplessPlayback: true,
+          ),
+        ),
+      );
     }
     return out;
-  }
-
-  Widget _avatarCatalog() {
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _gmCard(
-        title: '时装图鉴',
-        desc: '${avatarMode == 'sets' ? '套装' : avatarPartLabel(avatarPart)} · 共 $avatarTotal 件',
-        children: [
-          Wrap(spacing: 6, runSpacing: 6, children: [
-            for (final entry in avatarParts)
-              SizedBox(
-                height: 30,
-                child: OutlinedButton(
-                  onPressed: avatarMode == 'single'
-                      ? () async {
-                          setState(() {
-                            avatarPart = entry.$1;
-                            avatarPage = 1;
-                          });
-                          _avatarReload();
-                        }
-                      : null,
-                  child: Text(entry.$2, style: const TextStyle(fontSize: 12)),
-                ),
-              ),
-            SizedBox(
-              height: 30,
-              child: OutlinedButton(
-                onPressed: () async {
-                  setState(() {
-                    avatarMode = avatarMode == 'single' ? 'sets' : 'single';
-                    avatarPage = 1;
-                  });
-                  _avatarReload();
-                },
-                child: Text(avatarMode == 'single' ? '套装' : '单件', style: const TextStyle(fontSize: 12)),
-              ),
-            ),
-          ]),
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(child: SizedBox(height: gmSearchHeight, child: TextField(controller: avatarQuery, style: const TextStyle(color: gmInk), decoration: const InputDecoration(hintText: '物品名称或 ID（回车搜索）', isDense: true), onSubmitted: (_) { setState(() => avatarPage = 1); _avatarReload(); }))),
-            const SizedBox(width: 8),
-            gmButton('搜索', () async { setState(() => avatarPage = 1); _avatarReload(); }),
-            gmButton('重置', () async { avatarQuery.clear(); setState(() => avatarPage = 1); _avatarReload(); }),
-          ]),
-        ],
-      ),
-      Expanded(child: avatarMode == 'sets' ? _avatarSetGrid() : _avatarItemGrid()),
-      Row(children: [
-        gmButton('上一页', () async { if (avatarPage > 1) { setState(() => avatarPage--); _avatarReload(); } }),
-        Text('第 $avatarPage 页', style: const TextStyle(color: gmMuted, fontSize: 12)),
-        gmButton('下一页', () async { setState(() => avatarPage++); _avatarReload(); }),
-      ]),
-    ]);
-  }
-
-  Widget _avatarItemGrid() {
-    if (avatarRows.isEmpty) return _gmEmpty('当前部位没有符合条件的时装。', compact: true);
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 130, mainAxisExtent: 118, crossAxisSpacing: 8, mainAxisSpacing: 8),
-      itemCount: avatarRows.length,
-      itemBuilder: (context, index) {
-        final row = avatarRows[index];
-        final id = (row['id'] as num?)?.toInt() ?? 0;
-        final selected = tryOn.any((e) => (e['id'] as num?)?.toInt() == id);
-        return Container(
-          decoration: BoxDecoration(color: selected ? gmSurface : gmPanelColor, border: Border.all(color: selected ? gmGold : gmBorder), borderRadius: BorderRadius.circular(8)),
-          child: InkWell(
-            onTap: () => _toggleTryOn({
-              'id': id, 'name': row['name'] ?? '', 'part': row['part'] ?? avatarPart, 'type': row['type'] ?? '',
-            }),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              _itemArtWidget(row, size: 38),
-              const SizedBox(height: 6),
-              Text('${row['name'] ?? ''}', maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: TextStyle(color: _itemNameColor(row), fontSize: 12)),
-              Text('#$id', style: const TextStyle(color: gmMuted, fontSize: 10)),
-              Text(selected ? '取消试穿' : '试穿', style: TextStyle(color: selected ? gmDanger : gmGreen, fontSize: 11)),
-            ]),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _avatarSetGrid() {
-    if (avatarSets.isEmpty) return _gmEmpty('没有符合条件的套装。', compact: true);
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 210, mainAxisExtent: 132, crossAxisSpacing: 8, mainAxisSpacing: 8),
-      itemCount: avatarSets.length,
-      itemBuilder: (context, index) {
-        final set = avatarSets[index];
-        final items = (set['items'] as List? ?? []).whereType<Map>().toList();
-        final icon = (set['icon'] as num?)?.toInt() ?? 0;
-        return Container(
-          decoration: BoxDecoration(color: gmPanelColor, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
-          child: InkWell(
-            onTap: () async {
-              setState(() => tryOn = items.map((e) => Map<String, dynamic>.from(e)).toList());
-              await _refreshAppearance();
-            },
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              _itemArtWidget({'id': icon}, size: 34),
-              const SizedBox(height: 4),
-              Text('${set['name'] ?? ''}', maxLines: 2, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: const TextStyle(color: gmInk, fontSize: 12)),
-              Text('${set['source'] ?? ''} · ${items.length} 件', style: const TextStyle(color: gmMuted, fontSize: 10)),
-              const Text('整套试穿', style: TextStyle(color: gmGreen, fontSize: 11)),
-            ]),
-          ),
-        );
-      },
-    );
   }
 
   Widget _difficultyPage() => _gmCard(
     title: '副本难度',
     desc: '网页版 GM 的副本难度是服务端 DLL 实时规则，当前 DFO GM 后端尚未接入该通道。',
     children: [
-      const Text('可用能力：角色属性、背包装备、装备/物品/宠物发放、时装搭配、晶体仓库、任务管理。', style: TextStyle(color: gmMuted, fontSize: 12)),
+      const Text(
+        '可用能力：角色属性、背包装备、装备/物品/宠物发放、时装搭配、晶体仓库、任务管理。',
+        style: TextStyle(color: gmMuted, fontSize: 12),
+      ),
       const SizedBox(height: 8),
-      const Text('副本难度需要游戏服务端提供规则存储与 DLL 注入接口；在接口就绪前这里不会写入任何存档或规则文件。', style: TextStyle(color: gmMuted, fontSize: 12)),
+      const Text(
+        '副本难度需要游戏服务端提供规则存储与 DLL 注入接口；在接口就绪前这里不会写入任何存档或规则文件。',
+        style: TextStyle(color: gmMuted, fontSize: 12),
+      ),
     ],
   );
 
@@ -1569,7 +1555,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: gmPanelColor,
-        title: const Text('危险操作 · 清空账号数据', style: TextStyle(color: Colors.redAccent)),
+        title: const Text(
+          '危险操作 · 清空账号数据',
+          style: TextStyle(color: Colors.redAccent),
+        ),
         content: Text(description, style: const TextStyle(color: gmInk)),
         actions: [
           TextButton(
@@ -1578,7 +1567,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('确认清空', style: TextStyle(color: Colors.redAccent)),
+            child: const Text(
+              '确认清空',
+              style: TextStyle(color: Colors.redAccent),
+            ),
           ),
         ],
       ),
@@ -1589,11 +1581,14 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Future<void> _clearAccounts() => _run(() async {
     if (!await _confirmDanger(
       '这会删除存档中的全部账号、角色及其所有数据，清空后需要重新新建账号。操作前会自动备份一次存档；此操作不可撤销。',
-    )) return;
-    final data = await _api('/api/gm/database/clear-accounts', method: 'POST', body: {
-      'confirm': true,
-      'reason': reason.text.trim(),
-    });
+    )) {
+      return;
+    }
+    final data = await _api(
+      '/api/gm/database/clear-accounts',
+      method: 'POST',
+      body: {'confirm': true, 'reason': reason.text.trim()},
+    );
     if (mounted) {
       setState(() {
         accounts = const [];
@@ -1633,16 +1628,25 @@ class GMWorkbenchState extends State<GMWorkbench> {
         title: '说明',
         desc: '当前账号数量：${accounts.length}',
         children: [
-          const Text('清空只删除数据行，不删除存档文件本身；数据库结构会保留，服务端重启后可以立即新建账号。', style: TextStyle(color: gmMuted, fontSize: 12)),
+          const Text(
+            '清空只删除数据行，不删除存档文件本身；数据库结构会保留，服务端重启后可以立即新建账号。',
+            style: TextStyle(color: gmMuted, fontSize: 12),
+          ),
           const SizedBox(height: 6),
-          const Text('如果游戏客户端还停留在已删除的角色上，请先退出并重新进入游戏。', style: TextStyle(color: gmMuted, fontSize: 12)),
+          const Text(
+            '如果游戏客户端还停留在已删除的角色上，请先退出并重新进入游戏。',
+            style: TextStyle(color: gmMuted, fontSize: 12),
+          ),
         ],
       ),
     ],
   );
 
   String avatarPartLabel(String part) {
-    final found = avatarParts.where((e) => e.$1 == part).map((e) => e.$2).toList();
+    final found = avatarParts
+        .where((e) => e.$1 == part)
+        .map((e) => e.$2)
+        .toList();
     return found.isEmpty ? '时装' : found.first;
   }
 
@@ -1657,7 +1661,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
             desc: '按输入的数值调整当前角色等级。',
             children: [
               _gmNow(level.text, '目标等级'),
-              _gmField('等级', SizedBox(height: gmControlHeight, child: _textFieldOnly(level))),
+              _gmField(
+                '等级',
+                SizedBox(height: gmControlHeight, child: _textFieldOnly(level)),
+              ),
               const SizedBox(height: 10),
               Row(children: [gmButton('保存等级', _setLevel)]),
             ],
@@ -1667,9 +1674,19 @@ class GMWorkbenchState extends State<GMWorkbench> {
             desc: '设置当前角色的金币余额。',
             children: [
               _gmNow(gold.text, '当前金币'),
-              _gmField('金币', SizedBox(height: gmControlHeight, child: _textFieldOnly(gold))),
+              _gmField(
+                '金币',
+                SizedBox(height: gmControlHeight, child: _textFieldOnly(gold)),
+              ),
               const SizedBox(height: 10),
-              Row(children: [gmButton('保存金币', () => _currency('gold_set', gold.text, '金币'))]),
+              Row(
+                children: [
+                  gmButton(
+                    '保存金币',
+                    () => _currency('gold_set', gold.text, '金币'),
+                  ),
+                ],
+              ),
             ],
           ),
           _gmCard(
@@ -1677,9 +1694,19 @@ class GMWorkbenchState extends State<GMWorkbench> {
             desc: '同一账号下的角色共享余额。',
             children: [
               _gmNow(cera.text, '当前点券'),
-              _gmField('点券', SizedBox(height: gmControlHeight, child: _textFieldOnly(cera))),
+              _gmField(
+                '点券',
+                SizedBox(height: gmControlHeight, child: _textFieldOnly(cera)),
+              ),
               const SizedBox(height: 10),
-              Row(children: [gmButton('保存点券', () => _currency('cera_set', cera.text, '账号点券'))]),
+              Row(
+                children: [
+                  gmButton(
+                    '保存点券',
+                    () => _currency('cera_set', cera.text, '账号点券'),
+                  ),
+                ],
+              ),
             ],
           ),
           _gmCard(
@@ -1687,20 +1714,32 @@ class GMWorkbenchState extends State<GMWorkbench> {
             desc: '调整当前角色的复活币数量。',
             children: [
               _gmNow(coin.text, '当前数量'),
-              _gmField('数量', SizedBox(height: gmControlHeight, child: _textFieldOnly(coin))),
+              _gmField(
+                '数量',
+                SizedBox(height: gmControlHeight, child: _textFieldOnly(coin)),
+              ),
               const SizedBox(height: 10),
-              Row(children: [gmButton('保存复活币', () => _currency('coin_set', coin.text, '复活币'))]),
+              Row(
+                children: [
+                  gmButton(
+                    '保存复活币',
+                    () => _currency('coin_set', coin.text, '复活币'),
+                  ),
+                ],
+              ),
             ],
           ),
           _gmCard(
             title: '技能点 SP',
             desc: '两套天赋分别保存。',
             children: [
-              Row(children: [
-                Expanded(child: _textField('普通 SP', sp)),
-                const SizedBox(width: 10),
-                Expanded(child: _textField('双天赋 SP', spAlt)),
-              ]),
+              Row(
+                children: [
+                  Expanded(child: _textField('普通 SP', sp)),
+                  const SizedBox(width: 10),
+                  Expanded(child: _textField('双天赋 SP', spAlt)),
+                ],
+              ),
               const SizedBox(height: 10),
               Row(children: [gmButton('保存 SP', _setSp)]),
             ],
@@ -1709,9 +1748,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
             title: '技能进化 VP',
             desc: '115 版本的技能进化与强化配置。',
             children: [
-              const Text('05 进化槽 / 03 强化槽', style: TextStyle(color: gmGold, fontSize: 13)),
+              const Text(
+                '05 进化槽 / 03 强化槽',
+                style: TextStyle(color: gmGold, fontSize: 13),
+              ),
               const SizedBox(height: 10),
-              Row(children: [gmButton('打开 VP 配置', () async => setState(() => page = 5))]),
+              Row(
+                children: [
+                  gmButton('打开 VP 配置', () async => setState(() => page = 5)),
+                ],
+              ),
             ],
           ),
         ]),
@@ -1728,27 +1774,47 @@ class GMWorkbenchState extends State<GMWorkbench> {
         actions: [
           gmButton('刷新', _snapshot),
           const SizedBox(width: 8),
-          gmButton(gridView ? '列表' : '网格', () async => setState(() => gridView = !gridView)),
+          gmButton(
+            gridView ? '列表' : '网格',
+            () async => setState(() => gridView = !gridView),
+          ),
         ],
         children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 260, child: _searchFieldWithLabel('搜索名称或编号', search)),
-            const SizedBox(width: 12),
-            _stringDropdown('容器', const ['全部容器', '普通背包', '穿戴装备', '时装栏', '宠物栏'], containerFilter,
-                (value) => setState(() => containerFilter = value ?? '全部容器'), width: 150),
-          ]),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(
+                width: 260,
+                child: _searchFieldWithLabel('搜索名称或编号', search),
+              ),
+              const SizedBox(width: 12),
+              _stringDropdown(
+                '容器',
+                const ['全部容器', '普通背包', '穿戴装备', '时装栏', '宠物栏'],
+                containerFilter,
+                (value) => setState(() => containerFilter = value ?? '全部容器'),
+                width: 150,
+              ),
+            ],
+          ),
           const SizedBox(height: 12),
           SizedBox(
             height: 430,
             child: Container(
-              decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                color: gmSurface,
+                border: Border.all(color: gmBorder),
+                borderRadius: BorderRadius.circular(8),
+              ),
               padding: const EdgeInsets.all(6),
               child: gridView ? _itemGrid() : _itemTable(),
             ),
           ),
           const SizedBox(height: 8),
-          const Text('点物品选中；编辑后立即写入存档，在线角色需重新选角才可见。',
-              style: TextStyle(color: gmMuted, fontSize: 12)),
+          const Text(
+            '点物品选中；编辑后立即写入存档，在线角色需重新选角才可见。',
+            style: TextStyle(color: gmMuted, fontSize: 12),
+          ),
         ],
       ),
       Row(
@@ -1784,11 +1850,27 @@ class GMWorkbenchState extends State<GMWorkbench> {
         final selected = identical(selectedItem, row);
         return _gmTableRow(
           [
-            Text('${row['name'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 13), overflow: TextOverflow.ellipsis),
-            Text(_containerLabel(row['container']), style: const TextStyle(color: gmMuted, fontSize: 12)),
-            Text('${row['slot']}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-            Text('#${row['template']}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-            Text('×${row['amount'] ?? 1}', style: const TextStyle(color: gmInk, fontSize: 13)),
+            Text(
+              '${row['name'] ?? ''}',
+              style: const TextStyle(color: gmInk, fontSize: 13),
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              _containerLabel(row['container']),
+              style: const TextStyle(color: gmMuted, fontSize: 12),
+            ),
+            Text(
+              '${row['slot']}',
+              style: const TextStyle(color: gmMuted, fontSize: 12),
+            ),
+            Text(
+              '#${row['template']}',
+              style: const TextStyle(color: gmMuted, fontSize: 12),
+            ),
+            Text(
+              '×${row['amount'] ?? 1}',
+              style: const TextStyle(color: gmInk, fontSize: 13),
+            ),
           ],
           flex: const [4, 2, 1, 2, 1],
           selected: selected,
@@ -1827,11 +1909,17 @@ class GMWorkbenchState extends State<GMWorkbench> {
               children: [
                 Icon(Icons.inventory_2_outlined, color: gmViolet, size: 24),
                 const SizedBox(height: 5),
-                Text('${row['name'] ?? ''}', maxLines: 2, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: gmInk, fontSize: 11)),
+                Text(
+                  '${row['name'] ?? ''}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: gmInk, fontSize: 11),
+                ),
                 const Spacer(),
-                Text('#${row['template']} ×${row['amount'] ?? 1}',
-                    style: const TextStyle(color: gmMuted, fontSize: 10)),
+                Text(
+                  '#${row['template']} ×${row['amount'] ?? 1}',
+                  style: const TextStyle(color: gmMuted, fontSize: 10),
+                ),
               ],
             ),
           ),
@@ -1853,21 +1941,28 @@ class GMWorkbenchState extends State<GMWorkbench> {
     children: [
       _gmSelectedSummary(),
       const SizedBox(height: 12),
-      Row(children: [
-        Expanded(child: _textField('数量', editCount)),
-        const SizedBox(width: 10),
-        Expanded(child: _textField('强化', editUpgrade)),
-      ]),
+      Row(
+        children: [
+          Expanded(child: _textField('数量', editCount)),
+          const SizedBox(width: 10),
+          Expanded(child: _textField('强化', editUpgrade)),
+        ],
+      ),
       const SizedBox(height: 10),
-      Row(children: [
-        Expanded(child: _textField('红字类型', editAmplify)),
-        const SizedBox(width: 10),
-        Expanded(child: _textField('红字数值', editAmpValue)),
-        const SizedBox(width: 10),
-        Expanded(child: _textField('锻造', editForge)),
-      ]),
+      Row(
+        children: [
+          Expanded(child: _textField('红字类型', editAmplify)),
+          const SizedBox(width: 10),
+          Expanded(child: _textField('红字数值', editAmpValue)),
+          const SizedBox(width: 10),
+          Expanded(child: _textField('锻造', editForge)),
+        ],
+      ),
       const SizedBox(height: 8),
-      const Text('红字：1 体力 / 2 精神 / 3 力量 / 4 智力', style: TextStyle(color: gmMuted, fontSize: 11)),
+      const Text(
+        '红字：1 体力 / 2 精神 / 3 力量 / 4 智力',
+        style: TextStyle(color: gmMuted, fontSize: 11),
+      ),
     ],
   );
 
@@ -1875,25 +1970,47 @@ class GMWorkbenchState extends State<GMWorkbench> {
     final row = selectedItem;
     return Container(
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(
+        color: gmSurface,
+        border: Border.all(color: gmBorder),
+        borderRadius: BorderRadius.circular(8),
+      ),
       child: Row(
         children: [
           Container(
             width: 42,
             height: 42,
-            decoration: BoxDecoration(color: const Color(0xff0d1013), border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(7)),
-            child: const Icon(Icons.inventory_2_outlined, color: gmViolet, size: 22),
+            decoration: BoxDecoration(
+              color: const Color(0xff0d1013),
+              border: Border.all(color: gmBorder),
+              borderRadius: BorderRadius.circular(7),
+            ),
+            child: const Icon(
+              Icons.inventory_2_outlined,
+              color: gmViolet,
+              size: 22,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(row?['name'] ?? '尚未选择物品', style: const TextStyle(color: gmInk, fontSize: 13, fontWeight: FontWeight.w600)),
+                Text(
+                  row?['name'] ?? '尚未选择物品',
+                  style: const TextStyle(
+                    color: gmInk,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
                 const SizedBox(height: 4),
-                Text(row == null ? '点击物品卡片查看并编辑'
-                    : '${_containerLabel(row['container'])} / 槽位 ${row['slot']} / #${row['template']}',
-                    style: const TextStyle(color: gmMuted, fontSize: 11)),
+                Text(
+                  row == null
+                      ? '点击物品卡片查看并编辑'
+                      : '${_containerLabel(row['container'])} / 槽位 ${row['slot']} / #${row['template']}',
+                  style: const TextStyle(color: gmMuted, fontSize: 11),
+                ),
               ],
             ),
           ),
@@ -1903,8 +2020,13 @@ class GMWorkbenchState extends State<GMWorkbench> {
   }
 
   Widget _equippedSummary() {
-    final rows = inventory.where((row) =>
-        _containerLabel(row['container']) == '穿戴装备' || _containerLabel(row['container']) == '时装栏').toList();
+    final rows = inventory
+        .where(
+          (row) =>
+              _containerLabel(row['container']) == '穿戴装备' ||
+              _containerLabel(row['container']) == '时装栏',
+        )
+        .toList();
     return _gmCard(
       title: '已装备 / 时装栏',
       desc: '共 ${rows.length} 件，来自当前角色的存档快照。',
@@ -1919,9 +2041,19 @@ class GMWorkbenchState extends State<GMWorkbench> {
                     final row = rows[index];
                     return _gmTableRow(
                       [
-                        Text('${row['name'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 12), overflow: TextOverflow.ellipsis),
-                        Text(_containerLabel(row['container']), style: const TextStyle(color: gmMuted, fontSize: 11)),
-                        Text('#${row['template']}', style: const TextStyle(color: gmMuted, fontSize: 11)),
+                        Text(
+                          '${row['name'] ?? ''}',
+                          style: const TextStyle(color: gmInk, fontSize: 12),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Text(
+                          _containerLabel(row['container']),
+                          style: const TextStyle(color: gmMuted, fontSize: 11),
+                        ),
+                        Text(
+                          '#${row['template']}',
+                          style: const TextStyle(color: gmMuted, fontSize: 11),
+                        ),
                       ],
                       flex: const [4, 2, 2],
                       stripe: index.isOdd,
@@ -1937,7 +2069,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
     title: title,
     desc: '输入中文名、英文名或物品编号查询；点列表行回填底部编号。',
     actions: [
-      gmButton(catalogGridView ? '列表' : '网格', () async => setState(() => catalogGridView = !catalogGridView)),
+      gmButton(
+        catalogGridView ? '列表' : '网格',
+        () async => setState(() => catalogGridView = !catalogGridView),
+      ),
       const SizedBox(width: 8),
       gmButton('上一页', () async {
         catalogOffset = catalogOffset >= 100 ? catalogOffset - 100 : 0;
@@ -1950,48 +2085,71 @@ class GMWorkbenchState extends State<GMWorkbench> {
       }),
     ],
     children: [
-      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Expanded(child: _searchField('搜索名称或物品编号', catalogSearch)),
-        const SizedBox(width: 10),
-        gmButton('搜索', () async {
-          catalogOffset = 0;
-          await _loadCatalog(mode);
-        }, height: gmSearchHeight),
-        const SizedBox(width: 10),
-        Text(catalogPageInfo, style: const TextStyle(color: gmGold, fontSize: 12)),
-      ]),
-      const SizedBox(height: 10),
-      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        if (mode == 'equipment') ...[
-          SizedBox(width: 130, child: _compactDropdown<String>(
-            value: catalogSlot,
-            items: _slotFilters.map((v) => RefDropdownItem<String>(value: v, label: v)).toList(),
-            onChanged: (v) => setState(() => catalogSlot = v ?? '全部部位'),
-          )),
-          const SizedBox(width: 8),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(child: _searchField('搜索名称或物品编号', catalogSearch)),
+          const SizedBox(width: 10),
+          gmButton('搜索', () async {
+            catalogOffset = 0;
+            await _loadCatalog(mode);
+          }, height: gmSearchHeight),
+          const SizedBox(width: 10),
+          Text(
+            catalogPageInfo,
+            style: const TextStyle(color: gmGold, fontSize: 12),
+          ),
         ],
-        SizedBox(width: 120, child: _compactDropdown<String>(
-          value: catalogRarity,
-          items: _rarityFilters.map((v) => RefDropdownItem<String>(value: v, label: v)).toList(),
-          onChanged: (v) => setState(() => catalogRarity = v ?? '全部品级'),
-        )),
-        const SizedBox(width: 12),
-        const Text('等级', style: TextStyle(color: gmMuted, fontSize: 12)),
-        const SizedBox(width: 8),
-        SizedBox(width: 62, child: _inlineField('', catalogMinLevel)),
-        const SizedBox(width: 8),
-        SizedBox(width: 62, child: _inlineField('', catalogMaxLevel)),
-        const Spacer(),
-        gmButton('筛选', () async {
-          catalogOffset = 0;
-          await _loadCatalog(mode);
-        }),
-      ]),
+      ),
+      const SizedBox(height: 10),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          if (mode == 'equipment') ...[
+            SizedBox(
+              width: 130,
+              child: _compactDropdown<String>(
+                value: catalogSlot,
+                items: _slotFilters
+                    .map((v) => RefDropdownItem<String>(value: v, label: v))
+                    .toList(),
+                onChanged: (v) => setState(() => catalogSlot = v ?? '全部部位'),
+              ),
+            ),
+            const SizedBox(width: 8),
+          ],
+          SizedBox(
+            width: 120,
+            child: _compactDropdown<String>(
+              value: catalogRarity,
+              items: _rarityFilters
+                  .map((v) => RefDropdownItem<String>(value: v, label: v))
+                  .toList(),
+              onChanged: (v) => setState(() => catalogRarity = v ?? '全部品级'),
+            ),
+          ),
+          const SizedBox(width: 12),
+          const Text('等级', style: TextStyle(color: gmMuted, fontSize: 12)),
+          const SizedBox(width: 8),
+          SizedBox(width: 62, child: _inlineField('', catalogMinLevel)),
+          const SizedBox(width: 8),
+          SizedBox(width: 62, child: _inlineField('', catalogMaxLevel)),
+          const Spacer(),
+          gmButton('筛选', () async {
+            catalogOffset = 0;
+            await _loadCatalog(mode);
+          }),
+        ],
+      ),
       const SizedBox(height: 10),
       SizedBox(
         height: 360,
         child: Container(
-          decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: gmSurface,
+            border: Border.all(color: gmBorder),
+            borderRadius: BorderRadius.circular(8),
+          ),
           padding: const EdgeInsets.all(4),
           child: catalogGridView ? _catalogGrid() : _catalogTable(),
         ),
@@ -1999,37 +2157,57 @@ class GMWorkbenchState extends State<GMWorkbench> {
       const SizedBox(height: 12),
       Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+        decoration: BoxDecoration(
+          color: gmSurface,
+          border: Border.all(color: gmBorder),
+          borderRadius: BorderRadius.circular(8),
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              SizedBox(width: 145, child: _textField('物品编号', catalogId)),
-              const SizedBox(width: 10),
-              SizedBox(width: 90, child: _textField('数量', grantCount)),
-              const SizedBox(width: 10),
-              SizedBox(width: 140, child: _stringDropdown('发放位置', const ['角色背包', '游戏邮箱'], grantDestination,
-                  (value) => setState(() => grantDestination = value ?? '角色背包'), width: 140)),
-              const SizedBox(width: 10),
-              gmButton('确认发放', () => _grantFromFields(mode)),
-            ]),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                SizedBox(width: 145, child: _textField('物品编号', catalogId)),
+                const SizedBox(width: 10),
+                SizedBox(width: 90, child: _textField('数量', grantCount)),
+                const SizedBox(width: 10),
+                SizedBox(
+                  width: 140,
+                  child: _stringDropdown(
+                    '发放位置',
+                    const ['角色背包', '游戏邮箱'],
+                    grantDestination,
+                    (value) =>
+                        setState(() => grantDestination = value ?? '角色背包'),
+                    width: 140,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                gmButton('确认发放', () => _grantFromFields(mode)),
+              ],
+            ),
             if (mode == 'equipment') ...[
               const SizedBox(height: 10),
-              Row(children: [
-                Expanded(child: _textField('强化/增幅等级', grantUpgrade)),
-                const SizedBox(width: 10),
-                Expanded(child: _textField('红字类型 0–4', grantAmplify)),
-                const SizedBox(width: 10),
-                Expanded(child: _textField('红字数值', grantAmpValue)),
-                const SizedBox(width: 10),
-                Expanded(child: _textField('锻造（武器）', grantForge)),
-              ]),
+              Row(
+                children: [
+                  Expanded(child: _textField('强化/增幅等级', grantUpgrade)),
+                  const SizedBox(width: 10),
+                  Expanded(child: _textField('红字类型 0–4', grantAmplify)),
+                  const SizedBox(width: 10),
+                  Expanded(child: _textField('红字数值', grantAmpValue)),
+                  const SizedBox(width: 10),
+                  Expanded(child: _textField('锻造（武器）', grantForge)),
+                ],
+              ),
             ] else ...[
               const SizedBox(height: 8),
-              Text(mode == 'avatar'
-                  ? '按115原生时装栏发放；游戏内选择属性、穿戴。'
-                  : '物品编号和数量会通过当前PVF及背包规则校验。',
-                  style: const TextStyle(color: gmMuted, fontSize: 12)),
+              Text(
+                mode == 'avatar'
+                    ? '按115原生时装栏发放；游戏内选择属性、穿戴。'
+                    : '物品编号和数量会通过当前PVF及背包规则校验。',
+                style: const TextStyle(color: gmMuted, fontSize: 12),
+              ),
             ],
           ],
         ),
@@ -2049,15 +2227,35 @@ class GMWorkbenchState extends State<GMWorkbench> {
       final selected = identical(selectedCatalog, row);
       return _gmTableRow(
         [
-          Text('#${row['id']}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-          Row(children: [
-            _itemArtWidget(row, size: 16),
-            const SizedBox(width: 8),
-            Expanded(child: Text('${row['name'] ?? ''}', style: TextStyle(color: _itemNameColor(row), fontSize: 13), overflow: TextOverflow.ellipsis)),
-          ]),
-          Text('${row['type_label'] ?? row['type'] ?? ''}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-          Text('Lv.${row['level'] ?? 0}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-          Text('${row['rarity_label'] ?? ''}', style: const TextStyle(color: gmGold, fontSize: 12)),
+          Text(
+            '#${row['id']}',
+            style: const TextStyle(color: gmMuted, fontSize: 12),
+          ),
+          Row(
+            children: [
+              _itemArtWidget(row, size: 16),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  '${row['name'] ?? ''}',
+                  style: TextStyle(color: _itemNameColor(row), fontSize: 13),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+          ),
+          Text(
+            '${row['type_label'] ?? row['type'] ?? ''}',
+            style: const TextStyle(color: gmMuted, fontSize: 12),
+          ),
+          Text(
+            'Lv.${row['level'] ?? 0}',
+            style: const TextStyle(color: gmMuted, fontSize: 12),
+          ),
+          Text(
+            '${row['rarity_label'] ?? ''}',
+            style: const TextStyle(color: gmGold, fontSize: 12),
+          ),
         ],
         flex: const [2, 5, 3, 1, 2],
         selected: selected,
@@ -2071,7 +2269,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
     if (catalog.isEmpty) return _gmEmpty('没有符合条件的物品。', compact: true);
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 6, crossAxisSpacing: 8, mainAxisSpacing: 8, mainAxisExtent: 92,
+        crossAxisCount: 6,
+        crossAxisSpacing: 8,
+        mainAxisSpacing: 8,
+        mainAxisExtent: 92,
       ),
       itemCount: catalog.length,
       itemBuilder: (context, index) {
@@ -2089,12 +2290,23 @@ class GMWorkbenchState extends State<GMWorkbench> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.auto_awesome_outlined, color: gmViolet, size: 22),
+                const Icon(
+                  Icons.auto_awesome_outlined,
+                  color: gmViolet,
+                  size: 22,
+                ),
                 const SizedBox(height: 5),
-                Text('${row['name'] ?? ''}', maxLines: 2, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: gmInk, fontSize: 11)),
+                Text(
+                  '${row['name'] ?? ''}',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: gmInk, fontSize: 11),
+                ),
                 const Spacer(),
-                Text('#${row['id']}', style: const TextStyle(color: gmMuted, fontSize: 10)),
+                Text(
+                  '#${row['id']}',
+                  style: const TextStyle(color: gmMuted, fontSize: 10),
+                ),
               ],
             ),
           ),
@@ -2114,9 +2326,13 @@ class GMWorkbenchState extends State<GMWorkbench> {
             vpView.isEmpty
                 ? '选择角色后读取 VP 配置'
                 : vpView['unlocked'] == true
-                    ? '已解锁 · 当前剩余 VP：${vpView['remaining'] ?? 0} / 5'
-                    : '尚未第三次觉醒，不能编辑VP配置',
-            style: const TextStyle(color: gmGold, fontSize: 13, fontWeight: FontWeight.w600),
+                ? '已解锁 · 当前剩余 VP：${vpView['remaining'] ?? 0} / 5'
+                : '尚未第三次觉醒，不能编辑VP配置',
+            style: const TextStyle(
+              color: gmGold,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ],
       ),
@@ -2124,71 +2340,101 @@ class GMWorkbenchState extends State<GMWorkbench> {
         title: 'VP 点数',
         desc: '直接调整存档里的 VP 余额；保存 VP 配置会按进化槽重新计算点数。',
         children: [
-          Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            _textField('当前天赋页', vpPoints, width: 140),
-            const SizedBox(width: 12),
-            _textField('备用天赋页', vpPointsAlt, width: 140),
-            const SizedBox(width: 12),
-            gmButton('设置 VP 点数', _setVPPoints),
-          ]),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              _textField('当前天赋页', vpPoints, width: 140),
+              const SizedBox(width: 12),
+              _textField('备用天赋页', vpPointsAlt, width: 140),
+              const SizedBox(width: 12),
+              gmButton('设置 VP 点数', _setVPPoints),
+            ],
+          ),
         ],
       ),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: _gmCard(title: '技能进化', desc: '5 个槽位 · 每个进化消耗 1 点 VP', children: [
-            SizedBox(height: 400, child: _vpSlots(vpOptions, 'evolve')),
-          ])),
+          Expanded(
+            child: _gmCard(
+              title: '技能进化',
+              desc: '5 个槽位 · 每个进化消耗 1 点 VP',
+              children: [
+                SizedBox(height: 400, child: _vpSlots(vpOptions, 'evolve')),
+              ],
+            ),
+          ),
           const SizedBox(width: 14),
-          Expanded(child: _gmCard(title: '技能强化', desc: '3 个槽位 · 配置技能强化效果', children: [
-            SizedBox(height: 400, child: _vpSlots(vpIntensions, 'enhance')),
-          ])),
+          Expanded(
+            child: _gmCard(
+              title: '技能强化',
+              desc: '3 个槽位 · 配置技能强化效果',
+              children: [
+                SizedBox(height: 400, child: _vpSlots(vpIntensions, 'enhance')),
+              ],
+            ),
+          ),
         ],
       ),
-      Row(children: [
-        gmButton('保存 VP 配置', _saveVP),
-        const SizedBox(width: 10),
-        gmButton('重新读取', _loadVP),
-        const SizedBox(width: 10),
-        gmButton('重置 VP 配置', _resetVP),
-      ]),
+      Row(
+        children: [
+          gmButton('保存 VP 配置', _saveVP),
+          const SizedBox(width: 10),
+          gmButton('重新读取', _loadVP),
+          const SizedBox(width: 10),
+          gmButton('重置 VP 配置', _resetVP),
+        ],
+      ),
     ],
   );
 
-  Widget _vpSlots(List<Map<String, dynamic>> rows, String kind) => ListView.builder(
-    itemCount: rows.length,
-    itemBuilder: (context, index) {
-      final row = rows[index];
-      final key = '${row['id'] ?? 0}:${row['choice'] ?? 3}';
-      final items = _vpMenuItems(kind);
-      if (!items.any((item) => item.value == key)) {
-        items.insert(0, RefDropdownItem<String>(
-          value: key,
-          label: '当前 #${row['id'] ?? 0} · ${row['choice'] ?? 3}',
-        ));
-      }
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-          SizedBox(width: 58, child: Text('槽位 ${index + 1}', style: const TextStyle(color: gmMuted, fontSize: 12))),
-          Expanded(
-            child: _compactDropdown<String>(
-              value: key,
-              items: items,
-              onChanged: (value) {
-                if (value == null) return;
-                final parts = value.split(':');
-                setState(() {
-                  row['id'] = int.tryParse(parts.first) ?? 0;
-                  row['choice'] = int.tryParse(parts.last) ?? 3;
-                });
-              },
+  Widget _vpSlots(List<Map<String, dynamic>> rows, String kind) =>
+      ListView.builder(
+        itemCount: rows.length,
+        itemBuilder: (context, index) {
+          final row = rows[index];
+          final key = '${row['id'] ?? 0}:${row['choice'] ?? 3}';
+          final items = _vpMenuItems(kind);
+          if (!items.any((item) => item.value == key)) {
+            items.insert(
+              0,
+              RefDropdownItem<String>(
+                value: key,
+                label: '当前 #${row['id'] ?? 0} · ${row['choice'] ?? 3}',
+              ),
+            );
+          }
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(
+                  width: 58,
+                  child: Text(
+                    '槽位 ${index + 1}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                ),
+                Expanded(
+                  child: _compactDropdown<String>(
+                    value: key,
+                    items: items,
+                    onChanged: (value) {
+                      if (value == null) return;
+                      final parts = value.split(':');
+                      setState(() {
+                        row['id'] = int.tryParse(parts.first) ?? 0;
+                        row['choice'] = int.tryParse(parts.last) ?? 3;
+                      });
+                    },
+                  ),
+                ),
+              ],
             ),
-          ),
-        ]),
+          );
+        },
       );
-    },
-  );
 
   Widget _materialsPage() => _gmCard(
     title: '晶体仓库',
@@ -2198,7 +2444,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
       SizedBox(
         height: 470,
         child: Container(
-          decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: gmSurface,
+            border: Border.all(color: gmBorder),
+            borderRadius: BorderRadius.circular(8),
+          ),
           padding: const EdgeInsets.all(4),
           child: ListView.builder(
             itemCount: materials.length,
@@ -2206,10 +2456,23 @@ class GMWorkbenchState extends State<GMWorkbench> {
               final row = materials[index];
               return _gmTableRow(
                 [
-                  Text('#${row['template']}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Text('${row['name'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 13), overflow: TextOverflow.ellipsis),
-                  Text('${row['space'] ?? ''} / ${row['slot'] ?? ''}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Text('×${row['amount'] ?? 0}', style: const TextStyle(color: gmInk, fontSize: 13)),
+                  Text(
+                    '#${row['template']}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Text(
+                    '${row['name'] ?? ''}',
+                    style: const TextStyle(color: gmInk, fontSize: 13),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${row['space'] ?? ''} / ${row['slot'] ?? ''}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Text(
+                    '×${row['amount'] ?? 0}',
+                    style: const TextStyle(color: gmInk, fontSize: 13),
+                  ),
                 ],
                 flex: const [2, 4, 3, 1],
                 selected: identical(selectedMaterial, row),
@@ -2224,11 +2487,14 @@ class GMWorkbenchState extends State<GMWorkbench> {
         ),
       ),
       const SizedBox(height: 12),
-      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Expanded(child: _textField('设为数量（账号共享）', materialCount)),
-        const SizedBox(width: 10),
-        gmButton('设置数量', _setMaterial),
-      ]),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(child: _textField('设为数量（账号共享）', materialCount)),
+          const SizedBox(width: 10),
+          gmButton('设置数量', _setMaterial),
+        ],
+      ),
     ],
   );
 
@@ -2243,22 +2509,34 @@ class GMWorkbenchState extends State<GMWorkbench> {
       gmButton('放弃选中任务', () => _questAction('quest_abandon')),
     ],
     children: [
-      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Expanded(child: _searchField('搜索任务名称或编号', questSearch)),
-        const SizedBox(width: 10),
-        SizedBox(width: 130, child: _compactDropdown<String>(
-          value: questStatus,
-          items: _questStatusFilters.map((v) => RefDropdownItem<String>(value: v, label: v)).toList(),
-          onChanged: (v) => setState(() => questStatus = v ?? '全部'),
-        )),
-        const SizedBox(width: 10),
-        gmButton('查找任务', _loadQuests),
-      ]),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(child: _searchField('搜索任务名称或编号', questSearch)),
+          const SizedBox(width: 10),
+          SizedBox(
+            width: 130,
+            child: _compactDropdown<String>(
+              value: questStatus,
+              items: _questStatusFilters
+                  .map((v) => RefDropdownItem<String>(value: v, label: v))
+                  .toList(),
+              onChanged: (v) => setState(() => questStatus = v ?? '全部'),
+            ),
+          ),
+          const SizedBox(width: 10),
+          gmButton('查找任务', _loadQuests),
+        ],
+      ),
       const SizedBox(height: 12),
       SizedBox(
         height: 510,
         child: Container(
-          decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: gmSurface,
+            border: Border.all(color: gmBorder),
+            borderRadius: BorderRadius.circular(8),
+          ),
           padding: const EdgeInsets.all(4),
           child: ListView.builder(
             itemCount: quests.length,
@@ -2268,16 +2546,45 @@ class GMWorkbenchState extends State<GMWorkbench> {
               final selected = selectedQuestIds.contains(id);
               return _gmTableRow(
                 [
-                  Text('#$id', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Row(children: [
-                    Icon(selected ? Icons.check_box : Icons.check_box_outline_blank, color: selected ? gmGold : gmMuted, size: 16),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text('${row['name'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 13), overflow: TextOverflow.ellipsis)),
-                  ]),
-                  Text('Lv.${row['level'] ?? 0}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Text('${row['status'] ?? ''}', style: const TextStyle(color: gmGreen, fontSize: 12)),
-                  Text('${row['progress'] ?? 0}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Text('${row['kind'] ?? ''}', style: const TextStyle(color: gmMuted, fontSize: 12)),
+                  Text(
+                    '#$id',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        selected
+                            ? Icons.check_box
+                            : Icons.check_box_outline_blank,
+                        color: selected ? gmGold : gmMuted,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '${row['name'] ?? ''}',
+                          style: const TextStyle(color: gmInk, fontSize: 13),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    'Lv.${row['level'] ?? 0}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Text(
+                    '${row['status'] ?? ''}',
+                    style: const TextStyle(color: gmGreen, fontSize: 12),
+                  ),
+                  Text(
+                    '${row['progress'] ?? 0}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Text(
+                    '${row['kind'] ?? ''}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
                 ],
                 flex: const [2, 5, 1, 2, 2, 2],
                 selected: selected,
@@ -2305,7 +2612,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
       SizedBox(
         height: 430,
         child: Container(
-          decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+          decoration: BoxDecoration(
+            color: gmSurface,
+            border: Border.all(color: gmBorder),
+            borderRadius: BorderRadius.circular(8),
+          ),
           padding: const EdgeInsets.all(4),
           child: ListView.builder(
             itemCount: mail.length,
@@ -2315,12 +2626,33 @@ class GMWorkbenchState extends State<GMWorkbench> {
               final selected = selectedMailIds.contains(id);
               return _gmTableRow(
                 [
-                  Text('#$id', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Text('${row['sender'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 13), overflow: TextOverflow.ellipsis),
-                  Text('${row['text'] ?? ''}', style: const TextStyle(color: gmMuted, fontSize: 12), overflow: TextOverflow.ellipsis),
-                  Text('${row['attachments'] ?? ''}', style: const TextStyle(color: gmInk, fontSize: 12), overflow: TextOverflow.ellipsis),
-                  Text('${row['status'] ?? ''}', style: const TextStyle(color: gmMuted, fontSize: 12)),
-                  Text('${row['expires_at'] ?? ''}', style: const TextStyle(color: gmMuted, fontSize: 11)),
+                  Text(
+                    '#$id',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Text(
+                    '${row['sender'] ?? ''}',
+                    style: const TextStyle(color: gmInk, fontSize: 13),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${row['text'] ?? ''}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${row['attachments'] ?? ''}',
+                    style: const TextStyle(color: gmInk, fontSize: 12),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(
+                    '${row['status'] ?? ''}',
+                    style: const TextStyle(color: gmMuted, fontSize: 12),
+                  ),
+                  Text(
+                    '${row['expires_at'] ?? ''}',
+                    style: const TextStyle(color: gmMuted, fontSize: 11),
+                  ),
                 ],
                 flex: const [2, 3, 5, 3, 2, 3],
                 selected: selected,
@@ -2334,13 +2666,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
         ),
       ),
       const SizedBox(height: 12),
-      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Expanded(child: _inlineField('正文', mailText)),
-        const SizedBox(width: 10),
-        SizedBox(width: 140, child: _inlineField('金币附件', mailGold)),
-        const SizedBox(width: 10),
-        gmButton('发送金币 / 文本邮件', _sendMail),
-      ]),
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(child: _inlineField('正文', mailText)),
+          const SizedBox(width: 10),
+          SizedBox(width: 140, child: _inlineField('金币附件', mailGold)),
+          const SizedBox(width: 10),
+          gmButton('发送金币 / 文本邮件', _sendMail),
+        ],
+      ),
     ],
   );
 
@@ -2352,7 +2687,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
           title: '操作记录',
           desc: '查看当前账号的修改记录与操作原因。',
           children: [
-            const Text('发放、调整、删除均可追溯', style: TextStyle(color: gmMuted, fontSize: 12)),
+            const Text(
+              '发放、调整、删除均可追溯',
+              style: TextStyle(color: gmMuted, fontSize: 12),
+            ),
             const SizedBox(height: 10),
             gmButton('查看操作记录', _history),
           ],
@@ -2361,7 +2699,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
           title: '存档备份',
           desc: '修改前会自动创建备份，也可手动保存。',
           children: [
-            const Text('备份覆盖当前版本完整存档', style: TextStyle(color: gmMuted, fontSize: 12)),
+            const Text(
+              '备份覆盖当前版本完整存档',
+              style: TextStyle(color: gmMuted, fontSize: 12),
+            ),
             const SizedBox(height: 10),
             gmButton('立即备份', _backup),
           ],
@@ -2370,7 +2711,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
           title: '备份列表',
           desc: '核对已生成的备份时间和保存位置。',
           children: [
-            const Text('备份文件与玩家存档分开保存', style: TextStyle(color: gmMuted, fontSize: 12)),
+            const Text(
+              '备份文件与玩家存档分开保存',
+              style: TextStyle(color: gmMuted, fontSize: 12),
+            ),
             const SizedBox(height: 10),
             gmButton('查看备份列表', _backups),
           ],
@@ -2383,11 +2727,20 @@ class GMWorkbenchState extends State<GMWorkbench> {
           Container(
             constraints: const BoxConstraints(minHeight: 300),
             width: double.infinity,
-            decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
+            decoration: BoxDecoration(
+              color: gmSurface,
+              border: Border.all(color: gmBorder),
+              borderRadius: BorderRadius.circular(8),
+            ),
             padding: const EdgeInsets.all(14),
             child: SelectableText(
               output.isEmpty ? '暂无输出。' : output,
-              style: const TextStyle(color: gmInk, fontSize: 12, fontFamily: 'Consolas', height: 1.5),
+              style: const TextStyle(
+                color: gmInk,
+                fontSize: 12,
+                fontFamily: 'Consolas',
+                height: 1.5,
+              ),
             ),
           ),
         ],
@@ -2422,10 +2775,18 @@ class GMWorkbenchState extends State<GMWorkbench> {
       padding: const EdgeInsets.symmetric(horizontal: 22),
       child: Row(
         children: [
-          Icon(working ? Icons.hourglass_top : Icons.check_circle_outline, size: 14, color: tint),
+          Icon(
+            working ? Icons.hourglass_top : Icons.check_circle_outline,
+            size: 14,
+            color: tint,
+          ),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(label, overflow: TextOverflow.ellipsis, style: const TextStyle(color: gmInk, fontSize: 12)),
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(color: gmInk, fontSize: 12),
+            ),
           ),
           if (showPercent) ...[
             SizedBox(
@@ -2445,12 +2806,18 @@ class GMWorkbenchState extends State<GMWorkbench> {
           if (model.gmReady) ...[
             Text(
               gmOnline ? '在线' : '维护',
-              style: TextStyle(color: gmOnline ? gmGreen : gmGold, fontSize: 11),
+              style: TextStyle(
+                color: gmOnline ? gmGreen : gmGold,
+                fontSize: 11,
+              ),
             ),
             const SizedBox(width: 10),
           ],
           if (balances.isNotEmpty)
-            Text(balances.replaceAll('\n', ' · '), style: const TextStyle(color: gmMuted, fontSize: 11)),
+            Text(
+              balances.replaceAll('\n', ' · '),
+              style: const TextStyle(color: gmMuted, fontSize: 11),
+            ),
         ],
       ),
     );
@@ -2463,7 +2830,9 @@ class GMWorkbenchState extends State<GMWorkbench> {
       return Wrap(
         spacing: 14,
         runSpacing: 14,
-        children: cards.map((card) => SizedBox(width: width, child: card)).toList(),
+        children: cards
+            .map((card) => SizedBox(width: width, child: card))
+            .toList(),
       );
     },
   );
@@ -2487,7 +2856,16 @@ class GMWorkbenchState extends State<GMWorkbench> {
       children: [
         Row(
           children: [
-            Expanded(child: Text(title, style: const TextStyle(color: gmInk, fontSize: 15, fontWeight: FontWeight.w600))),
+            Expanded(
+              child: Text(
+                title,
+                style: const TextStyle(
+                  color: gmInk,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
             for (final action in actions) action,
           ],
         ),
@@ -2504,7 +2882,13 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Widget _gmField(String label, Widget control) => Row(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
-      SizedBox(width: 68, child: Text(label, style: const TextStyle(color: gmMuted, fontSize: 12))),
+      SizedBox(
+        width: 68,
+        child: Text(
+          label,
+          style: const TextStyle(color: gmMuted, fontSize: 12),
+        ),
+      ),
       Expanded(child: control),
     ],
   );
@@ -2514,8 +2898,18 @@ class GMWorkbenchState extends State<GMWorkbench> {
     child: RichText(
       text: TextSpan(
         children: [
-          TextSpan(text: value, style: const TextStyle(color: gmInk, fontSize: 18, fontWeight: FontWeight.w600)),
-          TextSpan(text: '  $tag', style: const TextStyle(color: gmMuted, fontSize: 11)),
+          TextSpan(
+            text: value,
+            style: const TextStyle(
+              color: gmInk,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          TextSpan(
+            text: '  $tag',
+            style: const TextStyle(color: gmMuted, fontSize: 11),
+          ),
         ],
       ),
     ),
@@ -2524,8 +2918,15 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Widget _gmEmpty(String text, {bool compact = false}) => Container(
     height: compact ? 120 : 260,
     alignment: Alignment.center,
-    decoration: BoxDecoration(color: gmSurface, border: Border.all(color: gmBorder), borderRadius: BorderRadius.circular(8)),
-    child: Text(text, style: const TextStyle(color: Color(0xff5c6570), fontSize: 13)),
+    decoration: BoxDecoration(
+      color: gmSurface,
+      border: Border.all(color: gmBorder),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: Text(
+      text,
+      style: const TextStyle(color: Color(0xff5c6570), fontSize: 13),
+    ),
   );
 
   Widget _gmTableRow(
@@ -2540,7 +2941,9 @@ class GMWorkbenchState extends State<GMWorkbench> {
     child: Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xff1b2433) : (stripe ? const Color(0xff14171c) : Colors.transparent),
+        color: selected
+            ? const Color(0xff1b2433)
+            : (stripe ? const Color(0xff14171c) : Colors.transparent),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Row(
@@ -2550,7 +2953,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
               flex: i < flex.length ? flex[i] : 1,
               child: header
                   ? DefaultTextStyle(
-                      style: const TextStyle(color: gmMuted, fontSize: 12, fontWeight: FontWeight.w500),
+                      style: const TextStyle(
+                        color: gmMuted,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
                       child: cells[i],
                     )
                   : cells[i],
@@ -2584,22 +2991,28 @@ class GMWorkbenchState extends State<GMWorkbench> {
   );
 
   /// 仅搜索输入框使用 40px 高度，其他输入框保持 30px。
-  Widget _searchFieldOnly(String hint, TextEditingController controller) => TextField(
-    controller: controller,
-    style: const TextStyle(color: gmInk, fontSize: 12),
-    textAlignVertical: TextAlignVertical.center,
-    decoration: _inputDecoration(hint: hint).copyWith(
-      constraints: const BoxConstraints.tightFor(height: gmSearchHeight),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-    ),
-  );
+  Widget _searchFieldOnly(String hint, TextEditingController controller) =>
+      TextField(
+        controller: controller,
+        style: const TextStyle(color: gmInk, fontSize: 12),
+        textAlignVertical: TextAlignVertical.center,
+        decoration: _inputDecoration(hint: hint).copyWith(
+          constraints: const BoxConstraints.tightFor(height: gmSearchHeight),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+        ),
+      );
 
-  Widget _searchField(String hint, TextEditingController controller) => SizedBox(
-    height: gmSearchHeight,
-    child: _searchFieldOnly(hint, controller),
-  );
+  Widget _searchField(String hint, TextEditingController controller) =>
+      SizedBox(
+        height: gmSearchHeight,
+        child: _searchFieldOnly(hint, controller),
+      );
 
-  Widget _searchFieldWithLabel(String label, TextEditingController controller, {double width = 150}) => SizedBox(
+  Widget _searchFieldWithLabel(
+    String label,
+    TextEditingController controller, {
+    double width = 150,
+  }) => SizedBox(
     width: width,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -2611,16 +3024,21 @@ class GMWorkbenchState extends State<GMWorkbench> {
     ),
   );
 
-  Widget _inlineField(String hint, TextEditingController controller) => SizedBox(
-    height: gmControlHeight,
-    child: TextField(
-      controller: controller,
-      style: const TextStyle(color: gmInk, fontSize: 12),
-      decoration: _inputDecoration(hint: hint),
-    ),
-  );
+  Widget _inlineField(String hint, TextEditingController controller) =>
+      SizedBox(
+        height: gmControlHeight,
+        child: TextField(
+          controller: controller,
+          style: const TextStyle(color: gmInk, fontSize: 12),
+          decoration: _inputDecoration(hint: hint),
+        ),
+      );
 
-  Widget _textField(String label, TextEditingController controller, {double width = 150}) => SizedBox(
+  Widget _textField(
+    String label,
+    TextEditingController controller, {
+    double width = 150,
+  }) => SizedBox(
     width: width,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -2650,8 +3068,13 @@ class GMWorkbenchState extends State<GMWorkbench> {
     fontSize: fontSize,
   );
 
-  Widget _stringDropdown(String label, List<String> values, String value, ValueChanged<String?> changed,
-      {double width = 150}) => SizedBox(
+  Widget _stringDropdown(
+    String label,
+    List<String> values,
+    String value,
+    ValueChanged<String?> changed, {
+    double width = 150,
+  }) => SizedBox(
     width: width,
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -2660,7 +3083,9 @@ class GMWorkbenchState extends State<GMWorkbench> {
         const SizedBox(height: 4),
         _compactDropdown<String>(
           value: value,
-          items: values.map((item) => RefDropdownItem<String>(value: item, label: item)).toList(),
+          items: values
+              .map((item) => RefDropdownItem<String>(value: item, label: item))
+              .toList(),
           onChanged: changed,
         ),
       ],
@@ -2668,7 +3093,11 @@ class GMWorkbenchState extends State<GMWorkbench> {
   );
 }
 
-Widget gmButton(String label, Future<void> Function() action, {double height = gmControlHeight}) => SizedBox(
+Widget gmButton(
+  String label,
+  Future<void> Function() action, {
+  double height = gmControlHeight,
+}) => SizedBox(
   height: height,
   child: FilledButton(
     style: FilledButton.styleFrom(
@@ -2682,7 +3111,11 @@ Widget gmButton(String label, Future<void> Function() action, {double height = g
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     ),
     onPressed: () => unawaited(action()),
-    child: Text(label, style: const TextStyle(fontSize: 12), overflow: TextOverflow.ellipsis),
+    child: Text(
+      label,
+      style: const TextStyle(fontSize: 12),
+      overflow: TextOverflow.ellipsis,
+    ),
   ),
 );
 
@@ -2700,6 +3133,10 @@ Widget _dangerButton(String label, Future<void> Function() action) => SizedBox(
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     ),
     onPressed: () => unawaited(action()),
-    child: Text(label, style: const TextStyle(fontSize: 12), overflow: TextOverflow.ellipsis),
+    child: Text(
+      label,
+      style: const TextStyle(fontSize: 12),
+      overflow: TextOverflow.ellipsis,
+    ),
   ),
 );

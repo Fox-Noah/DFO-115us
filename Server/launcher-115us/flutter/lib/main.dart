@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import 'launcher_controller.dart';
 import 'gm_workbench.dart';
+import 'shared/launcher_window_title_bar.dart';
 import 'news_body.dart';
 import 'diagnostics_panel.dart';
 import 'account_security_panel.dart';
@@ -189,189 +189,170 @@ class _PreviewHomeState extends State<PreviewHome> {
   Widget build(BuildContext context) => Scaffold(
     body: AnimatedBuilder(
       animation: model,
-      builder: (context, _) => LayoutBuilder(
-        builder: (context, bounds) {
-          final scale = math.min(
-            bounds.maxWidth / 1440,
-            bounds.maxHeight / 810,
-          );
-          return Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset('assets/background.webp', fit: BoxFit.cover),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Color(0x180e0c18),
-                      Color(0x000e0c18),
-                      Color(0x99100f1a),
-                    ],
-                    stops: [0, .50, 1],
-                  ),
-                ),
+      builder: (context, _) => Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset('assets/background.webp', fit: BoxFit.cover),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x180e0c18),
+                  Color(0x000e0c18),
+                  Color(0x99100f1a),
+                ],
+                stops: [0, .50, 1],
               ),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Color(0x00000000),
-                      Color(0x00151222),
-                      Color(0x44110e1c),
-                    ],
-                    stops: [0, .55, 1],
-                  ),
-                ),
+            ),
+          ),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [
+                  Color(0x00000000),
+                  Color(0x00151222),
+                  Color(0x44110e1c),
+                ],
+                stops: [0, .55, 1],
               ),
-              Center(
-                child: SizedBox(
-                  width: 1440 * scale,
-                  height: 810 * scale,
-                  child: FittedBox(
-                    child: SizedBox(width: 1440, height: 810, child: _stage()),
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
+            ),
+          ),
+          Positioned.fill(child: _stage()),
+        ],
       ),
     ),
   );
 
-  Widget _stage() => Stack(
+  Widget _stage() => Column(
     children: [
-      if (gmPage)
-        Positioned.fill(
-          child: GMWorkbench(
-            key: gmKey,
-            controller: model,
-            onTargetsChanged: () {
-              if (mounted) setState(() {});
-            },
-          ),
-        ),
-      Positioned(
-        left: 0,
-        right: 0,
-        top: 0,
-        height: 68,
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onPanStart: (_) => windowAction('drag'),
-          onDoubleTap: () => windowAction('maximize'),
-        ),
-      ),
-      Positioned(
-        left: 40,
-        top: 12,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+      LauncherWindowTitleBar(
+        title: 'DNF_Start · 115US',
+        onDrag: () => unawaited(windowAction('drag')),
+        onToggleMaximize: () => unawaited(windowAction('maximize')),
+        onMinimize: () => unawaited(windowAction('minimize')),
+        onClose: () => unawaited(windowAction('close')),
+        leadingControls: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(
-              'brand/witch.png',
-              width: 44,
-              height: 44,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(width: 10),
-            Container(
-              height: 30,
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0x72201f30),
-                borderRadius: BorderRadius.circular(15),
-                border: Border.all(color: const Color(0x20ffffff)),
-              ),
-              child: const Text(
-                '115 级  ·  阿拉德冒险',
-                style: TextStyle(
-                  fontSize: 10,
-                  color: Color(0xffe5ddef),
-                  letterSpacing: 1.2,
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
             if (model.gmAvailable) _pageSwitch(),
             if (gmPage) ...[const SizedBox(width: 10), _gmTopTargets()],
           ],
         ),
+        trailingActions: _titleBarActions(),
       ),
-      Positioned(
-        right: 24,
-        top: 17,
-        child: Row(
-          children: [
-            if (model.diagnosticsEnabled)
-              TextButton.icon(
-                key: const Key('diagnostics-active'),
-                onPressed: _diagnostics,
-                icon: const Icon(Icons.monitor_heart_outlined, size: 16),
-                label: const Text('诊断已开启', style: TextStyle(fontSize: 11)),
+      Expanded(
+        child: gmPage
+            ? GMWorkbench(
+                key: gmKey,
+                controller: model,
+                onTargetsChanged: () {
+                  if (mounted) setState(() {});
+                },
               )
-            else if ((model.diagnostics['sessionLedgers'] as List? ?? const [])
-                .any((s) => s is Map && s['running'] == true))
-              TextButton.icon(
-                key: const Key('diagnostics-session-shortcut'),
-                onPressed: () => _diagnostics(initialTab: 1),
-                icon: const Icon(Icons.visibility_outlined, size: 16),
-                label: const Text('进图诊断', style: TextStyle(fontSize: 11)),
-              ),
-            _icon(Icons.settings_outlined, '设置', _settings, key: 'settings'),
-            const SizedBox(width: 10),
-            _icon(Icons.remove_rounded, '最小化', () => windowAction('minimize')),
-            const SizedBox(width: 10),
-            _icon(
-              Icons.crop_square_rounded,
-              '窗口化',
-              () => windowAction('maximize'),
-            ),
-            const SizedBox(width: 10),
-            _icon(Icons.close_rounded, '关闭', () => windowAction('close')),
-          ],
-        ),
+            : _loginContent(),
       ),
-      if (!gmPage)
-        Positioned(left: 40, bottom: 67, width: 435, child: _announcements()),
-      if (!gmPage)
-        Positioned(right: 42, top: 108, width: 388, child: _loginPanel()),
-      if (!gmPage)
-        const Positioned(
-          left: 0,
-          right: 0,
-          bottom: 24,
-          child: Center(
-            child: Text(
-              '愿每一次重逢，都成为新的冒险。',
-              style: TextStyle(
-                color: Color(0xffa6a0b2),
-                fontSize: 11,
-                letterSpacing: 1,
-              ),
-            ),
-          ),
+    ],
+  );
+
+  Widget _titleBarActions() => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (model.diagnosticsEnabled)
+        IconButton(
+          key: const Key('diagnostics-active'),
+          tooltip: '诊断已开启',
+          onPressed: _diagnostics,
+          icon: const Icon(Icons.monitor_heart_outlined, size: 17),
+        )
+      else if ((model.diagnostics['sessionLedgers'] as List? ?? const []).any(
+        (session) => session is Map && session['running'] == true,
+      ))
+        IconButton(
+          key: const Key('diagnostics-session-shortcut'),
+          tooltip: '进图诊断',
+          onPressed: () => _diagnostics(initialTab: 1),
+          icon: const Icon(Icons.visibility_outlined, size: 17),
         ),
-      if (!gmPage)
-        Positioned(
-          right: 42,
-          bottom: 20,
-          child: Row(
+      _icon(Icons.settings_outlined, '设置', _settings, key: 'settings'),
+      const SizedBox(width: 6),
+    ],
+  );
+
+  Widget _loginContent() => LayoutBuilder(
+    builder: (context, constraints) {
+      final wide = constraints.maxWidth >= 1000 && constraints.maxHeight >= 700;
+      if (!wide) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(22),
+          child: Column(
             children: [
-              _link(
-                '使用帮助',
-                () => _article(
-                  '开启你的阿拉德之旅',
-                  '选择包含 DFO.exe、Script.pvf 和 ImagePacks2 等完整资源的客户端目录。所有玩家使用同一账号登录页，启动器会自动连接服务。\n\n若选择了外层文件夹，登录器会自动向下探测一层客户端子目录。记住的密码使用当前 Windows 用户身份加密保存在本机。',
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth - 44,
                 ),
+                child: _loginPanel(),
+              ),
+              const SizedBox(height: 18),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: constraints.maxWidth - 44,
+                ),
+                child: _announcements(),
               ),
             ],
           ),
-        ),
-    ],
+        );
+      }
+      final announcementWidth = (constraints.maxWidth * 0.42).clamp(
+        340.0,
+        435.0,
+      );
+      final loginWidth = (constraints.maxWidth * 0.38).clamp(340.0, 388.0);
+      return Stack(
+        children: [
+          Positioned(
+            left: 28,
+            bottom: 48,
+            width: announcementWidth,
+            child: _announcements(),
+          ),
+          Positioned(
+            right: 32,
+            top: 34,
+            width: loginWidth,
+            child: _loginPanel(),
+          ),
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 18,
+            child: Center(
+              child: Text(
+                '愿每一次重逢，都成为新的冒险。',
+                style: TextStyle(
+                  color: Color(0xffa6a0b2),
+                  fontSize: 11,
+                  letterSpacing: 1,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            right: 32,
+            bottom: 14,
+            child: _link(
+              '使用帮助',
+              () => _article(
+                '开启你的阿拉德之旅',
+                '选择包含 DFO.exe、Script.pvf 和 ImagePacks2 等完整资源的客户端目录。所有玩家使用同一账号登录页，启动器会自动连接服务。\n\n若选择了外层文件夹，登录器会自动向下探测一层客户端子目录。记住的密码使用当前 Windows 用户身份加密保存在本机。',
+              ),
+            ),
+          ),
+        ],
+      );
+    },
   );
 
   Widget _announcements() {
