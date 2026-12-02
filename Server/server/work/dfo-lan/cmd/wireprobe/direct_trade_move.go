@@ -24,6 +24,8 @@ func (client *gameConnection) directTradeMove(move protocol.ItemMoveRequest) dis
 	if session == nil || w.loot == nil {
 		return refuse(fmt.Errorf("交易会话不可用"))
 	}
+	session.wireMu.Lock()
+	defer session.wireMu.Unlock()
 	peer := client.tradePeer(session, w.role.ID)
 	if peer == nil {
 		return refuse(fmt.Errorf("对方已离开交易区域"))
@@ -108,6 +110,10 @@ func (client *gameConnection) directTradeMove(move protocol.ItemMoveRequest) dis
 			client.directTrades.remove(session)
 			client.directTradeCancelNotices(w.peer, peer)
 		}
+	} else {
+		client.event(map[string]any{"kind": "direct_trade_offer_sent", "actor": w.peer.actorID,
+			"target_actor": peer.actorID, "slot": slot, "template": item.Template,
+			"quantity": move.Count, "withdraw": withdraw, "bytes": len(notice)})
 	}
 	return dispatchHandled
 }

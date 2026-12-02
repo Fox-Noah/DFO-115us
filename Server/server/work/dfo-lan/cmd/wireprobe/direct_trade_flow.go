@@ -105,6 +105,7 @@ func (h *directTradeHub) leave(peer *lanPeer) {
 	other := session.peers[1-i]
 	if other != nil && other.send != nil {
 		_ = other.send(0, protocol.NotiDirectTradeCancel, protocol.DirectTradeCancelNotice(peer.actorID, other.actorID, 1))
+		other.queueTradeInventoryRefresh()
 	}
 }
 
@@ -305,6 +306,8 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 		return dispatchNext
 	}
 	peer := client.tradePeer(session, w.role.ID)
+	session.wireMu.Lock()
+	defer session.wireMu.Unlock()
 	switch state {
 	case 0, 1, 5:
 		if !session.setLocked(w.role.ID, state != 0) {
@@ -314,12 +317,14 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 		if state != 0 {
 			noticeState = 1
 		}
-		for _, recipient := range []*lanPeer{w.peer, peer} {
-			if recipient != nil {
-				if err := recipient.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(w.peer.actorID, noticeState)); err != nil {
-					client.event(map[string]any{"kind": "direct_trade_lock_notice_error", "error": err.Error()})
-				}
-			}
+		client.sendTradeLockNotice(peer, w.peer.actorID, noticeState)
+		if noticeState == 0 {
+			client.sendTradeLockNotice(w.peer, w.peer.actorID, 0)
+		} else if peer != nil && session.bothLocked() {
+			// N17 for one's own lock sets the client's "cancel on incoming
+			// offer" state. Echo it only when neither side can edit.
+			client.sendTradeLockNotice(w.peer, w.peer.actorID, 1)
+			client.sendTradeLockNotice(peer, peer.actorID, 1)
 		}
 	case 2:
 		if !session.cancel(w.role.ID) {
@@ -340,6 +345,14 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 		}
 	}
 	return client.directTradeAck(protocol.CmdDirectTradeState)
+}
+
+func (client *gameConnection) sendTradeLockNotice(recipient *lanPeer, actor uint16, state byte) {
+	if recipient != nil {
+		if err := recipient.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(actor, state)); err != nil {
+			client.event(map[string]any{"kind": "direct_trade_lock_notice_error", "error": err.Error()})
+		}
+	}
 }
 
 // directTradeConfirm settles both offers in one database transaction. Each
@@ -412,12 +425,7 @@ func (client *gameConnection) directTradeFinish(peer *lanPeer) {
 	if err := client.refreshTradeInventory(); err != nil {
 		client.event(map[string]any{"kind": "direct_trade_refresh_error", "error": err.Error()})
 	}
-	if peer != nil {
-		select {
-		case peer.tradeInventoryChanged <- peer:
-		default:
-		}
-	}
+	peer.queueTradeInventoryRefresh()
 }
 
 func (client *gameConnection) refreshTradeInventory() error {
@@ -451,9 +459,20 @@ func (client *gameConnection) directTradeCancelNotices(self, peer *lanPeer) {
 	notice := protocol.DirectTradeCancelNotice(first, second, 1)
 	if self != nil {
 		_ = self.send(0, protocol.NotiDirectTradeCancel, notice)
+		self.queueTradeInventoryRefresh()
 	}
 	if peer != nil {
 		_ = peer.send(0, protocol.NotiDirectTradeCancel, notice)
+		peer.queueTradeInventoryRefresh()
+	}
+}
+
+func (p *lanPeer) queueTradeInventoryRefresh() {
+	if p != nil {
+		select {
+		case p.tradeInventoryChanged <- p:
+		default:
+		}
 	}
 }
 

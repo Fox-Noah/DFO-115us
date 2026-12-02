@@ -18,6 +18,7 @@ var errDirectTradeSettlement = errors.New("交易结算失败")
 // directTradeSession owns one invitation and a revision shared by both offers.
 // The actor routing layer establishes the two participants before creating it.
 type directTradeSession struct {
+	wireMu                     sync.Mutex
 	mu                         sync.Mutex
 	parties                    [2]database.DirectTradeParty
 	peers                      [2]*lanPeer
@@ -84,7 +85,6 @@ func (s *directTradeSession) setOfferSlot(character int64, slot uint16, item pro
 	}
 	s.offers[i].Items = items
 	s.revision++
-	s.locked = [2]bool{}
 	s.confirmed = [2]bool{}
 	return slot, nil
 }
@@ -99,10 +99,15 @@ func (s *directTradeSession) setOfferGold(character int64, amount uint32) error 
 	if s.offers[i].Gold != amount {
 		s.offers[i].Gold = amount
 		s.revision++
-		s.locked = [2]bool{}
 		s.confirmed = [2]bool{}
 	}
 	return nil
+}
+
+func (s *directTradeSession) bothLocked() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.locked[0] && s.locked[1]
 }
 
 func (s *directTradeSession) accept(character int64) (uint64, error) {
