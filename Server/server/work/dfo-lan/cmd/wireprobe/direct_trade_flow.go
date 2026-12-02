@@ -309,29 +309,27 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 	session.wireMu.Lock()
 	defer session.wireMu.Unlock()
 	switch state {
-	case 0, 1, 5:
-		if !session.setLocked(w.role.ID, state != 0) {
+	case 0, 5:
+		if !session.setLocked(w.role.ID, state == 5) {
 			return dispatchHandled
 		}
-		noticeState := byte(0)
-		if state != 0 {
-			noticeState = 1
-		}
-		client.sendTradeLockNotice(peer, w.peer.actorID, noticeState)
-		if noticeState == 0 {
-			client.sendTradeLockNotice(w.peer, w.peer.actorID, 0)
-		} else if peer != nil && session.bothLocked() {
+		if state == 5 && peer != nil && session.bothLocked() {
 			for _, recipient := range []*lanPeer{w.peer, peer} {
 				if err := recipient.send(0, protocol.NotiDirectTradeReveal, nil); err != nil {
 					client.event(map[string]any{"kind": "direct_trade_reveal_error", "error": err.Error()})
 					return dispatchClose
 				}
 			}
-			// N17 for one's own lock sets the client's "cancel on incoming
-			// offer" state. Echo it only when neither side can edit.
-			client.sendTradeLockNotice(w.peer, w.peer.actorID, 1)
-			client.sendTradeLockNotice(peer, peer.actorID, 1)
 		}
+		// Keep the native state 5: state 1 advances to the confirmation dialog.
+		client.sendTradeLockNotice(peer, w.peer.actorID, state)
+		client.sendTradeLockNotice(w.peer, w.peer.actorID, state)
+	case 1:
+		if peer == nil || !session.bothLocked() {
+			return dispatchHandled
+		}
+		client.sendTradeLockNotice(peer, w.peer.actorID, 1)
+		client.sendTradeLockNotice(w.peer, w.peer.actorID, 1)
 	case 2:
 		if !session.cancel(w.role.ID) {
 			return dispatchHandled
