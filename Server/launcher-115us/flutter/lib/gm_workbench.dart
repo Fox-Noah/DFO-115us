@@ -1956,7 +1956,7 @@ class GMWorkbenchState extends State<GMWorkbench> {
         gmButton('搜索', () async {
           catalogOffset = 0;
           await _loadCatalog(mode);
-        }),
+        }, height: gmSearchHeight),
         const SizedBox(width: 10),
         Text(catalogPageInfo, style: const TextStyle(color: gmGold, fontSize: 12)),
       ]),
@@ -2587,8 +2587,10 @@ class GMWorkbenchState extends State<GMWorkbench> {
   Widget _searchFieldOnly(String hint, TextEditingController controller) => TextField(
     controller: controller,
     style: const TextStyle(color: gmInk, fontSize: 12),
+    textAlignVertical: TextAlignVertical.center,
     decoration: _inputDecoration(hint: hint).copyWith(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+      constraints: const BoxConstraints.tightFor(height: gmSearchHeight),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
     ),
   );
 
@@ -2666,8 +2668,8 @@ class GMWorkbenchState extends State<GMWorkbench> {
   );
 }
 
-Widget gmButton(String label, Future<void> Function() action) => SizedBox(
-  height: gmControlHeight,
+Widget gmButton(String label, Future<void> Function() action, {double height = gmControlHeight}) => SizedBox(
+  height: height,
   child: FilledButton(
     style: FilledButton.styleFrom(
       backgroundColor: Colors.transparent,
@@ -2675,8 +2677,8 @@ Widget gmButton(String label, Future<void> Function() action) => SizedBox(
       side: const BorderSide(color: Color(0xff2a2f38)),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       padding: const EdgeInsets.symmetric(horizontal: 10),
-      minimumSize: const Size(0, gmControlHeight),
-      maximumSize: const Size(double.infinity, gmControlHeight),
+      minimumSize: Size(0, height),
+      maximumSize: Size(double.infinity, height),
       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
     ),
     onPressed: () => unawaited(action()),
