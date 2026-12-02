@@ -5,7 +5,9 @@ import (
 	"dfolan/internal/catalog/pvf"
 	"encoding/binary"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"log"
 	"math"
 )
 
@@ -16,6 +18,12 @@ import (
 const CustomOptionExperienceOffset = 140
 
 const customOptionGrowthVersion = 3
+
+type missingCustomOptionGrowthLevel uint16
+
+func (id missingCustomOptionGrowthLevel) Error() string {
+	return fmt.Sprintf("custom option %d has no growth level", uint16(id))
+}
 
 var legacyCustomOptionThresholds = [...]uint16{0, 100, 250, 450, 700, 1000, 1400, 1900, 2500, 3200, 4000, 5000, 6200, 7600, 9200}
 
@@ -169,7 +177,7 @@ func (g *CustomOptionGrowth) prepare(item BagEquipment, policies map[uint16]Cust
 		}
 		oldLevel := g.LevelByID[id]
 		if oldLevel == 0 {
-			return item, fmt.Errorf("custom option %d has no growth level", id)
+			return item, missingCustomOptionGrowthLevel(id)
 		}
 		family := policies[id].Family
 		maximum, err := g.familyMaximum(family)
@@ -248,7 +256,14 @@ func AwardEquippedCustomOptionExperience(state json.RawMessage, gain uint32) (js
 	for i, item := range b.Worn {
 		next, gained, err := customGrowthSource(item, gain)
 		if err != nil {
-			return nil, 0, err
+			var missing missingCustomOptionGrowthLevel
+			if !errors.As(err, &missing) {
+				return nil, 0, err
+			}
+			// An old or unregistered option must not roll back the entire
+			// dungeon clear. Keep this item intact for explicit save repair.
+			log.Printf("dungeon clear skipped equipment option growth: template=%d slot=%d: %v", item.Template, item.Slot, missing)
+			continue
 		}
 		b.Worn[i] = next
 		total += gained

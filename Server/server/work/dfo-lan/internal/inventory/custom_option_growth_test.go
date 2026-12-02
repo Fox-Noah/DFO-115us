@@ -96,19 +96,29 @@ func TestCustomGrowthOnlyWornEquipmentAndDifficultyAward(t *testing.T) {
 	item := BagEquipment{Slot: 12, Template: 100, Durability: 40, Record: row[:], CustomOptionsVersion: 2, CustomOptionsTemplate: 100}
 	bagItem := item
 	bagItem.Slot = 9
-	state, err := SaveBag(json.RawMessage("{\"future_field\":77}"), Bag{Version: "ordinary-bag-v1", Worn: []BagEquipment{item}, Equipment: []BagEquipment{bagItem}})
+	legacy := item
+	legacy.Slot = 13
+	legacyRow := protocol.OrdinaryItem(13, 100, 0)
+	legacy.Record = legacyRow[:]
+	binary.LittleEndian.PutUint16(legacy.Record[CustomOptionOffset:], 49574)
+	legacy.CustomOptionExperience = []uint16{17, 0, 0, 0}
+	state, err := SaveBag(json.RawMessage("{\"future_field\":77}"), Bag{Version: "ordinary-bag-v1", Worn: []BagEquipment{legacy, item}, Equipment: []BagEquipment{bagItem}})
 	if err != nil {
 		t.Fatal(err)
 	}
 	state, gain, err := AwardEquippedCustomOptionExperience(state, 3)
-	if err != nil || gain != 70 {
+	if err != nil || gain != 3 {
 		t.Fatalf("gain=%d err=%v", gain, err)
 	}
 	bag, err := ReadBag(state)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if bag.Worn[0].CustomOptionExperience[0] != 70 || len(bag.Equipment[0].CustomOptionExperience) != 0 ||
+	if !bytes.Equal(bag.Worn[0].Record, legacy.Record) || bag.Worn[0].CustomOptionExperience[0] != 17 ||
+		bag.Worn[0].CustomOptionGrowthVersion != legacy.CustomOptionGrowthVersion {
+		t.Fatal("unregistered option changed")
+	}
+	if bag.Worn[1].CustomOptionExperience[0] != 3 || len(bag.Equipment[0].CustomOptionExperience) != 0 ||
 		!bytes.Contains(state, []byte("\"future_field\":77")) {
 		t.Fatal("unworn gear or unrelated state changed")
 	}
