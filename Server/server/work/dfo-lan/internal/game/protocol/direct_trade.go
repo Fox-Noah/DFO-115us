@@ -15,6 +15,8 @@ const (
 	NotiDirectTradeCancel uint16 = 16
 	NotiDirectTradeState  uint16 = 17
 	NotiDirectTradeFinish uint16 = 18
+	// The 0x145309bc0 handler consumes no payload and opens the peer offer view.
+	NotiDirectTradeReveal uint16 = 642
 )
 
 // IsDirectTradeMove distinguishes trade escrow from ordinary C19 inventory

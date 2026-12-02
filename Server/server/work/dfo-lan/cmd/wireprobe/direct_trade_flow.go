@@ -321,6 +321,12 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 		if noticeState == 0 {
 			client.sendTradeLockNotice(w.peer, w.peer.actorID, 0)
 		} else if peer != nil && session.bothLocked() {
+			for _, recipient := range []*lanPeer{w.peer, peer} {
+				if err := recipient.send(0, protocol.NotiDirectTradeReveal, nil); err != nil {
+					client.event(map[string]any{"kind": "direct_trade_reveal_error", "error": err.Error()})
+					return dispatchClose
+				}
+			}
 			// N17 for one's own lock sets the client's "cancel on incoming
 			// offer" state. Echo it only when neither side can edit.
 			client.sendTradeLockNotice(w.peer, w.peer.actorID, 1)
