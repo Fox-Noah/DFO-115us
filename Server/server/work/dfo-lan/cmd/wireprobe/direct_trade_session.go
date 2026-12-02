@@ -1,0 +1,140 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"dfolan/internal/database"
+	"dfolan/internal/inventory"
+	"encoding/json"
+	"fmt"
+	"slices"
+	"sync"
+)
+
+// directTradeSession owns one invitation and a revision shared by both offers.
+// The actor routing layer establishes the two participants before creating it.
+type directTradeSession struct {
+	mu                         sync.Mutex
+	parties                    [2]database.DirectTradeParty
+	key                        string
+	accepted, settling, closed bool
+	revision                   uint64
+	confirmed                  [2]bool
+	offers                     [2]inventory.DirectTradeOffer
+	inventoryHashes            [2][sha256.Size]byte
+}
+
+func (s *directTradeSession) accept(character int64) (uint64, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.closed || s.settling || s.accepted || character != s.parties[1].CharacterID {
+		return s.revision, fmt.Errorf("交易邀请已失效或不属于该角色")
+	}
+	s.accepted = true
+	s.revision++
+	return s.revision, nil
+}
+
+func (s *directTradeSession) changeOffer(character int64, offer inventory.DirectTradeOffer) (uint64, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	i := s.participant(character)
+	if i < 0 || !s.accepted || s.closed || s.settling {
+		return s.revision, fmt.Errorf("当前交易无法变更报价")
+	}
+	if s.offers[i].Gold == offer.Gold && slices.Equal(s.offers[i].Items, offer.Items) {
+		return s.revision, nil
+	}
+	offer.Items = slices.Clone(offer.Items)
+	s.offers[i] = offer
+	s.revision++
+	s.confirmed = [2]bool{}
+	return s.revision, nil
+}
+
+func (s *directTradeSession) unconfirm(character int64) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.participant(character) < 0 || s.closed || s.settling {
+		return false
+	}
+	s.confirmed = [2]bool{}
+	return true
+}
+
+// currentRevision is the revision an unmodified C24 state would confirm.
+// confirm() re-checks it under the same lock before settling.
+func (s *directTradeSession) currentRevision() uint64 {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.revision
+}
+
+func (s *directTradeSession) cancel(character int64) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.participant(character) < 0 || s.closed || s.settling {
+		return false
+	}
+	s.closed = true
+	return true
+}
+
+func (s *directTradeSession) participant(character int64) int {
+	for i, p := range s.parties {
+		if character > 0 && p.CharacterID == character {
+			return i
+		}
+	}
+	return -1
+}
+
+func (s *directTradeSession) confirm(ctx context.Context, character int64, revision uint64, state json.RawMessage,
+	store *database.Store, exchange func([2]json.RawMessage, [2]inventory.DirectTradeOffer) ([2]json.RawMessage, error),
+) ([2]database.Character, bool, error) {
+	s.mu.Lock()
+	i := s.participant(character)
+	if i < 0 || !s.accepted || s.closed || s.settling || revision != s.revision {
+		s.mu.Unlock()
+		return [2]database.Character{}, false, fmt.Errorf("交易报价已改变或交易已结束")
+	}
+	if store == nil || exchange == nil {
+		s.mu.Unlock()
+		return [2]database.Character{}, false, fmt.Errorf("交易结算未就绪")
+	}
+	fingerprint, err := directTradeInventoryHash(state)
+	if err != nil {
+		s.mu.Unlock()
+		return [2]database.Character{}, false, err
+	}
+	s.inventoryHashes[i], s.confirmed[i] = fingerprint, true
+	if !s.confirmed[1-i] {
+		s.mu.Unlock()
+		return [2]database.Character{}, false, nil
+	}
+	s.settling = true
+	offers, hashes := s.offers, s.inventoryHashes
+	s.mu.Unlock()
+
+	roles, applied, err := store.CommitDirectTrade(ctx, s.parties, s.key, func(roles [2]database.Character) ([2]json.RawMessage, error) {
+		for j, role := range roles {
+			hash, err := directTradeInventoryHash(role.State)
+			if err != nil || hash != hashes[j] {
+				return [2]json.RawMessage{}, fmt.Errorf("交易确认后背包发生变化")
+			}
+		}
+		return exchange([2]json.RawMessage{roles[0].State, roles[1].State}, offers)
+	})
+	s.mu.Lock()
+	s.settling, s.closed = false, true
+	s.mu.Unlock()
+	return roles, applied, err
+}
+
+func directTradeInventoryHash(state json.RawMessage) ([sha256.Size]byte, error) {
+	var document map[string]json.RawMessage
+	if err := json.Unmarshal(state, &document); err != nil {
+		return [sha256.Size]byte{}, err
+	}
+	return sha256.Sum256(document["inventory"]), nil
+}

@@ -51,6 +51,8 @@ var beforeClientTypeDispatch = [...]clientDispatchStage{
 	(*gameConnection).dispatchSpecialEquipment,
 	(*gameConnection).dispatchPartyEndpoint,
 	(*gameConnection).dispatchPartyConnectionCheck,
+	// C10/C11 的交易 mode1 与普通组队邀请共用命令号，必须先按 mode 分流。
+	(*gameConnection).dispatchDirectTrade,
 	(*gameConnection).dispatchPartyTown,
 	// CMD2423 上报的 +83920/+83928 是组队申请弹窗里的装备分数/支援兵加成：
 	// 先记值并重发 mode0，再让通用链继续把它当成普通命令处理。

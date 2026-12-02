@@ -25,6 +25,7 @@ type gameConnection struct {
 	lastPartySelectionReturn   time.Time
 	pendingPartySettlement     *partyDungeonSettlement
 	*gatewayRuntime
+	directTrades         *directTradeHub
 	partyNetworkChanges  <-chan struct{}
 	partyNetworkGroup    uint16
 	partyNetworkSeats    [4]uint16
@@ -77,7 +78,7 @@ type gameGateway struct {
 }
 
 func (gateway *gameGateway) handleClient(c net.Conn, channel uint32) {
-	client := &gameConnection{gatewayRuntime: gateway.runtime, characters: gateway.runtime.characters, channel: channel, channelCfg: gateway.channels, channelTypes: gateway.channelTypes, event: gateway.event}
+	client := &gameConnection{gatewayRuntime: gateway.runtime, characters: gateway.runtime.characters, channel: channel, channelCfg: gateway.channels, channelTypes: gateway.channelTypes, event: gateway.event, directTrades: gateway.runtime.directTrades}
 	client.peer = ""
 	// Recover after the reader, timers, world membership and socket have closed.
 	// recover() must run in the directly deferred function. Fill the peer at

@@ -81,6 +81,7 @@ type gatewayRuntime struct {
 	gameStore          *database.Store
 	onlineGM           *onlineGMRegistry
 	hub                *lanHub
+	directTrades       *directTradeHub
 	partyHub           *party.Hub
 	partyUDP           *partyudp.Relay
 	itemService        *inventory.ItemService
@@ -1117,7 +1118,7 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 			v, ok, err := itemService.Equipment.RewardPoolProjection(id, level)
 			return legion.ApocalypseFlipEquipment{Grade: v.Grade, Rarity: v.Rarity, EquipmentType: v.EquipmentType, AttachType: v.AttachType, HasDurability: v.HasDurability}, ok, err
 		}
-		apocFlipPool, e := legion.BuildApocalypseFlipGearPool(*pvfCatalogs.Items, apocResolver, apocPolicy, progressionService.Rules.LevelCap)
+		apocFlipPool, e := pvfCatalogs.ApocalypseFlipGearPool(gear, apocResolver, apocPolicy, localPolicy, progressionService.Rules.LevelCap)
 		if e != nil {
 			return nil, nil, e
 		}
@@ -1850,6 +1851,7 @@ func prepareRuntime(startup Config) (prepared *gatewayRuntime, cleanup func(), p
 		gameHost:              gameHost,
 		gameStore:             gameStore,
 		hub:                   hub,
+		directTrades:          newDirectTradeHub(),
 		partyHub:              partyHub,
 		partyUDP:              partyUDP,
 		itemService:           itemService,
