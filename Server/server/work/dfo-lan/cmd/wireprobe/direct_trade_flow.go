@@ -306,18 +306,22 @@ func (client *gameConnection) directTradeState(payload []byte) dispatchAction {
 	}
 	peer := client.tradePeer(session, w.role.ID)
 	switch state {
-	case 0, 1:
-		if !session.setLocked(w.role.ID, state == 1) {
+	case 0, 1, 5:
+		if !session.setLocked(w.role.ID, state != 0) {
 			return dispatchHandled
+		}
+		noticeState := byte(0)
+		if state != 0 {
+			noticeState = 1
 		}
 		for _, recipient := range []*lanPeer{w.peer, peer} {
 			if recipient != nil {
-				if err := recipient.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(w.peer.actorID, state)); err != nil {
+				if err := recipient.send(0, protocol.NotiDirectTradeState, protocol.DirectTradeStateNotice(w.peer.actorID, noticeState)); err != nil {
 					client.event(map[string]any{"kind": "direct_trade_lock_notice_error", "error": err.Error()})
 				}
 			}
 		}
-	case 2, 5:
+	case 2:
 		if !session.cancel(w.role.ID) {
 			return dispatchHandled
 		}

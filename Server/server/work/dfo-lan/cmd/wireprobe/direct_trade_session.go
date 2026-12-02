@@ -54,7 +54,7 @@ func (s *directTradeSession) setOfferSlot(character int64, slot uint16, item pro
 		delete(s.offers[i].Fingerprints, slots[slot])
 		delete(slots, slot)
 	} else {
-		for slot = 0; slot < 8; slot++ {
+		for slot = 1; slot < 8; slot++ {
 			if _, exists := slots[slot]; !exists {
 				break
 			}
@@ -84,6 +84,22 @@ func (s *directTradeSession) setOfferSlot(character int64, slot uint16, item pro
 	s.locked = [2]bool{}
 	s.confirmed = [2]bool{}
 	return slot, nil
+}
+
+func (s *directTradeSession) setOfferGold(character int64, amount uint32) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	i := s.participant(character)
+	if i < 0 || !s.accepted || s.closed || s.settling || s.locked[i] {
+		return fmt.Errorf("当前交易无法变更金币")
+	}
+	if s.offers[i].Gold != amount {
+		s.offers[i].Gold = amount
+		s.revision++
+		s.locked = [2]bool{}
+		s.confirmed = [2]bool{}
+	}
+	return nil
 }
 
 func (s *directTradeSession) accept(character int64) (uint64, error) {

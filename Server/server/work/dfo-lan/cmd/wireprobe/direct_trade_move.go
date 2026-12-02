@@ -30,6 +30,9 @@ func (client *gameConnection) directTradeMove(move protocol.ItemMoveRequest) dis
 	}
 	item := protocol.MailSendItem{List: move.SourceList, Slot: move.SourceSlot, Template: move.SourceItem, Amount: move.Count}
 	withdraw := move.SourceList == protocol.DirectTradeContainer
+	gold := move.SourceSlot == 0 && move.SourceItem == 0 &&
+		((move.SourceList == 0 && move.DestinationList == protocol.DirectTradeContainer) ||
+			(withdraw && move.DestinationList == 0))
 	var row [protocol.CurrentItemRecordSize]byte
 	var equipment bool
 	var fingerprint [sha256.Size]byte
@@ -49,21 +52,39 @@ func (client *gameConnection) directTradeMove(move protocol.ItemMoveRequest) dis
 		if err != nil {
 			return refuse(err)
 		}
-		_, asset, err := bag.TakeMailItem(w.loot.Catalog, w.loot.Equipment, item)
-		if err != nil {
-			return refuse(err)
-		}
-		row, err = asset.Row()
-		if err != nil {
-			return refuse(err)
-		}
-		equipment = asset.Equipment != nil
-		fingerprint, err = inventory.DirectTradeAssetFingerprint(asset)
-		if err != nil {
-			return refuse(err)
+		if gold {
+			if move.Count > bag.Gold {
+				return refuse(fmt.Errorf("交易金币不足"))
+			}
+			row = protocol.OrdinaryItem(0, 0, move.Count)
+		} else {
+			_, asset, err := bag.TakeMailItem(w.loot.Catalog, w.loot.Equipment, item)
+			if err != nil {
+				return refuse(err)
+			}
+			row, err = asset.Row()
+			if err != nil {
+				return refuse(err)
+			}
+			equipment = asset.Equipment != nil
+			fingerprint, err = inventory.DirectTradeAssetFingerprint(asset)
+			if err != nil {
+				return refuse(err)
+			}
 		}
 	}
-	slot, err := session.setOfferSlot(w.role.ID, move.SourceSlot, item, fingerprint, withdraw)
+	var slot uint16
+	var err error
+	if gold {
+		amount := move.Count
+		if withdraw {
+			amount = 0
+			row = protocol.OrdinaryItem(0, 0, 0)
+		}
+		err = session.setOfferGold(w.role.ID, amount)
+	} else {
+		slot, err = session.setOfferSlot(w.role.ID, move.SourceSlot, item, fingerprint, withdraw)
+	}
 	if err != nil {
 		return refuse(err)
 	}
