@@ -69,7 +69,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from "vue";
 import {
   Check, CheckCircle2, FileBox, FolderOpen, Gamepad2, LoaderCircle,
@@ -79,7 +79,7 @@ import GlassPanel from "../../../shared/components/GlassPanel.vue";
 import { useLauncherStore } from "../../launcher/stores/useLauncherStore";
 
 const launcher = useLauncherStore();
-const directoryInput = ref<HTMLInputElement | null>(null);
+const directoryInput = ref(null);
 const directoryName = ref("");
 const checking = ref(false);
 const checkMessage = ref("");
@@ -89,8 +89,8 @@ const fileStatus = [
   { name: "ImagePacks2", detail: "游戏资源", state: "就绪" },
 ];
 
-function selectDirectory(event: Event) {
-  const input = event.target as HTMLInputElement;
+function selectDirectory(event) {
+  const input = event.target;
   const file = input.files?.[0];
   if (!file) return;
   directoryName.value = file.webkitRelativePath.split("/")[0] || "已选择游戏目录";

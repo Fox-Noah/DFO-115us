@@ -1,0 +1,53 @@
+<template>
+  <nav class="workspace-switcher" :class="{ 'gm-active': route.name === 'gm' }" aria-label="工作区">
+    <span class="workspace-indicator" aria-hidden="true" />
+    <RouterLink to="/">启动器</RouterLink>
+    <RouterLink to="/gm">GM 工具</RouterLink>
+  </nav>
+</template>
+
+<script setup>
+import { RouterLink, useRoute } from "vue-router";
+
+const route = useRoute();
+</script>
+
+<style scoped>
+.workspace-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #100d19ad;
+}
+
+.workspace-indicator {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 4px;
+  background: #b796ff36;
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.gm-active .workspace-indicator {
+  transform: translateX(100%);
+}
+
+a {
+  position: relative;
+  padding: 5px 11px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+a:hover, a.router-link-exact-active {
+  color: #f5eaff;
+}
+</style>

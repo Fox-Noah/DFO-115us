@@ -1,0 +1,16 @@
+[package]
+name = "dnf115us-launcher"
+version = "0.1.0"
+description = "115US DNF desktop launcher"
+authors = ["115US"]
+edition = "2021"
+
+[lib]
+name = "dnf115us_launcher_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

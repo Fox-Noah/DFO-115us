@@ -35,3 +35,6 @@ __pycache__/
 /工具区/**/bin/
 /工具区/**/obj/
 /工具区/save-repair/native-stage.exe
+
+# 依赖
+node_modules/

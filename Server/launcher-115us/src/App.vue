@@ -1,53 +1,78 @@
 <template>
-  <div class="app-root">
-    <div class="ambient ambient--one" />
-    <div class="ambient ambient--two" />
-    <div class="ambient-grid" />
-    <SideNavigation />
-
-    <main class="main-shell">
-      <header class="topbar" data-tauri-drag-region>
-        <div class="breadcrumbs" data-tauri-drag-region>
-          <span>115US</span>
-          <span class="breadcrumb-separator">/</span>
-          <strong>{{ routeTitle }}</strong>
-        </div>
-        <div class="topbar-right">
-          <span class="preview-tag"><span class="preview-dot" />数据模拟</span>
-          <span class="topbar-divider" />
-          <span class="launcher-version">LAUNCHER {{ launcher.server.launcherVersion }}</span>
-          <WindowControls />
-        </div>
-      </header>
-
-      <div class="route-stage">
-        <RouterView v-slot="{ Component }">
-          <Transition name="page" mode="out-in">
-            <component :is="Component" />
-          </Transition>
-        </RouterView>
+  <SettingsPanel v-if="route.name === 'preferences'" class="settings-window" :style="settings.glassStyle" />
+  <div v-else class="app-root" :style="settings.glassStyle" :class="{ 'reduce-motion': settings.reduceMotion, 'ambient-motion': settings.ambientMotion }">
+    <WallpaperLayer />
+    <header class="topbar launcher-topbar" data-tauri-drag-region>
+      <div class="topbar-brand">
+        <img class="topbar-logo" :src="launcherLogo" alt="115US" width="28" height="28" data-tauri-drag-region />
+        <WorkspaceSwitcher />
       </div>
+      <div class="topbar-right">
+        <button class="window-control" type="button" aria-label="设置" title="设置" @click="openPreferences"><Settings :size="17" /></button>
+        <WindowControls />
+      </div>
+    </header>
+
+    <main class="workspace">
+      <RouterView />
     </main>
 
-    <div v-if="launcher.notice" class="toast" :class="'toast--' + launcher.noticeKind" role="status">
-      <CheckCircle2 v-if="launcher.noticeKind === 'success'" :size="17" />
-      <AlertCircle v-else-if="launcher.noticeKind === 'error'" :size="17" />
-      <Info v-else :size="17" />
+    <div v-if="launcher.notice && (route.name === 'home' || launcher.noticeKind === 'error')" class="toast" :class="'toast--' + launcher.noticeKind" role="status">
       <span>{{ launcher.notice }}</span>
       <button aria-label="关闭提示" @click="launcher.notice = ''"><X :size="14" /></button>
     </div>
+
+    <dialog v-if="!desktop" ref="preferences" class="preferences-dialog">
+      <SettingsPanel @close="preferences.close()" />
+    </dialog>
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from "vue";
-import { useRoute, RouterView } from "vue-router";
-import { AlertCircle, CheckCircle2, Info, X } from "lucide-vue-next";
-import SideNavigation from "./shared/components/SideNavigation.vue";
+<script setup>
+import { onMounted, onUnmounted, ref } from "vue";
+import { RouterView, useRoute } from "vue-router";
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import { Settings, X } from "lucide-vue-next";
 import WindowControls from "./shared/components/WindowControls.vue";
+import WorkspaceSwitcher from "./shared/components/WorkspaceSwitcher.vue";
+import launcherLogo from "../src-tauri/icons/icon.ico?url";
+import WallpaperLayer from "./shared/components/WallpaperLayer.vue";
+import SettingsPanel from "./features/settings/components/SettingsPanel.vue";
+import { useAppearanceStore } from "./features/appearance/stores/useAppearanceStore";
+import { defaultWallpaperPreset } from "./features/appearance/wallpaperDefaults";
+import { readGlassValue } from "./features/appearance/glassPreferences";
 import { useLauncherStore } from "./features/launcher/stores/useLauncherStore";
+import { useSettingsStore } from "./features/settings/stores/useSettingsStore";
 
 const route = useRoute();
 const launcher = useLauncherStore();
-const routeTitle = computed(() => String(route.meta.title ?? "首页"));
+const settings = useSettingsStore();
+const appearance = useAppearanceStore();
+const preferences = ref(null);
+const desktop = isTauri();
+
+function syncPreferences(event) {
+  if (event.key === "launcher.glassBlur") settings.glassBlur = readGlassValue("glassBlur", event.newValue);
+  if (event.key === "launcher.glassOpacity") settings.glassOpacity = readGlassValue("glassOpacity", event.newValue);
+  if (event.key === "launcher.wallpaperRevision") void appearance.restoreWallpaper();
+  if (event.key === "launcher.wallpaperPreset") settings.wallpaperPreset = event.newValue ?? defaultWallpaperPreset;
+  if (event.key === "launcher.ambientMotion") settings.ambientMotion = event.newValue !== "false";
+}
+
+onMounted(() => window.addEventListener("storage", syncPreferences));
+onUnmounted(() => window.removeEventListener("storage", syncPreferences));
+
+async function openPreferences() {
+  if (!desktop) {
+    preferences.value.showModal();
+    return;
+  }
+
+  try {
+    await invoke("open_preferences");
+  } catch {
+    launcher.notice = "无法打开设置窗口";
+    launcher.noticeKind = "error";
+  }
+}
 </script>

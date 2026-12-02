@@ -1,14 +1,5 @@
 <template>
   <div class="page-content inner-page appearance-page">
-    <div class="page-heading">
-      <div>
-        <span class="eyebrow">MAKE IT YOURS</span>
-        <h1>外观与壁纸</h1>
-        <p>为启动器选一片属于你的阿拉德天空。</p>
-      </div>
-      <div class="page-heading-mark"><PanelsTopLeft :size="25" /></div>
-    </div>
-
     <GlassPanel class="appearance-card">
       <div class="appearance-preview" :class="'wallpaper-layer--' + settings.wallpaperPreset">
         <video
@@ -17,21 +8,19 @@
           :src="appearance.wallpaperUrl"
           autoplay loop muted playsinline
         />
-        <img v-else-if="appearance.wallpaperKind === 'image' && appearance.wallpaperUrl" class="preview-media" :src="appearance.wallpaperUrl" alt="当前壁纸预览" />
+        <img v-else-if="appearance.wallpaperUrl || settings.wallpaperPreset === defaultWallpaperPreset" class="preview-media" :src="appearance.wallpaperUrl || defaultWallpaperUrl" alt="当前壁纸预览" />
         <div v-else class="preview-orbit"><span /><span /><i /></div>
         <div class="preview-scrim" />
         <div class="preview-title">
-          <span class="eyebrow">CURRENT DESKTOP</span>
-          <strong>阿拉德的下一段旅程</strong>
           <span>{{ appearance.wallpaperName || presetNames[settings.wallpaperPreset] }}</span>
         </div>
-        <span class="preview-badge"><Sparkles :size="13" />全屏动态背景</span>
+
       </div>
 
       <div class="appearance-controls">
         <div class="section-heading">
           <div><span class="eyebrow">WALLPAPER</span><h2>选择背景</h2></div>
-          <button v-if="appearance.wallpaperUrl" class="text-button" @click="clearWallpaper">
+          <button v-if="appearance.wallpaperUrl || settings.wallpaperPreset !== defaultWallpaperPreset" class="text-button" @click="selectPreset(defaultWallpaperPreset)">
             <RotateCcw :size="14" />恢复默认
           </button>
         </div>
@@ -42,9 +31,11 @@
             :key="preset.id"
             class="preset-option"
             :class="{ selected: !appearance.wallpaperUrl && settings.wallpaperPreset === preset.id }"
-            @click="settings.setWallpaperPreset(preset.id)"
+            @click="selectPreset(preset.id)"
           >
-            <span class="preset-art" :class="'preset-art--' + preset.id"><i /><b /></span>
+            <span class="preset-art" :class="'preset-art--' + preset.id">
+              <img v-if="preset.id === defaultWallpaperPreset" :src="defaultWallpaperUrl" alt="" />
+            </span>
             <span class="preset-copy"><strong>{{ preset.name }}</strong><small>{{ preset.caption }}</small></span>
             <CheckCircle2 v-if="!appearance.wallpaperUrl && settings.wallpaperPreset === preset.id" :size="17" class="preset-check" />
           </button>
@@ -57,6 +48,17 @@
           <span class="upload-button">浏览文件 <ArrowRight :size="14" /></span>
         </label>
         <p v-if="errorMessage" class="inline-error"><AlertCircle :size="15" />{{ errorMessage }}</p>
+
+        <div class="glass-controls">
+          <label class="glass-control">
+            <span>模糊度 <output>{{ settings.glassBlur }} px</output></span>
+            <input type="range" v-bind="blurRange" :value="settings.glassBlur" @input="settings.setGlassValue('glassBlur', $event.target.value)" />
+          </label>
+          <label class="glass-control">
+            <span>不透明度 <output>{{ settings.glassOpacity }}%</output></span>
+            <input type="range" v-bind="opacityRange" :value="settings.glassOpacity" @input="settings.setGlassValue('glassOpacity', $event.target.value)" />
+          </label>
+        </div>
 
         <div class="motion-row">
           <div class="motion-icon"><Waves :size="17" /></div>
@@ -73,36 +75,43 @@
       </div>
     </GlassPanel>
 
-    <div class="appearance-note"><Info :size="15" />自选图片与视频保存在本机。</div>
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from "vue";
 import {
-  AlertCircle, ArrowRight, CheckCircle2, Info, PanelsTopLeft,
-  RotateCcw, Sparkles, Upload, Waves,
+  AlertCircle, ArrowRight, CheckCircle2,
+  RotateCcw, Upload, Waves,
 } from "lucide-vue-next";
 import GlassPanel from "../../../shared/components/GlassPanel.vue";
 import { useAppearanceStore } from "../stores/useAppearanceStore";
-import { useSettingsStore, type WallpaperPreset } from "../../settings/stores/useSettingsStore";
+import { defaultWallpaperPreset, defaultWallpaperUrl } from "../wallpaperDefaults";
+import { glassControls } from "../glassPreferences";
+import { useSettingsStore } from "../../settings/stores/useSettingsStore";
 
 const appearance = useAppearanceStore();
 const settings = useSettingsStore();
+const { min: blurMin, max: blurMax } = glassControls.glassBlur;
+const { min: opacityMin, max: opacityMax } = glassControls.glassOpacity;
+const blurRange = { min: blurMin, max: blurMax };
+const opacityRange = { min: opacityMin, max: opacityMax };
 const errorMessage = ref("");
-const presetNames: Record<WallpaperPreset, string> = {
+const presetNames = {
+  [defaultWallpaperPreset]: "默认壁纸",
   violet: "深曜之境",
   ember: "暮光余烬",
   blue: "极夜星尘",
 };
-const presets: { id: WallpaperPreset; name: string; caption: string }[] = [
+const presets = [
+  { id: defaultWallpaperPreset, name: presetNames[defaultWallpaperPreset], caption: "DNF" },
   { id: "violet", name: "深曜之境", caption: "幽紫 · 星环" },
   { id: "ember", name: "暮光余烬", caption: "琥珀 · 余光" },
   { id: "blue", name: "极夜星尘", caption: "冰蓝 · 微光" },
 ];
 
-async function selectWallpaper(event: Event) {
-  const input = event.target as HTMLInputElement;
+async function selectWallpaper(event) {
+  const input = event.target;
   const file = input.files?.[0];
   if (!file) return;
   try {
@@ -115,8 +124,19 @@ async function selectWallpaper(event: Event) {
   }
 }
 
+async function selectPreset(id) {
+  if (appearance.wallpaperUrl && !(await clearWallpaper())) return;
+  settings.setWallpaperPreset(id);
+}
+
 async function clearWallpaper() {
-  await appearance.clearWallpaper();
-  errorMessage.value = "";
+  try {
+    await appearance.clearWallpaper();
+    errorMessage.value = "";
+    return true;
+  } catch (error) {
+    errorMessage.value = error.message;
+    return false;
+  }
 }
 </script>

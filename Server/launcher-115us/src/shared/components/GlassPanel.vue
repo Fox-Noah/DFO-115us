@@ -4,6 +4,6 @@
   </section>
 </template>
 
-<script setup lang="ts">
-withDefaults(defineProps<{ tone?: "default" | "solid" }>(), { tone: "default" });
+<script setup>
+defineProps({ tone: { type: String, default: "default" } });
 </script>

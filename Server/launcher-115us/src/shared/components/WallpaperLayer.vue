@@ -10,27 +10,28 @@
       playsinline
     />
     <img
-      v-else-if="appearance.wallpaperKind === 'image' && appearance.wallpaperUrl"
+      v-else-if="appearance.wallpaperUrl || settings.wallpaperPreset === defaultWallpaperPreset"
       class="wallpaper-media"
-      :src="appearance.wallpaperUrl"
+      :src="appearance.wallpaperUrl || defaultWallpaperUrl"
       alt=""
     />
     <div v-else class="wallpaper-preset">
       <div class="wallpaper-moon" />
-      <div class="wallpaper-ring wallpaper-ring--one" />
-      <div class="wallpaper-ring wallpaper-ring--two" />
-      <div class="wallpaper-spire wallpaper-spire--one" />
-      <div class="wallpaper-spire wallpaper-spire--two" />
-      <div class="wallpaper-spire wallpaper-spire--three" />
-      <div class="wallpaper-skyline" />
-      <div class="wallpaper-stars" />
+
+
+
+
+
+
+
     </div>
     <div class="wallpaper-shade" />
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { onMounted } from "vue";
+import { defaultWallpaperPreset, defaultWallpaperUrl } from "../../features/appearance/wallpaperDefaults";
 import { useAppearanceStore } from "../../features/appearance/stores/useAppearanceStore";
 import { useSettingsStore } from "../../features/settings/stores/useSettingsStore";
 

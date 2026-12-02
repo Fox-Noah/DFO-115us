@@ -1,28 +1,30 @@
 import { defineStore } from "pinia";
 import { mockLauncher } from "../data/mockLauncher";
 
-type AccountMode = "login" | "register";
-
 export const useLauncherStore = defineStore("launcher", {
   state: () => ({
-    accountMode: "login" as AccountMode,
-    account: "",
+    accountMode: "login",
+    account: localStorage.getItem("launcher.account") ?? "",
+    sessionAccount: "",
     password: "",
     rememberAccount: true,
     isSubmitting: false,
     isLaunching: false,
     launchProgress: 0,
     notice: "",
-    noticeKind: "info" as "info" | "success" | "error",
+    noticeKind: "info",
     server: mockLauncher,
   }),
   actions: {
-    setMode(mode: AccountMode) {
+    setMode(mode) {
       this.accountMode = mode;
       this.notice = "";
     },
     async submitAccount() {
-      if (!this.account.trim() || !this.password) {
+      if (this.isSubmitting || this.isLaunching) return;
+      const account = this.account.trim();
+      const mode = this.accountMode;
+      if (!account || !this.password) {
         this.notice = "请输入账号和密码";
         this.noticeKind = "error";
         return;
@@ -31,13 +33,19 @@ export const useLauncherStore = defineStore("launcher", {
       this.notice = "";
       await new Promise((resolve) => window.setTimeout(resolve, 850));
       this.isSubmitting = false;
-      this.notice = this.accountMode === "register"
+      this.password = "";
+      if (mode === "login") {
+        this.sessionAccount = account;
+        if (this.rememberAccount) localStorage.setItem("launcher.account", account);
+        else localStorage.removeItem("launcher.account");
+      }
+      this.notice = mode === "register"
         ? "注册流程已在模拟界面完成"
         : "登录流程已在模拟界面完成";
       this.noticeKind = "success";
     },
     async startGame() {
-      if (this.isLaunching) return;
+      if (this.isLaunching || !this.sessionAccount || this.sessionAccount !== this.account.trim()) return;
       this.isLaunching = true;
       this.launchProgress = 0;
       this.notice = "正在模拟客户端启动";

@@ -1,0 +1,11 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #f1eef9;
+  background: #100e1a;
+  --muted: #b2abc4;
+  --accent: #c6adff;
+  --line: #e1d4ff24;
+  --glass: #171325b8;
+  --radius: 9px;
+}

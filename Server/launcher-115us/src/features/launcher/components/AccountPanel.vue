@@ -9,8 +9,8 @@
     </div>
 
     <div class="account-tabs" role="tablist" aria-label="账号操作">
-      <button :class="{ active: store.accountMode === 'login' }" @click="store.setMode('login')">登录</button>
-      <button :class="{ active: store.accountMode === 'register' }" @click="store.setMode('register')">注册</button>
+      <button :class="{ active: store.accountMode === 'login' }" :disabled="store.isSubmitting || store.isLaunching" @click="store.setMode('login')">登录</button>
+      <button :class="{ active: store.accountMode === 'register' }" :disabled="store.isSubmitting || store.isLaunching" @click="store.setMode('register')">注册</button>
     </div>
 
     <form class="account-form" @submit.prevent="submit">
@@ -77,11 +77,11 @@
         <LoaderCircle v-if="store.isSubmitting" class="spin" :size="18" />
         <Gamepad2 v-else :size="18" />
         <span>{{ store.isSubmitting ? "正在提交" : store.accountMode === "login" ? "登录后进入游戏" : "创建账号" }}</span>
-        <ArrowRight :size="17" class="action-arrow" />
+        <ArrowRight :size="17" />
       </button>
 
       <button
-        v-if="store.accountMode === 'login' && store.noticeKind === 'success' && !store.isLaunching"
+        v-if="store.accountMode === 'login' && store.sessionAccount && store.sessionAccount === store.account.trim() && !store.isLaunching"
         class="secondary-action"
         type="button"
         @click="store.startGame()"
@@ -98,14 +98,10 @@
       <div class="progress-track"><span :style="{ width: store.launchProgress + '%' }" /></div>
     </div>
 
-    <div class="account-foot">
-      <ShieldCheck :size="14" />
-      <span>本地演示界面 · 账号请求未连接服务端</span>
-    </div>
   </GlassPanel>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from "vue";
 import {
   ArrowRight, ArrowUpRight, Check, CircleHelp, Eye, EyeOff, Gamepad2,
