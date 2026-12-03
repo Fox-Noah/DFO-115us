@@ -9,8 +9,8 @@
 .gm-workbench .gm-values dd { margin: 0; overflow-wrap: anywhere; }
 .gm-workbench .gm-panels.gm-single { grid-template-columns: minmax(0, 1fr); }
 .gm-workbench .gm-sidebar .scroll-content { min-height: 100%; display: flex; flex-direction: column; }
-.gm-workbench .gm-sidebar .nav-links { flex: 1; }
-.gm-workbench .gm-sidebar-actions { display: grid; gap: 6px; margin-top: 16px; }
+.gm-workbench .gm-sidebar .nav-links { flex: 0 0 auto; align-content: start; }
+.gm-workbench .gm-sidebar-actions { display: grid; gap: 6px; margin-top: auto; }
 .gm-workbench .gm-sidebar-actions .outline-button { width: 100%; }
 .gm-workbench .gm-attribute-page { display: grid; gap: 12px; }
 .gm-workbench .gm-attribute-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
