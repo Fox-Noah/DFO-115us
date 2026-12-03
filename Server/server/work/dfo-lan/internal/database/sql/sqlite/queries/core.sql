@@ -107,6 +107,9 @@ WHERE account_id=sqlc.arg(account_id) AND id=sqlc.arg(character_id) AND deleted_
 -- name: UpdateCharacterState :exec
 UPDATE characters SET state=sqlc.arg(state) WHERE id=sqlc.arg(character_id);
 
+-- name: UpdateCharacterProfession :exec
+UPDATE characters SET profession=sqlc.arg(profession) WHERE id=sqlc.arg(character_id);
+
 -- name: CharacterAtRosterSlot :one
 SELECT id,name FROM characters WHERE account_id=sqlc.arg(account_id) AND deleted_at IS NULL
 ORDER BY coalesce(roster_order,wire_id),wire_id LIMIT 1 OFFSET CAST(sqlc.arg(roster_slot) AS INTEGER);

@@ -18,6 +18,15 @@ type Tx struct {
 	characterID int64
 }
 
+// SetCharacterProfession changes the owning job column inside the same
+// audited giveaway transaction as the character state write.
+func (t *Tx) SetCharacterProfession(ctx context.Context, profession byte) error {
+	return t.queries.UpdateCharacterProfession(ctx, sqlcgen.UpdateCharacterProfessionParams{
+		Profession:  int32(profession),
+		CharacterID: t.characterID,
+	})
+}
+
 func newTx(q querySet, account, character int64) *Tx {
 	return &Tx{queries: q, accountID: account, characterID: character}
 }

@@ -315,6 +315,7 @@ type querySet interface {
 	UnlockSkin(context.Context, sqlcgen.UnlockSkinParams) error
 	UnmarkCharacterNotice(context.Context, sqlcgen.UnmarkCharacterNoticeParams) error
 	UpdateCharacterState(context.Context, sqlcgen.UpdateCharacterStateParams) error
+	UpdateCharacterProfession(context.Context, sqlcgen.UpdateCharacterProfessionParams) error
 	UpdateMail(context.Context, sqlcgen.UpdateMailParams) (int64, error)
 	UpdateOathOption(context.Context, sqlcgen.UpdateOathOptionParams) error
 }

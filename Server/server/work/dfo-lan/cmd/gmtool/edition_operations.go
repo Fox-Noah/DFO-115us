@@ -37,6 +37,7 @@ type gmCommand struct {
 	Message     string                     `json:"message,omitempty"`
 	Mail        bool                       `json:"mail,omitempty"`
 	VP          *character.GMVariationEdit `json:"vp,omitempty"`
+	Profession  byte                       `json:"profession,omitempty"`
 	Advancement byte                       `json:"advancement,omitempty"`
 	Awakening   byte                       `json:"awakening,omitempty"`
 	SlotMask    byte                       `json:"slot_mask,omitempty"`
@@ -228,10 +229,39 @@ func (s *server) handleGMAdvancement(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	sort.Slice(awakenings, func(i, j int) bool { return awakenings[i].ID < awakenings[j].ID })
+	jobs := make([]option, 0, len(s.edition.skills.Catalog.Professions))
+	for id, p := range s.edition.skills.Catalog.Professions {
+		label := p.GrowthNames[0]
+		if label == "" {
+			label = fmt.Sprintf("职业 %d", id)
+		}
+		jobs = append(jobs, option{ID: id, Label: label})
+	}
+	sort.Slice(jobs, func(i, j int) bool { return jobs[i].ID < jobs[j].ID })
+	currentProfession := prof.GrowthNames[0]
+	if currentProfession == "" {
+		currentProfession = fmt.Sprintf("职业 %d", role.Profession)
+	}
+	currentAdvancement := "未转职"
+	if state.Advancement > 0 {
+		currentAdvancement = prof.GrowthNames[state.Advancement]
+		if currentAdvancement == "" {
+			currentAdvancement = fmt.Sprintf("转职 %d", state.Advancement)
+		}
+	}
+	currentAwakening := "未觉醒"
+	if state.Awakening > 0 {
+		currentAwakening = prof.AwakeningNames[state.Advancement][state.Awakening-1]
+		if currentAwakening == "" {
+			currentAwakening = fmt.Sprintf("觉醒 %d", state.Awakening)
+		}
+	}
 	writeJSON(w, map[string]any{
 		"profession":  role.Profession,
 		"advancement": state.Advancement,
 		"awakening":   state.Awakening,
+		"current":     map[string]any{"profession": currentProfession, "advancement": currentAdvancement, "awakening": currentAwakening},
+		"jobs":        jobs,
 		"branches":    branches,
 		"awakenings":  awakenings,
 	})
@@ -359,6 +389,27 @@ func (s *server) handleGMMaterials(w http.ResponseWriter, r *http.Request) {
 	}
 	sort.Slice(rows, func(i, j int) bool { return rows[i]["template"].(uint32) < rows[j]["template"].(uint32) })
 	writeJSON(w, map[string]any{"materials": rows})
+}
+
+// applyJobState 切换职业时只重置进阶字段；已学技能不在这里猜测重建，
+// 由调用方按 PVF 校验职业存在，并把职业列与存档放在同一个审计事务里写。
+func applyJobState(raw json.RawMessage) (json.RawMessage, error) {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil, err
+	}
+	if fields == nil {
+		fields = map[string]json.RawMessage{}
+	}
+	var state character.State
+	_ = json.Unmarshal(raw, &state)
+	if state.AdvancementRevision == ^uint64(0) {
+		return nil, fmt.Errorf("advancement revision exhausted")
+	}
+	fields["advancement"], _ = json.Marshal(byte(0))
+	fields["awakening"], _ = json.Marshal(byte(0))
+	fields["advancement_revision"], _ = json.Marshal(state.AdvancementRevision + 1)
+	return json.Marshal(fields)
 }
 
 // applyPointsState 只改余额，不动已学技能：SP 写 skill_points[0]，
@@ -535,10 +586,39 @@ func (s *server) handleGMCommand(w http.ResponseWriter, r *http.Request) {
 				m.Counts[slot] = req.Value
 				return patchField(rawOrObject(raw), "counts", m.Counts)
 			})
+		case "job_set":
+			if req.Profession == 0 || s.edition == nil || s.edition.skills == nil {
+				return nil, nil, fmt.Errorf("请选择有效职业")
+			}
+			if _, ok := s.edition.skills.Catalog.Professions[req.Profession]; !ok {
+				return nil, nil, fmt.Errorf("当前 PVF 没有该职业")
+			}
+			state, err = applyJobState(state)
+			if err == nil {
+				err = tx.SetCharacterProfession(context.Background(), req.Profession)
+			}
 		case "points_set":
 			state, err = applyPointsState(state, req.Value, req.Secondary)
 		case "advance_set":
-			state, err = s.applyAdvanceState(c, req.Advancement, req.Awakening)
+			if req.Profession > 0 && req.Profession != c.Profession {
+				if s.edition == nil || s.edition.skills == nil {
+					return nil, nil, fmt.Errorf("115 职业源尚未准备")
+				}
+				if _, ok := s.edition.skills.Catalog.Professions[req.Profession]; !ok {
+					return nil, nil, fmt.Errorf("当前 PVF 没有该职业")
+				}
+				state, err = applyJobState(state)
+				if err == nil {
+					err = tx.SetCharacterProfession(context.Background(), req.Profession)
+				}
+				if err == nil {
+					c.Profession = req.Profession
+					req.Advancement, req.Awakening = 0, 0
+				}
+			}
+			if err == nil {
+				state, err = s.applyAdvanceState(c, req.Advancement, req.Awakening)
+			}
 		case "slot_unlock":
 			if req.SlotMask == 0 {
 				return nil, nil, fmt.Errorf("缺少要开启的装备栏")

@@ -2796,6 +2796,10 @@ func (q *sqliteQueries) UpdateCharacterState(ctx context.Context, p0 sqlcgen.Upd
 	return storageError(q.Queries.UpdateCharacterState(ctx, sqlcgensqlite.UpdateCharacterStateParams(p0)))
 }
 
+func (q *sqliteQueries) UpdateCharacterProfession(ctx context.Context, p0 sqlcgen.UpdateCharacterProfessionParams) error {
+	return storageError(q.Queries.UpdateCharacterProfession(ctx, sqlcgensqlite.UpdateCharacterProfessionParams(p0)))
+}
+
 func (q *sqliteQueries) UpdateMail(ctx context.Context, p0 sqlcgen.UpdateMailParams) (int64, error) {
 	arg0, err := fromPgUpdateMailParams(p0)
 	if err != nil {

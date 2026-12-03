@@ -2,16 +2,17 @@
   <div class="gm-attribute-page">
     <GlassPanel v-if="target.capabilities.advancement">
       <h2>角色进阶</h2>
-      <p class="gm-current">当前 {{ target.character?.class_name || "—" }} · 转职 {{ advanceData?.advancement ?? "—" }} · 觉醒 {{ advanceData?.awakening ?? "—" }}</p>
+      <p class="gm-current">当前 {{ advanceData?.current?.profession || "—" }} · {{ advanceData?.current?.advancement || "未转职" }} · {{ advanceData?.current?.awakening || "未觉醒" }}</p>
       <div class="gm-attribute-row">
-        <label>职业 <select v-model.number="branchDraft" :disabled="!advanceData"><option :value="0">保持当前</option><option v-for="item in advanceData?.branches ?? []" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
-        <label>觉醒 <select v-model.number="awakeningDraft" :disabled="!advanceData"><option :value="0">保持当前</option><option v-for="item in advanceData?.awakenings ?? []" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
-        <GmWriteForm label="应用职业进阶" button-label="应用" inline :enabled="!!advanceData && (branchDraft > 0 || awakeningDraft > 0)" :payload="advancePayload" @complete="refreshAdvance" />
+        <label>职业 <select v-model.number="jobDraft" :disabled="!advanceData" @change="onJobChange"><option v-for="item in advanceData?.jobs ?? []" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
+        <label>转职 <select v-model.number="branchDraft" :disabled="!advanceData"><option :value="0">未转职</option><option v-for="item in advanceData?.branches ?? []" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
+        <label>觉醒 <select v-model.number="awakeningDraft" :disabled="!advanceData"><option :value="0">未觉醒</option><option v-for="item in advanceData?.awakenings ?? []" :key="item.id" :value="item.id">{{ item.label }}</option></select></label>
+        <GmWriteForm label="应用职业进阶" button-label="应用" inline :enabled="!!advanceData && (jobDraft !== advanceData?.profession || branchDraft > 0 || awakeningDraft > 0)" :payload="advancePayload" @complete="refreshAdvance" />
       </div>
       <div v-if="target.capabilities.slots" class="gm-attribute-row gm-slot-row">
         <GmWriteForm v-for="slot in slots" :key="slot.mask" :label="slot.label" :button-label="slot.open ? slot.label + '已开启' : '开启' + slot.label" inline :enabled="!slot.open" :payload="() => slotPayload(slot.mask)" @complete="refreshAdvance" />
       </div>
-      <p class="gm-hint">转职 / 觉醒按 PVF 授技表初始化自动学习技能；额外装备栏只写入存档解锁位。在线角色需重新选角才生效。</p>
+      <p class="gm-hint">转职 / 觉醒按 PVF 授技表初始化自动学习技能；切换职业只改职业与进阶字段，不重建技能和装备。额外装备栏只写入存档解锁位。在线角色需重新选角才生效。</p>
     </GlassPanel>
 
     <div class="gm-attribute-grid">
@@ -69,6 +70,7 @@ const ceraDraft = ref(0);
 const spDraft = ref(0);
 const tpDraft = ref(0);
 const vpDraft = ref(0);
+const jobDraft = ref(0);
 const branchDraft = ref(0);
 const awakeningDraft = ref(0);
 
@@ -99,14 +101,19 @@ watch([data, () => target.character], ([snapshot, character]) => {
 });
 watch(vpData, (value) => { vpDraft.value = Number(value?.points) || 0; }, { immediate: true });
 watch(advanceData, (value) => {
+  jobDraft.value = Number(value?.profession) || 0;
   branchDraft.value = Number(value?.advancement) || 0;
   awakeningDraft.value = Number(value?.awakening) || 0;
 });
+function onJobChange() {
+  branchDraft.value = 0;
+  awakeningDraft.value = 0;
+}
 
 const levelPayload = () => ({ level: Number(levelDraft.value) });
 const goldPayload = () => ({ action: "gold_set", value: Number(goldDraft.value), revision: data.value.revision });
 const ceraPayload = () => ({ action: "cera_set", value: Number(ceraDraft.value), revision: data.value.revision });
-const advancePayload = () => ({ action: "advance_set", advancement: branchDraft.value, awakening: awakeningDraft.value, revision: data.value.revision });
+const advancePayload = () => ({ action: "advance_set", profession: jobDraft.value, advancement: branchDraft.value, awakening: awakeningDraft.value, revision: data.value.revision });
 const slotPayload = (mask) => ({ action: "slot_unlock", slot_mask: mask, revision: data.value.revision });
 const pointsPayload = () => ({
   action: "points_set",

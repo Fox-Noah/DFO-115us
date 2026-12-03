@@ -850,3 +850,17 @@ func (q *Queries) UpdateCharacterState(ctx context.Context, arg UpdateCharacterS
 	_, err := q.db.ExecContext(ctx, updateCharacterState, arg.State, arg.CharacterID)
 	return err
 }
+
+const updateCharacterProfession = `-- name: UpdateCharacterProfession :exec
+UPDATE characters SET profession=?1 WHERE id=?2
+`
+
+type UpdateCharacterProfessionParams struct {
+	Profession  int32
+	CharacterID int64
+}
+
+func (q *Queries) UpdateCharacterProfession(ctx context.Context, arg UpdateCharacterProfessionParams) error {
+	_, err := q.db.ExecContext(ctx, updateCharacterProfession, arg.Profession, arg.CharacterID)
+	return err
+}
