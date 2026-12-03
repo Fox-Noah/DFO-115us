@@ -120,7 +120,7 @@ h2 { font-size:21px; margin-top:4px; }
 }
 .custom-check { display:none; }
 .text-button,.subtle-link { color:var(--text-color); background:none; border:0; padding:4px; }
-.secondary-action,.outline-button,.wide-action { border:1px solid var(--line); color:var(--text-color); background:var(--theme-wash); padding:9px 12px; }
+.secondary-action,.outline-button,.wide-action { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); color:var(--text-color); background:var(--theme-wash); padding:9px 12px; }
 .secondary-action:hover,.outline-button:hover,.wide-action:hover,.text-button:not(:disabled):hover { background:var(--theme-fill); }
 .inline-hint,.inline-error,.check-result { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; margin:8px 0; }
 .inline-error { border-inline-start:2px solid #ffb2be; padding-inline-start:8px; }
