@@ -69,7 +69,7 @@ onUnmounted(() => observer?.disconnect());
 .scroll-viewport::-webkit-scrollbar { display: none; }
 .scroll-content { display: flow-root; }
 .scroll-thumb { position: absolute; z-index: 1; right: 1px; width: 9px; cursor: grab; touch-action: none; }
-.scroll-thumb::after { content: ""; display: block; width: 4px; height: 100%; margin-left: auto; border-radius: 999px; background: #a390b5a6; }
+.scroll-thumb::after { content: ""; display: block; width: 4px; height: 100%; margin-left: auto; border-radius: 999px; background: var(--theme-scroll, #a390b5a6); }
 .scroll-thumb:active { cursor: grabbing; }
-.scroll-thumb:hover::after, .scroll-thumb:active::after { background: #c6adff; }
+.scroll-thumb:hover::after, .scroll-thumb:active::after { background: var(--theme-scroll-hover, #a894dd); }
 </style>

@@ -12,11 +12,13 @@ export const useSettingsStore = defineStore("settings", {
     glassOpacity: readGlassValue("glassOpacity", localStorage.getItem("launcher.glassOpacity")),
   }),
   getters: {
-    glassStyle: (state) => ({
-      "--chrome-blur": state.glassBlur + "px",
-      "--surface-blur": state.glassBlur * 0.4 + "px",
-      "--glass-opacity": state.glassOpacity + "%",
-    }),
+    glassStyle() {
+      return {
+        "--chrome-blur": this.glassBlur + "px",
+        "--surface-blur": this.glassBlur * 0.4 + "px",
+        "--glass-opacity": this.glassOpacity + "%",
+      };
+    },
   },
   actions: {
     setGlassValue(key, value) {

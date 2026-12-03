@@ -1,6 +1,6 @@
 <template>
   <div class="page-content inner-page appearance-page">
-    <GlassPanel class="appearance-card">
+    <section class="appearance-card">
       <div class="appearance-preview" :class="'wallpaper-layer--' + settings.wallpaperPreset">
         <video
           v-if="appearance.wallpaperKind === 'video' && appearance.wallpaperUrl"
@@ -50,13 +50,14 @@
         <p v-if="errorMessage" class="inline-error"><AlertCircle :size="15" />{{ errorMessage }}</p>
 
         <div class="glass-controls">
+          <ThemeControls />
           <label class="glass-control">
             <span>模糊度 <output>{{ settings.glassBlur }} px</output></span>
-            <input type="range" v-bind="blurRange" :value="settings.glassBlur" @input="settings.setGlassValue('glassBlur', $event.target.value)" />
+            <input type="range" v-bind="blurRange" :value="settings.glassBlur" :style="rangeStyle(settings.glassBlur, blurRange)" @input="settings.setGlassValue('glassBlur', $event.target.value)" />
           </label>
           <label class="glass-control">
             <span>不透明度 <output>{{ settings.glassOpacity }}%</output></span>
-            <input type="range" v-bind="opacityRange" :value="settings.glassOpacity" @input="settings.setGlassValue('glassOpacity', $event.target.value)" />
+            <input type="range" v-bind="opacityRange" :value="settings.glassOpacity" :style="rangeStyle(settings.glassOpacity, opacityRange)" @input="settings.setGlassValue('glassOpacity', $event.target.value)" />
           </label>
         </div>
 
@@ -73,7 +74,7 @@
           ><span /></button>
         </div>
       </div>
-    </GlassPanel>
+    </section>
 
   </div>
 </template>
@@ -84,10 +85,11 @@ import {
   AlertCircle, ArrowRight, CheckCircle2,
   RotateCcw, Upload, Waves,
 } from "lucide-vue-next";
-import GlassPanel from "../../../shared/components/GlassPanel.vue";
 import { useAppearanceStore } from "../stores/useAppearanceStore";
 import { defaultWallpaperPreset, defaultWallpaperUrl } from "../wallpaperDefaults";
 import { glassControls } from "../glassPreferences";
+import ThemeControls from "../../theme/ThemeControls.vue";
+
 import { useSettingsStore } from "../../settings/stores/useSettingsStore";
 
 const appearance = useAppearanceStore();
@@ -96,6 +98,10 @@ const { min: blurMin, max: blurMax } = glassControls.glassBlur;
 const { min: opacityMin, max: opacityMax } = glassControls.glassOpacity;
 const blurRange = { min: blurMin, max: blurMax };
 const opacityRange = { min: opacityMin, max: opacityMax };
+
+function rangeStyle(value, { min, max }) {
+  return { "--range-fill": ((value - min) / (max - min)) * 100 + "%" };
+}
 const errorMessage = ref("");
 const presetNames = {
   [defaultWallpaperPreset]: "默认壁纸",

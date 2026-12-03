@@ -1,6 +1,6 @@
 <template>
-  <SettingsPanel v-if="route.name === 'preferences'" class="settings-window" :style="settings.glassStyle" />
-  <div v-else class="app-root" :style="settings.glassStyle" :class="{ 'reduce-motion': settings.reduceMotion, 'ambient-motion': settings.ambientMotion }">
+  <SettingsPanel v-if="route.name === 'preferences'" class="settings-window" />
+  <div v-else class="app-root theme-surface" :style="[theme.style, settings.glassStyle]" :class="{ 'reduce-motion': settings.reduceMotion, 'ambient-motion': settings.ambientMotion }">
     <WallpaperLayer />
     <header class="topbar launcher-topbar" data-tauri-drag-region>
       <div class="topbar-brand">
@@ -41,17 +41,20 @@ import SettingsPanel from "./features/settings/components/SettingsPanel.vue";
 import { useAppearanceStore } from "./features/appearance/stores/useAppearanceStore";
 import { defaultWallpaperPreset } from "./features/appearance/wallpaperDefaults";
 import { readGlassValue } from "./features/appearance/glassPreferences";
+import { useThemeStore } from "./features/theme/useThemeStore.js";
 import { useLauncherStore } from "./features/launcher/stores/useLauncherStore";
 import { useSettingsStore } from "./features/settings/stores/useSettingsStore";
 
 const route = useRoute();
 const launcher = useLauncherStore();
 const settings = useSettingsStore();
+const theme = useThemeStore();
 const appearance = useAppearanceStore();
 const preferences = ref(null);
 const desktop = isTauri();
 
 function syncPreferences(event) {
+  theme.syncStorage(event);
   if (event.key === "launcher.glassBlur") settings.glassBlur = readGlassValue("glassBlur", event.newValue);
   if (event.key === "launcher.glassOpacity") settings.glassOpacity = readGlassValue("glassOpacity", event.newValue);
   if (event.key === "launcher.wallpaperRevision") void appearance.restoreWallpaper();

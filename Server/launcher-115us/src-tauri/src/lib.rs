@@ -1,4 +1,4 @@
-use tauri::{webview::Color, Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use tauri::{Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
 #[tauri::command]
 async fn open_preferences(app: tauri::AppHandle) -> Result<(), String> {
@@ -19,7 +19,7 @@ async fn open_preferences(app: tauri::AppHandle) -> Result<(), String> {
     .inner_size(960.0, 680.0)
     .min_inner_size(640.0, 420.0)
     .visible(false)
-    .background_color(Color(24, 19, 34, 255))
+    .transparent(true)
     .decorations(false)
     .center()
     .build()

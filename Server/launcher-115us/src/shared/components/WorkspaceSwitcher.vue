@@ -21,7 +21,7 @@ const route = useRoute();
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: #100d19ad;
+  background: color-mix(in srgb, var(--theme-base) 70%, transparent);
 }
 
 .workspace-indicator {
@@ -29,7 +29,7 @@ const route = useRoute();
   inset: 3px auto 3px 3px;
   width: calc(50% - 3px);
   border-radius: 4px;
-  background: #b796ff36;
+  background: var(--theme-fill);
   transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
 }
 
@@ -40,14 +40,14 @@ const route = useRoute();
 a {
   position: relative;
   padding: 5px 11px;
-  color: var(--muted);
+  color: var(--text-color);
   font-size: 13px;
   text-align: center;
   white-space: nowrap;
-  transition: color 180ms ease;
 }
 
-a:hover, a.router-link-exact-active {
-  color: #f5eaff;
+a:hover:not(.router-link-exact-active) {
+  border-radius: 4px;
+  background: var(--theme-fill);
 }
 </style>

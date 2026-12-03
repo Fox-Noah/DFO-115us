@@ -1,0 +1,27 @@
+.theme-surface {
+  color: var(--text-color);
+  text-shadow: var(--text-shadow);
+  --muted: var(--text-color);
+  --accent: color-mix(in srgb, var(--theme-color, #c6adff) 62%, white);
+  --theme-base: color-mix(in srgb, var(--theme-color, #c6adff) 9%, #0c0a13);
+  --theme-wash: color-mix(in srgb, var(--theme-color) 8%, transparent);
+  --theme-soft: color-mix(in srgb, var(--theme-color) 17%, transparent);
+  --theme-scroll: color-mix(in srgb, var(--theme-color) 58%, transparent);
+  --theme-scroll-hover: color-mix(in srgb, var(--theme-color) 74%, var(--theme-base));
+  --line: var(--theme-soft);
+  --theme-fill: color-mix(in srgb, var(--theme-color, #c6adff) 26%, transparent);
+  --theme-hover: color-mix(in srgb, var(--theme-color, #c6adff) 35%, transparent);
+  --theme-active: color-mix(in srgb, var(--theme-color, #c6adff) 44%, transparent);
+  --glass: color-mix(in srgb, var(--theme-base) 72%, transparent);
+}
+.theme-surface svg.lucide { color: var(--text-color); }
+.theme-surface :is(svg.lucide, .topbar-logo) { filter: drop-shadow(var(--icon-shadow)); }
+.theme-surface :is(button, input, select, textarea) { text-shadow: inherit; }
+.theme-surface input::placeholder { text-shadow: inherit; }
+.theme-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.theme-reset { margin-left: auto; }
+.theme-reset:disabled { cursor: default; }
+.theme-controls select { margin-left: auto; min-width: 100px; padding: 6px 9px; color: inherit; background: var(--theme-base); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.theme-controls input[type="color"] { width: 38px; height: 32px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--theme-base); cursor: pointer; }
+.theme-controls select:hover,.theme-controls input[type="color"]:hover { border-color:var(--accent); }
+.theme-controls :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

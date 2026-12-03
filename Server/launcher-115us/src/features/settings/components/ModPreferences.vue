@@ -2,37 +2,51 @@
   <div class="mod-preferences">
     <div class="setting-row">
       <label for="mod-host">客户端插件框架</label>
-      <input id="mod-host" v-model="hostEnabled" type="checkbox" @change="updateHost" />
+      <button id="mod-host" class="switch" :class="{ on: mods.host }" type="button" role="switch" :aria-checked="mods.host" @click="toggle('host')"><span /></button>
     </div>
     <div class="setting-row">
       <label for="mod-input">中文输入支持</label>
-      <input id="mod-input" v-model="inputEnabled" type="checkbox" @change="updateInput" />
+      <button id="mod-input" class="switch" :class="{ on: mods.input }" type="button" role="switch" :aria-checked="mods.input" @click="toggle('input')"><span /></button>
     </div>
-    <button class="outline-button" type="button" @click="save">保存设置</button>
-    <span v-if="saved" class="success-text" role="status">模拟设置已保存</span>
+    <p v-if="error" class="inline-error" role="alert">{{ error }}</p>
   </div>
 </template>
 
 <script setup>
 import { ref } from "vue";
 
-const hostEnabled = ref(localStorage.getItem("launcher.mockMods.host") === "true");
-const inputEnabled = ref(hostEnabled.value && localStorage.getItem("launcher.mockMods.input") === "true");
-const saved = ref(false);
+const storageKey = "launcher.mockMods";
+const error = ref("");
+const mods = ref(load());
 
-function updateHost() {
-  if (!hostEnabled.value) inputEnabled.value = false;
-  saved.value = false;
+function load() {
+  try {
+    const stored = localStorage.getItem(storageKey);
+    if (stored !== null) {
+      const saved = JSON.parse(stored);
+      const host = saved?.host === true;
+      return { host, input: host && saved?.input === true };
+    }
+
+    const host = localStorage.getItem("launcher.mockMods.host") === "true";
+    return { host, input: host && localStorage.getItem("launcher.mockMods.input") === "true" };
+  } catch {
+    error.value = "无法读取 MOD 设置";
+    return { host: false, input: false };
+  }
 }
 
-function updateInput() {
-  if (inputEnabled.value) hostEnabled.value = true;
-  saved.value = false;
-}
+function toggle(key) {
+  const next = { ...mods.value, [key]: !mods.value[key] };
+  if (key === "host" && !next.host) next.input = false;
+  if (key === "input" && next.input) next.host = true;
 
-function save() {
-  localStorage.setItem("launcher.mockMods.host", String(hostEnabled.value));
-  localStorage.setItem("launcher.mockMods.input", String(inputEnabled.value));
-  saved.value = true;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(next));
+    mods.value = next;
+    error.value = "";
+  } catch {
+    error.value = "MOD 设置保存失败";
+  }
 }
 </script>
