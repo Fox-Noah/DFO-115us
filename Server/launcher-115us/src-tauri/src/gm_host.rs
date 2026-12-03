@@ -221,6 +221,7 @@ pub async fn gm_request(
         "characters" => ("/api/characters", &["account"], false),
         "character" => ("/api/character", &["id"], false),
         "snapshot" => ("/api/gm/snapshot", &["account", "character"], false),
+        "vp" => ("/api/gm/vp", &[], false),
         "quests" => ("/api/gm/quests", &["account", "character", "q"], false),
         "materials" => ("/api/gm/materials", &["account", "character"], false),
         "mailbox" => ("/api/gm/mailbox", &["account", "character"], false),

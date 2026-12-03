@@ -1,8 +1,8 @@
 <template>
-  <form class="gm-controls" @submit.prevent="submit">
+  <form class="gm-controls" :class="{ 'gm-inline-write': inline }" @submit.prevent="submit">
     <slot :busy="busy" />
     <button type="submit" class="outline-button" :disabled="busy || !enabled">
-      {{ busy ? "正在执行…" : label }}
+      {{ busy ? "正在执行…" : buttonLabel || label }}
     </button>
   </form>
 </template>
@@ -17,6 +17,8 @@ const props = defineProps({
   operation: { type: String, default: "command" },
   payload: { type: Function, required: true },
   enabled: { type: Boolean, default: true },
+  inline: { type: Boolean, default: false },
+  buttonLabel: { type: String, default: "" },
 });
 const emit = defineEmits(["complete"]);
 const target = useGmTargetStore();
