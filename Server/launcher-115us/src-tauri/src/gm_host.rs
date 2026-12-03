@@ -41,12 +41,18 @@ fn endpoint_from_line(line: &str) -> Option<(Url, String)> {
 
 // 只上报白名单阶段，绝不回传原始日志（就绪行含 token）。
 fn boot_stage(line: &str) -> Option<(&'static str, u8)> {
+    // 缓存命中时后台会先打印这两行；优先识别它们，避免把「复用缓存」
+    // 显示成每次都在重新读取 PVF / 装载索引。
     if line.contains("正在准备GM原生物品目录") {
-        Some(("正在读取 PVF 物品目录", 10))
+        Some(("正在检查 PVF 物品索引缓存", 10))
+    } else if line.contains("原生物品清单缓存命中") {
+        Some(("正在复用 PVF 物品清单缓存", 25))
+    } else if line.contains("GM 物品索引缓存命中") {
+        Some(("正在复用 GM 物品索引缓存", 55))
     } else if line.contains("SQLite 档") {
-        Some(("正在装载存档配置", 45))
+        Some(("正在装载存档配置", 70))
     } else if line.contains("GM原生目录") {
-        Some(("正在装载物品索引", 70))
+        Some(("物品索引已就绪", 80))
     } else if line.contains("DFO 115 GM 工具已启动") {
         Some(("GM 后台已就绪，正在连接", 95))
     } else {
