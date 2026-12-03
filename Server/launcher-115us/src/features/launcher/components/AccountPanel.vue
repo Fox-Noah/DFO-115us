@@ -61,11 +61,18 @@
       <GameDirectoryField v-else />
 
       <div class="form-options">
-        <label class="check-label">
-          <input v-model="store.rememberAccount" type="checkbox" />
-          <span class="custom-check"><Check :size="12" /></span>
-          <span>记住账号</span>
-        </label>
+        <div class="remember-options">
+          <label class="check-label">
+            <input v-model="store.rememberAccount" type="checkbox" @change="onRememberAccountChange" />
+            <span class="custom-check"><Check :size="12" /></span>
+            <span>记住账号</span>
+          </label>
+          <label class="check-label">
+            <input :checked="store.rememberPassword" type="checkbox" @change="store.toggleRememberPassword()" />
+            <span class="custom-check"><Check :size="12" /></span>
+            <span>记住密码</span>
+          </label>
+        </div>
         <button class="text-button recovery-button" type="button" @click="showRecovery">
           忘记密码 <ArrowUpRight :size="13" />
         </button>
@@ -106,6 +113,10 @@ const actionLabel = computed(() => {
 
 function showRecovery() {
   status.report("账号找回入口将在账号服务接入后开放");
+}
+
+function onRememberAccountChange() {
+  if (!store.rememberAccount && store.rememberPassword) store.toggleRememberPassword();
 }
 
 async function submit() {

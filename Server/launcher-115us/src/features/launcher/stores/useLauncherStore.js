@@ -4,14 +4,16 @@ import { mockLauncher } from "../data/mockLauncher";
 import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
 
 const directory = () => localStorage.getItem("launcher.gameDirectory") ?? "";
+const rememberPassword = () => localStorage.getItem("launcher.rememberPassword") === "1";
 
 export const useLauncherStore = defineStore("launcher", {
   state: () => ({
     accountMode: "login",
     account: localStorage.getItem("launcher.account") ?? "",
     sessionAccount: "",
-    password: "",
+    password: rememberPassword() ? localStorage.getItem("launcher.password") ?? "" : "",
     rememberAccount: true,
+    rememberPassword: rememberPassword(),
     isSubmitting: false,
     isLaunching: false,
     gameRunning: false,
@@ -22,6 +24,13 @@ export const useLauncherStore = defineStore("launcher", {
   actions: {
     setMode(mode) {
       this.accountMode = mode;
+    },
+    toggleRememberPassword() {
+      this.rememberPassword = !this.rememberPassword;
+      if (this.rememberPassword) this.rememberAccount = true;
+      // 取消勾选立即清除已保存的密码。
+      if (!this.rememberPassword) localStorage.removeItem("launcher.password");
+      localStorage.setItem("launcher.rememberPassword", this.rememberPassword ? "1" : "0");
     },
     async pollGameStatus() {
       if (!isTauri()) return;
@@ -67,9 +76,12 @@ export const useLauncherStore = defineStore("launcher", {
         });
         this.ticket = result.ticket;
         this.sessionAccount = result.username || account;
-        this.password = "";
+        const savedPassword = this.password;
+        this.password = rememberPassword() ? savedPassword : "";
         if (this.rememberAccount) localStorage.setItem("launcher.account", account);
         else localStorage.removeItem("launcher.account");
+        if (rememberPassword() && savedPassword) localStorage.setItem("launcher.password", savedPassword);
+        else localStorage.removeItem("launcher.password");
         // 旧启动器行为：登录成功即拉起游戏，不再需要二次点击。
         await this.startGame();
         await this.pollGameStatus();
