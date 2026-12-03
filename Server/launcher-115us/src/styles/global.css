@@ -4,7 +4,9 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .6; }
 a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, input:not(.input-wrap input):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+html input:not([type="checkbox"]):focus, html select:focus, html textarea:focus { outline: none; border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+html .input-wrap:focus-within { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
 h1,h2,p { margin: 0; }
 svg { flex-shrink: 0; vertical-align: middle; }
 .wallpaper-layer { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -160,7 +162,7 @@ h2 { font-size:21px; margin-top:4px; }
 .preset-check,.upload-button { color:var(--text-color); margin-left:auto; }
 .upload-zone { cursor:pointer; position:relative; }
 .upload-zone input { position:absolute; width:1px; height:1px; opacity:0; }
-.upload-zone:focus-within { outline:2px solid var(--accent); }
+.upload-zone:focus-within { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
 .switch {
   width:39px;
   height:23px;
