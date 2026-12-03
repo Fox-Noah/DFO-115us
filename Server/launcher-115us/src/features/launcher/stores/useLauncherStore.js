@@ -14,6 +14,8 @@ export const useLauncherStore = defineStore("launcher", {
     rememberAccount: true,
     isSubmitting: false,
     isLaunching: false,
+    gameRunning: false,
+    gamePids: [],
     ticket: "",
     server: mockLauncher,
   }),
@@ -21,8 +23,31 @@ export const useLauncherStore = defineStore("launcher", {
     setMode(mode) {
       this.accountMode = mode;
     },
+    async pollGameStatus() {
+      if (!isTauri()) return;
+      try {
+        const result = await invoke("game_status");
+        this.gameRunning = !!result?.running;
+        this.gamePids = result?.pids ?? [];
+      } catch {
+        this.gameRunning = false;
+        this.gamePids = [];
+      }
+    },
+    async stopGame() {
+      if (this.isSubmitting) return;
+      const status = useStatusStore();
+      status.begin("正在停止游戏客户端", 0);
+      try {
+        await invoke("stop_game");
+        await this.pollGameStatus();
+        status.finish("游戏客户端已停止", "success");
+      } catch (error) {
+        status.finish(String(error), "error");
+      }
+    },
     async submitAccount() {
-      if (this.isSubmitting || this.isLaunching) return;
+      if (this.isSubmitting || this.isLaunching || this.gameRunning) return;
       const status = useStatusStore();
       const account = this.account.trim();
       const mode = this.accountMode;
@@ -31,7 +56,7 @@ export const useLauncherStore = defineStore("launcher", {
         return;
       }
       this.isSubmitting = true;
-      status.begin(mode === "register" ? "正在注册账号" : "正在登录账号", 0);
+      status.begin(mode === "register" ? "正在注册账号" : "正在登录并启动游戏", 0);
       try {
         if (!isTauri()) throw new Error("浏览器预览不支持真实账号服务");
         const result = await invoke("account_login", {
@@ -45,8 +70,9 @@ export const useLauncherStore = defineStore("launcher", {
         this.password = "";
         if (this.rememberAccount) localStorage.setItem("launcher.account", account);
         else localStorage.removeItem("launcher.account");
-        // 与旧启动器一致：登录成功即自动拉起游戏，不再要求用户再点一次「开始游戏」。
+        // 旧启动器行为：登录成功即拉起游戏，不再需要二次点击。
         await this.startGame();
+        await this.pollGameStatus();
       } catch (error) {
         status.finish(String(error), "error");
       } finally {

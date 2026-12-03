@@ -1,6 +1,8 @@
 use reqwest::{redirect::Policy, Client};
 use serde_json::{json, Value};
 use std::{net::TcpStream, path::PathBuf, process::Stdio, time::Duration};
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
 use tauri::Emitter;
 use tokio::{
     process::{Child, Command},
@@ -245,6 +247,47 @@ pub async fn launch_game(
     Ok(())
 }
 
+/// 扫描本机 DFO.exe 进程。用 tasklist 的 CSV 输出取第二列 PID；
+/// 参数直接传给 CreateProcess，不受 Git Bash 对 /FI 的路径改写影响。
+fn client_pids() -> Vec<u32> {
+    let output = std::process::Command::new("tasklist")
+        .args(["/FO", "CSV", "/NH", "/FI", "IMAGENAME eq DFO.exe"])
+        .creation_flags(0x08000000)
+        .output();
+    match output {
+        Ok(output) => String::from_utf8_lossy(&output.stdout)
+            .lines()
+            .filter_map(|line| {
+                line.split(',')
+                    .nth(1)
+                    .and_then(|value| value.trim_matches('"').parse::<u32>().ok())
+            })
+            .collect(),
+        Err(_) => Vec::new(),
+    }
+}
+
+#[tauri::command]
+pub async fn game_status() -> Result<Value, String> {
+    let pids = client_pids();
+    Ok(json!({ "running": !pids.is_empty(), "pids": pids }))
+}
+
+#[tauri::command]
+pub async fn stop_game() -> Result<(), String> {
+    for pid in client_pids() {
+        let status = std::process::Command::new("taskkill")
+            .args(["/PID", &pid.to_string(), "/F", "/T"])
+            .creation_flags(0x08000000)
+            .status()
+            .map_err(|error| format!("结束游戏客户端失败：{}", error))?;
+        if !status.success() {
+            return Err(format!("结束游戏客户端 PID {} 失败", pid));
+        }
+    }
+    Ok(())
+}
+
 pub async fn shutdown(host: tauri::State<'_, GameHost>) {
     if let Some(mut child) = host.0.lock().await.take() {
         let _ = child.kill().await;
@@ -267,3 +310,4 @@ mod tests {
         assert_eq!(api_url("", "/api/account/login"), "http://192.168.1.2:7301/api/account/login");
     }
 }
+

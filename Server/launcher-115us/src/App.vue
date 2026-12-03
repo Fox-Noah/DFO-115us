@@ -28,6 +28,7 @@
 
 <script setup>
 import { onMounted, onUnmounted, ref } from "vue";
+import { useLauncherStore } from "./features/launcher/stores/useLauncherStore.js";
 import { RouterView, useRoute } from "vue-router";
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
@@ -83,6 +84,11 @@ onMounted(() => {
         status.setProgress(value ?? status.operation.progress);
       }
     });
+    // 每 2 秒扫描客户端进程，驱动「登录游戏 / 停止游戏」按钮切换。
+    const launcher = useLauncherStore();
+    void launcher.pollGameStatus();
+    const gameMonitor = window.setInterval(() => void launcher.pollGameStatus(), 2000);
+    window.__gameMonitor = gameMonitor;
     const directory = localStorage.getItem("launcher.gameDirectory") ?? "";
     if (directory) {
       // 服务端与 GM 后台并行预热，不等用户点 GM 工具或启动按钮。
@@ -98,7 +104,10 @@ onMounted(() => {
     }
   }
 });
-onUnmounted(() => window.removeEventListener("storage", syncPreferences));
+onUnmounted(() => {
+  window.removeEventListener("storage", syncPreferences);
+  if (window.__gameMonitor) window.clearInterval(window.__gameMonitor);
+});
 
 async function openPreferences() {
   if (!desktop) {

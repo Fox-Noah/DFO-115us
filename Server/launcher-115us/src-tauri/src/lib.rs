@@ -51,7 +51,9 @@ pub fn run() {
             gm_host::gm_request,
             game_host::start_server,
             game_host::account_login,
-            game_host::launch_game
+            game_host::launch_game,
+            game_host::game_status,
+            game_host::stop_game
         ])
         .build(tauri::generate_context!())
         .expect("115US launcher failed to build");

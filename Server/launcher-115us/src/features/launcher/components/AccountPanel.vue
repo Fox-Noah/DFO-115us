@@ -71,11 +71,12 @@
         </button>
       </div>
 
-      <button class="primary-action" type="submit" :disabled="store.isSubmitting || store.isLaunching">
+      <button class="primary-action" type="submit" :disabled="store.isSubmitting || store.isLaunching" :class="{ 'stop-action': store.gameRunning }">
         <LoaderCircle v-if="store.isSubmitting || store.isLaunching" class="spin" :size="18" />
+        <Square v-else-if="store.gameRunning" :size="18" />
         <Gamepad2 v-else :size="18" />
         <span>{{ actionLabel }}</span>
-        <ArrowRight :size="17" />
+        <ArrowRight v-if="!store.gameRunning" :size="17" />
       </button>
     </form>
 
@@ -86,7 +87,7 @@
 import { computed, ref } from "vue";
 import {
   ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Gamepad2,
-  KeyRound, LoaderCircle, LockKeyhole, ShieldCheck, UserRound,
+  KeyRound, LoaderCircle, LockKeyhole, ShieldCheck, Square, UserRound,
 } from "lucide-vue-next";
 import { useLauncherStore } from "../stores/useLauncherStore";
 import GlassPanel from "../../../shared/components/GlassPanel.vue";
@@ -97,17 +98,11 @@ const store = useLauncherStore();
 const status = useStatusStore();
 const showPassword = ref(false);
 const confirmation = ref("");
-const readyToLaunch = computed(() =>
-  store.accountMode === "login" &&
-  store.sessionAccount &&
-  store.sessionAccount === store.account.trim() &&
-  !store.password,
-);
 const actionLabel = computed(() => {
+  if (store.gameRunning) return "停止游戏";
   if (store.isLaunching) return "正在启动";
   if (store.isSubmitting) return "正在提交";
-  if (store.accountMode === "register") return "创建账号";
-  return readyToLaunch.value ? "开始游戏" : "登录后进入游戏";
+  return store.accountMode === "register" ? "创建账号" : "登录游戏";
 });
 
 function showRecovery() {
@@ -115,8 +110,8 @@ function showRecovery() {
 }
 
 async function submit() {
-  if (readyToLaunch.value) {
-    await store.startGame();
+  if (store.gameRunning) {
+    await store.stopGame();
     return;
   }
   if (store.accountMode === "register" && store.password !== confirmation.value) {
