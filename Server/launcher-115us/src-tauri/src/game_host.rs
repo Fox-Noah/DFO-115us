@@ -12,8 +12,20 @@ use tokio::{
 #[derive(Default)]
 pub struct GameHost(Mutex<Option<Child>>);
 
+const DEFAULT_HOST: &str = "192.168.1.2";
+const ACCOUNT_PORT: u16 = 7301;
+
 fn game_host(host: &str) -> String {
-    std::env::var("DFO_GATEWAY_HOST").unwrap_or_else(|_| host.to_owned())
+    std::env::var("DFO_GATEWAY_HOST")
+        .ok()
+        .filter(|value| !value.trim().is_empty())
+        .unwrap_or_else(|| {
+            if host.trim().is_empty() {
+                DEFAULT_HOST.to_owned()
+            } else {
+                host.to_owned()
+            }
+        })
 }
 
 fn game_port() -> u16 {
@@ -23,12 +35,14 @@ fn game_port() -> u16 {
         .unwrap_or(7001)
 }
 
-fn endpoint(host: &str, path: &str) -> String {
-    format!("http://{}:{}{}", game_host(host), game_port(), path)
+fn account_health_url(host: &str) -> String {
+    std::env::var("DFO_ACCOUNT_API")
+        .unwrap_or_else(|_| format!("http://{}:{}/api/healthz", game_host(host), ACCOUNT_PORT))
 }
 
 fn api_url(host: &str, path: &str) -> String {
-    std::env::var("DFO_ACCOUNT_API").unwrap_or_else(|_| endpoint(host, path))
+    std::env::var("DFO_ACCOUNT_API")
+        .unwrap_or_else(|_| format!("http://{}:{}{}", game_host(host), ACCOUNT_PORT, path))
 }
 
 fn client() -> Result<Client, String> {
@@ -57,9 +71,7 @@ async fn health_ok(host: &str) -> bool {
         Ok(client) => client,
         Err(_) => return false,
     };
-    let url = std::env::var("DFO_ACCOUNT_API")
-        .unwrap_or_else(|_| format!("http://{}:7301/api/healthz", game_host(host)));
-    match ok.get(url).send().await {
+    match ok.get(account_health_url(host)).send().await {
         Ok(response) => response.status().is_success(),
         Err(_) => false,
     }
@@ -78,6 +90,12 @@ async fn wait_health(host: &str, window: Option<&tauri::WebviewWindow>) -> Resul
             );
         }
         if health_ok(host).await {
+            if let Some(window) = window {
+                let _ = window.emit(
+                    "launch-progress",
+                    json!({ "message": "115US 服务端已就绪", "progress": 100 }),
+                );
+            }
             return Ok(());
         }
     }
@@ -230,5 +248,22 @@ pub async fn launch_game(
 pub async fn shutdown(host: tauri::State<'_, GameHost>) {
     if let Some(mut child) = host.0.lock().await.take() {
         let _ = child.kill().await;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{account_health_url, api_url, game_host};
+
+    #[test]
+    fn empty_host_falls_back_to_lan_address() {
+        assert_eq!(game_host(""), "192.168.1.2");
+        assert_eq!(game_host("10.0.0.5"), "10.0.0.5");
+    }
+
+    #[test]
+    fn account_endpoints_use_port_7301() {
+        assert_eq!(account_health_url(""), "http://192.168.1.2:7301/api/healthz");
+        assert_eq!(api_url("", "/api/account/login"), "http://192.168.1.2:7301/api/account/login");
     }
 }

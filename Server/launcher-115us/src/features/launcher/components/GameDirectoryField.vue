@@ -38,7 +38,9 @@ function saveSelection(path) {
   if (desktop && previous !== path) {
     void Promise.all([
       useGmTargetStore().connect(true),
-      invoke("start_server", { directory: path }).catch((error) => showError(String(error))),
+      invoke("start_server", { directory: path })
+        .then(() => status.finish("115US 服务端已启动", "success"))
+        .catch((error) => status.finish(String(error), "error")),
     ]);
   }
 }

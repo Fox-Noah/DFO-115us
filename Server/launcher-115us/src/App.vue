@@ -68,16 +68,32 @@ function syncPreferences(event) {
 onMounted(() => {
   window.addEventListener("storage", syncPreferences);
   if (desktop) {
+    const serverMessages = ["正在启动 115US 服务端", "115US 服务端已就绪"];
     void listen("launch-progress", (event) => {
       const { message, progress } = event.payload ?? {};
-      if (message) status.begin(message, Number.isFinite(progress) ? progress : null);
+      if (!message) return;
+      const value = Number.isFinite(progress) ? progress : null;
+      const isServerOperation = serverMessages.includes(status.operation?.message);
+      if (value === 100) {
+        if (isServerOperation) status.finish(message, "success");
+        else status.report(message, "success");
+      } else if (!status.operation) {
+        status.begin(message, value);
+      } else if (isServerOperation) {
+        status.setProgress(value ?? status.operation.progress);
+      }
     });
     const directory = localStorage.getItem("launcher.gameDirectory") ?? "";
     if (directory) {
       // 服务端与 GM 后台并行预热，不等用户点 GM 工具或启动按钮。
       void Promise.all([
         useGmTargetStore().connect(),
-        invoke("start_server", { directory }).catch((error) => status.report(String(error), "error")),
+        invoke("start_server", { directory })
+          .then(() => {
+            if (!status.operation || serverMessages.includes(status.operation.message)) status.finish("115US 服务端已启动", "success");
+            else status.report("115US 服务端已启动", "success");
+          })
+          .catch((error) => status.finish(String(error), "error")),
       ]);
     }
   }
