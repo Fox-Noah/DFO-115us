@@ -78,8 +78,6 @@ h2 { font-size:21px; margin-top:4px; }
 }
 .account-form .primary-action:not(:disabled):hover { background:var(--theme-hover); }
 .account-form .primary-action:not(:disabled):active { background:var(--theme-active); }
-.account-form .primary-action.stop-action { grid-template-columns:20px minmax(0,1fr); color:#fff; background:#b3261e; }
-.account-form .primary-action.stop-action:not(:disabled):hover { background:#c8312a; }
 .field-label { font-size:13px; }
 .input-wrap { display:flex; align-items:center; gap:10px; padding:0 11px; background:color-mix(in srgb, var(--theme-base) 68%, transparent); border:1px solid var(--line); border-radius:7px; color:var(--muted); }
 .input-wrap input { width:100%; min-width:0; padding:11px 0; border:0; background:transparent; color:var(--text-color); }

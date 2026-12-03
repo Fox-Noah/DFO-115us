@@ -71,12 +71,11 @@
         </button>
       </div>
 
-      <button class="primary-action" type="submit" :disabled="store.isSubmitting || store.isLaunching" :class="{ 'stop-action': store.gameRunning }">
+      <button class="primary-action" type="submit" :disabled="store.isSubmitting || store.isLaunching">
         <LoaderCircle v-if="store.isSubmitting || store.isLaunching" class="spin" :size="18" />
-        <Square v-else-if="store.gameRunning" :size="18" />
         <Gamepad2 v-else :size="18" />
         <span>{{ actionLabel }}</span>
-        <ArrowRight v-if="!store.gameRunning" :size="17" />
+        <ArrowRight :size="17" />
       </button>
     </form>
 
@@ -87,7 +86,7 @@
 import { computed, ref } from "vue";
 import {
   ArrowRight, ArrowUpRight, Check, Eye, EyeOff, Gamepad2,
-  KeyRound, LoaderCircle, LockKeyhole, ShieldCheck, Square, UserRound,
+  KeyRound, LoaderCircle, LockKeyhole, ShieldCheck, UserRound,
 } from "lucide-vue-next";
 import { useLauncherStore } from "../stores/useLauncherStore";
 import GlassPanel from "../../../shared/components/GlassPanel.vue";
