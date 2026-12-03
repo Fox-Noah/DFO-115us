@@ -2,10 +2,11 @@
   <SettingsPanel v-if="route.name === 'preferences'" class="settings-window" />
   <div v-else class="app-root theme-surface" :style="[theme.style, settings.glassStyle]" :class="{ 'reduce-motion': settings.reduceMotion, 'ambient-motion': settings.ambientMotion }">
     <WallpaperLayer />
-    <header class="topbar launcher-topbar" data-tauri-drag-region="deep">
+    <header class="topbar launcher-topbar" v-on="titlebarDrag">
       <div class="topbar-brand">
         <WorkspaceSwitcher data-tauri-drag-region="false" />
         <GmTargetPicker v-if="route.name === 'gm'" data-tauri-drag-region="false" />
+        <div class="topbar-drag-space" aria-hidden="true" />
       </div>
       <div class="topbar-right" data-tauri-drag-region="false">
         <button class="window-control" type="button" aria-label="设置" title="设置" @click="openPreferences"><Settings :size="17" /></button>
@@ -41,10 +42,12 @@ import { readGlassValue } from "./features/appearance/glassPreferences";
 import { useThemeStore } from "./features/theme/useThemeStore.js";
 import StatusBar from "./shared/components/StatusBar.vue";
 import { useStatusStore } from "./shared/stores/useStatusStore.js";
+import { useTitlebarDrag } from "./shared/composables/useTitlebarDrag.js";
 import { useSettingsStore } from "./features/settings/stores/useSettingsStore";
 
 const route = useRoute();
 const status = useStatusStore();
+const titlebarDrag = useTitlebarDrag(() => status.report("无法执行窗口操作", "error"));
 const settings = useSettingsStore();
 const theme = useThemeStore();
 const appearance = useAppearanceStore();
