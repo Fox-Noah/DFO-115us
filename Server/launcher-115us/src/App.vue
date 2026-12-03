@@ -17,10 +17,7 @@
       <RouterView />
     </main>
 
-    <div v-if="launcher.notice && (route.name === 'home' || launcher.noticeKind === 'error')" class="toast" :class="'toast--' + launcher.noticeKind" role="status">
-      <span>{{ launcher.notice }}</span>
-      <button aria-label="关闭提示" @click="launcher.notice = ''"><X :size="14" /></button>
-    </div>
+    <StatusBar />
 
     <dialog v-if="!desktop" ref="preferences" class="preferences-dialog">
       <SettingsPanel @close="preferences.close()" />
@@ -32,7 +29,7 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import { RouterView, useRoute } from "vue-router";
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { Settings, X } from "lucide-vue-next";
+import { Settings } from "lucide-vue-next";
 import WindowControls from "./shared/components/WindowControls.vue";
 import WorkspaceSwitcher from "./shared/components/WorkspaceSwitcher.vue";
 import launcherLogo from "../src-tauri/icons/icon.ico?url";
@@ -42,11 +39,12 @@ import { useAppearanceStore } from "./features/appearance/stores/useAppearanceSt
 import { defaultWallpaperPreset } from "./features/appearance/wallpaperDefaults";
 import { readGlassValue } from "./features/appearance/glassPreferences";
 import { useThemeStore } from "./features/theme/useThemeStore.js";
-import { useLauncherStore } from "./features/launcher/stores/useLauncherStore";
+import StatusBar from "./shared/components/StatusBar.vue";
+import { useStatusStore } from "./shared/stores/useStatusStore.js";
 import { useSettingsStore } from "./features/settings/stores/useSettingsStore";
 
 const route = useRoute();
-const launcher = useLauncherStore();
+const status = useStatusStore();
 const settings = useSettingsStore();
 const theme = useThemeStore();
 const appearance = useAppearanceStore();
@@ -74,8 +72,7 @@ async function openPreferences() {
   try {
     await invoke("open_preferences");
   } catch {
-    launcher.notice = "无法打开设置窗口";
-    launcher.noticeKind = "error";
+    status.report("无法打开设置窗口", "error");
   }
 }
 </script>

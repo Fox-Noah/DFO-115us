@@ -44,10 +44,10 @@ a {
   font-size: 13px;
   text-align: center;
   white-space: nowrap;
+  transition: color 150ms ease;
 }
 
-a:hover:not(.router-link-exact-active) {
-  border-radius: 4px;
-  background: var(--theme-fill);
+a:hover {
+  color: color-mix(in srgb, var(--text-color) 86%, white);
 }
 </style>

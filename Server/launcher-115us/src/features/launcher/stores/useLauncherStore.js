@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { mockLauncher } from "../data/mockLauncher";
+import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
 
 export const useLauncherStore = defineStore("launcher", {
   state: () => ({
@@ -10,53 +11,49 @@ export const useLauncherStore = defineStore("launcher", {
     rememberAccount: true,
     isSubmitting: false,
     isLaunching: false,
-    launchProgress: 0,
-    notice: "",
-    noticeKind: "info",
     server: mockLauncher,
   }),
   actions: {
     setMode(mode) {
       this.accountMode = mode;
-      this.notice = "";
     },
     async submitAccount() {
       if (this.isSubmitting || this.isLaunching) return;
+      const status = useStatusStore();
       const account = this.account.trim();
       const mode = this.accountMode;
       if (!account || !this.password) {
-        this.notice = "请输入账号和密码";
-        this.noticeKind = "error";
+        status.report("请输入账号和密码", "error");
         return;
       }
       this.isSubmitting = true;
-      this.notice = "";
+      status.begin(mode === "register" ? "正在模拟注册" : "正在模拟登录");
       await new Promise((resolve) => window.setTimeout(resolve, 850));
       this.isSubmitting = false;
       this.password = "";
       if (mode === "login") {
         this.sessionAccount = account;
-        if (this.rememberAccount) localStorage.setItem("launcher.account", account);
-        else localStorage.removeItem("launcher.account");
+        try {
+          if (this.rememberAccount) localStorage.setItem("launcher.account", account);
+          else localStorage.removeItem("launcher.account");
+        } catch {
+          status.finish("模拟登录成功，账号偏好保存失败", "error");
+          return;
+        }
       }
-      this.notice = mode === "register"
-        ? "注册流程已在模拟界面完成"
-        : "登录流程已在模拟界面完成";
-      this.noticeKind = "success";
+      status.finish(mode === "register" ? "模拟注册成功" : "模拟登录成功", "success");
     },
     async startGame() {
       if (this.isLaunching || !this.sessionAccount || this.sessionAccount !== this.account.trim()) return;
       this.isLaunching = true;
-      this.launchProgress = 0;
-      this.notice = "正在模拟客户端启动";
-      this.noticeKind = "info";
+      const status = useStatusStore();
+      status.begin("正在模拟客户端启动", 0);
       for (const progress of [12, 27, 48, 72, 91, 100]) {
         await new Promise((resolve) => window.setTimeout(resolve, 310));
-        this.launchProgress = progress;
+        status.setProgress(progress);
       }
       this.isLaunching = false;
-      this.notice = "模拟启动流程已完成";
-      this.noticeKind = "success";
+      status.finish("模拟启动成功", "success");
     },
   },
 });
