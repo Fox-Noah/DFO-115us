@@ -1,12 +1,27 @@
 import { defineStore } from "pinia";
+import { isTauri } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { getGmAdapter } from "../adapters/gmAdapter.js";
 import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
+
+let bootUnlisten = null;
+
+async function watchBootProgress(store) {
+  if (!isTauri() || bootUnlisten) return;
+  bootUnlisten = await listen("gm-boot-progress", (event) => {
+    if (store.phase !== "connecting") return;
+    const { message, progress } = event.payload ?? {};
+    store.bootMessage = message || "正在准备 115US GM 后台";
+    useStatusStore().begin(store.bootMessage, Number.isFinite(progress) ? progress : null);
+  });
+}
 
 export const useGmTargetStore = defineStore("gmTarget", {
   state: () => ({
     version: "115us",
     phase: "idle",
     error: "",
+    bootMessage: "",
     directory: "",
     accounts: [],
     characters: [],
@@ -31,22 +46,23 @@ export const useGmTargetStore = defineStore("gmTarget", {
       if (this.phase === "connecting" || (!force && this.ready && this.directory === directory)) return;
       const generation = ++this.generation;
       this.accountGeneration++;
-      this.$patch({ phase: "connecting", error: "", directory, accounts: [], characters: [], accountId: "", characterId: "", charactersBusy: false });
+      this.$patch({ phase: "connecting", error: "", bootMessage: "", directory, accounts: [], characters: [], accountId: "", characterId: "", charactersBusy: false });
       const status = useStatusStore();
-      status.report("正在准备 115US GM 后台");
+      status.begin("正在准备 115US GM 后台", 0);
       try {
+        await watchBootProgress(this);
         await getGmAdapter(this.version).connect(directory);
         const result = await this.request("overview");
         if (generation !== this.generation) return;
         this.accounts = (result.accounts ?? []).map((account) => ({ ...account, name: account.username }));
         this.phase = "ready";
-        status.report("115US GM 后台已就绪", "success");
+        status.finish("115US GM 后台已就绪", "success");
         if (this.accounts.length) await this.selectAccount(this.accounts[0].id);
       } catch (error) {
         if (generation !== this.generation) return;
         this.error = error instanceof Error ? error.message : String(error);
         this.phase = "error";
-        status.report(this.error, "error");
+        status.finish(this.error, "error");
       }
     },
     async selectAccount(id, preferredCharacter = "") {

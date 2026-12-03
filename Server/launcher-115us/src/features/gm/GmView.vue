@@ -14,7 +14,7 @@
       </template>
       <GlassPanel v-else class="gm-connect-panel">
         <h1>{{ current.label }}</h1>
-        <p>{{ target.phase === "connecting" ? "正在准备 115US GM 后台…" : target.error || "请先选择 DFO.exe" }}</p>
+        <p>{{ target.phase === "connecting" ? target.bootMessage || "正在准备 115US GM 后台…" : target.error || "请先选择 DFO.exe" }}</p>
         <div class="gm-controls">
           <RouterLink class="outline-button" to="/">选择 DFO.exe</RouterLink>
           <button type="button" class="outline-button" :disabled="target.phase === 'connecting'" @click="target.connect()">重新连接</button>

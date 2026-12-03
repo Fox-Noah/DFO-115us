@@ -1,6 +1,7 @@
 use reqwest::{redirect::Policy, Client, Url};
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::{collections::BTreeMap, path::PathBuf, process::Stdio, time::Duration};
+use tauri::Emitter;
 use tokio::{
     io::{AsyncBufReadExt, BufReader},
     process::{Child, Command},
@@ -20,9 +21,10 @@ struct Session {
 }
 
 fn endpoint_from_line(line: &str) -> Option<(Url, String)> {
-    let raw = line
-        .split_whitespace()
-        .find(|word| word.starts_with("http://127.0.0.1:"))?;
+    // 后台日志是 “DFO 115 GM 工具已启动：http://127.0.0.1:PORT/#TOKEN”，
+    // 全角冒号紧贴 URL，split_whitespace 取不到，必须从 URL 起点截断。
+    let start = line.find("http://127.0.0.1:")?;
+    let raw = line[start..].split_whitespace().next()?;
     let mut url = Url::parse(raw).ok()?;
     let token = url.fragment().map(str::to_owned).or_else(|| {
         url.query_pairs()
@@ -37,8 +39,23 @@ fn endpoint_from_line(line: &str) -> Option<(Url, String)> {
     Some((url, token))
 }
 
+// 只上报白名单阶段，绝不回传原始日志（就绪行含 token）。
+fn boot_stage(line: &str) -> Option<(&'static str, u8)> {
+    if line.contains("正在准备GM原生物品目录") {
+        Some(("正在读取 PVF 物品目录", 10))
+    } else if line.contains("SQLite 档") {
+        Some(("正在装载存档配置", 45))
+    } else if line.contains("GM原生目录") {
+        Some(("正在装载物品索引", 70))
+    } else if line.contains("DFO 115 GM 工具已启动") {
+        Some(("GM 后台已就绪，正在连接", 95))
+    } else {
+        None
+    }
+}
+
 impl Session {
-    async fn start(root: PathBuf) -> Result<Self, String> {
+    async fn start(root: PathBuf, window: &tauri::WebviewWindow) -> Result<Self, String> {
         let server = root.join("Server");
         let resources = root.join("DNF_Start_UI");
         let backend = ["gmtool-backend.next.exe", "gmtool-backend.exe"]
@@ -76,15 +93,27 @@ impl Session {
         #[cfg(windows)]
         command.creation_flags(0x08000000);
         let mut process = command.spawn().map_err(|_| "无法启动 115US GM 后台")?;
-        let mut lines =
-            BufReader::new(process.stderr.take().ok_or("无法读取 GM 后台状态")?).lines();
-        let (endpoint, token) = timeout(Duration::from_secs(180), async {
+        let stderr = match process.stderr.take() {
+            Some(stderr) => stderr,
+            None => {
+                let _ = process.kill().await;
+                return Err("无法读取 GM 后台状态".into());
+            }
+        };
+        let mut lines = BufReader::new(stderr).lines();
+        let ready = timeout(Duration::from_secs(180), async {
             let mut last = String::new();
             while let Some(line) = lines
                 .next_line()
                 .await
                 .map_err(|_| "读取 GM 后台输出失败")?
             {
+                if let Some((message, progress)) = boot_stage(&line) {
+                    let _ = window.emit(
+                        "gm-boot-progress",
+                        json!({ "message": message, "progress": progress }),
+                    );
+                }
                 if let Some(ready) = endpoint_from_line(&line) {
                     return Ok(ready);
                 }
@@ -98,19 +127,35 @@ impl Session {
                 last
             })
         })
-        .await
-        .map_err(|_| "GM 后台初始化超时")??;
+        .await;
+        let (endpoint, token) = match ready {
+            Ok(Ok(ready)) => ready,
+            Ok(Err(error)) => {
+                let _ = process.kill().await;
+                return Err(error);
+            }
+            Err(_) => {
+                let _ = process.kill().await;
+                return Err("GM 后台初始化超时（已清理后台，请重试）".into());
+            }
+        };
 
         tauri::async_runtime::spawn(
             async move { while let Ok(Some(_)) = lines.next_line().await {} },
         );
-        let client = Client::builder()
+        let client = match Client::builder()
             .no_proxy()
             .redirect(Policy::none())
             .connect_timeout(Duration::from_secs(3))
             .timeout(Duration::from_secs(180))
             .build()
-            .map_err(|_| "无法初始化 GM 连接")?;
+        {
+            Ok(client) => client,
+            Err(_) => {
+                let _ = process.kill().await;
+                return Err("无法初始化 GM 连接".into());
+            }
+        };
         Ok(Self {
             root,
             process,
@@ -156,7 +201,7 @@ pub async fn gm_connect(
     if let Some(mut previous) = session.take() {
         let _ = previous.process.kill().await;
     }
-    *session = Some(Session::start(root).await?);
+    *session = Some(Session::start(root, &window).await?);
     Ok(())
 }
 
@@ -247,4 +292,25 @@ pub async fn gm_request(
             .into());
     }
     Ok(value)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::endpoint_from_line;
+
+    #[test]
+    fn ready_line_with_fullwidth_colon() {
+        let line = "2026/12/03 22:17:02 DFO 115 GM 工具已启动：http://127.0.0.1:61832/#9efa3b7c17014997878abfb10e9977be";
+        let (url, token) = endpoint_from_line(line).expect("应解析就绪行");
+        assert_eq!(url.as_str(), "http://127.0.0.1:61832/");
+        assert_eq!(token, "9efa3b7c17014997878abfb10e9977be");
+    }
+
+    #[test]
+    fn ready_line_with_query_token() {
+        let line = "2026/12/03 22:17:02 DFO 115 GM 工具已启动：http://127.0.0.1:61832/?token=9efa3b7c17014997878abfb10e9977be";
+        let (url, token) = endpoint_from_line(line).expect("应解析 query token");
+        assert_eq!(url.as_str(), "http://127.0.0.1:61832/");
+        assert_eq!(token, "9efa3b7c17014997878abfb10e9977be");
+    }
 }
