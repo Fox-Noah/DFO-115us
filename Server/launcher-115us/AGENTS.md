@@ -6,7 +6,9 @@
 
 - 使用 Vue 3、JavaScript、Vite 和 Rust/Tauri。源码和配置使用 `.js`、`.vue`、`.rs` 等现有格式。不要引入 TypeScript、`tsconfig` 或 TypeScript 构建步骤。
 - 按功能维护 `src/features/`。共用窗口控件、壁纸层、毛玻璃容器和滚动区放在 `src/shared/components/`，修改前先查现有实现。Rust 桌面入口和窗口权限放在 `src-tauri/`。
-- 当前账号、启动进度、GM 和 MOD 界面处于前端模拟阶段。Go 负责后续业务后端，Rust 负责原生窗口和文件选择。未经明确要求，不连接真实服务、不启动游戏、不改游戏文件与 MOD 配置。
+- 启动器账号、启动进度与 MOD 仍使用模拟数据。GM 账号和角色来自现役后台。Rust 管理选定游戏目录中的 GM 辅助进程与连接凭据。未经明确要求，不启动游戏或网关，不直接改存档、游戏文件与 MOD 配置。
+- GM 页面登记在 `gmPages.js`，业务通过 `src/features/gm/adapters/` 调用版本适配器。Rust 只转发已登记的操作，凭据留在 Rust 内存。写操作使用已选真实账号和角色，经用户确认并保留后台归属、事务和审计校验。
+- GM 时装搭配复用现役 115US Go 后台的只读时装目录、套装和预览接口。Go 决定层序、隐藏规则和帧坐标，Vue 按返回顺序播放。布局为左搜索、中试穿、右预设，下方单行试穿清单。
 - `python run.py` 是桌面开发入口，必须保留 Vue、JavaScript、CSS 热更新和 Rust 改动后的重编译。`python run.py --web` 用于浏览器预览。新增原生权限时只授权实际使用的窗口和命令。
 
 ## 窗口与登录

@@ -10,7 +10,7 @@
     <div class="gm-target-field">
       <span id="gm-character-label">角色</span>
       <select aria-labelledby="gm-character-label" :value="target.characterId" :disabled="!target.characters.length" @change="selectCharacter($event.target.value)">
-        <option v-if="!target.characters.length" value="">暂无角色</option>
+        <option v-if="!target.characters.length" value="">{{ target.charactersBusy ? "读取中…" : "暂无角色" }}</option>
         <option v-for="character in target.characters" :key="character.id" :value="character.id">{{ character.name }}</option>
       </select>
     </div>
@@ -25,10 +25,7 @@ const target = useGmTargetStore();
 const status = useStatusStore();
 
 function selectAccount(id) {
-  target.selectAccount(id);
-  status.report(target.character
-    ? "已选择 " + target.account.name + " · " + target.character.name
-    : "已选择 " + target.account.name + "，暂无角色", "success");
+  void target.selectAccount(id);
 }
 
 function selectCharacter(id) {

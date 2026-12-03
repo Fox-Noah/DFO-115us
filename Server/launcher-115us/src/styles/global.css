@@ -233,7 +233,7 @@ html, body, #app { height: 100%; overflow: hidden; }
 .gm-sidebar .nav-link { display: flex; align-items: center; gap: 8px; border: 0; background: transparent; text-align: left; }
 .gm-sidebar .nav-link.selected { background: var(--theme-fill); color: var(--text-color); }
 .gm-sidebar .nav-link:hover { background: var(--theme-hover); color: var(--text-color); }
-.gm-content .scroll-content { padding: clamp(18px, 3vw, 40px); }
+.gm-content > .scroll-viewport > .scroll-content { padding: clamp(18px, 3vw, 40px); }
 .gm-content p { margin-top: 12px; color: var(--muted); }
 .settings-window { height: 100%; }
 .preferences-dialog { width: min(960px, calc(100% - 24px)); height: min(680px, calc(100% - 24px)); padding: 0; border: 1px solid var(--line); border-radius: var(--radius); color: inherit; background: transparent; }

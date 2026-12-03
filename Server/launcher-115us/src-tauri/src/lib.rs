@@ -1,4 +1,5 @@
 use tauri::{Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+mod gm_host;
 
 #[tauri::command]
 async fn open_preferences(app: tauri::AppHandle) -> Result<(), String> {
@@ -40,7 +41,13 @@ fn show_preferences(window: WebviewWindow) -> Result<(), String> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![open_preferences, show_preferences])
+        .manage(gm_host::GmHost::default())
+        .invoke_handler(tauri::generate_handler![
+            open_preferences,
+            show_preferences,
+            gm_host::gm_connect,
+            gm_host::gm_request
+        ])
         .run(tauri::generate_context!())
         .expect("115US launcher failed to start");
 }

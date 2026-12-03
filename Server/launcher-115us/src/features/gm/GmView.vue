@@ -1,33 +1,40 @@
 <template>
-  <div class="gm-workspace">
+  <div class="gm-workspace gm-workbench">
     <OverlayScrollArea as="aside" class="gm-sidebar">
       <nav aria-label="GM 工具导航" class="nav-links">
-        <button v-for="item in sections" :key="item.id" type="button" class="nav-link" :class="{ selected: active === item.id }" @click="active = item.id">
-          <component :is="item.icon" :size="17" />{{ item.label }}
+        <button v-for="page in gmPages" :key="page.id" type="button" class="nav-link" :class="{ selected: active === page.id }" :aria-pressed="active === page.id" @click="active = page.id">
+          <component :is="page.icon" :size="17" />{{ page.label }}
         </button>
       </nav>
     </OverlayScrollArea>
-    <OverlayScrollArea as="section" class="gm-content">
-      <h1>{{ current.label }}</h1>
-      <p v-if="active === 'players' && target.account">
-        {{ target.account.name }} · {{ target.character?.name ?? "暂无角色" }}
-      </p>
-      <p v-else>{{ current.message }}</p>
+    <OverlayScrollArea :key="active" as="section" class="gm-content">
+      <template v-if="target.ready || active === 'settings'">
+        <h1 v-if="active !== 'fashion'" class="gm-page-title">{{ current.label }}</h1>
+        <component :is="current.component" :key="active" v-bind="current.props" />
+      </template>
+      <GlassPanel v-else class="gm-connect-panel">
+        <h1>{{ current.label }}</h1>
+        <p>{{ target.phase === "connecting" ? "正在准备 115US GM 后台…" : target.error || "请先选择 DFO.exe" }}</p>
+        <div class="gm-controls">
+          <RouterLink class="outline-button" to="/">选择 DFO.exe</RouterLink>
+          <button type="button" class="outline-button" :disabled="target.phase === 'connecting'" @click="target.connect()">重新连接</button>
+        </div>
+      </GlassPanel>
     </OverlayScrollArea>
   </div>
 </template>
 
 <script setup>
-import { computed, ref } from "vue";
-import { LayoutGrid, UsersRound } from "lucide-vue-next";
+import { computed, onMounted, ref } from "vue";
+import { RouterLink } from "vue-router";
 import OverlayScrollArea from "../../shared/components/OverlayScrollArea.vue";
+import GlassPanel from "../../shared/components/GlassPanel.vue";
 import { useGmTargetStore } from "./stores/useGmTargetStore.js";
+import { gmPages } from "./gmPages.js";
+import "./gm-workbench.css";
 
 const target = useGmTargetStore();
-const sections = [
-  { id: "overview", label: "概览", icon: LayoutGrid, message: "GM 服务尚未接入。" },
-  { id: "players", label: "玩家管理", icon: UsersRound, message: "暂无玩家数据。" },
-];
-const active = ref("overview");
-const current = computed(() => sections.find((section) => section.id === active.value));
+const active = ref(gmPages[0].id);
+const current = computed(() => gmPages.find((page) => page.id === active.value));
+onMounted(() => { void target.connect(); });
 </script>
