@@ -45,7 +45,8 @@ export const useLauncherStore = defineStore("launcher", {
         this.password = "";
         if (this.rememberAccount) localStorage.setItem("launcher.account", account);
         else localStorage.removeItem("launcher.account");
-        status.finish(mode === "register" ? "注册并登录成功" : "登录成功", "success");
+        // 与旧启动器一致：登录成功即自动拉起游戏，不再要求用户再点一次「开始游戏」。
+        await this.startGame();
       } catch (error) {
         status.finish(String(error), "error");
       } finally {
@@ -55,7 +56,7 @@ export const useLauncherStore = defineStore("launcher", {
     async startGame() {
       if (this.isLaunching) return;
       const status = useStatusStore();
-      if (!isTauri() || !this.ticket || !this.sessionAccount || this.sessionAccount !== this.account.trim()) {
+      if (!isTauri() || !this.ticket || !this.sessionAccount) {
         status.report("请先登录账号", "error");
         return;
       }

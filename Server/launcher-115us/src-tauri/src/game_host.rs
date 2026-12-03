@@ -237,10 +237,10 @@ pub async fn launch_game(
         username,
         ticket
     );
+    // 与旧版一致：不设 CREATE_NO_WINDOW，也不在 Rust 侧持有子进程句柄。
+    // spawn 出的 Child 默认不 kill_on_drop，drop 即等价于 Go 的 Process.Release。
     let mut command = Command::new(exe);
     command.arg(payload).current_dir(&root).stdin(Stdio::null());
-    #[cfg(windows)]
-    command.creation_flags(0x08000000);
     command.spawn().map_err(|error| format!("启动游戏客户端失败：{}", error))?;
     Ok(())
 }
