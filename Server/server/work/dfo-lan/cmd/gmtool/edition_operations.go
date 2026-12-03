@@ -19,24 +19,27 @@ import (
 )
 
 type gmCommand struct {
-	Account   int64                      `json:"account"`
-	Character int64                      `json:"character"`
-	GrantID   string                     `json:"grant_id"`
-	Reason    string                     `json:"reason"`
-	Action    string                     `json:"action"`
-	Revision  string                     `json:"revision,omitempty"`
-	Value     uint32                     `json:"value,omitempty"`
-	Secondary uint32                     `json:"secondary,omitempty"`
-	Template  uint32                     `json:"template,omitempty"`
-	Amount    uint32                     `json:"amount,omitempty"`
-	Container string                     `json:"container,omitempty"`
-	Slot      uint16                     `json:"slot,omitempty"`
-	Equipment *inventory.GMEquipment     `json:"equipment,omitempty"`
-	IDs       []uint16                   `json:"ids,omitempty"`
-	MailIDs   []int64                    `json:"mail_ids,omitempty"`
-	Message   string                     `json:"message,omitempty"`
-	Mail      bool                       `json:"mail,omitempty"`
-	VP        *character.GMVariationEdit `json:"vp,omitempty"`
+	Account     int64                      `json:"account"`
+	Character   int64                      `json:"character"`
+	GrantID     string                     `json:"grant_id"`
+	Reason      string                     `json:"reason"`
+	Action      string                     `json:"action"`
+	Revision    string                     `json:"revision,omitempty"`
+	Value       uint32                     `json:"value,omitempty"`
+	Secondary   uint32                     `json:"secondary,omitempty"`
+	Template    uint32                     `json:"template,omitempty"`
+	Amount      uint32                     `json:"amount,omitempty"`
+	Container   string                     `json:"container,omitempty"`
+	Slot        uint16                     `json:"slot,omitempty"`
+	Equipment   *inventory.GMEquipment     `json:"equipment,omitempty"`
+	IDs         []uint16                   `json:"ids,omitempty"`
+	MailIDs     []int64                    `json:"mail_ids,omitempty"`
+	Message     string                     `json:"message,omitempty"`
+	Mail        bool                       `json:"mail,omitempty"`
+	VP          *character.GMVariationEdit `json:"vp,omitempty"`
+	Advancement byte                       `json:"advancement,omitempty"`
+	Awakening   byte                       `json:"awakening,omitempty"`
+	SlotMask    byte                       `json:"slot_mask,omitempty"`
 }
 
 func stateRevision(raw json.RawMessage) string { return fmt.Sprintf("%x", sha256.Sum256(raw)) }
@@ -82,6 +85,7 @@ func (s *server) registerGMOperations(mux *http.ServeMux) {
 	mux.HandleFunc("/api/gm/mailbox", s.auth(s.handleGMMailbox))
 	mux.HandleFunc("/api/gm/materials", s.auth(s.handleGMMaterials))
 	mux.HandleFunc("/api/gm/vp", s.auth(s.handleGMVP))
+	mux.HandleFunc("/api/gm/advancement", s.auth(s.handleGMAdvancement))
 	mux.HandleFunc("/api/gm/command", s.auth(s.handleGMCommand))
 }
 
@@ -146,7 +150,7 @@ func (s *server) handleGMSnapshot(w http.ResponseWriter, r *http.Request) {
 		writeErr(w, 500, "%v", err)
 		return
 	}
-	writeJSON(w, map[string]any{"revision": stateRevision(c.State), "items": rows, "gold": b.Gold, "coin": b.Coin, "cera": cera, "skill_points": fields["skill_points"], "source": c.ConfigVersion})
+	writeJSON(w, map[string]any{"revision": stateRevision(c.State), "items": rows, "gold": b.Gold, "coin": b.Coin, "cera": cera, "skill_points": fields["skill_points"], "expand_equip_flags": b.ExpandEquipFlags, "source": c.ConfigVersion})
 }
 func (s *server) handleGMVP(w http.ResponseWriter, r *http.Request) {
 	if !dashboardRequest(w, r, http.MethodGet, nil) {
@@ -168,6 +172,63 @@ func (s *server) handleGMVP(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, v)
 }
+
+// handleGMAdvancement 暴露当前职业在 PVF 里可用的转职分支与觉醒阶段。
+// GM 页面不猜编码：分支来自 [growtype N]，阶段来自对应分支的 [awakening N] 授技表。
+func (s *server) handleGMAdvancement(w http.ResponseWriter, r *http.Request) {
+	if !dashboardRequest(w, r, http.MethodGet, nil) {
+		return
+	}
+	if s.edition == nil || s.edition.skills == nil {
+		writeErr(w, 503, "115 职业源尚未准备")
+		return
+	}
+	role, err := s.gmRole(r)
+	if err != nil {
+		writeErr(w, 400, "%v", err)
+		return
+	}
+	prof, ok := s.edition.skills.Catalog.Professions[role.Profession]
+	if !ok {
+		writeErr(w, 404, "当前职业不在 PVF 职业表中")
+		return
+	}
+	var state character.State
+	if err := json.Unmarshal(role.State, &state); err != nil {
+		writeErr(w, 400, "角色存档无法解析：%v", err)
+		return
+	}
+	type option struct {
+		ID    byte   `json:"id"`
+		Label string `json:"label"`
+	}
+	branches := make([]option, 0, len(prof.AdvancementGrowth))
+	for id := range prof.AdvancementGrowth {
+		if id == 0 {
+			continue
+		}
+		branches = append(branches, option{ID: id, Label: fmt.Sprintf("转职 %d", id)})
+	}
+	sort.Slice(branches, func(i, j int) bool { return branches[i].ID < branches[j].ID })
+	awakenings := make([]option, 0)
+	if state.Advancement <= 15 {
+		for id := range prof.AwakeningSkills[state.Advancement] {
+			if id == 0 {
+				continue
+			}
+			awakenings = append(awakenings, option{ID: id, Label: fmt.Sprintf("觉醒 %d", id)})
+		}
+	}
+	sort.Slice(awakenings, func(i, j int) bool { return awakenings[i].ID < awakenings[j].ID })
+	writeJSON(w, map[string]any{
+		"profession":  role.Profession,
+		"advancement": state.Advancement,
+		"awakening":   state.Awakening,
+		"branches":    branches,
+		"awakenings":  awakenings,
+	})
+}
+
 func (s *server) handleGMQuests(w http.ResponseWriter, r *http.Request) {
 	if !dashboardRequest(w, r, http.MethodGet, nil) {
 		return
@@ -291,6 +352,81 @@ func (s *server) handleGMMaterials(w http.ResponseWriter, r *http.Request) {
 	sort.Slice(rows, func(i, j int) bool { return rows[i]["template"].(uint32) < rows[j]["template"].(uint32) })
 	writeJSON(w, map[string]any{"materials": rows})
 }
+
+// applyPointsState 只改余额，不动已学技能：SP 写 skill_points[0]，
+// TP / VP 按版本共用 technique_points[0]（90 系是 TP，115 是 VP），另一套余额保留。
+func applyPointsState(raw json.RawMessage, sp, tpOrVp uint32) (json.RawMessage, error) {
+	if sp > 65535 || tpOrVp > 65535 {
+		return nil, fmt.Errorf("技能点超出客户端范围")
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(raw, &fields); err != nil {
+		return nil, err
+	}
+	if fields == nil {
+		fields = map[string]json.RawMessage{}
+	}
+	var skill [2]uint16
+	if old, ok := fields["skill_points"]; ok {
+		_ = json.Unmarshal(old, &skill)
+	}
+	skill[0] = uint16(sp)
+	fields["skill_points"], _ = json.Marshal(skill)
+	var technique [2]uint16
+	if old, ok := fields["technique_points"]; ok {
+		_ = json.Unmarshal(old, &technique)
+	}
+	technique[0] = uint16(tpOrVp)
+	fields["technique_points"], _ = json.Marshal(technique)
+	return json.Marshal(fields)
+}
+
+func mergeStateFields(fields map[string]json.RawMessage, patch json.RawMessage) error {
+	var next map[string]json.RawMessage
+	if err := json.Unmarshal(patch, &next); err != nil {
+		return err
+	}
+	for key, value := range next {
+		fields[key] = value
+	}
+	return nil
+}
+
+// applyAdvanceState 依次调用域服务计算转职 / 觉醒后的存档，再把补丁合并进原存档。
+// 0 表示保持原值；服务自身会校验分支、觉醒顺序和 PVF 授技表。
+func (s *server) applyAdvanceState(role database.Character, advancement, awakening byte) (json.RawMessage, error) {
+	if s.edition == nil || s.edition.skills == nil {
+		return nil, fmt.Errorf("115 职业源尚未准备")
+	}
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(role.State, &fields); err != nil {
+		return nil, err
+	}
+	if fields == nil {
+		fields = map[string]json.RawMessage{}
+	}
+	if advancement > 0 {
+		patch, err := s.edition.skills.ApplyAdvancement(role, advancement)
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeStateFields(fields, patch); err != nil {
+			return nil, err
+		}
+		role.State, _ = json.Marshal(fields)
+	}
+	if awakening > 0 {
+		patch, err := s.edition.skills.ApplyAwakening(role, awakening)
+		if err != nil {
+			return nil, err
+		}
+		if err := mergeStateFields(fields, patch); err != nil {
+			return nil, err
+		}
+	}
+	return json.Marshal(fields)
+}
+
 func (s *server) handleGMCommand(w http.ResponseWriter, r *http.Request) {
 	var req gmCommand
 	if !dashboardRequest(w, r, http.MethodPost, &req) {
@@ -391,6 +527,15 @@ func (s *server) handleGMCommand(w http.ResponseWriter, r *http.Request) {
 				m.Counts[slot] = req.Value
 				return patchField(rawOrObject(raw), "counts", m.Counts)
 			})
+		case "points_set":
+			state, err = applyPointsState(state, req.Value, req.Secondary)
+		case "advance_set":
+			state, err = s.applyAdvanceState(c, req.Advancement, req.Awakening)
+		case "slot_unlock":
+			if req.SlotMask == 0 {
+				return nil, nil, fmt.Errorf("缺少要开启的装备栏")
+			}
+			state, err = inventory.UnlockEquipSlots(state, req.SlotMask)
 		case "quest_ready", "quest_complete", "quest_abandon":
 			if c.ConfigVersion != s.edition.quests.Source.SaveIdentity() {
 				return nil, nil, fmt.Errorf("任务与角色来源不一致")

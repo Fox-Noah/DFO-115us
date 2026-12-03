@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { getGmAdapter } from "../adapters/gmAdapter.js";
+import { getGmAdapter, getGmCapabilities } from "../adapters/gmAdapter.js";
 import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
 
 let bootUnlisten = null;
@@ -33,6 +33,7 @@ export const useGmTargetStore = defineStore("gmTarget", {
   }),
   getters: {
     ready: (state) => state.phase === "ready",
+    capabilities: (state) => getGmCapabilities(state.version),
     account: (state) => state.accounts.find(({ id }) => String(id) === state.accountId),
     character: (state) => state.characters.find(({ id }) => String(id) === state.characterId),
     targetQuery: (state) => ({ account: state.accountId, character: state.characterId }),
