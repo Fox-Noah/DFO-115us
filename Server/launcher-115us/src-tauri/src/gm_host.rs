@@ -12,6 +12,14 @@ use tokio::{
 #[derive(Default)]
 pub struct GmHost(Mutex<Option<Session>>);
 
+impl GmHost {
+    pub async fn shutdown(&self) {
+        if let Some(mut session) = self.0.lock().await.take() {
+            let _ = session.process.kill().await;
+        }
+    }
+}
+
 struct Session {
     root: PathBuf,
     process: Child,

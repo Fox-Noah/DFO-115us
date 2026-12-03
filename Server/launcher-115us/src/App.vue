@@ -30,6 +30,7 @@
 import { onMounted, onUnmounted, ref } from "vue";
 import { RouterView, useRoute } from "vue-router";
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
 import { Settings } from "lucide-vue-next";
 import WindowControls from "./shared/components/WindowControls.vue";
 import WorkspaceSwitcher from "./shared/components/WorkspaceSwitcher.vue";
@@ -66,8 +67,20 @@ function syncPreferences(event) {
 
 onMounted(() => {
   window.addEventListener("storage", syncPreferences);
-  // GM 后台不再等用户点进 GM 工具；启动器一打开就预热。
-  if (desktop && localStorage.getItem("launcher.gameDirectory")) void useGmTargetStore().connect();
+  if (desktop) {
+    void listen("launch-progress", (event) => {
+      const { message, progress } = event.payload ?? {};
+      if (message) status.begin(message, Number.isFinite(progress) ? progress : null);
+    });
+    const directory = localStorage.getItem("launcher.gameDirectory") ?? "";
+    if (directory) {
+      // 服务端与 GM 后台并行预热，不等用户点 GM 工具或启动按钮。
+      void Promise.all([
+        useGmTargetStore().connect(),
+        invoke("start_server", { directory }).catch((error) => status.report(String(error), "error")),
+      ]);
+    }
+  }
 });
 onUnmounted(() => window.removeEventListener("storage", syncPreferences));
 

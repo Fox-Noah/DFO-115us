@@ -17,7 +17,7 @@
 
 <script setup>
 import { ref } from "vue";
-import { isTauri } from "@tauri-apps/api/core";
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { ChevronRight, FolderOpen } from "lucide-vue-next";
 import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
@@ -35,7 +35,12 @@ function saveSelection(path) {
   localStorage.setItem(storageKey, path);
   selection.value = path;
   status.report(desktop ? "游戏目录已保存" : "游戏文件选择已保存", "success");
-  if (desktop && previous !== path) void useGmTargetStore().connect(true);
+  if (desktop && previous !== path) {
+    void Promise.all([
+      useGmTargetStore().connect(true),
+      invoke("start_server", { directory: path }).catch((error) => showError(String(error))),
+    ]);
+  }
 }
 
 function showError(message) {

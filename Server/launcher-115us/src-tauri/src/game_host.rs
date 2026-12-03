@@ -1,0 +1,234 @@
+use reqwest::{redirect::Policy, Client};
+use serde_json::{json, Value};
+use std::{net::TcpStream, path::PathBuf, process::Stdio, time::Duration};
+use tauri::Emitter;
+use tokio::{
+    process::{Child, Command},
+    sync::Mutex,
+    time::sleep,
+};
+
+/// 115US 服务端进程。界面退出时与 GM 后台一起并发收掉。
+#[derive(Default)]
+pub struct GameHost(Mutex<Option<Child>>);
+
+fn game_host(host: &str) -> String {
+    std::env::var("DFO_GATEWAY_HOST").unwrap_or_else(|_| host.to_owned())
+}
+
+fn game_port() -> u16 {
+    std::env::var("DFO_GATEWAY_PORT")
+        .ok()
+        .and_then(|value| value.parse().ok())
+        .unwrap_or(7001)
+}
+
+fn endpoint(host: &str, path: &str) -> String {
+    format!("http://{}:{}{}", game_host(host), game_port(), path)
+}
+
+fn api_url(host: &str, path: &str) -> String {
+    std::env::var("DFO_ACCOUNT_API").unwrap_or_else(|_| endpoint(host, path))
+}
+
+fn client() -> Result<Client, String> {
+    Client::builder()
+        .no_proxy()
+        .redirect(Policy::none())
+        .connect_timeout(Duration::from_secs(3))
+        .timeout(Duration::from_secs(20))
+        .build()
+        .map_err(|error| error.to_string())
+}
+
+fn normalize_root(directory: &str) -> Result<PathBuf, String> {
+    let root = PathBuf::from(directory)
+        .canonicalize()
+        .map_err(|_| "所选游戏目录不可用")?;
+    Ok(match root.to_str() {
+        Some(value) if value.starts_with(r"\\?\UNC\") => PathBuf::from(format!(r"\\{}", &value[8..])),
+        Some(value) => value.strip_prefix(r"\\?\").map(PathBuf::from).unwrap_or(root),
+        None => root,
+    })
+}
+
+async fn health_ok(host: &str) -> bool {
+    let ok = match client() {
+        Ok(client) => client,
+        Err(_) => return false,
+    };
+    let url = std::env::var("DFO_ACCOUNT_API")
+        .unwrap_or_else(|_| format!("http://{}:7301/api/healthz", game_host(host)));
+    match ok.get(url).send().await {
+        Ok(response) => response.status().is_success(),
+        Err(_) => false,
+    }
+}
+
+async fn wait_health(host: &str, window: Option<&tauri::WebviewWindow>) -> Result<(), String> {
+    if health_ok(host).await {
+        return Ok(());
+    }
+    for step in 1..=60u32 {
+        sleep(Duration::from_millis(1000)).await;
+        if let Some(window) = window {
+            let _ = window.emit(
+                "launch-progress",
+                json!({ "message": "正在启动 115US 服务端", "progress": 10 + step }),
+            );
+        }
+        if health_ok(host).await {
+            return Ok(());
+        }
+    }
+    Err("服务端启动超时：账号接口 7301 未就绪".into())
+}
+
+#[tauri::command]
+pub async fn start_server(
+    window: tauri::WebviewWindow,
+    host_state: tauri::State<'_, GameHost>,
+    directory: String,
+) -> Result<(), String> {
+    if window.label() != "main" {
+        return Err("请从主窗口启动服务".into());
+    }
+    if health_ok("").await {
+        return Ok(());
+    }
+    let root = normalize_root(&directory)?;
+    let server = root.join("Server");
+    let launcher = server.join("server/work/dfo-lan/bin/dfolauncher.exe");
+    if !launcher.is_file() {
+        return Err("缺少服务端启动器 dfolauncher.exe".into());
+    }
+    let host_name = game_host("192.168.1.2");
+    if TcpStream::connect((host_name.as_str(), game_port())).is_ok() {
+        return Err(format!("网关端口 {} 已被占用，请先关闭占用该端口的服务", game_port()));
+    }
+    let mut command = Command::new(launcher);
+    command
+        .arg("launch")
+        .arg("--server-only")
+        .arg("--root")
+        .arg(&server)
+        .arg("--repair-profile")
+        .arg("configs/pvf-default.fixed.local.json")
+        .current_dir(server.join("server/work/dfo-lan"))
+        .env("DFO_GATEWAY_PORT", game_port().to_string())
+        .env("DFO_ACCOUNT_AUTH", "1")
+        .env("DFO_ACCOUNT_LISTEN", format!("{}:7301", host_name))
+        .env("DFO_GAME_LISTEN", format!("{}:55000", host_name))
+        .env("DFO_ADVERTISE_HOST", &host_name)
+        .env("DFO_PARTY_RELAY_HOST", &host_name)
+        .env("DFO_CLIENT_DIR", &root)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .kill_on_drop(true);
+    #[cfg(windows)]
+    command.creation_flags(0x08000000);
+    let child = command
+        .spawn()
+        .map_err(|error| format!("启动 115US 服务端失败：{}", error))?;
+    *host_state.0.lock().await = Some(child);
+    wait_health("", Some(&window)).await
+}
+
+#[tauri::command]
+pub async fn account_login(
+    window: tauri::WebviewWindow,
+    directory: String,
+    username: String,
+    password: String,
+    register: bool,
+) -> Result<Value, String> {
+    if window.label() != "main" {
+        return Err("请从主窗口登录".into());
+    }
+    let _root = normalize_root(&directory)?;
+    if !username.is_empty() && !username.bytes().all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-') {
+        return Err("账号只能包含字母、数字、下划线和短横线".into());
+    }
+    if register {
+        if password.len() < 8 || password.len() > 64 || password.bytes().any(|byte| byte.is_ascii_whitespace()) {
+            return Err("密码需 8~64 位且不含空格".into());
+        }
+        let response = client()?
+            .post(api_url("", "/api/account/register"))
+            .json(&json!({ "username": username, "password": password }))
+            .send()
+            .await
+            .map_err(|_| "无法连接账号服务，请确认服务端已启动".to_string())?;
+        let status = response.status();
+        if status != reqwest::StatusCode::CREATED {
+            let message = response.json::<Value>().await.ok()
+                .and_then(|value| value.get("error").and_then(Value::as_str).map(str::to_owned))
+                .unwrap_or_else(|| format!("注册失败（HTTP {}）", status));
+            return Err(message);
+        }
+    }
+    let response = client()?
+        .post(api_url("", "/api/account/login"))
+        .json(&json!({ "username": username, "password": password }))
+        .send()
+        .await
+        .map_err(|_| "无法连接账号服务，请确认服务端已启动".to_string())?;
+    let status = response.status();
+    if status != reqwest::StatusCode::OK {
+        let message = response.json::<Value>().await.ok()
+            .and_then(|value| value.get("error").and_then(Value::as_str).map(str::to_owned))
+            .unwrap_or_else(|| format!("登录失败（HTTP {}）", status));
+        return Err(message);
+    }
+    let value: Value = response.json().await.map_err(|_| "账号服务返回的数据无法识别".to_string())?;
+    let ticket = value.get("ticket").and_then(Value::as_str).unwrap_or("");
+    if ticket.len() != 32 || !ticket.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return Err("账号服务返回的登录票据无效".into());
+    }
+    Ok(json!({ "ticket": ticket, "username": value.get("username").and_then(Value::as_str).unwrap_or(&username) }))
+}
+
+#[tauri::command]
+pub async fn launch_game(
+    window: tauri::WebviewWindow,
+    directory: String,
+    username: String,
+    ticket: String,
+) -> Result<(), String> {
+    if window.label() != "main" {
+        return Err("请从主窗口启动游戏".into());
+    }
+    let root = normalize_root(&directory)?;
+    let exe = root.join("DFO.exe");
+    if !exe.is_file() {
+        return Err("客户端目录缺少 DFO.exe".into());
+    }
+    if ticket.len() != 32 || !ticket.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return Err("登录票据无效，请重新登录".into());
+    }
+    let host_name = game_host("192.168.1.2");
+    let host_ip: std::net::IpAddr = host_name.parse().map_err(|_| "游戏连接地址无效")?;
+    if !host_ip.is_ipv4() {
+        return Err("游戏连接地址必须是 IPv4".into());
+    }
+    let payload = format!(
+        "3?{}?{}?{}?{}?0?0?30?0?0?0",
+        host_name,
+        game_port(),
+        username,
+        ticket
+    );
+    let mut command = Command::new(exe);
+    command.arg(payload).current_dir(&root).stdin(Stdio::null());
+    #[cfg(windows)]
+    command.creation_flags(0x08000000);
+    command.spawn().map_err(|error| format!("启动游戏客户端失败：{}", error))?;
+    Ok(())
+}
+
+pub async fn shutdown(host: tauri::State<'_, GameHost>) {
+    if let Some(mut child) = host.0.lock().await.take() {
+        let _ = child.kill().await;
+    }
+}

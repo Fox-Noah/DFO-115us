@@ -1,4 +1,5 @@
-use tauri::{Manager, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+use tauri::{Manager, RunEvent, WebviewUrl, WebviewWindow, WebviewWindowBuilder};
+mod game_host;
 mod gm_host;
 
 #[tauri::command]
@@ -39,15 +40,30 @@ fn show_preferences(window: WebviewWindow) -> Result<(), String> {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let app = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(gm_host::GmHost::default())
+        .manage(game_host::GameHost::default())
         .invoke_handler(tauri::generate_handler![
             open_preferences,
             show_preferences,
             gm_host::gm_connect,
-            gm_host::gm_request
+            gm_host::gm_request,
+            game_host::start_server,
+            game_host::account_login,
+            game_host::launch_game
         ])
-        .run(tauri::generate_context!())
-        .expect("115US launcher failed to start");
+        .build(tauri::generate_context!())
+        .expect("115US launcher failed to build");
+
+    // 界面退出后再并发收掉两个后台；任何一个卡住都不阻塞另一个。
+    app.run(|app, event| {
+        if let RunEvent::Exit = event {
+            tauri::async_runtime::block_on(async {
+                let game = app.state::<game_host::GameHost>();
+                let gm = app.state::<gm_host::GmHost>();
+                tokio::join!(game_host::shutdown(game), gm.shutdown());
+            });
+        }
+    });
 }

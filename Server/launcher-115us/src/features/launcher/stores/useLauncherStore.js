@@ -1,6 +1,9 @@
 import { defineStore } from "pinia";
+import { invoke, isTauri } from "@tauri-apps/api/core";
 import { mockLauncher } from "../data/mockLauncher";
 import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
+
+const directory = () => localStorage.getItem("launcher.gameDirectory") ?? "";
 
 export const useLauncherStore = defineStore("launcher", {
   state: () => ({
@@ -11,6 +14,7 @@ export const useLauncherStore = defineStore("launcher", {
     rememberAccount: true,
     isSubmitting: false,
     isLaunching: false,
+    ticket: "",
     server: mockLauncher,
   }),
   actions: {
@@ -27,33 +31,48 @@ export const useLauncherStore = defineStore("launcher", {
         return;
       }
       this.isSubmitting = true;
-      status.begin(mode === "register" ? "正在模拟注册" : "正在模拟登录");
-      await new Promise((resolve) => window.setTimeout(resolve, 850));
-      this.isSubmitting = false;
-      this.password = "";
-      if (mode === "login") {
-        this.sessionAccount = account;
-        try {
-          if (this.rememberAccount) localStorage.setItem("launcher.account", account);
-          else localStorage.removeItem("launcher.account");
-        } catch {
-          status.finish("模拟登录成功，账号偏好保存失败", "error");
-          return;
-        }
+      status.begin(mode === "register" ? "正在注册账号" : "正在登录账号", 0);
+      try {
+        if (!isTauri()) throw new Error("浏览器预览不支持真实账号服务");
+        const result = await invoke("account_login", {
+          directory: directory(),
+          username: account,
+          password: this.password,
+          register: mode === "register",
+        });
+        this.ticket = result.ticket;
+        this.sessionAccount = result.username || account;
+        this.password = "";
+        if (this.rememberAccount) localStorage.setItem("launcher.account", account);
+        else localStorage.removeItem("launcher.account");
+        status.finish(mode === "register" ? "注册并登录成功" : "登录成功", "success");
+      } catch (error) {
+        status.finish(String(error), "error");
+      } finally {
+        this.isSubmitting = false;
       }
-      status.finish(mode === "register" ? "模拟注册成功" : "模拟登录成功", "success");
     },
     async startGame() {
-      if (this.isLaunching || !this.sessionAccount || this.sessionAccount !== this.account.trim()) return;
-      this.isLaunching = true;
+      if (this.isLaunching) return;
       const status = useStatusStore();
-      status.begin("正在模拟客户端启动", 0);
-      for (const progress of [12, 27, 48, 72, 91, 100]) {
-        await new Promise((resolve) => window.setTimeout(resolve, 310));
-        status.setProgress(progress);
+      if (!isTauri() || !this.ticket || !this.sessionAccount || this.sessionAccount !== this.account.trim()) {
+        status.report("请先登录账号", "error");
+        return;
       }
-      this.isLaunching = false;
-      status.finish("模拟启动成功", "success");
+      this.isLaunching = true;
+      status.begin("正在启动游戏客户端", 0);
+      try {
+        await invoke("launch_game", {
+          directory: directory(),
+          username: this.sessionAccount,
+          ticket: this.ticket,
+        });
+        status.finish("游戏已启动", "success");
+      } catch (error) {
+        status.finish(String(error), "error");
+      } finally {
+        this.isLaunching = false;
+      }
     },
   },
 });
