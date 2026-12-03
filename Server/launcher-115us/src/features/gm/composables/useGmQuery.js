@@ -30,7 +30,7 @@ export function useGmQuery(operation, params, enabled = () => true) {
     }
   }
 
-  watch(() => [target.ready, target.accountId, target.characterId], () => {
+  watch(() => [target.ready, target.accountId, target.characterId, target.refreshToken], () => {
     data.value = null;
     void reload();
   }, { immediate: true });

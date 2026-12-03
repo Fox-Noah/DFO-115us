@@ -6,6 +6,10 @@
           <component :is="page.icon" :size="17" />{{ page.label }}
         </button>
       </nav>
+      <div class="gm-sidebar-actions">
+        <button type="button" class="outline-button" :disabled="target.phase === 'connecting'" @click="target.connect(true)">重启服务</button>
+        <button type="button" class="outline-button" :disabled="!target.ready" @click="target.refreshData()">刷新数据</button>
+      </div>
     </OverlayScrollArea>
     <OverlayScrollArea :key="active" as="section" class="gm-content">
       <template v-if="target.ready || active === 'settings'">

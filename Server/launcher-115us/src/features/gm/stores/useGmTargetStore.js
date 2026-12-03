@@ -29,6 +29,7 @@ export const useGmTargetStore = defineStore("gmTarget", {
     characterId: "",
     generation: 0,
     accountGeneration: 0,
+    refreshToken: 0,
     charactersBusy: false,
   }),
   getters: {
@@ -65,6 +66,12 @@ export const useGmTargetStore = defineStore("gmTarget", {
         this.phase = "error";
         status.finish(this.error, "error");
       }
+    },
+    async refreshData() {
+      if (!this.ready) return;
+      this.refreshToken++;
+      await this.selectAccount(this.accountId, this.characterId);
+      useStatusStore().report("数据已刷新", "success");
     },
     async selectAccount(id, preferredCharacter = "") {
       const account = this.accounts.find((entry) => String(entry.id) === String(id));
