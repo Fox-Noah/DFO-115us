@@ -26,6 +26,10 @@ var (
 type Options struct {
 	Path     string
 	MaxBytes int64
+	// TrustedChecksum skips the full-archive SHA256 pass when the caller has
+	// already verified the same file through a cheap stat+fingerprint sidecar.
+	// It is never an identity assertion: metadata caches still key off it.
+	TrustedChecksum string
 	// ClientDir supplies DFO.exe/sk.dat when Path is the protected client PVF.
 	// Empty uses DFO_CLIENT_DIR, then the archive's own directory.
 	ClientDir string

@@ -158,16 +158,21 @@ func defaultRootDir() string {
 }
 
 type server struct {
-	store    gmStore
-	admin    *admin.Service
-	index    *ItemIndex
-	paths    paths
-	token    string
-	loot     catalog.LootCatalog
-	started  time.Time
-	operator string
-	edition  *editionManager
-	icons    *gmicons.Reader
+	store      gmStore
+	admin      *admin.Service
+	index      *ItemIndex
+	paths      paths
+	token      string
+	loot       catalog.LootCatalog
+	started    time.Time
+	operator   string
+	edition    *editionManager
+	icons      *gmicons.Reader
+	iconSource string
+	iconPacks  string
+	iconMu     sync.Mutex
+	iconInit   bool
+	iconErr    error
 
 	// 纸娃娃 / 时装搭配（从 dfolauncher/gm 移植，只读客户端资源）
 	avatarMap        *avatarMapFile
@@ -247,8 +252,10 @@ func main() {
 	}
 
 	p := resolvePaths(*root)
+	sourceFlags.ChecksumCacheDir = p.cacheDir
 	if defaultEdition != "" {
 		p = editionPaths(*root, defaultEdition)
+		sourceFlags.ChecksumCacheDir = p.cacheDir
 		if *bagRules == "" {
 			*bagRules = p.bagRules
 		}
@@ -416,7 +423,13 @@ func main() {
 		edition: edition,
 	}
 	// 纸娃娃按职业解析默认外观需要职业目录；加载失败不致命，预览时给明确提示。
-	if src, e := sourceFlags.Open(); e == nil {
+	profile := os.Getenv("GM_PROFILE") != ""
+	profileStart := time.Now()
+	if prepared.skills != nil {
+		// prepareNativeGMData 已经从同一个 PVF 读过职业目录；不要为纸娃娃
+		// 再开一次归档并重算快照哈希（实测多花 7 秒）。
+		s.appearanceChars = prepared.skills.Catalog
+	} else if src, e := sourceFlags.Open(); e == nil {
 		if chars, e := managementdata.Characters(src, sourceFlags.CharacterPolicy); e == nil {
 			s.appearanceChars = chars
 		} else {
@@ -424,14 +437,17 @@ func main() {
 		}
 		src.Close()
 	}
+	if profile {
+		log.Printf("计时 纸娃娃职业目录: %s", time.Since(profileStart))
+		profileStart = time.Now()
+	}
+	// 图标 NPK 只在第一次真正请求图标时打开，启动路径不必为它等待。
 	if *imagePacks != "" && sourceFlags.ArchivePath != "" {
-		reader, err := gmicons.Open(sourceFlags.ArchivePath, *imagePacks)
-		if err != nil {
-			log.Printf("GM 物品图标目录不可用：%v", err)
-		} else {
-			s.icons = reader
-			defer reader.Close()
-		}
+		s.iconSource, s.iconPacks = sourceFlags.ArchivePath, *imagePacks
+		defer s.closeIcons()
+	}
+	if profile {
+		log.Printf("计时 物品图标目录: %s", time.Since(profileStart))
 	}
 
 	mux := http.NewServeMux()

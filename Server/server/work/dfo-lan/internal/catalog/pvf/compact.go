@@ -136,7 +136,9 @@ func OpenReadOnlyCached(options Options, expectedChecksum, cacheDir, parserIdent
 		}
 		return nil, err
 	}
-	if checksum == "" || protectedOuter {
+	if options.TrustedChecksum != "" {
+		checksum = strings.ToLower(options.TrustedChecksum)
+	} else if checksum == "" || protectedOuter {
 		checksum, err = runtimeChecksum(reader, info.Size())
 		if err != nil {
 			return nil, err

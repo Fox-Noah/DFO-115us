@@ -134,6 +134,14 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 		return nil, fmt.Errorf("native GM data requires catalog-source=pvf")
 	}
 	defer s.Close()
+	profile := os.Getenv("GM_PROFILE") != ""
+	started := time.Now()
+	mark := func(stage string) {
+		if profile {
+			log.Printf("计时 %s: %s", stage, time.Since(started))
+			started = time.Now()
+		}
+	}
 	checksum := s.Snapshot().Checksum
 	namesClient, namesZH := loadNames(p.namesClient), loadNames(p.namesZH)
 
@@ -152,6 +160,7 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 		}
 	}
 	s.ReleaseReadCaches()
+	mark("PVF 打开 + 清单缓存")
 
 	a, err := managementdata.AwarderWithIndex(s, bindings, f.DropPolicy, p.bagRules)
 	if err != nil {
@@ -163,6 +172,7 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 			a.Equipment.Full.Close()
 		}
 	}()
+	mark("Awarder 掉落/装备目录")
 
 	// GM 可搜索索引：展示名/部位/稀有度已经按 PVF 展开，整体落盘复用。
 	indexCachePath := itemIndexCachePath(p.cacheDir, checksum, "items")
@@ -199,6 +209,7 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 		ix.finish()
 		saveNativeItemIndexCache(indexCachePath, checksum, f.ArchivePath, ix)
 	}
+	mark("GM 物品索引缓存")
 
 	var progression catalog.Progression
 	var quests catalog.QuestCatalog
@@ -227,6 +238,7 @@ func prepareNativeGMData(p paths, f managementdata.Flags) (*preparedGMData, erro
 			}
 		}
 	}
+	mark("职业/任务/技能目录")
 	ok = true
 	return &preparedGMData{awarder: a, index: ix, progression: progression, quests: quests, skills: skills}, nil
 }

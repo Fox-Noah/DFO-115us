@@ -3,6 +3,7 @@
 package managementdata
 
 import (
+	"crypto/sha256"
 	"dfolan/internal/catalog"
 	"dfolan/internal/gamedata"
 	"dfolan/internal/inventory"
@@ -10,12 +11,109 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"log"
 	"os"
+	"path/filepath"
 )
+
+// pvfChecksumSidecar remembers a verified full hash behind a cheap stat +
+// head/tail fingerprint, so repeated GM starts do not SHA256 the 780MB archive.
+type pvfChecksumSidecar struct {
+	Path      string `json:"path"`
+	Size      int64  `json:"size"`
+	ModTimeNS int64  `json:"mod_time_ns"`
+	QuickHash string `json:"quick_hash"`
+	Checksum  string `json:"checksum"`
+}
+
+const pvfFingerprintWindow = 256 << 10
+
+func (f Flags) checksumSidecarPath() string {
+	return filepath.Join(f.ChecksumCacheDir, "pvf-checksum.json")
+}
+
+func (f Flags) currentChecksumStamp() (pvfChecksumSidecar, error) {
+	var stamp pvfChecksumSidecar
+	abs, err := filepath.Abs(f.ArchivePath)
+	if err != nil {
+		return stamp, err
+	}
+	file, err := os.Open(abs)
+	if err != nil {
+		return stamp, err
+	}
+	defer file.Close()
+	info, err := file.Stat()
+	if err != nil {
+		return stamp, err
+	}
+	stamp.Path, stamp.Size, stamp.ModTimeNS = abs, info.Size(), info.ModTime().UnixNano()
+	window := int64(pvfFingerprintWindow)
+	if info.Size() < window*2 {
+		window = info.Size() / 2
+	}
+	head := make([]byte, window)
+	if window > 0 {
+		if _, err := file.ReadAt(head, 0); err != nil {
+			return stamp, err
+		}
+		tail := make([]byte, window)
+		if _, err := file.ReadAt(tail, info.Size()-window); err != nil {
+			return stamp, err
+		}
+		head = append(head, tail...)
+	}
+	sum := sha256.Sum256(head)
+	stamp.QuickHash = fmt.Sprintf("%x", sum)
+	return stamp, nil
+}
+
+func (f Flags) trustedPVFChecksum() (string, pvfChecksumSidecar) {
+	var stamp pvfChecksumSidecar
+	if f.Checksum != "" || f.ChecksumCacheDir == "" || f.ArchivePath == "" {
+		return "", stamp
+	}
+	var err error
+	stamp, err = f.currentChecksumStamp()
+	if err != nil {
+		return "", stamp
+	}
+	var saved pvfChecksumSidecar
+	b, err := os.ReadFile(f.checksumSidecarPath())
+	if err != nil || json.Unmarshal(b, &saved) != nil {
+		return "", stamp
+	}
+	if saved.Path == stamp.Path && saved.Size == stamp.Size && saved.ModTimeNS == stamp.ModTimeNS &&
+		saved.QuickHash == stamp.QuickHash && len(saved.Checksum) == 64 {
+		return saved.Checksum, stamp
+	}
+	return "", stamp
+}
+
+func (f Flags) saveTrustedPVFChecksum(stamp pvfChecksumSidecar, checksum string) {
+	if f.ChecksumCacheDir == "" || len(checksum) != 64 {
+		return
+	}
+	stamp.Checksum = checksum
+	b, err := json.Marshal(stamp)
+	if err != nil {
+		return
+	}
+	if err := os.MkdirAll(f.ChecksumCacheDir, 0o755); err != nil {
+		return
+	}
+	tmp := f.checksumSidecarPath() + ".tmp"
+	if err := os.WriteFile(tmp, b, 0o644); err == nil {
+		_ = os.Rename(tmp, f.checksumSidecarPath())
+	}
+}
 
 type Flags struct {
 	Mode, ArchivePath, Checksum, DropPolicy, CharacterPolicy string
 	CheckOnly                                                bool
+	// ChecksumCacheDir holds the stat+fingerprint sidecar used to skip the
+	// full 780MB SHA256 pass on every GM backend start.
+	ChecksumCacheDir string
 }
 
 func Register(fs *flag.FlagSet) *Flags {
@@ -35,7 +133,18 @@ func (f Flags) Open() (*gamedata.Source, error) {
 	if f.Mode != "pvf" {
 		return nil, fmt.Errorf("management catalogs require catalog-source=pvf; JSON content is retired")
 	}
-	return gamedata.Open(gamedata.Options{Mode: gamedata.PVF, ArchivePath: f.ArchivePath, ExpectedChecksum: f.Checksum})
+	trusted, stamp := f.trustedPVFChecksum()
+	if trusted != "" {
+		log.Printf("PVF 校验和缓存命中，跳过全档哈希")
+	}
+	src, err := gamedata.Open(gamedata.Options{Mode: gamedata.PVF, ArchivePath: f.ArchivePath, ExpectedChecksum: f.Checksum, TrustedChecksum: trusted, DerivedCacheDir: f.ChecksumCacheDir})
+	if err != nil {
+		return nil, err
+	}
+	if trusted == "" {
+		f.saveTrustedPVFChecksum(stamp, src.Snapshot().Checksum)
+	}
+	return src, nil
 }
 
 func ReadPolicy(path string, out any) error {

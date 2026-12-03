@@ -40,7 +40,10 @@ type Options struct {
 	// 手写常量会与文件脱钩 —— 自愈更新了文件、常量没更新就启动失败（next142 的事故）。
 	// 自动派生不额外读一遍归档：OpenReadOnly完整流式计算一次SHA256并复用它。
 	ExpectedChecksum string
-	MaxBytes         int64
+	// TrustedChecksum lets a caller reuse an already verified full archive
+	// hash; normal callers leave it empty and derive it from the held file.
+	TrustedChecksum string
+	MaxBytes        int64
 	// Empty or "-" disables derived files. The archive is verified even on hits.
 	DerivedCacheDir string
 }
@@ -287,7 +290,7 @@ func Open(options Options) (*Source, error) {
 			log.Printf("PVF metadata cache unavailable; native parse: %v", err)
 		}
 	}
-	a, err := pvf.OpenReadOnlyCached(pvf.Options{Path: path, MaxBytes: options.MaxBytes}, expected, options.DerivedCacheDir, parser)
+	a, err := pvf.OpenReadOnlyCached(pvf.Options{Path: path, MaxBytes: options.MaxBytes, TrustedChecksum: options.TrustedChecksum}, expected, options.DerivedCacheDir, parser)
 	if err != nil {
 		return nil, fmt.Errorf("open inner PVF: %w", err)
 	}

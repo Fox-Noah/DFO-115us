@@ -17,9 +17,9 @@ package main
 import (
 	"bytes"
 	"context"
-	"dfolan/internal/toolcmd/gmicons/npkicon"
 	"dfolan/internal/catalog"
 	"dfolan/internal/catalog/pvf"
+	"dfolan/internal/toolcmd/gmicons/npkicon"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -1442,7 +1442,7 @@ func (s *server) appearanceIssues(profile appearanceProfile, items []ItemEntry) 
 	if s.anims == nil {
 		s.anims = loadAnimCache(filepath.Join(appearanceCacheDir(s.paths), "appearance.anim.json"))
 	}
-	if s.icons == nil {
+	if s.npk == nil {
 		s.npk = newAppearanceNPCache(s.paths)
 	}
 	if s.appearanceChecks == nil {
