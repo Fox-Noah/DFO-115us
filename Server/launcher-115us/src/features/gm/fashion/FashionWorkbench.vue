@@ -298,13 +298,13 @@ onUnmounted(() => { catalogVersion++; setsVersion++; previewVersion++; });
 .fashion-card { display: flex; flex-direction: column; min-width: 0; height: clamp(400px, 64vh, 620px); gap: 10px; padding: 14px; }
 .fashion-card h2, .fashion-outfit h2 { margin: 0; font-size: 16px; }
 .fashion-list { flex: 1; min-height: 0; }
-.fashion-option { display: grid; gap: 3px; width: 100%; padding: 8px; border: 1px solid transparent; border-radius: 5px; background: transparent; text-align: left; overflow-wrap: anywhere; }
+.fashion-option { display: grid; gap: 3px; width: 100%; padding: 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; text-align: left; overflow-wrap: anywhere; }
 .fashion-option:hover, .fashion-controls [aria-pressed="true"] { background: var(--theme-hover); }
 .fashion-option.selected { background: var(--theme-fill); border-color: var(--accent); }
 .fashion-option span { font-size: 12px; }
 .fashion-preset { display: flex; align-items: center; }
 .fashion-pagination { font-size: 12px; }
-.fashion-pagination button { padding: 4px 7px; }
+.fashion-pagination button { height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; }
 .fashion-outfit { padding: 14px; }
 .fashion-slots { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
 .fashion-slot { display: grid; align-content: start; gap: 5px; flex: 0 0 85px; min-height: 53px; padding: 5px; border: 1px solid var(--line); border-radius: 5px; font-size: 12px; }

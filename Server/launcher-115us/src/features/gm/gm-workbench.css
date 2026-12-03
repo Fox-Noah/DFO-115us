@@ -13,7 +13,10 @@
 .gm-workbench .gm-field-value { min-width: 48px; font-variant-numeric: tabular-nums; }
 .gm-workbench .gm-controls.gm-inline-write { display: inline-flex; margin-block: 0; gap: 6px; }
 .gm-workbench .gm-controls.gm-inline-write input[type="number"] { width: 96px; }
-.gm-workbench .gm-row-button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 34px; padding: 6px 8px; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 5px; }
+.gm-workbench .outline-button { height: 34px; padding: 0 12px; border-radius: 6px; }
+.gm-workbench .text-button { height: 34px; padding-inline: 8px; border-radius: 6px; }
+.gm-workbench .nav-link { border-radius: 6px; }
+.gm-workbench .gm-row-button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; height: 34px; min-height: 34px; padding: 0 8px; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 6px; }
 .gm-workbench .gm-row-button:hover { background: var(--theme-hover); }
 .gm-workbench .gm-row-button.selected { background: var(--theme-fill); border-color: var(--line); }
 .gm-workbench .gm-rows { max-height: 430px; overflow: auto; scrollbar-width: none; }
