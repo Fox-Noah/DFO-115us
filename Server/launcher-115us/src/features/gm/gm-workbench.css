@@ -18,7 +18,7 @@
 .gm-workbench .gm-current { margin: 0 0 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .gm-workbench .gm-current span { margin-left: 6px; color: var(--muted); font-size: 12px; }
 .gm-workbench .gm-attribute-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.gm-workbench .gm-slot-row { margin-top: 20px; }
+.gm-workbench .gm-slot-row { margin-top: 12px; }
 .gm-workbench .gm-attribute-row label { display: flex; align-items: center; gap: 6px; }
 .gm-workbench .gm-attribute-row :is(input, select) { height: 34px; padding-inline: 8px; background: var(--theme-base); color: var(--text-color); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .gm-workbench .gm-attribute-row input[type="number"] { width: 110px; }
