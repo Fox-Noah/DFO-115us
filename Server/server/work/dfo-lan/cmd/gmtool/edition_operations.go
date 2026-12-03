@@ -207,7 +207,11 @@ func (s *server) handleGMAdvancement(w http.ResponseWriter, r *http.Request) {
 		if id == 0 {
 			continue
 		}
-		branches = append(branches, option{ID: id, Label: fmt.Sprintf("转职 %d", id)})
+		label := prof.GrowthNames[id]
+		if label == "" {
+			label = fmt.Sprintf("转职 %d", id)
+		}
+		branches = append(branches, option{ID: id, Label: label})
 	}
 	sort.Slice(branches, func(i, j int) bool { return branches[i].ID < branches[j].ID })
 	awakenings := make([]option, 0)
@@ -216,7 +220,11 @@ func (s *server) handleGMAdvancement(w http.ResponseWriter, r *http.Request) {
 			if id == 0 {
 				continue
 			}
-			awakenings = append(awakenings, option{ID: id, Label: fmt.Sprintf("觉醒 %d", id)})
+			label := prof.AwakeningNames[state.Advancement][id-1]
+			if label == "" {
+				label = fmt.Sprintf("觉醒 %d", id)
+			}
+			awakenings = append(awakenings, option{ID: id, Label: label})
 		}
 	}
 	sort.Slice(awakenings, func(i, j int) bool { return awakenings[i].ID < awakenings[j].ID })

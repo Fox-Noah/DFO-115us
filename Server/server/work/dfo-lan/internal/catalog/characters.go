@@ -45,8 +45,13 @@ type Profession struct {
 	// Growth is indexed by the character's State.Advancement: slot 0 comes from
 	// [growtype 1] (the unadvanced base profession) and slot N from
 	// [growtype N+1]. Baseline projection kept for the creation path.
-	Growth       []map[string]float32 `json:"growth,omitempty"`
-	PresetSkills [][]int32            `json:"preset_skills,omitempty"`
+	Growth []map[string]float32 `json:"growth,omitempty"`
+	// GrowthNames / AwakeningNames are the PVF-authored labels from
+	// [growtype name] and each [growtype N] block's [awakening name].
+	// Index/key 0 is the base profession / stage 1 respectively.
+	GrowthNames    map[byte]string          `json:"growth_names,omitempty"`
+	AwakeningNames map[byte]map[byte]string `json:"awakening_names,omitempty"`
+	PresetSkills   [][]int32                `json:"preset_skills,omitempty"`
 	// SlotSkills is the [skill] block *inside* each [growtype N] section, flat
 	// (id, level, condition) triples exactly like InitialSkills.
 	SlotSkills [][]int32 `json:"slot_skills,omitempty"`
@@ -95,17 +100,17 @@ func collectGrowtypeProfile(ts []pvf.Token, p *Profession, path string) error {
 	p.Growth = make([]map[string]float32, growtypeSlots)
 	p.PresetSkills = make([][]int32, growtypeSlots)
 	p.SlotSkills = make([][]int32, growtypeSlots)
-	slot, preset, slotSkill := -1, false, false
+	slot, preset, slotSkill, awakeningName := -1, false, false, false
 	section := ""
 	for _, t := range ts {
 		if t.Type == 3 {
 			section = strings.ToLower(t.Text)
 			if strings.HasPrefix(section, "[/") {
-				preset, slotSkill = false, false
+				preset, slotSkill, awakeningName = false, false, false
 				continue
 			}
 			if n, ok := growtypeSlot(section); ok {
-				slot, preset, slotSkill = n, false, false
+				slot, preset, slotSkill, awakeningName = n, false, false, false
 				continue
 			}
 			preset = slot >= 0 && section == "[preset skill]"
@@ -113,9 +118,20 @@ func collectGrowtypeProfile(ts []pvf.Token, p *Profession, path string) error {
 			// advancement's own starting skill list. The top-level [skill]
 			// belongs to every slot and is collected separately above.
 			slotSkill = slot >= 0 && section == "[skill]"
+			awakeningName = slot >= 0 && section == "[awakening name]" && len(p.AwakeningNames[byte(slot)]) == 0
 			continue
 		}
 		if slot < 0 {
+			continue
+		}
+		if awakeningName {
+			if t.Type == 6 {
+				if p.AwakeningNames[byte(slot)] == nil {
+					p.AwakeningNames[byte(slot)] = map[byte]string{}
+				}
+				stage := byte(len(p.AwakeningNames[byte(slot)]))
+				p.AwakeningNames[byte(slot)][stage] = t.Text
+			}
 			continue
 		}
 		if slotSkill {
@@ -180,8 +196,9 @@ func ImportCharacters(a pvf.Reader) (Characters, error) {
 		if e != nil {
 			return result, e
 		}
-		p := Profession{ID: id, Path: path, RawSHA256: fmt.Sprintf("%x", sha256.Sum256(raw)), InitialAttributes: map[string]float32{}, InitialSections: map[string][]pvf.Token{}}
+		p := Profession{ID: id, Path: path, RawSHA256: fmt.Sprintf("%x", sha256.Sum256(raw)), InitialAttributes: map[string]float32{}, InitialSections: map[string][]pvf.Token{}, GrowthNames: map[byte]string{}, AwakeningNames: map[byte]map[byte]string{}}
 		initial := false
+		growNameIndex := byte(0)
 		section := ""
 		for _, t := range ts {
 			if t.Type == 3 {
@@ -189,7 +206,8 @@ func ImportCharacters(a pvf.Reader) (Characters, error) {
 				if section == "[initial value]" {
 					initial = true
 				}
-				if strings.HasPrefix(section, "[growtype ") {
+				// [growtype name] is a top-level label list, not a growth block.
+				if strings.HasPrefix(section, "[growtype ") && section != "[growtype name]" {
 					initial = false
 				}
 				continue
@@ -199,6 +217,12 @@ func ImportCharacters(a pvf.Reader) (Characters, error) {
 			}
 			if section == "[create equipment list]" {
 				p.CreateEquipment = append(p.CreateEquipment, t)
+			}
+			// [growtype name] is top-level and can precede [initial value].
+			if section == "[growtype name]" && t.Type == 6 {
+				p.GrowthNames[growNameIndex] = t.Text
+				growNameIndex++
+				continue
 			}
 			if !initial {
 				continue
