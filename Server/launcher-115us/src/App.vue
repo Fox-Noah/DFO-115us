@@ -2,12 +2,12 @@
   <SettingsPanel v-if="route.name === 'preferences'" class="settings-window" />
   <div v-else class="app-root theme-surface" :style="[theme.style, settings.glassStyle]" :class="{ 'reduce-motion': settings.reduceMotion, 'ambient-motion': settings.ambientMotion }">
     <WallpaperLayer />
-    <header class="topbar launcher-topbar" data-tauri-drag-region>
+    <header class="topbar launcher-topbar" data-tauri-drag-region="deep">
       <div class="topbar-brand">
-        <img class="topbar-logo" :src="launcherLogo" alt="115US" width="28" height="28" data-tauri-drag-region />
-        <WorkspaceSwitcher />
+        <WorkspaceSwitcher data-tauri-drag-region="false" />
+        <GmTargetPicker v-if="route.name === 'gm'" data-tauri-drag-region="false" />
       </div>
-      <div class="topbar-right">
+      <div class="topbar-right" data-tauri-drag-region="false">
         <button class="window-control" type="button" aria-label="设置" title="设置" @click="openPreferences"><Settings :size="17" /></button>
         <WindowControls />
       </div>
@@ -32,9 +32,9 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 import { Settings } from "lucide-vue-next";
 import WindowControls from "./shared/components/WindowControls.vue";
 import WorkspaceSwitcher from "./shared/components/WorkspaceSwitcher.vue";
-import launcherLogo from "../src-tauri/icons/icon.ico?url";
 import WallpaperLayer from "./shared/components/WallpaperLayer.vue";
 import SettingsPanel from "./features/settings/components/SettingsPanel.vue";
+import GmTargetPicker from "./features/gm/components/GmTargetPicker.vue";
 import { useAppearanceStore } from "./features/appearance/stores/useAppearanceStore";
 import { defaultWallpaperPreset } from "./features/appearance/wallpaperDefaults";
 import { readGlassValue } from "./features/appearance/glassPreferences";

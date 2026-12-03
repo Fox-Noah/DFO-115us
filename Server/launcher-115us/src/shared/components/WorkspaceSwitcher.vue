@@ -18,6 +18,7 @@ const route = useRoute();
   grid-template-columns: repeat(2, minmax(0, 1fr));
   position: relative;
   isolation: isolate;
+  height: var(--topbar-control-height);
   padding: 3px;
   border: 1px solid var(--line);
   border-radius: 7px;
@@ -39,7 +40,9 @@ const route = useRoute();
 
 a {
   position: relative;
-  padding: 5px 11px;
+  display: grid;
+  place-items: center;
+  padding-inline: 11px;
   color: var(--text-color);
   font-size: 13px;
   text-align: center;
@@ -49,5 +52,9 @@ a {
 
 a:hover {
   color: color-mix(in srgb, var(--text-color) 86%, white);
+}
+
+@media (max-width: 620px) {
+  a { padding-inline: 5px; }
 }
 </style>

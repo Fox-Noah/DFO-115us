@@ -9,7 +9,10 @@
     </OverlayScrollArea>
     <OverlayScrollArea as="section" class="gm-content">
       <h1>{{ current.label }}</h1>
-      <p>{{ current.message }}</p>
+      <p v-if="active === 'players' && target.account">
+        {{ target.account.name }} · {{ target.character?.name ?? "暂无角色" }}
+      </p>
+      <p v-else>{{ current.message }}</p>
     </OverlayScrollArea>
   </div>
 </template>
@@ -18,7 +21,9 @@
 import { computed, ref } from "vue";
 import { LayoutGrid, UsersRound } from "lucide-vue-next";
 import OverlayScrollArea from "../../shared/components/OverlayScrollArea.vue";
+import { useGmTargetStore } from "./stores/useGmTargetStore.js";
 
+const target = useGmTargetStore();
 const sections = [
   { id: "overview", label: "概览", icon: LayoutGrid, message: "GM 服务尚未接入。" },
   { id: "players", label: "玩家管理", icon: UsersRound, message: "暂无玩家数据。" },

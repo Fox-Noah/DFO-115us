@@ -15,13 +15,59 @@
   --glass: color-mix(in srgb, var(--theme-base) 72%, transparent);
 }
 .theme-surface svg.lucide { color: var(--text-color); }
-.theme-surface :is(svg.lucide, .topbar-logo) { filter: drop-shadow(var(--icon-shadow)); }
+.theme-surface svg.lucide { filter: drop-shadow(var(--icon-shadow)); }
 .theme-surface :is(button, input, select, textarea) { text-shadow: inherit; }
 .theme-surface input::placeholder { text-shadow: inherit; }
+
+.theme-surface select:focus { outline: none; }
+.theme-surface select:enabled:hover { border-color: var(--accent); }
+.theme-surface select { padding-block: 0; line-height: 1.2; }
+.theme-surface select option {
+  color: var(--text-color);
+  background: var(--theme-base);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .theme-surface select,
+  .theme-surface select::picker(select) { appearance: base-select; }
+
+  .theme-surface select {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .theme-surface select::picker(select) {
+    margin-top: 4px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--theme-base);
+    color: var(--text-color);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 28%);
+  }
+
+  .theme-surface select::picker-icon {
+    align-self: center;
+    margin-inline-start: auto;
+    color: var(--text-color);
+    line-height: 1;
+  }
+  .theme-surface select option {
+    min-height: 28px;
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  .theme-surface select option:checked { background: var(--theme-fill); }
+  .theme-surface select option:is(:hover, :focus-visible):not(:disabled) {
+    outline: none;
+    background: var(--theme-hover);
+  }
+  .theme-surface select option::checkmark { display: none; }
+}
 .theme-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .theme-reset { margin-left: auto; }
 .theme-reset:disabled { cursor: default; }
-.theme-controls select { margin-left: auto; min-width: 100px; padding: 6px 9px; color: inherit; background: var(--theme-base); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+.theme-controls select { margin-left: auto; min-width: 100px; height: 32px; padding-inline: 9px; color: inherit; background: var(--theme-base); border: 1px solid var(--line); border-radius: 6px; font: inherit; }
 .theme-controls input[type="color"] { width: 38px; height: 32px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--theme-base); cursor: pointer; }
-.theme-controls select:hover,.theme-controls input[type="color"]:hover { border-color:var(--accent); }
-.theme-controls :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-controls input[type="color"]:hover { border-color:var(--accent); }
