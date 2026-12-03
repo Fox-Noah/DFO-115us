@@ -57,6 +57,7 @@ type paths struct {
 	equipCatalog   string
 	clientPVF      string
 	equipmentFull  string
+	cacheDir       string
 }
 
 // 独立发布包 D:\115us\gm-tool 里的默认路径。
@@ -84,6 +85,7 @@ func resolvePaths(root string) paths {
 	return paths{
 		root:           root,
 		storage:        filepath.Join(base, "runtime", "storage", "local.json"),
+		cacheDir:       filepath.Join(base, "runtime", "cache"),
 		configs:        configs,
 		namesZH:        filepath.Join(l10n, "names.zh.json"),
 		namesEN:        filepath.Join(l10n, "names.en.json"),

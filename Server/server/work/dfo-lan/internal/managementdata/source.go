@@ -86,15 +86,21 @@ func Equipment(s *gamedata.Source, index catalog.ItemIndex, policy inventory.Dro
 }
 
 func Awarder(s *gamedata.Source, dropPolicyPath, bagRulesPath string) (*inventory.Awarder, error) {
-	policy, err := inventory.ReadDropPolicy(dropPolicyPath)
-	if err != nil {
-		return nil, err
-	}
 	index, err := s.ItemIndex("")
 	if err != nil {
 		return nil, err
 	}
 	s.ReleaseReadCaches()
+	return AwarderWithIndex(s, index, dropPolicyPath, bagRulesPath)
+}
+
+// AwarderWithIndex 复用已经按 PVF 快照构建/载入的原生物品索引。
+// Awarder 会在内部重复构建一次同一个索引；调用方持有索引时走这里。
+func AwarderWithIndex(s *gamedata.Source, index catalog.ItemIndex, dropPolicyPath, bagRulesPath string) (*inventory.Awarder, error) {
+	policy, err := inventory.ReadDropPolicy(dropPolicyPath)
+	if err != nil {
+		return nil, err
+	}
 	loot, err := s.Loot(policy.MaximumLootGrade)
 	if err != nil {
 		return nil, err
