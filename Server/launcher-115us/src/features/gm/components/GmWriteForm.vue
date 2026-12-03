@@ -1,8 +1,7 @@
 <template>
   <form class="gm-controls" @submit.prevent="submit">
     <slot :busy="busy" />
-    <label>原因 <input v-model.trim="reason" required maxlength="160" /></label>
-    <button type="submit" class="outline-button" :disabled="busy || !enabled || !reason">
+    <button type="submit" class="outline-button" :disabled="busy || !enabled">
       {{ busy ? "正在执行…" : label }}
     </button>
   </form>
@@ -22,20 +21,19 @@ const props = defineProps({
 const emit = defineEmits(["complete"]);
 const target = useGmTargetStore();
 const status = useStatusStore();
-const reason = ref("");
 const busy = ref(false);
 let pending = null;
-watch(() => [target.accountId, target.characterId], () => { reason.value = ""; pending = null; });
+watch(() => [target.accountId, target.characterId], () => { pending = null; });
 
 async function submit() {
-  if (busy.value || !props.enabled || !target.ready || !target.character || !reason.value) return;
+  if (busy.value || !props.enabled || !target.ready || !target.character) return;
   const description = props.label + " · " + target.character.name;
   if (!window.confirm("确认执行：" + description + "？")) return;
   const fields = {
     ...props.payload(),
     account: Number(target.accountId),
     character: Number(target.characterId),
-    reason: reason.value,
+    reason: "GM 工具 · " + props.label,
   };
   const fingerprint = JSON.stringify([props.operation, fields]);
   if (pending?.fingerprint !== fingerprint) pending = { fingerprint, id: crypto.randomUUID() };

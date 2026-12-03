@@ -16,4 +16,4 @@
 
 试穿按页面所选预览职业生成默认角色外观。左列筛选和试穿单件，中间播放分层动画，右列套用游戏套装或个人预设。清单只用于预览，个人预设保存在启动器本地。界面通过现役 Go GM 的只读 API 取得目录、套装和各帧图层，未改动原有合成规则。
 
-`src/features/gm/gmPages.js` 登记工作区页面。`src/features/gm/adapters/` 封装版本调用，`src-tauri/src/gm_host.rs` 管理本机进程和受限的 115US API 转发。角色、背包和发放等写操作通过原后台校验，需确认目标并填写原因。当前工作区尚未接入参考程序的 DLL 副本难度页。
+`src/features/gm/gmPages.js` 登记工作区页面。`src/features/gm/adapters/` 封装版本调用，`src-tauri/src/gm_host.rs` 管理本机进程和受限的 115US API 转发。角色、背包和发放等写操作通过原后台校验，需确认目标；审计原因由工具按操作名称自动填写。当前工作区尚未接入参考程序的 DLL 副本难度页。
