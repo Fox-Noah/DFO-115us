@@ -40,5 +40,6 @@ import "./gm-workbench.css";
 const target = useGmTargetStore();
 const active = ref(gmPages[0].id);
 const current = computed(() => gmPages.find((page) => page.id === active.value));
-onMounted(() => { void target.connect(); });
+// App 启动时已经预热；这里只兜底已配置目录但尚未连接的情况。
+onMounted(() => { if (localStorage.getItem("launcher.gameDirectory")) void target.connect(); });
 </script>

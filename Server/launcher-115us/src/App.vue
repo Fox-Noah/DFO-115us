@@ -44,6 +44,7 @@ import StatusBar from "./shared/components/StatusBar.vue";
 import { useStatusStore } from "./shared/stores/useStatusStore.js";
 import { useTitlebarDrag } from "./shared/composables/useTitlebarDrag.js";
 import { useSettingsStore } from "./features/settings/stores/useSettingsStore";
+import { useGmTargetStore } from "./features/gm/stores/useGmTargetStore.js";
 
 const route = useRoute();
 const status = useStatusStore();
@@ -63,7 +64,11 @@ function syncPreferences(event) {
   if (event.key === "launcher.ambientMotion") settings.ambientMotion = event.newValue !== "false";
 }
 
-onMounted(() => window.addEventListener("storage", syncPreferences));
+onMounted(() => {
+  window.addEventListener("storage", syncPreferences);
+  // GM 后台不再等用户点进 GM 工具；启动器一打开就预热。
+  if (desktop && localStorage.getItem("launcher.gameDirectory")) void useGmTargetStore().connect();
+});
 onUnmounted(() => window.removeEventListener("storage", syncPreferences));
 
 async function openPreferences() {

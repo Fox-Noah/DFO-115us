@@ -21,6 +21,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { open } from "@tauri-apps/plugin-dialog";
 import { ChevronRight, FolderOpen } from "lucide-vue-next";
 import { useStatusStore } from "../../../shared/stores/useStatusStore.js";
+import { useGmTargetStore } from "../../gm/stores/useGmTargetStore.js";
 
 const status = useStatusStore();
 const desktop = isTauri();
@@ -30,9 +31,11 @@ const fileInput = ref(null);
 const choosing = ref(false);
 
 function saveSelection(path) {
+  const previous = localStorage.getItem(storageKey) ?? "";
   localStorage.setItem(storageKey, path);
   selection.value = path;
   status.report(desktop ? "游戏目录已保存" : "游戏文件选择已保存", "success");
+  if (desktop && previous !== path) void useGmTargetStore().connect(true);
 }
 
 function showError(message) {
